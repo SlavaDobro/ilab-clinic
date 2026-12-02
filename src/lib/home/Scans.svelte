@@ -4,21 +4,48 @@
 	import { scans } from '#lib/data/site.js';
 	import { openBooking } from '#lib/state.svelte.js';
 
+	// Кадры отрендерены в Blender (файл blender/ilab-scan-body.blend): для каждой зоны — свой кадр,
+	// где нужная часть тела подсвечена и вокруг неё проходит кольцо сканера.
+	const ZONES = {
+		head: { label: 'Головной мозг', at: [50.2, 14.2] },
+		vessels: { label: 'Сосуды', at: [52.4, 21.5] },
+		spine: { label: 'Позвоночник', at: [50.8, 33.9] },
+		abdomen: { label: 'Брюшная полость', at: [49.6, 43.2] },
+		soft: { label: 'Мягкие ткани', at: [55.1, 57.3] },
+		bones: { label: 'Кости', at: [43.9, 60.6] },
+		joints: { label: 'Суставы', at: [56.1, 69.6] }
+	};
+
 	let kind = $state('mrt');
 	let idx = $state(0);
+	let pulse = $state(0);
 	const list = $derived(scans[kind]);
 	const item = $derived(list[Math.min(idx, list.length - 1)]);
 	const zone = $derived(item.id);
 	const pageHref = $derived(kind === 'mrt' ? '/magnitno-rezonansnaya-tomografiya.html' : '/kompyuternaya-tomografiya.html');
+
+	function select(i) {
+		idx = i;
+		pulse++;
+	}
 
 	function setKind(k) {
 		const id = item.id;
 		kind = k;
 		const i = scans[k].findIndex((s) => s.id === id);
 		idx = i >= 0 ? i : 0;
+		pulse++;
 	}
 
-	const vertebrae = Array.from({ length: 13 }, (_, i) => 118 + i * 13.5);
+	function pickZone(id) {
+		const i = list.findIndex((s) => s.id === id);
+		if (i >= 0) return select(i);
+		// зоны нет в текущем виде исследования (например, «кости» есть только в КТ)
+		const other = kind === 'mrt' ? 'kt' : 'mrt';
+		kind = other;
+		idx = scans[other].findIndex((s) => s.id === id);
+		pulse++;
+	}
 </script>
 
 <section class="section scans" id="mrt-kt">
@@ -27,86 +54,76 @@
 			<div>
 				<p class="tag">Диагностический центр</p>
 				<h2 class="section-title">МРТ и КТ — выберите, что нужно обследовать</h2>
-				<p class="section-lead">Цена и длительность — сразу. Запись онлайн или по телефону.</p>
-			</div>
-			<div class="pills switch" role="tablist" aria-label="Вид исследования">
-				<button class="pill" role="tab" aria-selected={kind === 'mrt'} onclick={() => setKind('mrt')}>МРТ 1,5 Тл</button>
-				<button class="pill" role="tab" aria-selected={kind === 'kt'} onclick={() => setKind('kt')}>КТ</button>
+				<p class="section-lead">Нажмите на исследование или на область тела — покажем цену, длительность и запишем онлайн.</p>
 			</div>
 		</div>
 
-		<div class="layout">
-			<ul class="list" role="listbox" aria-label="Исследования">
-				{#each list as s, i (kind + s.id)}
-					<li>
-						<button role="option" aria-selected={i === idx} class:on={i === idx} onclick={() => (idx = i)}>
-							<span class="lt">{s.title}{#if s.sub}<small> · {s.sub}</small>{/if}</span>
-							<span class="lp">{s.price} ₽</span>
-						</button>
-					</li>
-				{/each}
-			</ul>
+		<div class="console">
+			<div class="grid-bg" aria-hidden="true"></div>
 
-			<div class="figure" aria-hidden="true">
-				<div class="halo"></div>
-				<svg viewBox="0 0 240 520" class="body" data-zone={zone}>
-					<defs>
-						<linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
-							<stop offset="0" stop-color="#e3f0fa" />
-							<stop offset="1" stop-color="#cfe4f5" />
-						</linearGradient>
-						<filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-							<feGaussianBlur stdDeviation="5" result="b" />
-							<feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-						</filter>
-					</defs>
-					<!-- силуэт из «капсул» -->
-					<g fill="url(#skin)">
-						<circle cx="120" cy="56" r="36" />
-						<rect x="107" y="88" width="26" height="26" rx="10" />
-						<rect x="70" y="108" width="100" height="176" rx="44" />
-						<rect x="30" y="116" width="30" height="176" rx="15" transform="rotate(9 45 116)" />
-						<rect x="180" y="116" width="30" height="176" rx="15" transform="rotate(-9 195 116)" />
-						<rect x="78" y="262" width="38" height="226" rx="19" />
-						<rect x="124" y="262" width="38" height="226" rx="19" />
-					</g>
-
-					<!-- зоны -->
-					<g class="z z-head">
-						<ellipse cx="120" cy="50" rx="25" ry="22" />
-					</g>
-					<g class="z z-spine">
-						{#each vertebrae as y (y)}
-							<rect x="113" y={y} width="14" height="9" rx="4" />
-						{/each}
-					</g>
-					<g class="z z-vessels">
-						<path d="M120 96 V250 M120 250 L97 300 V470 M120 250 L143 300 V470 M120 130 L80 150 L58 280 M120 130 L160 150 L182 280 M112 96 V70 M128 96 V70" class="line" />
-					</g>
-					<g class="z z-abdomen">
-						<ellipse cx="120" cy="222" rx="34" ry="30" />
-					</g>
-					<g class="z z-soft">
-						<rect x="30" y="160" width="30" height="110" rx="15" transform="rotate(9 45 116)" />
-						<rect x="124" y="300" width="38" height="120" rx="19" />
-					</g>
-					<g class="z z-joints">
-						<circle cx="80" cy="128" r="11" />
-						<circle cx="160" cy="128" r="11" />
-						<circle cx="97" cy="384" r="12" />
-						<circle cx="143" cy="384" r="12" />
-						<circle cx="45" cy="206" r="9" />
-						<circle cx="195" cy="206" r="9" />
-					</g>
-					<g class="z z-bones">
-						<path d="M97 280 V375 M97 395 V478 M143 280 V375 M143 395 V478 M45 130 V196 M48 216 L54 282 M195 130 V196 M192 216 L186 282" class="line thick" />
-					</g>
-
-					<!-- линия сканирования -->
-					<rect class="scanline" x="10" y="0" width="220" height="3" rx="1.5" />
-				</svg>
+			<!-- список -->
+			<div class="col-list">
+				<div class="switch" role="tablist" aria-label="Вид исследования">
+					<button role="tab" aria-selected={kind === 'mrt'} onclick={() => setKind('mrt')}>МРТ <span>1,5 Тл</span></button>
+					<button role="tab" aria-selected={kind === 'kt'} onclick={() => setKind('kt')}>КТ</button>
+				</div>
+				<ul class="list" role="listbox" aria-label="Исследования">
+					{#each list as s, i (kind + s.id)}
+						<li>
+							<button role="option" aria-selected={i === idx} class:on={i === idx} onclick={() => select(i)}>
+								<span class="dot" aria-hidden="true"></span>
+								<span class="lt">{s.title}{#if s.sub}<small>{s.sub}</small>{/if}</span>
+								<span class="lp">{s.price} ₽</span>
+							</button>
+						</li>
+					{/each}
+				</ul>
 			</div>
 
+			<!-- экран сканера -->
+			<div class="screen">
+				<div class="hud tl" aria-hidden="true">
+					<span class="rec"></span> ИмиджЛаб · {kind === 'mrt' ? 'МРТ 1,5 Тл' : 'КТ'}
+				</div>
+				<div class="hud tr" aria-hidden="true">{String(idx + 1).padStart(2, '0')} / {String(list.length).padStart(2, '0')}</div>
+				<span class="corner c1" aria-hidden="true"></span>
+				<span class="corner c2" aria-hidden="true"></span>
+				<span class="corner c3" aria-hidden="true"></span>
+				<span class="corner c4" aria-hidden="true"></span>
+
+				<div class="frame">
+					{#each Object.keys(ZONES) as z (z)}
+						<img
+							src={u(`/img/scan/${z}.webp`)}
+							alt={z === zone ? `${item.title}: подсвечена зона «${ZONES[z].label}»` : ''}
+							class:on={z === zone}
+							width="760"
+							height="1000"
+							decoding="async"
+						/>
+					{/each}
+					{#key pulse}<span class="sweep" aria-hidden="true"></span>{/key}
+
+					{#each Object.entries(ZONES) as [z, info] (z)}
+						<button
+							class="spot"
+							class:on={z === zone}
+							style="left:{info.at[0]}%; top:{info.at[1]}%"
+							onclick={() => pickZone(z)}
+							aria-label="Показать: {info.label}"
+						>
+							<span class="spot-label">{info.label}</span>
+						</button>
+					{/each}
+				</div>
+
+				<div class="hud bl" aria-hidden="true">
+					<span class="k">Зона</span>
+					<span class="v">{ZONES[zone].label}</span>
+				</div>
+			</div>
+
+			<!-- карточка -->
 			<article class="detail-card">
 				{#key kind + item.id}
 					<div class="dc-in">
@@ -135,146 +152,343 @@
 </section>
 
 <style>
-	.scans {
-		background: linear-gradient(180deg, #fff, var(--bg) 30%, var(--bg));
-	}
-	.layout {
+	.console {
+		--scr: #172f42;
+		position: relative;
 		display: grid;
-		grid-template-columns: 320px minmax(220px, 1fr) 380px;
-		gap: 32px;
-		align-items: center;
+		grid-template-columns: 300px minmax(300px, 1fr) 360px;
+		gap: 24px;
+		align-items: stretch;
+		padding: 24px;
+		border-radius: 36px;
+		background: radial-gradient(120% 90% at 50% 40%, #1b3850 0%, var(--scr) 55%, #10273a 100%);
+		box-shadow: 0 40px 80px -40px rgba(10, 40, 70, 0.6);
+		overflow: clip;
+		color: #dbe9f5;
+	}
+	.grid-bg {
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(to right, rgba(120, 190, 255, 0.06) 1px, transparent 1px),
+			linear-gradient(to bottom, rgba(120, 190, 255, 0.06) 1px, transparent 1px);
+		background-size: 32px 32px;
+		mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 20%, transparent 85%);
+		pointer-events: none;
+	}
+	.console > :not(.grid-bg) {
+		position: relative;
+	}
+
+	/* список */
+	.col-list {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		padding: 8px 0 8px 4px;
+	}
+	.switch {
+		display: inline-flex;
+		align-self: flex-start;
+		padding: 4px;
+		border-radius: var(--pill);
+		background: rgba(255, 255, 255, 0.06);
+		border: 1px solid rgba(255, 255, 255, 0.08);
+	}
+	.switch button {
+		border: 0;
+		background: none;
+		color: #9fb6c9;
+		font-weight: 750;
+		font-size: 15px;
+		padding: 8px 18px;
+		border-radius: var(--pill);
+		transition: all 0.2s;
+	}
+	.switch button span {
+		font-weight: 600;
+		opacity: 0.7;
+	}
+	.switch button[aria-selected='true'] {
+		background: #fff;
+		color: var(--ink);
 	}
 	.list {
 		list-style: none;
 		margin: 0;
 		padding: 0;
 		display: grid;
-		gap: 6px;
+		gap: 4px;
 	}
 	.list button {
 		width: 100%;
-		display: flex;
+		display: grid;
+		grid-template-columns: auto 1fr auto;
 		align-items: center;
-		justify-content: space-between;
 		gap: 12px;
 		text-align: left;
 		background: transparent;
-		border: 1.5px solid transparent;
+		border: 1px solid transparent;
 		border-radius: 14px;
 		padding: 12px 14px;
+		color: #dbe9f5;
 		transition: all 0.2s var(--ease);
 	}
 	.list button:hover {
-		background: #fff;
+		background: rgba(255, 255, 255, 0.05);
 	}
 	.list button.on {
-		background: #fff;
-		border-color: var(--blue);
-		box-shadow: var(--shadow);
+		background: rgba(240, 124, 50, 0.12);
+		border-color: rgba(240, 124, 50, 0.55);
+	}
+	.dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: #4d7491;
+		transition: all 0.2s;
+	}
+	.on .dot {
+		background: var(--orange);
+		box-shadow: 0 0 0 4px rgba(240, 124, 50, 0.25), 0 0 12px var(--orange);
 	}
 	.lt {
+		display: grid;
 		font-weight: 650;
-		color: var(--ink);
 		font-size: 15px;
 		line-height: 1.3;
+		color: #fff;
 	}
 	.lt small {
-		color: var(--muted);
 		font-weight: 500;
+		font-size: 12px;
+		color: #8ea7bb;
 	}
 	.lp {
 		font-weight: 750;
 		font-size: 14px;
-		color: var(--blue-700);
+		color: #8fd0ff;
 		white-space: nowrap;
 	}
+	.on .lp {
+		color: #ffb98a;
+	}
 
-	.figure {
+	/* экран */
+	.screen {
 		position: relative;
+		min-height: 560px;
 		display: grid;
 		place-items: center;
-		height: 500px;
-		overflow: hidden;
 	}
-	.halo {
-		position: absolute;
-		width: 340px;
-		height: 340px;
-		border-radius: 50%;
-		background: radial-gradient(circle, #fff 0%, rgba(255, 255, 255, 0) 70%);
-	}
-	.body {
+	.frame {
 		position: relative;
-		height: 470px;
-		width: auto;
-		aspect-ratio: 240 / 520;
-		overflow: visible;
+		height: 580px;
+		max-width: 100%;
+		aspect-ratio: 760 / 1000;
 	}
-	.z {
-		fill: #b9d7ee;
-		stroke: none;
-		opacity: 0.55;
-		transition: opacity 0.35s, fill 0.35s;
+	.frame img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		opacity: 0;
+		transition: opacity 0.45s var(--ease);
+		user-select: none;
+		-webkit-user-drag: none;
+		-webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+		mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
 	}
-	.z .line {
-		fill: none;
-		stroke: #a9cbe6;
-		stroke-width: 3;
-		stroke-linecap: round;
-		stroke-linejoin: round;
-	}
-	.z .thick {
-		stroke-width: 5;
-	}
-	.z .detail {
-		fill: none;
-		stroke: #fff;
-		stroke-width: 2;
-		stroke-linecap: round;
-		opacity: 0.8;
-	}
-	.body[data-zone='head'] .z-head,
-	.body[data-zone='spine'] .z-spine,
-	.body[data-zone='vessels'] .z-vessels,
-	.body[data-zone='abdomen'] .z-abdomen,
-	.body[data-zone='soft'] .z-soft,
-	.body[data-zone='joints'] .z-joints,
-	.body[data-zone='bones'] .z-bones {
-		fill: var(--orange);
+	.frame img.on {
 		opacity: 1;
-		filter: url(#glow);
-		animation: beat 1.8s ease-in-out infinite;
 	}
-	.body[data-zone='vessels'] .z-vessels .line,
-	.body[data-zone='bones'] .z-bones .line {
-		stroke: var(--orange);
+	.sweep {
+		position: absolute;
+		left: 8%;
+		right: 8%;
+		top: 0;
+		height: 2px;
+		background: linear-gradient(90deg, transparent, #8fd0ff, #fff, #8fd0ff, transparent);
+		box-shadow: 0 0 18px 4px rgba(143, 208, 255, 0.45);
+		opacity: 0;
+		animation: sweep 1.1s var(--ease) forwards;
+		pointer-events: none;
 	}
-	@keyframes beat {
-		50% {
-			opacity: 0.75;
+	@keyframes sweep {
+		0% {
+			top: 4%;
+			opacity: 0;
 		}
-	}
-	.scanline {
-		fill: var(--blue);
-		opacity: 0.35;
-		animation: scan 3.6s ease-in-out infinite;
-	}
-	@keyframes scan {
-		0%,
+		15% {
+			opacity: 1;
+		}
+		85% {
+			opacity: 1;
+		}
 		100% {
-			transform: translateY(10px);
+			top: 96%;
+			opacity: 0;
 		}
+	}
+	.spot {
+		position: absolute;
+		width: 26px;
+		height: 26px;
+		margin: -13px 0 0 -13px;
+		border-radius: 50%;
+		border: 0;
+		padding: 0;
+		background: transparent;
+		cursor: pointer;
+		z-index: 2;
+	}
+	.spot::before,
+	.spot::after {
+		content: '';
+		position: absolute;
+		inset: 8px;
+		border-radius: 50%;
+		background: #8fd0ff;
+		box-shadow: 0 0 10px #8fd0ff;
+		transition: background 0.2s;
+	}
+	.spot::after {
+		inset: 0;
+		background: transparent;
+		border: 1.5px solid rgba(143, 208, 255, 0.6);
+		box-shadow: none;
+		animation: ping 2.4s ease-out infinite;
+	}
+	.spot.on::before {
+		background: #fff;
+		box-shadow: 0 0 12px #fff;
+	}
+	.spot.on::after {
+		border-color: rgba(255, 180, 120, 0.9);
+	}
+	@keyframes ping {
+		0% {
+			transform: scale(0.6);
+			opacity: 1;
+		}
+		100% {
+			transform: scale(1.6);
+			opacity: 0;
+		}
+	}
+	.spot-label {
+		position: absolute;
+		left: calc(100% + 6px);
+		top: 50%;
+		transform: translateY(-50%);
+		white-space: nowrap;
+		font-size: 12px;
+		font-weight: 700;
+		color: #fff;
+		background: rgba(10, 28, 42, 0.85);
+		border: 1px solid rgba(143, 208, 255, 0.3);
+		padding: 3px 9px;
+		border-radius: var(--pill);
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.2s;
+	}
+	.spot:hover .spot-label,
+	.spot:focus-visible .spot-label {
+		opacity: 1;
+	}
+	.hud {
+		position: absolute;
+		z-index: 3;
+		font-size: 12px;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: #8ea7bb;
+		font-variant-numeric: tabular-nums;
+	}
+	.tl {
+		top: 10px;
+		left: 14px;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+	.rec {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--orange);
+		animation: blink 1.6s infinite;
+	}
+	@keyframes blink {
 		50% {
-			transform: translateY(500px);
+			opacity: 0.25;
 		}
+	}
+	.tr {
+		top: 10px;
+		right: 14px;
+	}
+	.bl {
+		left: 14px;
+		bottom: 10px;
+		display: grid;
+		gap: 2px;
+	}
+	.bl .v {
+		font-size: 16px;
+		letter-spacing: 0.02em;
+		text-transform: none;
+		color: #ffb98a;
+	}
+	.corner {
+		position: absolute;
+		width: 22px;
+		height: 22px;
+		border-color: rgba(143, 208, 255, 0.45);
+		border-style: solid;
+		border-width: 0;
+		pointer-events: none;
+	}
+	.c1 {
+		top: 0;
+		left: 0;
+		border-top-width: 2px;
+		border-left-width: 2px;
+		border-top-left-radius: 10px;
+	}
+	.c2 {
+		top: 0;
+		right: 0;
+		border-top-width: 2px;
+		border-right-width: 2px;
+		border-top-right-radius: 10px;
+	}
+	.c3 {
+		bottom: 0;
+		left: 0;
+		border-bottom-width: 2px;
+		border-left-width: 2px;
+		border-bottom-left-radius: 10px;
+	}
+	.c4 {
+		bottom: 0;
+		right: 0;
+		border-bottom-width: 2px;
+		border-right-width: 2px;
+		border-bottom-right-radius: 10px;
 	}
 
+	/* карточка */
 	.detail-card {
+		align-self: center;
 		background: #fff;
-		border-radius: var(--r-xl);
-		box-shadow: var(--shadow-lg);
+		color: var(--text);
+		border-radius: 28px;
 		padding: 30px;
-		min-height: 360px;
+		box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.5);
 	}
 	.dc-in {
 		animation: fadein 0.35s var(--ease);
@@ -343,52 +557,56 @@
 	}
 
 	@media (max-width: 1180px) {
-		.layout {
-			grid-template-columns: 300px 1fr;
+		.console {
+			grid-template-columns: 280px minmax(0, 1fr);
 		}
-		.figure {
-			display: none;
+		.detail-card {
+			grid-column: 1 / -1;
+		}
+		.screen {
+			min-height: 520px;
 		}
 	}
-	@media (max-width: 800px) {
-		.layout {
-			grid-template-columns: 1fr;
-			gap: 16px;
+	@media (max-width: 760px) {
+		.console {
+			grid-template-columns: minmax(0, 1fr);
+			padding: 16px;
+			border-radius: 28px;
+			gap: 12px;
+		}
+		.col-list {
+			padding: 4px 0 0;
 		}
 		.list {
 			display: flex;
 			overflow-x: auto;
 			gap: 8px;
-			margin-inline: calc(var(--gutter) * -1);
-			padding: 4px var(--gutter) 8px;
+			margin-inline: -16px;
+			padding: 0 16px 6px;
 			scrollbar-width: none;
 		}
 		.list li {
 			flex: none;
 		}
 		.list button {
-			background: #fff;
-			border-color: var(--line);
+			border-color: rgba(255, 255, 255, 0.1);
 			padding: 10px 14px;
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 2px;
 		}
 		.lt small {
 			display: none;
 		}
-		.figure {
-			display: grid;
-			height: 260px;
-			margin: -4px 0;
+		.screen {
+			min-height: 0;
 		}
-		.body {
-			height: 250px;
+		.frame {
+			height: 400px;
+		}
+		.spot-label {
+			display: none;
 		}
 		.detail-card {
 			padding: 22px;
-			min-height: 0;
-			border-radius: 24px;
+			border-radius: 22px;
 		}
 		h3 {
 			font-size: 22px;
