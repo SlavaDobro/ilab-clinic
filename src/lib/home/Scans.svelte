@@ -3,26 +3,76 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import { scans } from '#lib/data/site.js';
 	import { openBooking } from '#lib/state.svelte.js';
+	import spin from '#lib/data/spin.json';
 
 	// Кадры отрендерены в Blender на анатомической модели Z-Anatomy (CC BY-SA 4.0),
-	// сцена: blender/ilab-anatomy-scan.blend. Для каждой зоны — свой кадр с подсветкой и кольцом сканера.
+	// исходник: blender/ilab-anatomy-lite.blend. Для каждой зоны — 36 ракурсов облёта (спрайт 6×6)
+	// и отдельный крупный кадр анфас. ring — высота кольца сканера над полом, м.
 	const ZONES = {
-		head: { label: 'Головной мозг', at: [50.3, 13.7] },
-		vessels: { label: 'Сосуды', at: [51.4, 21.6] },
-		spine: { label: 'Позвоночник', at: [51.1, 29.2] },
-		soft: { label: 'Мягкие ткани', at: [61.9, 32.2] },
-		abdomen: { label: 'Брюшная полость', at: [49.7, 43.9] },
-		bones: { label: 'Кости', at: [44.9, 59.6] },
-		joints: { label: 'Суставы', at: [55.1, 70.5] }
+		head: { label: 'Головной мозг', ring: 1.621 },
+		vessels: { label: 'Сосуды', ring: 1.287 },
+		spine: { label: 'Позвоночник', ring: 1.314 },
+		soft: { label: 'Мягкие ткани', ring: 0.66 },
+		abdomen: { label: 'Брюшная полость', ring: 0.985 },
+		bones: { label: 'Кости', ring: 0.657 },
+		joints: { label: 'Суставы', ring: 0.433 }
 	};
+	const N = spin.frames;
+	const COLS = spin.cols;
+	const ROWS = spin.rows;
+	// положение кольца на экране (в % высоты кадра) — по двум известным точкам проекции
+	const ringY = (z) => 13.7 + (1.621 - z) * 47.5;
 
 	let kind = $state('mrt');
 	let idx = $state(0);
 	let pulse = $state(0);
+	let fi = $state(0); // текущий ракурс 0..N-1
+	let dragging = $state(false);
+	let touched = $state(false);
+	let loaded = $state({});
+	let prevZone = $state(null);
+	let screenEl = $state();
+	const pending = {};
+
 	const list = $derived(scans[kind]);
 	const item = $derived(list[Math.min(idx, list.length - 1)]);
 	const zone = $derived(item.id);
+	const hot = $derived(spin.hot[fi]);
+	const deg = $derived(Math.round((fi * 360) / N));
 	const pageHref = $derived(kind === 'mrt' ? '/magnitno-rezonansnaya-tomografiya.html' : '/kompyuternaya-tomografiya.html');
+
+	const spriteUrl = (z) => u('/img/scan/spin/' + z + '.webp');
+	const pos = (i) => ((i % COLS) / (COLS - 1)) * 100 + '% ' + (Math.floor(i / COLS) / (ROWS - 1)) * 100 + '%';
+	const mod = (a, n) => ((a % n) + n) % n;
+
+	function ensure(z) {
+		if (!pending[z]) {
+			pending[z] = new Promise((res) => {
+				const im = new Image();
+				im.onload = () => {
+					loaded[z] = true;
+					res(true);
+				};
+				im.onerror = () => res(false);
+				im.src = spriteUrl(z);
+			});
+		}
+		return pending[z];
+	}
+
+	// «сканирующая» смена зоны: старый кадр остаётся под новым, пока его проявляет луч
+	let last = null;
+	let revealTimer;
+	$effect(() => {
+		const z = zone;
+		if (last && last !== z) {
+			prevZone = last;
+			clearTimeout(revealTimer);
+			revealTimer = setTimeout(() => (prevZone = null), 950);
+			ensure(z);
+		}
+		last = z;
+	});
 
 	function select(i) {
 		idx = i;
@@ -46,6 +96,67 @@
 		idx = scans[other].findIndex((s) => s.id === id);
 		pulse++;
 	}
+
+	// вращение перетаскиванием
+	let startX = 0;
+	let startFi = 0;
+	function down(e) {
+		if (e.target.closest('.spot')) return;
+		dragging = true;
+		startX = e.clientX;
+		startFi = fi;
+		ensure(zone);
+		e.currentTarget.setPointerCapture?.(e.pointerId);
+	}
+	function move(e) {
+		if (!dragging) return;
+		if (Math.abs(e.clientX - startX) > 4) touched = true;
+		fi = mod(startFi - Math.round((e.clientX - startX) / 9), N);
+	}
+	function up() {
+		dragging = false;
+	}
+	function key(e) {
+		if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+			e.preventDefault();
+			ensure(zone);
+			touched = true;
+			fi = mod(fi + (e.key === 'ArrowRight' ? -1 : 1), N);
+		} else if (e.key === 'Home') {
+			fi = 0;
+		}
+	}
+
+	// один оборот при первом появлении блока на экране
+	$effect(() => {
+		if (!screenEl || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		let raf;
+		const io = new IntersectionObserver(
+			async (en) => {
+				if (!en[0].isIntersecting) return;
+				io.disconnect();
+				const ok = await ensure(zone);
+				if (!ok || touched) return;
+				const t0 = performance.now();
+				const dur = 2800;
+				const step = (t) => {
+					if (touched || dragging) return;
+					const p = Math.min(1, (t - t0) / dur);
+					const k = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+					fi = mod(Math.round(k * N), N);
+					if (p < 1) raf = requestAnimationFrame(step);
+					else fi = 0;
+				};
+				raf = requestAnimationFrame(step);
+			},
+			{ threshold: 0.45 }
+		);
+		io.observe(screenEl);
+		return () => {
+			io.disconnect();
+			cancelAnimationFrame(raf);
+		};
+	});
 </script>
 
 <section class="section scans" id="mrt-kt">
@@ -81,34 +192,77 @@
 			</div>
 
 			<!-- экран сканера -->
-			<div class="screen">
+			<div class="screen" bind:this={screenEl}>
 				<div class="hud tl" aria-hidden="true">
 					<span class="rec"></span> ИмиджЛаб · {kind === 'mrt' ? 'МРТ 1,5 Тл' : 'КТ'}
 				</div>
-				<div class="hud tr" aria-hidden="true">{String(idx + 1).padStart(2, '0')} / {String(list.length).padStart(2, '0')}</div>
+				<div class="hud tr" aria-hidden="true">
+					<span>{String(idx + 1).padStart(2, '0')} / {String(list.length).padStart(2, '0')}</span>
+					<span class="deg">{String(deg).padStart(3, '0')}°</span>
+				</div>
 				<span class="corner c1" aria-hidden="true"></span>
 				<span class="corner c2" aria-hidden="true"></span>
 				<span class="corner c3" aria-hidden="true"></span>
 				<span class="corner c4" aria-hidden="true"></span>
 
-				<div class="frame">
-					{#each Object.keys(ZONES) as z (z)}
-						<img
-							src={u(`/img/scan/${z}.webp`)}
-							alt={z === zone ? `${item.title}: подсвечена зона «${ZONES[z].label}»` : ''}
-							class:on={z === zone}
-							width="760"
-							height="1000"
-							decoding="async"
-						/>
-					{/each}
+				<!-- шкала высоты, как положение стола томографа -->
+				<div class="ruler" aria-hidden="true">
+					{#each Array(21) as _, t (t)}<span class="tick" class:major={t % 5 === 0} style="top:{t * 5}%"></span>{/each}
+					<span class="marker" style="top:{ringY(ZONES[zone].ring)}%">
+						<span class="m-val">{Math.round(ZONES[zone].ring * 100)} см</span>
+					</span>
+				</div>
+
+				<div
+					class="frame"
+					class:dragging
+					role="slider"
+					tabindex="0"
+					aria-label="Поворот 3D-модели: стрелки влево и вправо"
+					aria-valuemin="0"
+					aria-valuemax="359"
+					aria-valuenow={deg}
+					aria-valuetext="{deg} градусов"
+					onpointerdown={down}
+					onpointermove={move}
+					onpointerup={up}
+					onpointercancel={up}
+					onkeydown={key}
+				>
+					{#snippet view(z, top)}
+						{#if fi === 0 || !loaded[z]}
+							<img
+								src={u('/img/scan/' + z + '.webp')}
+								alt={top ? item.title + ': подсвечена зона «' + ZONES[z].label + '»' : ''}
+								width="760"
+								height="1000"
+								decoding="async"
+								draggable="false"
+							/>
+						{:else}
+							<div
+								class="sprite"
+								style="background-image:url({spriteUrl(z)}); background-size:{COLS * 100}% {ROWS * 100}%; background-position:{pos(fi)}"
+							></div>
+						{/if}
+					{/snippet}
+
+					{#if prevZone}
+						<div class="layer">{@render view(prevZone, false)}</div>
+					{/if}
+					{#key zone}
+						<div class="layer" class:reveal={prevZone}>{@render view(zone, true)}</div>
+					{/key}
 					{#key pulse}<span class="sweep" aria-hidden="true"></span>{/key}
 
 					{#each Object.entries(ZONES) as [z, info] (z)}
+						{@const h = hot[z]}
 						<button
 							class="spot"
 							class:on={z === zone}
-							style="left:{info.at[0]}%; top:{info.at[1]}%"
+							class:behind={!h[2]}
+							style="left:{h[0]}%; top:{h[1]}%"
+							tabindex={h[2] ? 0 : -1}
 							onclick={() => pickZone(z)}
 							aria-label="Показать: {info.label}"
 						>
@@ -116,6 +270,10 @@
 						</button>
 					{/each}
 				</div>
+
+				{#if !touched}
+					<p class="hint" aria-hidden="true"><span class="hint-ic">⟷</span> Потяните, чтобы повернуть</p>
+				{/if}
 
 				<div class="hud bl" aria-hidden="true">
 					<span class="k">Зона</span>
@@ -291,21 +449,48 @@
 		max-width: 100%;
 		aspect-ratio: 760 / 1000;
 	}
-	.frame img {
+	.frame {
+		cursor: grab;
+		touch-action: pan-y;
+		outline: none;
+	}
+	.frame.dragging {
+		cursor: grabbing;
+	}
+	.frame:focus-visible {
+		box-shadow: 0 0 0 2px rgba(143, 208, 255, 0.5);
+		border-radius: 18px;
+	}
+	.layer {
+		position: absolute;
+		inset: 0;
+		-webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+		mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+	}
+	.layer.reveal {
+		animation: reveal 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
+	}
+	@keyframes reveal {
+		from {
+			clip-path: inset(0 0 100% 0);
+		}
+		to {
+			clip-path: inset(0 0 0 0);
+		}
+	}
+	.layer img,
+	.sprite {
 		position: absolute;
 		inset: 0;
 		width: 100%;
 		height: 100%;
 		object-fit: contain;
-		opacity: 0;
-		transition: opacity 0.45s var(--ease);
 		user-select: none;
 		-webkit-user-drag: none;
-		-webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
-		mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+		pointer-events: none;
 	}
-	.frame img.on {
-		opacity: 1;
+	.sprite {
+		background-repeat: no-repeat;
 	}
 	.sweep {
 		position: absolute;
@@ -316,22 +501,22 @@
 		background: linear-gradient(90deg, transparent, #8fd0ff, #fff, #8fd0ff, transparent);
 		box-shadow: 0 0 18px 4px rgba(143, 208, 255, 0.45);
 		opacity: 0;
-		animation: sweep 1.1s var(--ease) forwards;
+		animation: sweep 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 		pointer-events: none;
 	}
 	@keyframes sweep {
 		0% {
-			top: 4%;
+			top: 0;
 			opacity: 0;
 		}
-		15% {
+		10% {
 			opacity: 1;
 		}
-		85% {
+		90% {
 			opacity: 1;
 		}
 		100% {
-			top: 96%;
+			top: 100%;
 			opacity: 0;
 		}
 	}
@@ -363,6 +548,16 @@
 		border: 1.5px solid rgba(143, 208, 255, 0.6);
 		box-shadow: none;
 		animation: ping 2.4s ease-out infinite;
+	}
+	.spot {
+		transition: left 0.12s linear, top 0.12s linear, opacity 0.2s;
+	}
+	.spot.behind {
+		opacity: 0;
+		pointer-events: none;
+	}
+	.dragging .spot {
+		transition: opacity 0.2s;
 	}
 	.spot.on::before {
 		background: #fff;
@@ -434,6 +629,87 @@
 	.tr {
 		top: 10px;
 		right: 14px;
+		display: flex;
+		gap: 12px;
+	}
+	.deg {
+		color: #8fd0ff;
+		min-width: 3.2em;
+		text-align: right;
+	}
+	.ruler {
+		position: absolute;
+		left: 18px;
+		top: 50%;
+		transform: translateY(-50%);
+		height: 580px;
+		width: 18px;
+		border-left: 1px solid rgba(143, 208, 255, 0.25);
+		z-index: 2;
+		pointer-events: none;
+	}
+	.tick {
+		position: absolute;
+		left: 0;
+		width: 6px;
+		height: 1px;
+		background: rgba(143, 208, 255, 0.3);
+	}
+	.tick.major {
+		width: 12px;
+		background: rgba(143, 208, 255, 0.55);
+	}
+	.marker {
+		position: absolute;
+		left: -5px;
+		width: 10px;
+		height: 10px;
+		margin-top: -5px;
+		border-radius: 50%;
+		background: var(--orange);
+		box-shadow: 0 0 0 4px rgba(240, 124, 50, 0.25), 0 0 14px var(--orange);
+		transition: top 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+	.m-val {
+		position: absolute;
+		left: 18px;
+		top: 50%;
+		transform: translateY(-50%);
+		white-space: nowrap;
+		font-size: 11px;
+		font-weight: 750;
+		color: #ffb98a;
+		letter-spacing: 0.04em;
+		font-variant-numeric: tabular-nums;
+	}
+	.hint {
+		position: absolute;
+		left: 50%;
+		bottom: 34px;
+		transform: translateX(-50%);
+		z-index: 3;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 12px;
+		font-weight: 700;
+		color: #cfe3f2;
+		background: rgba(10, 28, 42, 0.7);
+		border: 1px solid rgba(143, 208, 255, 0.25);
+		padding: 6px 12px;
+		border-radius: var(--pill);
+		pointer-events: none;
+		white-space: nowrap;
+		animation: nudge 2.4s ease-in-out infinite;
+	}
+	.hint-ic {
+		font-size: 15px;
+		color: #8fd0ff;
+	}
+	@keyframes nudge {
+		50% {
+			transform: translateX(calc(-50% + 6px));
+		}
 	}
 	.bl {
 		left: 14px;
@@ -615,6 +891,28 @@
 		}
 		.frame {
 			height: 400px;
+		}
+		.ruler {
+			height: 400px;
+			left: 6px;
+		}
+		.m-val,
+		.hud.bl,
+		.tr > span:first-child {
+			display: none;
+		}
+		.hud {
+			font-size: 11px;
+		}
+		.hint {
+			bottom: 28px;
+		}
+		.credit {
+			left: 0;
+			right: 0;
+			bottom: 4px;
+			text-align: center;
+			font-size: 10px;
 		}
 		.spot-label {
 			display: none;

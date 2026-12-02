@@ -42,6 +42,15 @@ https://slavadobro.github.io/ilab-clinic/ — собирается автома�
 
 Кадры в `static/img/scan/` отрендерены в Blender на анатомической модели
 [Z-Anatomy](https://www.z-anatomy.com) (лицензия [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+Блок интерактивный: модель можно вращать (36 ракурсов на зону в спрайтах `static/img/scan/spin/*.webp`,
+грузятся только при вращении), точки на теле поворачиваются вместе с ней, смена зоны «сканируется» лучом.
+Пересобрать кадры облёта:
+
+```powershell
+blender -b ..lender\ilab-anatomy-lite.blend --python scriptslender\spin_render.py -- <папка_кадров> 36 532
+python scriptslender\make_sprites.py <папка_кадров> static\img\scan src\lib\data 70
+```
+
 Подпись с указанием автора и лицензии выводится прямо в блоке — её нельзя убирать. Сами кадры тоже распространяются
 под CC BY-SA 4.0. Исходная сцена Blender хранится вне репозитория (`blender/ilab-anatomy-scan.blend`, ~120 МБ).
 
