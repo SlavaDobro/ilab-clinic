@@ -64,12 +64,12 @@ export const mapLink = (address) =>
 
 /** Группы направлений: используются в мега-меню, сетке на главной и в футере */
 export const directionGroups = [
-	{ id: 'diag', title: 'Диагностика' },
-	{ id: 'adult', title: 'Взрослым' },
-	{ id: 'kids', title: 'Детям' },
-	{ id: 'surgery', title: 'Хирургия' },
-	{ id: 'dental', title: 'Стоматология' },
-	{ id: 'beauty', title: 'Эстетика' }
+	{ id: 'diag', title: 'Диагностика', color: '#2f8fd0', tint: '#e8f3fc' },
+	{ id: 'adult', title: 'Взрослым', color: '#13998f', tint: '#e3f5f2' },
+	{ id: 'kids', title: 'Детям', color: '#e9762b', tint: '#fff0e5' },
+	{ id: 'surgery', title: 'Хирургия', color: '#5464d1', tint: '#eceefc' },
+	{ id: 'dental', title: 'Стоматология', color: '#22a06b', tint: '#e4f6ee' },
+	{ id: 'beauty', title: 'Эстетика', color: '#c9507f', tint: '#fbe9f0' }
 ];
 
 export const directions = [

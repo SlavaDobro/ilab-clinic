@@ -6,6 +6,7 @@
 	import Reviews from '#lib/home/Reviews.svelte';
 	import Branches from '#lib/home/Branches.svelte';
 	import BookingWidget from '#lib/components/BookingWidget.svelte';
+	import DoctorsDirectory from '#lib/components/DoctorsDirectory.svelte';
 	import { currentBranch, openBooking } from '#lib/state.svelte.js';
 	import { HOURS } from '#lib/data/site.js';
 
@@ -107,6 +108,9 @@
 	</nav>
 {/snippet}
 
+{#if data.type === 'doctors-list'}
+	<DoctorsDirectory h1={data.h1} path={data.path} doctors={data.doctors} allDoctors={data.allDoctors} tabs={data.tabs} crumbs={data.crumbs} />
+{:else}
 <!-- ======= шапка страницы ======= -->
 {#if isDoctor}
 	<section class="doc-hero">
@@ -351,6 +355,7 @@
 		{/if}
 	</aside>
 </div>
+{/if}
 
 <style>
 	.progress {

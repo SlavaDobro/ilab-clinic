@@ -25,6 +25,17 @@ for (const g of home.doctorGroups) {
 	}
 }
 
+// Все врачи без повторов по ФИО — для каталога «во всех отделениях»
+const everyDoctor = [];
+const seenNames = new Set();
+for (const g of home.doctorGroups) {
+	for (const d of g.doctors) {
+		if (seenNames.has(d.name)) continue;
+		seenNames.add(d.name);
+		everyDoctor.push({ name: d.name, role: d.role, address: d.address, href: d.href, photo: d.photo, groupTitle: g.title });
+	}
+}
+
 // Какие врачи относятся к отделению — по специальности в карточке врача
 const DEPT_ROLES = {
 	'/poliklinicheskoe-otdelenie.html': /терапевт|невролог|эндокринолог|гастроэнтеролог|дерматолог|аллерголог|ревматолог|пульмонолог/i,
@@ -131,6 +142,8 @@ export async function load({ params }) {
 		profile,
 		related,
 		doctors: page.doctors || [],
+		// для поиска по всем отделениям на страницах «Специалисты» (включая врачей без отдельной страницы)
+		allDoctors: page.type === 'doctors-list' ? everyDoctor : [],
 		tabs: page.tabs || [],
 		cards,
 		posts: page.posts || [],
