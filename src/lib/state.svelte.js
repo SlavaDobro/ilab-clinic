@@ -3,6 +3,7 @@ import { branches } from '#lib/data/site.js';
 /** Общее состояние интерфейса: окна, выбранный филиал, режим для слабовидящих */
 export const ui = $state({
 	booking: false,
+	bookingFor: null,
 	search: false,
 	menu: false,
 	branchId: branches[0].id,
@@ -13,9 +14,14 @@ export function currentBranch() {
 	return branches.find((b) => b.id === ui.branchId) ?? branches[0];
 }
 
-export function openBooking() {
+/**
+ * Открывает окно записи. doctor — { name, href } — если запись к конкретному врачу:
+ * тогда в виджете он уже выбран, а пациент выбирает клинику и время.
+ */
+export function openBooking(doctor = null) {
 	ui.menu = false;
 	ui.search = false;
+	ui.bookingFor = doctor && doctor.href ? { name: doctor.name, href: doctor.href } : null;
 	ui.booking = true;
 }
 

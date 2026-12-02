@@ -480,6 +480,96 @@ p {
 	margin: 0 0 14px;
 }
 
+/* Вводный абзац */
+.prose p.lead {
+	font-size: 1.16em;
+	line-height: 1.6;
+	color: var(--ink);
+	margin-bottom: 1.3em;
+}
+/* Образование и опыт по годам */
+.prose ol.timeline {
+	list-style: none;
+	padding: 0 0 0 22px;
+	margin: 1.2em 0 1.8em;
+	border-left: 2px solid var(--blue-100);
+}
+.prose ol.timeline li {
+	position: relative;
+	padding-left: 6px;
+	margin-bottom: 1em;
+	font-size: 16px;
+	line-height: 1.55;
+}
+.prose ol.timeline li::before {
+	content: '';
+	position: absolute;
+	left: -30px;
+	top: 6px;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: #fff;
+	border: 3px solid var(--blue);
+}
+.prose ol.timeline .y {
+	display: block;
+	font-weight: 800;
+	color: var(--blue-700);
+	font-size: 15px;
+	letter-spacing: 0.02em;
+}
+/* Вопрос — ответ */
+.prose details.faq {
+	border: 1px solid var(--line);
+	border-radius: var(--r);
+	padding: 0 20px;
+	margin: 0 0 10px;
+	background: #fff;
+	transition: box-shadow 0.2s;
+}
+.prose details.faq[open] {
+	box-shadow: var(--shadow);
+	padding-bottom: 6px;
+}
+.prose details.faq summary {
+	cursor: pointer;
+	list-style: none;
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 16px 0;
+	font-weight: 700;
+	color: var(--ink);
+}
+.prose details.faq summary::-webkit-details-marker {
+	display: none;
+}
+.prose details.faq summary::after {
+	content: '+';
+	flex: none;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	background: var(--blue-50);
+	color: var(--blue-700);
+	font-weight: 800;
+	transition: transform 0.2s;
+}
+.prose details.faq[open] summary::after {
+	transform: rotate(45deg);
+}
+.prose iframe {
+	background: #0f1d29;
+}
+/* Картинки, прижатые влево/вправо в старых текстах */
+.prose img[width='300'],
+.prose img[width='250'] {
+	max-width: 280px;
+}
+
 /* ============ Адаптив ============ */
 @media (max-width: 900px) {
 	:root {

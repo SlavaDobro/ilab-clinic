@@ -3,16 +3,11 @@
 	// Нижняя панель на телефоне, окно онлайн-записи и уведомление о cookie
 	import Icon from './Icon.svelte';
 	import { ui, currentBranch, openBooking } from '#lib/state.svelte.js';
-	import { BOOKING_URL, RESULTS_URL } from '#lib/data/site.js';
+	import { RESULTS_URL } from '#lib/data/site.js';
+	import BookingWidget from './BookingWidget.svelte';
 
 	const branch = $derived(currentBranch());
 	let cookie = $state(false);
-	// Сервис записи разрешает iframe только на https://ilab-clinic.ru (CSP frame-ancestors)
-	let embedAllowed = $state(true);
-	$effect(() => {
-		embedAllowed = /(^|\.)ilab-clinic\.ru$/.test(location.hostname);
-	});
-
 	$effect(() => {
 		try {
 			cookie = localStorage.getItem('ilab-cookie') !== '1';
@@ -36,7 +31,7 @@
 
 <!-- Нижняя панель (телефон) -->
 <nav class="tabbar" aria-label="Быстрые действия">
-	<button onclick={openBooking} class="main"><Icon name="calendar" size={22} /><span>Запись</span></button>
+	<button onclick={() => openBooking()} class="main"><Icon name="calendar" size={22} /><span>Запись</span></button>
 	<a href="tel:{branch.phone}"><Icon name="phone" size={22} /><span>Позвонить</span></a>
 	<a href={u(RESULTS_URL)} target="_blank" rel="noopener"><Icon name="tube" size={22} /><span>Анализы</span></a>
 	<button onclick={() => (ui.menu = true)}><Icon name="menu" size={22} /><span>Меню</span></button>
@@ -59,28 +54,16 @@
 	<div class="modal" role="dialog" aria-modal="true" aria-labelledby="booking-title">
 		<div class="modal-head">
 			<div>
-				<p id="booking-title" class="modal-t">Онлайн-запись на приём</p>
+				<p id="booking-title" class="modal-t">{ui.bookingFor ? 'Запись к врачу' : 'Онлайн-запись на приём'}</p>
 				<p class="modal-s">Или позвоните: <a href="tel:{branch.phone}">{branch.phoneLabel}</a></p>
 			</div>
 			<button class="close" aria-label="Закрыть" onclick={() => (ui.booking = false)}><Icon name="x" /></button>
 		</div>
-		{#if embedAllowed}
-			<iframe src={BOOKING_URL} title="Онлайн-запись ИмиджЛаб" loading="lazy"></iframe>
-		{:else}
-			<div class="noembed">
-				<p class="ne-t">Виджет записи подключится на домене ilab-clinic.ru</p>
-				<p class="ne-s">
-					Сервис онлайн-записи разрешает встраивание только на основном сайте. В прототипе запись открывается
-					в новой вкладке.
-				</p>
-				<a class="btn btn-primary" href={u(BOOKING_URL.replace('&embedded=1', ''))} target="_blank" rel="noopener">
-					Перейти к записи <Icon name="external" size={18} />
-				</a>
-			</div>
-		{/if}
-		<a class="newtab" href={u(BOOKING_URL.replace('&embedded=1', ''))} target="_blank" rel="noopener">
-			Открыть запись в новой вкладке <Icon name="external" size={16} />
-		</a>
+		<div class="modal-body">
+			{#key ui.bookingFor?.href}
+				<BookingWidget doctorHref={ui.bookingFor?.href} doctorName={ui.bookingFor?.name} />
+			{/key}
+		</div>
 	</div>
 {/if}
 
@@ -235,6 +218,11 @@
 		color: var(--muted);
 		max-width: 440px;
 		margin-bottom: 8px;
+	}
+	.modal-body {
+		flex: 1;
+		overflow: auto;
+		padding: 20px 22px 24px;
 	}
 	.newtab {
 		display: flex;

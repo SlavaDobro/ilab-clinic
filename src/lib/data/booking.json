@@ -1,0 +1,1443 @@
+{
+ "_как_заполнять": "Для каждого врача и каждой клиники, где он принимает, вставьте в поле widget код виджета Инфоклиники. Подходит любой вариант: путь schedule?departments=...&doctors=...&onlineMode=1&step=4, полная ссылка на этот путь или весь фрагмент кода new WrEmbedded({...}). Пустое поле — откроется общий виджет записи. Коды клиник: kazanskoe — Казанское ш. 7 к1, kazanskoe9 — Казанское ш. 9, novaya — ул. Новая 28, varvarskaya — ул. Варварская 13, piskunova — ул. Пискунова 21/2, dolgopolova — ул. Долгополова 17/38.",
+ "doctors": [
+  {
+   "slug": "aladyshev-nikolaj-aleksandrovich",
+   "name": "Аладышев Николай Александрович",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "alejnik-aleksandr-yakovlevich",
+   "name": "Алейник Александр Яковлевич",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "alekseeva-irina-vladimirovna",
+   "name": "Алексеева Ирина Владимировна",
+   "clinics": [
+    {
+     "clinic": "novaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "alekseeva-viktoriya-aleksandrovna",
+   "name": "Алексеева Виктория Александровна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "alla-aleksandrovna-kiseleva",
+   "name": "Алла Александровна Киселева",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "amoev-zurab-vladimirovich",
+   "name": "Амоев Зураб Владимирович",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "arenkova-lyudmila-borisovna",
+   "name": "Аренкова Людмила Борисовна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "asadchikova-olga-nikolaevna",
+   "name": "Асадчикова Ольга Николаевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    },
+    {
+     "clinic": "novaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "azueva-raziyat-musaevna",
+   "name": "Азуева Разият Мусаевна",
+   "clinics": [
+    {
+     "clinic": "novaya",
+     "widget": ""
+    },
+    {
+     "clinic": "piskunova",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "bagaev-dmitrij-mihajlovich",
+   "name": "Багаев Дмитрий Михайлович",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "bahtiyarova-adel-fyaritovna",
+   "name": "Бахтиярова Адель Фяритовна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    },
+    {
+     "clinic": "novaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "bedretdinova-zuhra-salimullovna",
+   "name": "Бедретдинова Зухра Салимулловна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "bessonova-lyubov-alekseevna",
+   "name": "Бессонова Любовь Алексеевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "bestaeva-mariya-mihajlovna",
+   "name": "Булычева Мария Михайловна",
+   "clinics": [
+    {
+     "clinic": "varvarskaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "blatova-oksana-lvovna",
+   "name": "Блатова Оксана Львовна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "bobrovskaya-olesya-leonidovna",
+   "name": "Бобровская Олеся Леонидовна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "borisevich-natalya-sergeevna",
+   "name": "Борисевич Наталья Сергеевна",
+   "clinics": [
+    {
+     "clinic": "varvarskaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "brattsev-ivan-semenovich",
+   "name": "Братцев Иван Семенович",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "budaragin-artem-vadimovich",
+   "name": "Бударагин Артем Вадимович",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "bushueva-svetlana-sergeevna",
+   "name": "Бушуева Светлана Сергеевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    },
+    {
+     "clinic": "novaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "chernogubova-kseniya-valerevna",
+   "name": "Черногубова Ксения Валерьевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "chernyadev-danila-sergeevich",
+   "name": "Чернядьев Данила Сергеевич",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "chernyx-yuliya-vladimirovna",
+   "name": "Черных Юлия Владимировна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "churkin-dmitrij-yurevich",
+   "name": "Чукрин Дмитрий Юрьевич",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "dmitrieva-natalya-vitalevna",
+   "name": "ДМИТРИЕВА НАТАЛЬЯ ВИТАЛЬЕВНА",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "egorshina-anastasiya-aleksandrovna",
+   "name": "Егоршина Анастасия Александровна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "farafonova-svetlana-nikolaevna",
+   "name": "Фарафонова Светлана Николаевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "filimonov-nikolaj-evgenevich",
+   "name": "Филимонов Николай Евгеньевич",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "frolova-ekaterina-viktorovna",
+   "name": "Фролова Екатерина Викторовна",
+   "clinics": []
+  },
+  {
+   "slug": "furmenkova-yuliya-viktorovna",
+   "name": "Фурменкова Юлия Викторовна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    },
+    {
+     "clinic": "novaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "gadzhiev-ramazan-sulajmanovich",
+   "name": "Гаджиев Рамазан Сулайманович",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "glushkova-gavrilova-kseniya-andreevna",
+   "name": "Глушкова (Гаврилова) Ксения Андреевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "golubeva-yuliya-borisovna",
+   "name": "Голубева Юлия Борисовна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "goryacheva-oksana-evgenevna",
+   "name": "Горячева Оксана Евгеньевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    },
+    {
+     "clinic": "novaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "horyaeva-oksana-mihajlovna",
+   "name": "Хоряева Оксана Михайловна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "hozyainova-tatyana-nikolaevna",
+   "name": "Хозяинова Татьяна Николаевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "igoshina-yuliya-nikolaevna",
+   "name": "Игошина Юлия Николаевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "illarionova-natalya-aleksandrovna",
+   "name": "Илларионова Наталья Александровна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "kalashnikov-aleksej-viktorovich",
+   "name": "Калашников Алексей Викторович",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "kancherov-mihail-viktorovich",
+   "name": "Канчеров Михаил Викторович",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "karataeva-olga-vyacheslavovna",
+   "name": "Каратаева Ольга Вячеславовна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "karmanova-olesya-valerevna",
+   "name": "Карманова Олеся Валерьевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    },
+    {
+     "clinic": "novaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "kazakova-anna-viktorovna",
+   "name": "Казакова Анна Викторовна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "kiseleva-vita-vladimirovna",
+   "name": "Киселева Вита Владимировна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "klenin-andrej-anatolevich",
+   "name": "Кленин Андрей Анатольевич",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "komarova-nataliya-valentinovna",
+   "name": "Комарова Наталия Валентиновна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "komogorova-irina-aleksandrovna",
+   "name": "Комогорова Ирина Александровна",
+   "clinics": [
+    {
+     "clinic": "varvarskaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "komov-anton-pavlovich",
+   "name": "Комов Антон Павлович",
+   "clinics": [
+    {
+     "clinic": "novaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "kondratev-aleksej-anatolevich",
+   "name": "Кондратьев Алексей Анатольевич",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "kopylov-andrej-yurevich",
+   "name": "Копылов Андрей Юрьевич",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "korneeva-darya-vitalevna",
+   "name": "Корнеева Дарья Витальевна",
+   "clinics": [
+    {
+     "clinic": "novaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "korotkova-nadezhda-lenoktovna",
+   "name": "Короткова Надежда Леноктовна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "korotkova-yuliya-alekseevna",
+   "name": "Щелокова Юлия Алексеевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "krupko-aleksej-vladimirovich",
+   "name": "Крупко Алексей Владимирович",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "kukosh-valentin-mihajlovich",
+   "name": "Кукош Валентин Михайлович",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "kulikova-svetlana-yurevna",
+   "name": "Куликова Светлана Юрьевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "kurakina-olesya-yurevna",
+   "name": "Куракина Олеся Юрьевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "kuzin-mihail-nikolaevich",
+   "name": "Кузин Михаил Николаевич",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "lebedeva-anastasiya-sergeevna",
+   "name": "Лебедева Анастасия Сергеевна",
+   "clinics": [
+    {
+     "clinic": "varvarskaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "lyubavkina-margarita-vyacheslavovna",
+   "name": "Любавкина Маргарита Вячеславовна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "makarycheva-darya-aleksandrovna",
+   "name": "Макарычева Дарья Александровна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    },
+    {
+     "clinic": "novaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "mamaeva-marina-evgenevna",
+   "name": "Мамаева Марина Евгеньевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "mamedov-hayam-mamedtagi-ogly",
+   "name": "Мамедов Хаям Мамедтаги оглы",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "markov-sergej-alekseevich",
+   "name": "Марков Сергей Алексеевич",
+   "clinics": [
+    {
+     "clinic": "novaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "matisova-natalya-mixajlovna",
+   "name": "Матисова Наталья Михайловна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    },
+    {
+     "clinic": "novaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "mokina-aleksandra-pavlovna",
+   "name": "Паньшина Александра Павловна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "morovova-yuliya-vladimirovna",
+   "name": "Моровова Юлия Владимировна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "morozova-angelina-maratovna",
+   "name": "Морозова Ангелина Маратовна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "myacheva-yana-vladislavovna",
+   "name": "Мячева Яна Владиславовна",
+   "clinics": [
+    {
+     "clinic": "varvarskaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "nemirova-svetlana-vladimirovna",
+   "name": "Немирова Светлана Владимировна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "nesteruk-svetlana-mihajlovna",
+   "name": "Нестерук Светлана Михайловна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "nikiforov-vyacheslav-fedorovich",
+   "name": "Никифоров Вячеслав Федорович",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "nikolaeva-tatyana-anatolevna",
+   "name": "Николаева Татьяна Анатольевна",
+   "clinics": [
+    {
+     "clinic": "novaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "nikonov-aleksandr-evgenevich",
+   "name": "Никонов Александр Евгеньевич",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "novikova-irina-aleksandrovna",
+   "name": "Новикова Ирина Александровна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "obuhov-leonid-rafailovich",
+   "name": "Обухов Леонид Рафаилович",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "obvintseva-alina-viktorovna",
+   "name": "ОБВИНЦЕВА АЛИНА ВИКТОРОВНА",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "ozerov-mihail-viktorovich",
+   "name": "Озеров Михаил Викторович",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "paleva-marina-mixajlovna",
+   "name": "Палева Марина Михайловна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    },
+    {
+     "clinic": "novaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "panina-natalya-vladimirovna",
+   "name": "Панина Наталья Владимировна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "pavlovskaya-irina-vladimirovna",
+   "name": "Павловская Ирина Владимировна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "permyakov-artemij-sergeevich",
+   "name": "Пермяков Артемий Сергеевич",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "pervushkina-viktoriya-eduardovna",
+   "name": "Первушкина Виктория Эдуардовна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "peshexonova-elena-nikolaevna",
+   "name": "Пешехонова Елена Николаевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "petrova-kseniya-sergeevna",
+   "name": "Петрова Ксения Сергеевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "plotnikov-aleksandr-flegontovich",
+   "name": "Плотников Александр Флегонтович",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "polyakova-nataliya-vyacheslavovna",
+   "name": "Полякова Наталия Вячеславовна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "prokopenko-alena-valerevna",
+   "name": "Прокопенко Алена Валерьевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "pronichev-maksim-andreevich",
+   "name": "Проничев Максим Андреевич",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "rodionova-mariya-aleksandrovna",
+   "name": "Родионова Мария Александровна",
+   "clinics": [
+    {
+     "clinic": "varvarskaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "rogozhkina-darya-sergeevna",
+   "name": "Рогожкина Дарья Сергеевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "rozhdestvenskaya-nadezhda-konstantinovna",
+   "name": "Рождественская Надежда Константиновна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    },
+    {
+     "clinic": "novaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "rukavishnikova-marina-aleksandrovna",
+   "name": "Рукавишникова Марина Александровна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "ruppo-natalya-viktorovna",
+   "name": "Руппо Наталья Викторовна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "sajfullin-aleksandr-petrovich",
+   "name": "Сайфуллин Александр Петрович",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "salahutdinov-ildar-maratovich",
+   "name": "Салахутдинов Ильдар Маратович",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "salnikova-varvara-andreevna",
+   "name": "Врублевская Варвара Андреевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "sedova-ekaterina-valerevna",
+   "name": "Седова Екатерина Валерьевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    },
+    {
+     "clinic": "novaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "sergeev-pavel-evgenevich",
+   "name": "Сергеев Павел Евгеньевич",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "sheremeteva-svetlana-nikolaevna",
+   "name": "Шереметьева Светлана Николаевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "shestakova-kseniya-vladimirovna",
+   "name": "Шестакова Ксения Владимировна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "shevelev-ilya-sergeevich",
+   "name": "Шевелев Илья Сергеевич",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "shiryaev-aleksandr-vladimirovich",
+   "name": "Ширяев Александр Владимирович",
+   "clinics": [
+    {
+     "clinic": "varvarskaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "shulyndin-aleksej-vadimovich",
+   "name": "Шулындин Алексей Вадимович",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "shumakov-ilya-vladimirovich",
+   "name": "Шумаков Илья Владимирович",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "sidorova-natalya-andreevna",
+   "name": "Сидорова Наталья Андреевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "sirotkina-yuliya-aleksandrovana",
+   "name": "Сироткина Юлия Александрована",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "skornyakova-elizaveta-aleksandrovga",
+   "name": "Скорнякова Елизавета Александровга",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "slesareva-oksana-aleksandrovna",
+   "name": "Слесарева Оксана Александровна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "slyunyaev-aleksandr-sergeevich",
+   "name": "Слюняев Александр Сергеевич",
+   "clinics": []
+  },
+  {
+   "slug": "smehova-natalya-viktorovna",
+   "name": "Смехова Наталья Викторовна",
+   "clinics": [
+    {
+     "clinic": "novaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "smirnov-igor-nikolaevich",
+   "name": "Смирнов Игорь Николаевич",
+   "clinics": [
+    {
+     "clinic": "novaya",
+     "widget": ""
+    },
+    {
+     "clinic": "varvarskaya",
+     "widget": ""
+    },
+    {
+     "clinic": "piskunova",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "smirnova-irina-sergeevna",
+   "name": "Смирнова Ирина Сергеевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    },
+    {
+     "clinic": "novaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "smirnova-olesya-vyacheslavovna",
+   "name": "Смирнова Олеся Вячеславовна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "sokolov-mihail-anatolevich",
+   "name": "Соколов Михаил Анатольевич",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "stasenko-nadezhda-yurevna",
+   "name": "Стасенко Надежда Юрьевна",
+   "clinics": [
+    {
+     "clinic": "varvarskaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "stenin-aleksandr-vladimirovich",
+   "name": "Стенин Александр Владимирович",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "stepanova-ekaterina-vladimirovna",
+   "name": "Степанова Екатерина Владимировна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "sukasyan-evgeniya-robertovna",
+   "name": "Симонян (Сукасян) Евгения Робертовна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    },
+    {
+     "clinic": "novaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "sulejmanova-mariyat-mekkeevna",
+   "name": "Сулейманова Марият Меккеевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "tataurova-irina-anatolevna",
+   "name": "Татаурова Ирина Анатольевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "terentev-igor-georgievich",
+   "name": "Терентьев Игорь Георгиевич",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "tomilov-vyacheslav-olegovich",
+   "name": "Томилов Вячеслав Олегович",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "tsarev-evgenij-eduardovich",
+   "name": "ЦАРЕВ ЕВГЕНИЙ ЭДУАРДОВИЧ",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "tsareva-ulyana-pavlovna",
+   "name": "Царева Ульяна Павловна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "tseretyan-emma-vazgenovna",
+   "name": "Церетян Эмма Вазгеновна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "varlakova-ekaterina-vladimirovna",
+   "name": "Варлакова Екатерина Владимировна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "vilkova-olga-evgenevna",
+   "name": "Вилкова Ольга Евгеньевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "vinokurova-kristina-vyacheslavovna",
+   "name": "Винокурова Кристина Вячеславовна",
+   "clinics": [
+    {
+     "clinic": "novaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "vizgalova-valentina-vladimirovna",
+   "name": "Визгалова Валентина Владимировна",
+   "clinics": [
+    {
+     "clinic": "varvarskaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "voronina-olga-olegovna",
+   "name": "Воронина Ольга Олеговна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "zaharova-lyudmila-sergeevna",
+   "name": "Захарова Людмила Сергеевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "zastelo-elena-sergeevna",
+   "name": "Застело Елена Сергеевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "zavorina-olga-viktorovna",
+   "name": "Заворина Ольга Викторовна",
+   "clinics": [
+    {
+     "clinic": "varvarskaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "zhdanov-sergej-evgenevich",
+   "name": "Жданов Сергей Евгеньевич",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "zhichina-tatyana-alekseevna",
+   "name": "Жичина Татьяна Алексеевна",
+   "clinics": [
+    {
+     "clinic": "kazanskoe",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "zhilyakova-elena-aleksandrovna",
+   "name": "Жилякова Елена Александровна",
+   "clinics": [
+    {
+     "clinic": "novaya",
+     "widget": ""
+    }
+   ]
+  },
+  {
+   "slug": "zolotaya-aleksandra-aleksandrovna",
+   "name": "Золотая Александра Александровна",
+   "clinics": [
+    {
+     "clinic": "novaya",
+     "widget": ""
+    },
+    {
+     "clinic": "varvarskaya",
+     "widget": ""
+    }
+   ]
+  }
+ ]
+}

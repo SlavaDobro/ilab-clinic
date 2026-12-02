@@ -1,0 +1,42 @@
+# Админка для Pages CMS (https://app.pagescms.org): вход через GitHub, правка без программиста.
+# После сохранения GitHub Actions пересобирает сайт автоматически.
+content:
+  - name: booking
+    label: Онлайн-запись — виджеты врачей
+    type: file
+    path: src/lib/data/booking.json
+    format: json
+    fields:
+      - name: _как_заполнять
+        label: Подсказка
+        type: text
+      - name: doctors
+        label: Врачи
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: ФИО врача
+            type: string
+          - name: slug
+            label: Адрес страницы врача (без .html)
+            type: string
+          - name: clinics
+            label: Клиники, где принимает врач
+            type: object
+            list: true
+            fields:
+              - name: clinic
+                label: Клиника
+                type: select
+                options:
+                  values:
+                    - kazanskoe
+                    - kazanskoe9
+                    - novaya
+                    - varvarskaya
+                    - piskunova
+                    - dolgopolova
+              - name: widget
+                label: Код виджета Инфоклиники (path, ссылка или весь код new WrEmbedded)
+                type: text

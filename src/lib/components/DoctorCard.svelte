@@ -50,14 +50,17 @@
 			<p class="addr"><Icon name="pin" size={15} /> {doctor.address}</p>
 		{/if}
 		<div class="acts">
-			<button class="btn btn-ghost btn-sm" onclick={openBooking}>Записаться</button>
-			{#if doctor.href}<a class="more" href={u(doctor.href)}>О враче</a>{/if}
+			{#if doctor.href}
+				<a class="btn btn-ghost btn-sm" href={u(doctor.href)}>Подробнее о враче</a>
+			{/if}
+			<button class="btn btn-primary btn-sm" onclick={() => openBooking({ name: doctor.name, href: doctor.href })}>Записаться</button>
 		</div>
 	</div>
 </article>
 
 <style>
 	.doc {
+		container-type: inline-size;
 		height: 100%;
 		display: flex;
 		flex-direction: column;
@@ -158,12 +161,24 @@
 	.acts {
 		margin-top: auto;
 		padding-top: 14px;
-		display: flex;
-		align-items: center;
-		gap: 14px;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 8px;
 	}
-	.more {
-		font-weight: 700;
-		font-size: 15px;
+	@container (max-width: 250px) {
+		.acts {
+			grid-template-columns: 1fr;
+		}
+	}
+	.acts > :only-child {
+		grid-column: 1 / -1;
+	}
+	.acts .btn {
+		padding: 0 10px;
+		font-size: 14px;
+		min-height: 40px;
+		white-space: normal;
+		line-height: 1.15;
+		text-align: center;
 	}
 </style>
