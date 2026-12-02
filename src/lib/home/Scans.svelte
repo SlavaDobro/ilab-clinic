@@ -4,16 +4,16 @@
 	import { scans } from '#lib/data/site.js';
 	import { openBooking } from '#lib/state.svelte.js';
 
-	// Кадры отрендерены в Blender (файл blender/ilab-scan-body.blend): для каждой зоны — свой кадр,
-	// где нужная часть тела подсвечена и вокруг неё проходит кольцо сканера.
+	// Кадры отрендерены в Blender на анатомической модели Z-Anatomy (CC BY-SA 4.0),
+	// сцена: blender/ilab-anatomy-scan.blend. Для каждой зоны — свой кадр с подсветкой и кольцом сканера.
 	const ZONES = {
-		head: { label: 'Головной мозг', at: [50.2, 14.2] },
-		vessels: { label: 'Сосуды', at: [52.4, 21.5] },
-		spine: { label: 'Позвоночник', at: [50.8, 33.9] },
-		abdomen: { label: 'Брюшная полость', at: [49.6, 43.2] },
-		soft: { label: 'Мягкие ткани', at: [55.1, 57.3] },
-		bones: { label: 'Кости', at: [43.9, 60.6] },
-		joints: { label: 'Суставы', at: [56.1, 69.6] }
+		head: { label: 'Головной мозг', at: [50.3, 13.7] },
+		vessels: { label: 'Сосуды', at: [51.4, 21.6] },
+		spine: { label: 'Позвоночник', at: [51.1, 29.2] },
+		soft: { label: 'Мягкие ткани', at: [61.9, 32.2] },
+		abdomen: { label: 'Брюшная полость', at: [49.7, 43.9] },
+		bones: { label: 'Кости', at: [44.9, 59.6] },
+		joints: { label: 'Суставы', at: [55.1, 70.5] }
 	};
 
 	let kind = $state('mrt');
@@ -121,6 +121,10 @@
 					<span class="k">Зона</span>
 					<span class="v">{ZONES[zone].label}</span>
 				</div>
+				<p class="credit">
+					3D-модель: <a href="https://www.z-anatomy.com" target="_blank" rel="noopener">Z-Anatomy</a>,
+					<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" target="_blank" rel="noopener">CC BY-SA 4.0</a>
+				</p>
 			</div>
 
 			<!-- карточка -->
@@ -442,6 +446,17 @@
 		letter-spacing: 0.02em;
 		text-transform: none;
 		color: #ffb98a;
+	}
+	.credit {
+		position: absolute;
+		right: 14px;
+		bottom: 10px;
+		z-index: 3;
+		font-size: 11px;
+		color: #6f8aa0;
+	}
+	.credit a {
+		color: #8ea7bb;
 	}
 	.corner {
 		position: absolute;
