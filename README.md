@@ -47,8 +47,8 @@ https://slavadobro.github.io/ilab-clinic/ — собирается автома�
 Пересобрать кадры облёта:
 
 ```powershell
-blender -b ..lender\ilab-anatomy-lite.blend --python scriptslender\spin_render.py -- <папка_кадров> 36 532
-python scriptslender\make_sprites.py <папка_кадров> static\img\scan src\lib\data 70
+blender -b ..\blender\ilab-anatomy-lite.blend --python scripts\blender\spin_render.py -- <папка_кадров> 36 532
+python scripts\blender\make_sprites.py <папка_кадров> static\img\scan src\lib\data 70
 ```
 
 Подпись с указанием автора и лицензии выводится прямо в блоке — её нельзя убирать. Сами кадры тоже распространяются
