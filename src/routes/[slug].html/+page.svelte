@@ -7,6 +7,8 @@
 	import Branches from '#lib/home/Branches.svelte';
 	import BookingWidget from '#lib/components/BookingWidget.svelte';
 	import DoctorsDirectory from '#lib/components/DoctorsDirectory.svelte';
+	import ReviewsBoard from '#lib/components/ReviewsBoard.svelte';
+	import { plural } from '#lib/reviews.js';
 	import { currentBranch, openBooking } from '#lib/state.svelte.js';
 	import { HOURS } from '#lib/data/site.js';
 
@@ -286,8 +288,25 @@
 			<div class="prose" bind:this={proseEl}>{@html data.html}</div>
 		{/if}
 		{#if data.reviews}
-			<Reviews reviews={data.reviews} compact />
+			<ReviewsBoard reviews={data.reviews} />
 		{/if}
+
+			<!-- отзывы о враче -->
+			{#if data.doctorReviews?.count}
+				<section class="block">
+					<div class="block-head">
+						<h2 class="block-h">Отзывы пациентов <span class="cnt">{data.doctorReviews.count}</span></h2>
+						{#if data.doctorReviews.count > data.doctorReviews.items.length}
+							<a class="link-arrow" href={u('/reviews.html') + '?vrach=' + encodeURIComponent(data.doctorReviews.key)}>
+								Все {data.doctorReviews.count} {plural(data.doctorReviews.count, 'отзыв', 'отзыва', 'отзывов')} <Icon name="arrow" size={16} />
+							</a>
+						{:else}
+							<a class="link-arrow" href={u('/reviews.html')}>Все отзывы о клинике <Icon name="arrow" size={16} /></a>
+						{/if}
+					</div>
+					<Reviews reviews={data.doctorReviews.items} compact self={data.path} />
+				</section>
+			{/if}
 		{#if data.slug === 'kontakty'}
 			<div class="embed"><Branches title={false} /></div>
 		{/if}
@@ -602,6 +621,20 @@
 	.block-h {
 		font-size: 24px;
 		margin-bottom: 16px;
+	}
+	.block-h .cnt {
+		display: inline-grid;
+		place-items: center;
+		min-width: 30px;
+		height: 30px;
+		padding: 0 8px;
+		margin-left: 6px;
+		vertical-align: 3px;
+		border-radius: var(--pill);
+		background: var(--orange-50);
+		color: var(--orange-600);
+		font-size: 15px;
+		font-weight: 800;
 	}
 	.svc {
 		list-style: none;

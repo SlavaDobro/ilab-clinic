@@ -1,7 +1,7 @@
 <script>
 	import { u } from '#lib/url.js';
 	import Icon from '#lib/components/Icon.svelte';
-	import { directions, directionGroups } from '#lib/data/site.js';
+	import { directions, directionGroups, AZ_HREF } from '#lib/data/site.js';
 
 	let filter = $state('all');
 	const list = $derived(filter === 'all' ? directions : directions.filter((d) => d.group === filter));
@@ -13,6 +13,7 @@
 			<div>
 				<p class="tag">Направления</p>
 				<h2 class="section-title">Всё для здоровья — в одном центре</h2>
+				<a class="link-arrow az" href={u(AZ_HREF)}>Услуги и заболевания А–Я <Icon name="arrow" size={18} /></a>
 			</div>
 			<div class="pills" role="tablist" aria-label="Фильтр направлений">
 				<button class="pill" role="tab" aria-selected={filter === 'all'} onclick={() => (filter = 'all')}>Все</button>
@@ -38,6 +39,10 @@
 </section>
 
 <style>
+	.az {
+		display: inline-flex;
+		margin-top: 10px;
+	}
 	.grid {
 		list-style: none;
 		margin: 0;

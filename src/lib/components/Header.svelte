@@ -5,7 +5,7 @@
 	import SearchBox from './SearchBox.svelte';
 	import { ui, currentBranch, setBranch, openBooking, toggleA11y } from '#lib/state.svelte.js';
 	import {
-		branches, directions, directionGroups, mainNav, partnerSites, symptoms, HOURS, RESULTS_URL
+		branches, directions, directionGroups, mainNav, partnerSites, symptoms, HOURS, RESULTS_URL, AZ_HREF
 	} from '#lib/data/site.js';
 
 	let mega = $state(false);
@@ -185,6 +185,7 @@
 							<a href={u(s.href)}>{s.label}</a>
 						{/each}
 					</div>
+					<a class="mega-az" href={u(AZ_HREF)}><Icon name="list" size={16} /> Все услуги и заболевания А–Я</a>
 					<button class="btn btn-primary btn-sm" onclick={openBooking}>Записаться онлайн</button>
 				</aside>
 			</div>
@@ -579,6 +580,19 @@
 	.mega-sym a:hover {
 		border-color: var(--blue);
 		color: var(--blue-700);
+	}
+	.mega-az {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin: -6px 0 16px;
+		font-size: 14px;
+		font-weight: 750;
+		color: var(--blue-700);
+		text-decoration: none;
+	}
+	.mega-az:hover {
+		text-decoration: underline;
 	}
 	.mega-partners {
 		background: var(--bg);

@@ -137,14 +137,14 @@
 			</div>
 		</div>
 
-		<div class="console">
+		<div class="console" class:kt={kind === 'kt'}>
 			<div class="grid-bg" aria-hidden="true"></div>
 
 			<!-- список -->
 			<div class="col-list">
 				<div class="switch" role="tablist" aria-label="Вид исследования">
-					<button role="tab" aria-selected={kind === 'mrt'} onclick={() => setKind('mrt')}>МРТ <span>1,5 Тл</span></button>
-					<button role="tab" aria-selected={kind === 'kt'} onclick={() => setKind('kt')}>КТ</button>
+					<button role="tab" class="t-mrt" aria-selected={kind === 'mrt'} onclick={() => setKind('mrt')}><i aria-hidden="true"></i>МРТ <span>1,5 Тл</span></button>
+					<button role="tab" class="t-kt" aria-selected={kind === 'kt'} onclick={() => setKind('kt')}><i aria-hidden="true"></i>КТ</button>
 				</div>
 				<ul class="list" role="listbox" aria-label="Исследования">
 					{#each list as s, i (kind + s.id)}
@@ -283,6 +283,11 @@
 
 <style>
 	.console {
+		/* МРТ — голубой, КТ — фиолетовый; оранжевый остаётся у записи и выделенной зоны */
+		--acc: #3fa9ff;
+		--acc-rgb: 63, 169, 255;
+		--acc-soft: #8fd0ff;
+		--acc-ink: #1f7fcf;
 		--scr: #172f42;
 		position: relative;
 		display: grid;
@@ -295,13 +300,22 @@
 		box-shadow: 0 40px 80px -40px rgba(10, 40, 70, 0.6);
 		overflow: clip;
 		color: #dbe9f5;
+		transition: background 0.4s;
+	}
+	.console.kt {
+		--acc: #a585ff;
+		--acc-rgb: 165, 133, 255;
+		--acc-soft: #cbb8ff;
+		--acc-ink: #6f4fd8;
+		--scr: #211d44;
+		background: radial-gradient(120% 90% at 50% 40%, #2c2858 0%, var(--scr) 55%, #17142f 100%);
 	}
 	.grid-bg {
 		position: absolute;
 		inset: 0;
 		background-image:
-			linear-gradient(to right, rgba(120, 190, 255, 0.06) 1px, transparent 1px),
-			linear-gradient(to bottom, rgba(120, 190, 255, 0.06) 1px, transparent 1px);
+			linear-gradient(to right, rgba(var(--acc-rgb), 0.07) 1px, transparent 1px),
+			linear-gradient(to bottom, rgba(var(--acc-rgb), 0.07) 1px, transparent 1px);
 		background-size: 32px 32px;
 		mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 20%, transparent 85%);
 		pointer-events: none;
@@ -335,13 +349,28 @@
 		border-radius: var(--pill);
 		transition: all 0.2s;
 	}
+	.switch button i {
+		display: inline-block;
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		margin-right: 8px;
+		vertical-align: 1px;
+	}
+	.t-mrt i {
+		background: #3fa9ff;
+	}
+	.t-kt i {
+		background: #a585ff;
+	}
 	.switch button span {
 		font-weight: 600;
 		opacity: 0.7;
 	}
 	.switch button[aria-selected='true'] {
 		background: #fff;
-		color: var(--ink);
+		color: var(--acc-ink);
+		box-shadow: 0 0 0 3px rgba(var(--acc-rgb), 0.35);
 	}
 	.list {
 		list-style: none;
@@ -368,8 +397,8 @@
 		background: rgba(255, 255, 255, 0.05);
 	}
 	.list button.on {
-		background: rgba(240, 124, 50, 0.12);
-		border-color: rgba(240, 124, 50, 0.55);
+		background: rgba(var(--acc-rgb), 0.14);
+		border-color: rgba(var(--acc-rgb), 0.6);
 	}
 	.dot {
 		width: 8px;
@@ -379,8 +408,8 @@
 		transition: all 0.2s;
 	}
 	.on .dot {
-		background: var(--orange);
-		box-shadow: 0 0 0 4px rgba(240, 124, 50, 0.25), 0 0 12px var(--orange);
+		background: var(--acc);
+		box-shadow: 0 0 0 4px rgba(var(--acc-rgb), 0.25), 0 0 12px var(--acc);
 	}
 	.lt {
 		display: grid;
@@ -397,11 +426,11 @@
 	.lp {
 		font-weight: 750;
 		font-size: 14px;
-		color: #8fd0ff;
+		color: #9fb6c9;
 		white-space: nowrap;
 	}
 	.on .lp {
-		color: #ffb98a;
+		color: var(--acc-soft);
 	}
 
 	/* экран */
@@ -426,7 +455,7 @@
 		cursor: grabbing;
 	}
 	.frame:focus-visible {
-		box-shadow: 0 0 0 2px rgba(143, 208, 255, 0.5);
+		box-shadow: 0 0 0 2px rgba(var(--acc-rgb), 0.5);
 		border-radius: 18px;
 	}
 	.layer {
@@ -466,8 +495,8 @@
 		right: 8%;
 		top: 0;
 		height: 2px;
-		background: linear-gradient(90deg, transparent, #8fd0ff, #fff, #8fd0ff, transparent);
-		box-shadow: 0 0 18px 4px rgba(143, 208, 255, 0.45);
+		background: linear-gradient(90deg, transparent, var(--acc-soft), #fff, var(--acc-soft), transparent);
+		box-shadow: 0 0 18px 4px rgba(var(--acc-rgb), 0.45);
 		opacity: 0;
 		animation: sweep 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 		pointer-events: none;
@@ -506,14 +535,14 @@
 		position: absolute;
 		inset: 8px;
 		border-radius: 50%;
-		background: #8fd0ff;
-		box-shadow: 0 0 10px #8fd0ff;
+		background: var(--acc-soft);
+		box-shadow: 0 0 10px var(--acc-soft);
 		transition: background 0.2s;
 	}
 	.spot::after {
 		inset: 0;
 		background: transparent;
-		border: 1.5px solid rgba(143, 208, 255, 0.6);
+		border: 1.5px solid rgba(var(--acc-rgb), 0.6);
 		box-shadow: none;
 		animation: ping 2.4s ease-out infinite;
 	}
@@ -554,7 +583,7 @@
 		font-weight: 700;
 		color: #fff;
 		background: rgba(10, 28, 42, 0.85);
-		border: 1px solid rgba(143, 208, 255, 0.3);
+		border: 1px solid rgba(var(--acc-rgb), 0.35);
 		padding: 3px 9px;
 		border-radius: var(--pill);
 		opacity: 0;
@@ -586,7 +615,8 @@
 		width: 7px;
 		height: 7px;
 		border-radius: 50%;
-		background: var(--orange);
+		background: var(--acc);
+		box-shadow: 0 0 8px var(--acc);
 		animation: blink 1.6s infinite;
 	}
 	@keyframes blink {
@@ -601,7 +631,7 @@
 		gap: 12px;
 	}
 	.deg {
-		color: #8fd0ff;
+		color: var(--acc-soft);
 		min-width: 3.2em;
 		text-align: right;
 	}
@@ -612,7 +642,7 @@
 		transform: translateY(-50%);
 		height: 580px;
 		width: 18px;
-		border-left: 1px solid rgba(143, 208, 255, 0.25);
+		border-left: 1px solid rgba(var(--acc-rgb), 0.3);
 		z-index: 2;
 		pointer-events: none;
 	}
@@ -621,11 +651,11 @@
 		left: 0;
 		width: 6px;
 		height: 1px;
-		background: rgba(143, 208, 255, 0.3);
+		background: rgba(var(--acc-rgb), 0.35);
 	}
 	.tick.major {
 		width: 12px;
-		background: rgba(143, 208, 255, 0.55);
+		background: rgba(var(--acc-rgb), 0.6);
 	}
 	.marker {
 		position: absolute;
@@ -663,7 +693,7 @@
 		font-weight: 700;
 		color: #cfe3f2;
 		background: rgba(10, 28, 42, 0.7);
-		border: 1px solid rgba(143, 208, 255, 0.25);
+		border: 1px solid rgba(var(--acc-rgb), 0.3);
 		padding: 6px 12px;
 		border-radius: var(--pill);
 		pointer-events: none;
@@ -672,7 +702,7 @@
 	}
 	.hint-ic {
 		font-size: 15px;
-		color: #8fd0ff;
+		color: var(--acc-soft);
 	}
 	@keyframes nudge {
 		50% {
@@ -706,7 +736,7 @@
 		position: absolute;
 		width: 22px;
 		height: 22px;
-		border-color: rgba(143, 208, 255, 0.45);
+		border-color: rgba(var(--acc-rgb), 0.55);
 		border-style: solid;
 		border-width: 0;
 		pointer-events: none;
@@ -744,6 +774,7 @@
 	.detail-card {
 		align-self: center;
 		background: #fff;
+		border-top: 6px solid var(--acc);
 		color: var(--text);
 		border-radius: 28px;
 		padding: 30px;
@@ -761,7 +792,7 @@
 	.dc-kind {
 		font-size: 13px;
 		font-weight: 700;
-		color: var(--blue-600);
+		color: var(--acc-ink);
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
 	}

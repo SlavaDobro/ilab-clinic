@@ -22,5 +22,5 @@
 <Promos />
 <WhyUs />
 <Doctors groups={data.doctorGroups} total={data.doctorsCount} />
-<Reviews reviews={data.reviews} />
+<Reviews reviews={data.reviews} count={data.reviewsCount} />
 <Branches />

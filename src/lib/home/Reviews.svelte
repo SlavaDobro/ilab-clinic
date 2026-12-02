@@ -1,9 +1,13 @@
 <script>
 	import { u } from '#lib/url.js';
 	import Icon from '#lib/components/Icon.svelte';
+	import { formatDate, linkDoctors, plural } from '#lib/reviews.js';
 
-	/** @type {{ reviews: { date: string, name: string, text: string, rating: number }[], compact?: boolean }} */
-	let { reviews, compact = false } = $props();
+	/**
+	 * @typedef {{ name: string, href: string | null, photo?: string | null }} Doc
+	 * @type {{ reviews: { id: string, date: string, name: string, text: string[], rating: number, doctors: Doc[] }[], count?: number, compact?: boolean, self?: string }}
+	 */
+	let { reviews, count = 0, compact = false, self = '' } = $props();
 
 	let track;
 	let expanded = $state({});
@@ -21,9 +25,9 @@
 			<div class="side">
 				<p class="tag">Отзывы</p>
 				<h2 class="section-title">Что говорят пациенты</h2>
-				<p class="section-lead">Отзывы, которые пациенты оставили на сайте клиники.</p>
+				<p class="section-lead">Отзывы, которые пациенты оставили на сайте клиники. Нажмите на фамилию врача — откроется его страница.</p>
 				<div class="side-acts">
-					<a class="btn btn-ghost" href={u('/reviews.html')}>Все отзывы</a>
+					<a class="btn btn-ghost" href={u('/reviews.html')}>{count ? `Все ${count} ${plural(count, 'отзыв', 'отзыва', 'отзывов')}` : 'Все отзывы'}</a>
 					<div class="arrows">
 						<button aria-label="Предыдущий отзыв" onclick={() => scroll(-1)}><Icon name="arrow" size={18} class="flip" /></button>
 						<button aria-label="Следующий отзыв" onclick={() => scroll(1)}><Icon name="arrow" size={18} /></button>
@@ -33,14 +37,14 @@
 		{/if}
 
 		<ul class="track" bind:this={track}>
-			{#each reviews as r, i (r.date + r.name + i)}
+			{#each reviews as r, i (r.id)}
 				<li>
 					<figure class="rev">
 						<div class="top">
 							<span class="ava">{r.name[0]}</span>
 							<div>
 								<p class="name">{r.name}</p>
-								<p class="date">{r.date}</p>
+								<p class="date"><time datetime={r.date}>{formatDate(r.date)}</time></p>
 							</div>
 							<span class="stars" aria-label="Оценка {r.rating} из 5">
 								{#each Array(5) as _, k (k)}
@@ -48,12 +52,23 @@
 								{/each}
 							</span>
 						</div>
-						<blockquote class:clamp={!expanded[i]}>{r.text}</blockquote>
-						{#if r.text.length > 220}
+						<blockquote class:clamp={!expanded[i]}>
+							{#each r.text as p, j (j)}
+								<p>{#each linkDoctors(p, r.doctors) as s, k (k)}{#if s.d?.href}<a class="mention" href={u(s.d.href)}>{s.t}</a>{:else if s.d}<b class="mention">{s.t}</b>{:else}{s.t}{/if}{/each}</p>
+							{/each}
+						</blockquote>
+						{#if r.text.join(' ').length > 220}
 							<button class="toggle" onclick={() => (expanded[i] = !expanded[i])}>
 								{expanded[i] ? 'Свернуть' : 'Читать полностью'}
 							</button>
 						{/if}
+						{#each r.doctors.filter((d) => d.href && d.href !== self).slice(0, 1) as d (d.href)}
+							<div class="foot"><a class="about" href={u(d.href)}>
+								{#if d.photo}<img src={d.photo} alt="" width="30" height="30" loading="lazy" />{/if}
+								<span><small>Отзыв о враче</small>{d.name.replace(/\s*\([^)]*\)/, '').split(' ').slice(0, 2).join(' ')}</span>
+								<Icon name="arrow" size={16} />
+							</a></div>
+						{/each}
 					</figure>
 				</li>
 			{/each}
@@ -186,6 +201,58 @@
 		line-clamp: 6;
 		-webkit-box-orient: vertical;
 		overflow: hidden;
+	}
+	blockquote p + p {
+		margin-top: 8px;
+	}
+	.mention {
+		font-weight: 700;
+		color: var(--blue-700);
+	}
+	a.mention {
+		text-decoration: underline;
+		text-decoration-color: color-mix(in srgb, var(--blue) 40%, transparent);
+		text-underline-offset: 3px;
+	}
+	.foot {
+		margin-top: auto;
+		padding-top: 16px;
+	}
+	.about {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		padding: 4px 12px 4px 4px;
+		border-radius: var(--pill);
+		background: var(--bg);
+		color: var(--ink);
+		text-decoration: none;
+		font-size: 14px;
+		font-weight: 700;
+		line-height: 1.2;
+	}
+	.compact .about {
+		background: #fff;
+	}
+	.about img {
+		width: 30px;
+		height: 30px;
+		border-radius: 50%;
+		object-fit: cover;
+		object-position: center 20%;
+	}
+	.about small {
+		display: block;
+		font-size: 11px;
+		font-weight: 650;
+		color: var(--muted);
+	}
+	.about:hover {
+		color: var(--blue-700);
+		background: var(--blue-50);
+	}
+	.about :global(svg) {
+		color: var(--blue);
 	}
 	.toggle {
 		align-self: flex-start;

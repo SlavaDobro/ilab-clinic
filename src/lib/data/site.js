@@ -108,6 +108,9 @@ export const partnerSites = [
 	{ title: 'Эндоскопия', href: 'http://gastro-ilab.ru' }
 ];
 
+/** Указатель «Услуги и заболевания от А до Я» — новая страница, старых адресов не меняет */
+export const AZ_HREF = '/uslugi-a-ya.html';
+
 export const mainNav = [
 	{ title: 'Врачи', href: '/specialisty-poliklinicheskogo-otdeleniya.html' },
 	{ title: 'Цены', href: '/ceny.html' },
@@ -120,7 +123,7 @@ export const mainNav = [
 			{ title: 'Томография по ОМС', href: '/kompyuternaya-tomografiya-po-oms.html' }
 		]
 	},
-	{ title: 'О нас', href: '/reviews.html' },
+	{ title: 'Отзывы', href: '/reviews.html' },
 	{ title: 'Контакты', href: '/kontakty.html' }
 ];
 
@@ -128,6 +131,7 @@ export const footerPatients = [
 	{ title: 'Цены', href: '/ceny.html' },
 	{ title: 'Акции', href: '/specialnye-predlogeniya.html' },
 	{ title: 'Отзывы', href: '/reviews.html' },
+	{ title: 'Услуги и заболевания А–Я', href: AZ_HREF },
 	{ title: 'Полезная информация', href: '/patsientam.html' },
 	{ title: 'Онлайн-консультация', href: '/online-consult.html' },
 	{ title: 'Онлайн-оплата', href: '/oplata.html' },

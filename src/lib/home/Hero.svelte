@@ -2,7 +2,7 @@
 	import { u } from '#lib/url.js';
 	import Icon from '#lib/components/Icon.svelte';
 	import SearchBox from '#lib/components/SearchBox.svelte';
-	import { popularQueries, symptoms, branches, directions } from '#lib/data/site.js';
+	import { popularQueries, symptoms, branches, directions, AZ_HREF } from '#lib/data/site.js';
 	import { currentBranch, openBooking } from '#lib/state.svelte.js';
 
 	/** @type {{ doctorsCount: number }} */
@@ -69,6 +69,10 @@
 					</li>
 				{/each}
 			</ul>
+			<a class="az-link" href={u(AZ_HREF)}>
+				<span>Все услуги и заболевания от А до Я</span>
+				<Icon name="arrow" size={16} />
+			</a>
 			<div class="helper-foot">
 				<span>Не нашли свой случай?</span>
 				<a href="tel:{branch.phone}"><Icon name="phone" size={16} /> {branch.phoneLabel}</a>
@@ -274,6 +278,26 @@
 		background: #fff;
 		display: grid;
 		place-items: center;
+	}
+	.az-link {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+		margin-top: 10px;
+		padding: 11px 14px;
+		border-radius: 14px;
+		border: 1.5px dashed var(--blue-100);
+		color: var(--blue-700);
+		font-weight: 750;
+		font-size: 15px;
+		text-decoration: none;
+		transition: all 0.2s var(--ease);
+	}
+	.az-link:hover {
+		border-style: solid;
+		border-color: var(--blue);
+		background: var(--blue-50);
 	}
 	.helper-foot {
 		display: flex;

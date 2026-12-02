@@ -1,9 +1,11 @@
 import { error } from '@sveltejs/kit';
 import index from '#lib/data/pages-index.json';
 import home from '#lib/data/home.json';
+import allReviews from '#lib/data/reviews.json';
 import { directions, directionGroups } from '#lib/data/site.js';
 import { prefixHtml } from '#lib/url.js';
 import { uniqDoctors } from '#lib/doctors.js';
+import { doctorKey } from '#lib/reviews.js';
 
 const files = import.meta.glob('#lib/data/pages/*.json', { import: 'default' });
 
@@ -61,6 +63,11 @@ const DEPT_ROLES = {
 	'/magnitno-rezonansnaya-tomografiya.html': /рентген|лучев/i,
 	'/kompyuternaya-tomografiya.html': /рентген|лучев/i
 };
+
+function doctorReviewsFor(path) {
+	const list = allReviews.filter((r) => r.doctors.some((d) => d.href === path));
+	return { count: list.length, items: list.slice(0, 4), key: doctorKey({ href: path }) };
+}
 
 function sectionOf(path, sidebar) {
 	for (const s of sidebar) {
@@ -148,6 +155,8 @@ export async function load({ params }) {
 		tabs: page.tabs || [],
 		cards,
 		posts: page.posts || [],
-		reviews: params.slug === 'reviews' ? home.reviews : null
+		reviews: params.slug === 'reviews' ? allReviews : null,
+		// отзывы, где упомянут этот врач (по фамилии и имени в тексте)
+		doctorReviews: page.type === 'doctor' ? doctorReviewsFor(path) : null
 	};
 }
