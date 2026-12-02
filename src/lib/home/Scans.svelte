@@ -31,7 +31,6 @@
 	let touched = $state(false);
 	let loaded = $state({});
 	let prevZone = $state(null);
-	let screenEl = $state();
 	const pending = {};
 
 	const list = $derived(scans[kind]);
@@ -126,37 +125,6 @@
 			fi = 0;
 		}
 	}
-
-	// один оборот при первом появлении блока на экране
-	$effect(() => {
-		if (!screenEl || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-		let raf;
-		const io = new IntersectionObserver(
-			async (en) => {
-				if (!en[0].isIntersecting) return;
-				io.disconnect();
-				const ok = await ensure(zone);
-				if (!ok || touched) return;
-				const t0 = performance.now();
-				const dur = 2800;
-				const step = (t) => {
-					if (touched || dragging) return;
-					const p = Math.min(1, (t - t0) / dur);
-					const k = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-					fi = mod(Math.round(k * N), N);
-					if (p < 1) raf = requestAnimationFrame(step);
-					else fi = 0;
-				};
-				raf = requestAnimationFrame(step);
-			},
-			{ threshold: 0.45 }
-		);
-		io.observe(screenEl);
-		return () => {
-			io.disconnect();
-			cancelAnimationFrame(raf);
-		};
-	});
 </script>
 
 <section class="section scans" id="mrt-kt">
@@ -192,7 +160,7 @@
 			</div>
 
 			<!-- экран сканера -->
-			<div class="screen" bind:this={screenEl}>
+			<div class="screen">
 				<div class="hud tl" aria-hidden="true">
 					<span class="rec"></span> ИмиджЛаб · {kind === 'mrt' ? 'МРТ 1,5 Тл' : 'КТ'}
 				</div>
