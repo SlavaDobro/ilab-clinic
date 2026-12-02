@@ -8,6 +8,17 @@
 		<link rel="icon" href="%sveltekit.assets%/img/cropped-cvetok_color-192x192.png" sizes="192x192" />
 		<link rel="apple-touch-icon" href="%sveltekit.assets%/img/cropped-cvetok_color-180x180.png" />
 		<link rel="preconnect" href="https://ilab-clinic.ru" />
+		<script>
+			// Анимации появления включаются, только если пользователь не просил уменьшить движение.
+			// Страховка: если скрипты не загрузились за 4 с, показываем всё как есть.
+			if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+				var d = document.documentElement;
+				d.classList.add('js-motion');
+				setTimeout(function () {
+					if (!d.classList.contains('motion-ready')) d.classList.remove('js-motion');
+				}, 4000);
+			}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

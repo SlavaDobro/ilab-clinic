@@ -2,21 +2,22 @@
 	import { u } from '#lib/url.js';
 	import Icon from '#lib/components/Icon.svelte';
 	import { promos, featuredPrices } from '#lib/data/site.js';
+	import { reveal } from '#lib/motion.js';
 </script>
 
 <section class="section" id="promo">
 	<div class="container">
 		<div class="section-head">
-			<div>
+			<div use:reveal data-stagger="head">
 				<p class="tag">Акции</p>
 				<h2 class="section-title">Специальные предложения</h2>
 			</div>
 			<a class="link-arrow" href={u('/specialnye-predlogeniya.html')}>Все акции <Icon name="arrow" size={18} /></a>
 		</div>
 
-		<ul class="promos">
-			{#each promos as p (p.title)}
-				<li>
+		<ul class="promos" use:reveal data-stagger>
+			{#each promos as p, i (p.title)}
+				<li style="--i:{i}">
 					<a class="promo {p.tone}" href={u(p.href)} target={p.href.startsWith('http') ? '_blank' : undefined} rel={p.href.startsWith('http') ? 'noopener' : undefined}>
 						<span class="dept">{p.dept}</span>
 						<span class="t">{p.title}</span>
@@ -30,7 +31,7 @@
 			{/each}
 		</ul>
 
-		<div class="prices">
+		<div class="prices" use:reveal data-reveal style="--d:200ms">
 			<p class="ph">Популярные услуги</p>
 			{#each featuredPrices as f (f.title)}
 				<a class="pr" href={u(f.href)}>

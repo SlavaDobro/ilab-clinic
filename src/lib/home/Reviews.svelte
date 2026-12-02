@@ -2,6 +2,7 @@
 	import { u } from '#lib/url.js';
 	import Icon from '#lib/components/Icon.svelte';
 	import { formatDate, linkDoctors, plural } from '#lib/reviews.js';
+	import { reveal } from '#lib/motion.js';
 
 	/**
 	 * @typedef {{ name: string, href: string | null, photo?: string | null }} Doc
@@ -22,7 +23,7 @@
 <section class="section reviews" class:compact>
 	<div class="container in">
 		{#if !compact}
-			<div class="side">
+			<div class="side" use:reveal data-stagger="head">
 				<p class="tag">Отзывы</p>
 				<h2 class="section-title">Что говорят пациенты</h2>
 				<p class="section-lead">Отзывы, которые пациенты оставили на сайте клиники. Нажмите на фамилию врача — откроется его страница.</p>
@@ -36,9 +37,9 @@
 			</div>
 		{/if}
 
-		<ul class="track" bind:this={track}>
+		<ul class="track" bind:this={track} use:reveal data-stagger>
 			{#each reviews as r, i (r.id)}
-				<li>
+				<li style="--i:{i}">
 					<figure class="rev">
 						<div class="top">
 							<span class="ava">{r.name[0]}</span>
@@ -136,6 +137,12 @@
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 		overflow: visible;
+	}
+	/* отзывы въезжают лентой справа — по направлению прокрутки карусели */
+	.track {
+		--reveal-x: 40px;
+		--reveal-y: 0px;
+		--reveal-step: 90ms;
 	}
 	.track li {
 		flex: 0 0 min(400px, 85%);

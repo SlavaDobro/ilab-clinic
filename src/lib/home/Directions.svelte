@@ -2,6 +2,7 @@
 	import { u } from '#lib/url.js';
 	import Icon from '#lib/components/Icon.svelte';
 	import { directions, directionGroups, AZ_HREF } from '#lib/data/site.js';
+	import { reveal } from '#lib/motion.js';
 
 	let filter = $state('all');
 	const list = $derived(filter === 'all' ? directions : directions.filter((d) => d.group === filter));
@@ -10,12 +11,12 @@
 <section class="section" id="directions">
 	<div class="container">
 		<div class="section-head">
-			<div>
+			<div use:reveal data-stagger="head">
 				<p class="tag">Направления</p>
 				<h2 class="section-title">Всё для здоровья — в одном центре</h2>
 				<a class="link-arrow az" href={u(AZ_HREF)}>Услуги и заболевания А–Я <Icon name="arrow" size={18} /></a>
 			</div>
-			<div class="pills" role="tablist" aria-label="Фильтр направлений">
+			<div class="pills" use:reveal data-reveal style="--d:300ms" role="tablist" aria-label="Фильтр направлений">
 				<button class="pill" role="tab" aria-selected={filter === 'all'} onclick={() => (filter = 'all')}>Все</button>
 				{#each directionGroups as g (g.id)}
 					<button class="pill" role="tab" aria-selected={filter === g.id} onclick={() => (filter = g.id)}>{g.title}</button>
@@ -23,9 +24,9 @@
 			</div>
 		</div>
 
-		<ul class="grid">
-			{#each list as d (d.href)}
-				<li>
+		<ul class="grid" use:reveal data-stagger>
+			{#each list as d, i (d.href)}
+				<li style="--i:{i}">
 					<a class="dir" class:warm={d.accent === 'warm'} href={u(d.href)}>
 						<span class="ic"><Icon name={d.icon} size={26} stroke={1.6} /></span>
 						<span class="t">{d.title}</span>

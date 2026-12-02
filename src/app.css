@@ -37,6 +37,11 @@
 	--header-h: 76px;
 	--font: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
 	--ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+	/* появление при скролле: быстрый старт, долгое мягкое торможение */
+	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+	--reveal-dur: 0.7s;
+	--reveal-y: 16px;
+	--reveal-step: 70ms;
 }
 
 /* Версия для слабовидящих */
@@ -145,7 +150,10 @@ p {
 	flex-wrap: wrap;
 }
 .section-title {
-	font-size: clamp(28px, 3.2vw, 42px);
+	font-size: clamp(30px, 3.6vw, 48px);
+	font-weight: 780;
+	letter-spacing: -0.032em;
+	line-height: 1.08;
 }
 .section-lead {
 	color: var(--muted);
@@ -568,6 +576,66 @@ p {
 .prose img[width='300'],
 .prose img[width='250'] {
 	max-width: 280px;
+}
+
+/* ============ Появление при скролле ============
+   Скрытое состояние действует только при html.js-motion (см. app.html и lib/motion.js).
+   [data-reveal]  — элемент целиком; [data-stagger] — его дети по очереди, номер в --i.
+   Это одноразовая анимация, а не transition: так она не спорит с hover-переходами карточек,
+   а translate не мешает их transform. Через ~2 с motion.js ставит .is-done и снимает анимацию,
+   поэтому отрисованное позже (фильтр, «показать ещё») появляется сразу, без повторного въезда. */
+@keyframes reveal-in {
+	from {
+		opacity: 0;
+		translate: var(--reveal-x, 0px) var(--reveal-y);
+		filter: var(--reveal-blur, none);
+	}
+}
+.js-motion [data-reveal]:not(.is-in),
+.js-motion [data-stagger]:not(.is-in) > * {
+	opacity: 0;
+}
+.js-motion [data-reveal].is-in:not(.is-done),
+.js-motion [data-stagger].is-in:not(.is-done) > * {
+	animation: reveal-in var(--reveal-dur) var(--ease-out-expo) both;
+	animation-delay: calc(min(var(--i, 0), 10) * var(--reveal-step) + var(--d, 0ms));
+}
+/* Заголовки секций проявляются из лёгкого размытия — как резкость на приборе */
+.js-motion [data-stagger='head'] > * {
+	--reveal-blur: blur(4px);
+	--reveal-step: 100ms;
+}
+.js-motion [data-stagger='head'] > :nth-child(2) {
+	--i: 1;
+}
+.js-motion [data-stagger='head'] > :nth-child(3) {
+	--i: 2;
+}
+.js-motion [data-stagger='head'] > :nth-child(n + 4) {
+	--i: 3;
+}
+@media (max-width: 900px) {
+	:root {
+		--reveal-y: 12px;
+		--reveal-dur: 0.6s;
+		--reveal-step: 60ms;
+	}
+	/* размытие на телефоне дорого перерисовывать — оставляем только сдвиг и прозрачность */
+	.js-motion [data-stagger='head'] > * {
+		--reveal-blur: none;
+	}
+}
+
+/* при печати показываем всё, что ещё не успело проявиться */
+@media print {
+	.js-motion [data-reveal],
+	.js-motion [data-stagger] > *,
+	.js-motion [data-reveal] *,
+	.js-motion [data-stagger] * {
+		opacity: 1 !important;
+		animation: none !important;
+		clip-path: none !important;
+	}
 }
 
 /* ============ Адаптив ============ */

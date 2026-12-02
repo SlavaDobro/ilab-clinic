@@ -2,16 +2,19 @@
 	import { u } from '#lib/url.js';
 	import Icon from '#lib/components/Icon.svelte';
 	import { advantages } from '#lib/data/site.js';
+	import { reveal } from '#lib/motion.js';
 </script>
 
 <section class="section why">
 	<div class="container why-in">
 		<div class="left">
-			<p class="tag">Почему «ИмиджЛаб»</p>
-			<h2 class="section-title">Диагностика, лечение и&nbsp;операции — без переездов между клиниками</h2>
-			<ul class="adv">
-				{#each advantages as a (a.title)}
-					<li>
+			<div use:reveal data-stagger="head">
+				<p class="tag">Почему «ИмиджЛаб»</p>
+				<h2 class="section-title">Диагностика, лечение и&nbsp;операции&nbsp;— без переездов между клиниками</h2>
+			</div>
+			<ul class="adv" use:reveal data-stagger>
+				{#each advantages as a, i (a.title)}
+					<li style="--i:{i}">
 						<span class="ic"><Icon name={a.icon} size={24} /></span>
 						<div>
 							<p class="t">{a.title}</p>
@@ -22,16 +25,19 @@
 			</ul>
 		</div>
 
-		<div class="panel">
-			<div class="panel-card oms">
-				<p class="pc-k">Услуги по ОМС</p>
-				<p class="pc-t">ЭКО и томография по полису ОМС</p>
-				<div class="pc-links">
-					<a href={u('/eko-po-oms.html')}>ЭКО по ОМС <Icon name="arrow" size={16} /></a>
-					<a href={u('/kompyuternaya-tomografiya-po-oms.html')}>Томография по ОМС <Icon name="arrow" size={16} /></a>
+		<!-- карточки обёрнуты: появление двигает обёртку, а hover — саму карточку -->
+		<div class="panel" use:reveal data-stagger>
+			<div style="--i:0">
+				<div class="panel-card oms">
+					<p class="pc-k">Услуги по ОМС</p>
+					<p class="pc-t">ЭКО и томография по полису ОМС</p>
+					<div class="pc-links">
+						<a href={u('/eko-po-oms.html')}>ЭКО по ОМС <Icon name="arrow" size={16} /></a>
+						<a href={u('/kompyuternaya-tomografiya-po-oms.html')}>Томография по ОМС <Icon name="arrow" size={16} /></a>
+					</div>
 				</div>
 			</div>
-			<div class="panel-row">
+			<div class="panel-row" style="--i:1">
 				<a class="panel-card small" href={u('/licenzii.html')}>
 					<Icon name="shield" size={26} />
 					<span>Лицензии</span>
@@ -41,11 +47,13 @@
 					<span>Справки и медкомиссии</span>
 				</a>
 			</div>
-			<a class="panel-card wide" href={u('/xirurgiya.html')}>
-				<span class="pc-k">Хирургия одного дня</span>
-				<span class="pc-t2">Операции с выпиской в тот же день или с пребыванием в стационаре</span>
-				<span class="go"><Icon name="arrow" size={18} /></span>
-			</a>
+			<div style="--i:2">
+				<a class="panel-card wide" href={u('/xirurgiya.html')}>
+					<span class="pc-k">Хирургия одного дня</span>
+					<span class="pc-t2">Операции с выпиской в тот же день или с пребыванием в стационаре</span>
+					<span class="go"><Icon name="arrow" size={18} /></span>
+				</a>
+			</div>
 		</div>
 	</div>
 </section>

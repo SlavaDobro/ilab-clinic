@@ -3,6 +3,7 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import { openBooking } from '#lib/state.svelte.js';
 	import { RESULTS_URL } from '#lib/data/site.js';
+	import { reveal } from '#lib/motion.js';
 
 	const items = [
 		{ icon: 'calendar', title: 'Записаться к врачу', text: 'Онлайн, в удобное время', action: 'booking', accent: true },
@@ -14,9 +15,9 @@
 
 <section class="quick" aria-label="Быстрые действия">
 	<div class="container">
-		<ul>
-			{#each items as it (it.title)}
-				<li>
+		<ul use:reveal data-stagger>
+			{#each items as it, i (it.title)}
+				<li style="--i:{i}">
 					{#if it.action === 'booking'}
 						<button class="tile accent" onclick={openBooking}>
 							<span class="ic"><Icon name={it.icon} size={24} /></span>

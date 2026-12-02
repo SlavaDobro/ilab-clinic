@@ -9,6 +9,8 @@
 
 	$effect(() => {
 		restorePrefs();
+		// скрипты загрузились — анимации появления можно не отключать (см. app.html)
+		document.documentElement.classList.add('motion-ready');
 	});
 </script>
 

@@ -3,6 +3,7 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import { branches, HOURS, mapLink } from '#lib/data/site.js';
 	import { ui, setBranch } from '#lib/state.svelte.js';
+	import { reveal } from '#lib/motion.js';
 
 	/** @type {{ title?: boolean }} */
 	let { title = true } = $props();
@@ -30,7 +31,7 @@
 	<div class="container">
 		{#if title}
 			<div class="section-head">
-				<div>
+				<div use:reveal data-stagger="head">
 					<p class="tag">Адреса</p>
 					<h2 class="section-title">{branches.length} адресов в Нижнем Новгороде</h2>
 					<p class="section-lead">{HOURS}. Выберите удобный филиал — покажем его на карте.</p>
@@ -39,9 +40,9 @@
 		{/if}
 
 		<div class="layout">
-			<ul class="list">
-				{#each branches as x (x.id)}
-					<li class="br" class:on={x.id === selected}>
+			<ul class="list" use:reveal data-stagger>
+				{#each branches as x, i (x.id)}
+					<li class="br" class:on={x.id === selected} style="--i:{i}">
 						<button class="sel" aria-pressed={x.id === selected} onclick={() => pick(x.id)}>
 							<span class="brand">{x.brand}</span>
 							<span class="addr">{x.address}</span>
@@ -56,7 +57,7 @@
 				{/each}
 			</ul>
 
-			<div class="map">
+			<div class="map" use:reveal>
 				<svg viewBox="0 0 600 420" class="scheme" role="img" aria-label="Схема расположения филиалов в Нижнем Новгороде">
 					<defs>
 						<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
@@ -76,7 +77,7 @@
 					<text x="300" y="132" class="area">Центр</text>
 					<text x="110" y="258" class="area">Канавино</text>
 
-					{#each branches as x (x.id)}
+					{#each branches as x, i (x.id)}
 						{@const [px, py] = pins[x.id]}
 						<g
 							class="pin"
@@ -89,9 +90,11 @@
 							onclick={() => pick(x.id)}
 							onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && pick(x.id)}
 						>
-							<circle r="22" class="halo" />
-							<path d="M0 -26 C -11 -26 -17 -17 -17 -10 C -17 2 0 14 0 14 C 0 14 17 2 17 -10 C 17 -17 11 -26 0 -26 Z" class="drop" />
-							<circle cy="-10" r="5.5" fill="#fff" />
+							<g class="pin-in" style="--i:{i}">
+								<circle r="22" class="halo" />
+								<path d="M0 -26 C -11 -26 -17 -17 -17 -10 C -17 2 0 14 0 14 C 0 14 17 2 17 -10 C 17 -17 11 -26 0 -26 Z" class="drop" />
+								<circle cy="-10" r="5.5" fill="#fff" />
+							</g>
 						</g>
 					{/each}
 				</svg>
@@ -242,6 +245,20 @@
 	.pin {
 		cursor: pointer;
 		outline: none;
+	}
+	/* метки филиалов опускаются на схему по очереди, когда карта появилась на экране */
+	@keyframes pin-drop {
+		from {
+			opacity: 0;
+			transform: translateY(-28px);
+		}
+	}
+	:global(.js-motion) .map:not(:global(.is-in)) .pin-in {
+		opacity: 0;
+	}
+	:global(.js-motion) .map:global(.is-in) .pin-in {
+		animation: pin-drop 0.7s var(--ease-out-expo) both;
+		animation-delay: calc(250ms + var(--i, 0) * 90ms);
 	}
 	.pin .drop {
 		fill: var(--blue-600);

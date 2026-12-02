@@ -4,6 +4,7 @@
 	import { scans } from '#lib/data/site.js';
 	import { openBooking } from '#lib/state.svelte.js';
 	import spin from '#lib/data/spin.json';
+	import { reveal } from '#lib/motion.js';
 
 	// Кадры отрендерены в Blender на анатомической модели Z-Anatomy (CC BY-SA 4.0),
 	// исходник: blender/ilab-anatomy-lite.blend. Для каждой зоны — 36 ракурсов облёта (спрайт 6×6)
@@ -130,158 +131,213 @@
 <section class="section scans" id="mrt-kt">
 	<div class="container">
 		<div class="section-head">
-			<div>
+			<div use:reveal data-stagger="head">
 				<p class="tag">Диагностический центр</p>
 				<h2 class="section-title">МРТ и КТ — выберите, что нужно обследовать</h2>
 				<p class="section-lead">Нажмите на исследование или на область тела — покажем цену, длительность и запишем онлайн.</p>
 			</div>
 		</div>
 
-		<div class="console" class:kt={kind === 'kt'}>
-			<div class="grid-bg" aria-hidden="true"></div>
+		<!-- при первом появлении консоль «сканируется» сверху вниз световой линией -->
+		<div class="console-wrap" use:reveal>
+			<span class="boot-line" aria-hidden="true"></span>
+			<div class="console" class:kt={kind === 'kt'}>
+				<div class="grid-bg" aria-hidden="true"></div>
 
-			<!-- список -->
-			<div class="col-list">
-				<div class="switch" role="tablist" aria-label="Вид исследования">
-					<button role="tab" class="t-mrt" aria-selected={kind === 'mrt'} onclick={() => setKind('mrt')}><i aria-hidden="true"></i>МРТ <span>1,5 Тл</span></button>
-					<button role="tab" class="t-kt" aria-selected={kind === 'kt'} onclick={() => setKind('kt')}><i aria-hidden="true"></i>КТ</button>
-				</div>
-				<ul class="list" role="listbox" aria-label="Исследования">
-					{#each list as s, i (kind + s.id)}
-						<li>
-							<button role="option" aria-selected={i === idx} class:on={i === idx} onclick={() => select(i)}>
-								<span class="dot" aria-hidden="true"></span>
-								<span class="lt">{s.title}{#if s.sub}<small>{s.sub}</small>{/if}</span>
-								<span class="lp">{s.price} ₽</span>
-							</button>
-						</li>
-					{/each}
-				</ul>
-			</div>
-
-			<!-- экран сканера -->
-			<div class="screen">
-				<div class="hud tl" aria-hidden="true">
-					<span class="rec"></span> ИмиджЛаб · {kind === 'mrt' ? 'МРТ 1,5 Тл' : 'КТ'}
-				</div>
-				<div class="hud tr" aria-hidden="true">
-					<span>{String(idx + 1).padStart(2, '0')} / {String(list.length).padStart(2, '0')}</span>
-					<span class="deg">{String(deg).padStart(3, '0')}°</span>
-				</div>
-				<span class="corner c1" aria-hidden="true"></span>
-				<span class="corner c2" aria-hidden="true"></span>
-				<span class="corner c3" aria-hidden="true"></span>
-				<span class="corner c4" aria-hidden="true"></span>
-
-				<!-- шкала высоты, как положение стола томографа -->
-				<div class="ruler" aria-hidden="true">
-					{#each Array(21) as _, t (t)}<span class="tick" class:major={t % 5 === 0} style="top:{t * 5}%"></span>{/each}
-					<span class="marker" style="top:{ringY(ZONES[zone].ring)}%">
-						<span class="m-val">{Math.round(ZONES[zone].ring * 100)} см</span>
-					</span>
-				</div>
-
-				<div
-					class="frame"
-					class:dragging
-					role="slider"
-					tabindex="0"
-					aria-label="Поворот 3D-модели: стрелки влево и вправо"
-					aria-valuemin="0"
-					aria-valuemax="359"
-					aria-valuenow={deg}
-					aria-valuetext="{deg} градусов"
-					onpointerdown={down}
-					onpointermove={move}
-					onpointerup={up}
-					onpointercancel={up}
-					onkeydown={key}
-				>
-					{#snippet view(z, top)}
-						{#if fi === 0 || !loaded[z]}
-							<img
-								src={u('/img/scan/' + z + '.webp')}
-								alt={top ? item.title + ': подсвечена зона «' + ZONES[z].label + '»' : ''}
-								width="760"
-								height="1000"
-								decoding="async"
-								draggable="false"
-							/>
-						{:else}
-							<div
-								class="sprite"
-								style="background-image:url({spriteUrl(z)}); background-size:{COLS * 100}% {ROWS * 100}%; background-position:{pos(fi)}"
-							></div>
-						{/if}
-					{/snippet}
-
-					{#if prevZone}
-						<div class="layer">{@render view(prevZone, false)}</div>
-					{/if}
-					{#key zone}
-						<div class="layer" class:reveal={prevZone}>{@render view(zone, true)}</div>
-					{/key}
-					{#key pulse}<span class="sweep" aria-hidden="true"></span>{/key}
-
-					{#each Object.entries(ZONES) as [z, info] (z)}
-						{@const h = hot[z]}
-						<button
-							class="spot"
-							class:on={z === zone}
-							class:behind={!h[2]}
-							style="left:{h[0]}%; top:{h[1]}%"
-							tabindex={h[2] ? 0 : -1}
-							onclick={() => pickZone(z)}
-							aria-label="Показать: {info.label}"
-						>
-							<span class="spot-label">{info.label}</span>
-						</button>
-					{/each}
-				</div>
-
-				{#if !touched}
-					<p class="hint" aria-hidden="true"><span class="hint-ic">⟷</span> Потяните, чтобы повернуть</p>
-				{/if}
-
-				<div class="hud bl" aria-hidden="true">
-					<span class="k">Зона</span>
-					<span class="v">{ZONES[zone].label}</span>
-				</div>
-				<p class="credit">
-					3D-модель: <a href="https://www.z-anatomy.com" target="_blank" rel="noopener">Z-Anatomy</a>,
-					<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" target="_blank" rel="noopener">CC BY-SA 4.0</a>
-				</p>
-			</div>
-
-			<!-- карточка -->
-			<article class="detail-card">
-				{#key kind + item.id}
-					<div class="dc-in">
-						<p class="dc-kind">{kind === 'mrt' ? 'Магнитно-резонансная томография' : 'Компьютерная томография'}</p>
-						<h3>{item.title}{#if item.sub}<span> ({item.sub})</span>{/if}</h3>
-						<p class="dc-text">{item.text}</p>
-						<div class="dc-meta">
-							<div>
-								<span class="k">Стоимость</span>
-								<span class="v price">{item.price} ₽</span>
-							</div>
-							<div>
-								<span class="k">Длительность</span>
-								<span class="v"><Icon name="clock" size={18} /> {item.time}</span>
-							</div>
-						</div>
-						<div class="dc-actions">
-							<button class="btn btn-primary" onclick={openBooking}>Записаться</button>
-							<a class="link-arrow" href={u(pageHref)}>Подробнее <Icon name="arrow" size={16} /></a>
-						</div>
+				<!-- список -->
+				<div class="col-list">
+					<div class="switch" role="tablist" aria-label="Вид исследования">
+						<button role="tab" class="t-mrt" aria-selected={kind === 'mrt'} onclick={() => setKind('mrt')}><i aria-hidden="true"></i>МРТ <span>1,5 Тл</span></button>
+						<button role="tab" class="t-kt" aria-selected={kind === 'kt'} onclick={() => setKind('kt')}><i aria-hidden="true"></i>КТ</button>
 					</div>
-				{/key}
-			</article>
+					<ul class="list" role="listbox" aria-label="Исследования">
+						{#each list as s, i (kind + s.id)}
+							<li>
+								<button role="option" aria-selected={i === idx} class:on={i === idx} onclick={() => select(i)}>
+									<span class="dot" aria-hidden="true"></span>
+									<span class="lt">{s.title}{#if s.sub}<small>{s.sub}</small>{/if}</span>
+									<span class="lp">{s.price} ₽</span>
+								</button>
+							</li>
+						{/each}
+					</ul>
+				</div>
+
+				<!-- экран сканера -->
+				<div class="screen">
+					<div class="hud tl" aria-hidden="true">
+						<span class="rec"></span> ИмиджЛаб · {kind === 'mrt' ? 'МРТ 1,5 Тл' : 'КТ'}
+					</div>
+					<div class="hud tr" aria-hidden="true">
+						<span>{String(idx + 1).padStart(2, '0')} / {String(list.length).padStart(2, '0')}</span>
+						<span class="deg">{String(deg).padStart(3, '0')}°</span>
+					</div>
+					<span class="corner c1" aria-hidden="true"></span>
+					<span class="corner c2" aria-hidden="true"></span>
+					<span class="corner c3" aria-hidden="true"></span>
+					<span class="corner c4" aria-hidden="true"></span>
+
+					<!-- шкала высоты, как положение стола томографа -->
+					<div class="ruler" aria-hidden="true">
+						{#each Array(21) as _, t (t)}<span class="tick" class:major={t % 5 === 0} style="top:{t * 5}%"></span>{/each}
+						<span class="marker" style="top:{ringY(ZONES[zone].ring)}%">
+							<span class="m-val">{Math.round(ZONES[zone].ring * 100)} см</span>
+						</span>
+					</div>
+
+					<div
+						class="frame"
+						class:dragging
+						role="slider"
+						tabindex="0"
+						aria-label="Поворот 3D-модели: стрелки влево и вправо"
+						aria-valuemin="0"
+						aria-valuemax="359"
+						aria-valuenow={deg}
+						aria-valuetext="{deg} градусов"
+						onpointerdown={down}
+						onpointermove={move}
+						onpointerup={up}
+						onpointercancel={up}
+						onkeydown={key}
+					>
+						{#snippet view(z, top)}
+							{#if fi === 0 || !loaded[z]}
+								<img
+									src={u('/img/scan/' + z + '.webp')}
+									alt={top ? item.title + ': подсвечена зона «' + ZONES[z].label + '»' : ''}
+									width="760"
+									height="1000"
+									decoding="async"
+									draggable="false"
+								/>
+							{:else}
+								<div
+									class="sprite"
+									style="background-image:url({spriteUrl(z)}); background-size:{COLS * 100}% {ROWS * 100}%; background-position:{pos(fi)}"
+								></div>
+							{/if}
+						{/snippet}
+
+						{#if prevZone}
+							<div class="layer">{@render view(prevZone, false)}</div>
+						{/if}
+						{#key zone}
+							<div class="layer" class:reveal={prevZone}>{@render view(zone, true)}</div>
+						{/key}
+						{#key pulse}<span class="sweep" aria-hidden="true"></span>{/key}
+
+						{#each Object.entries(ZONES) as [z, info] (z)}
+							{@const h = hot[z]}
+							<button
+								class="spot"
+								class:on={z === zone}
+								class:behind={!h[2]}
+								style="left:{h[0]}%; top:{h[1]}%"
+								tabindex={h[2] ? 0 : -1}
+								onclick={() => pickZone(z)}
+								aria-label="Показать: {info.label}"
+							>
+								<span class="spot-label">{info.label}</span>
+							</button>
+						{/each}
+					</div>
+
+					{#if !touched}
+						<p class="hint" aria-hidden="true"><span class="hint-ic">⟷</span> Потяните, чтобы повернуть</p>
+					{/if}
+
+					<div class="hud bl" aria-hidden="true">
+						<span class="k">Зона</span>
+						<span class="v">{ZONES[zone].label}</span>
+					</div>
+					<p class="credit">
+						3D-модель: <a href="https://www.z-anatomy.com" target="_blank" rel="noopener">Z-Anatomy</a>,
+						<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" target="_blank" rel="noopener">CC BY-SA 4.0</a>
+					</p>
+				</div>
+
+				<!-- карточка -->
+				<article class="detail-card">
+					{#key kind + item.id}
+						<div class="dc-in">
+							<p class="dc-kind">{kind === 'mrt' ? 'Магнитно-резонансная томография' : 'Компьютерная томография'}</p>
+							<h3>{item.title}{#if item.sub}<span> ({item.sub})</span>{/if}</h3>
+							<p class="dc-text">{item.text}</p>
+							<div class="dc-meta">
+								<div>
+									<span class="k">Стоимость</span>
+									<span class="v price">{item.price} ₽</span>
+								</div>
+								<div>
+									<span class="k">Длительность</span>
+									<span class="v"><Icon name="clock" size={18} /> {item.time}</span>
+								</div>
+							</div>
+							<div class="dc-actions">
+								<button class="btn btn-primary" onclick={openBooking}>Записаться</button>
+								<a class="link-arrow" href={u(pageHref)}>Подробнее <Icon name="arrow" size={16} /></a>
+							</div>
+						</div>
+					{/key}
+				</article>
+			</div>
 		</div>
 	</div>
 </section>
 
 <style>
+	/* ===== Появление консоли: проход сканирующей линии ===== */
+	.console-wrap {
+		position: relative;
+	}
+	.boot-line {
+		position: absolute;
+		z-index: 3;
+		left: 2%;
+		right: 2%;
+		top: 0;
+		height: 2px;
+		border-radius: 2px;
+		background: linear-gradient(90deg, transparent, #3fa9ff 18%, #e6f4ff 50%, #3fa9ff 82%, transparent);
+		box-shadow:
+			0 0 18px 3px rgba(63, 169, 255, 0.55),
+			0 0 60px 10px rgba(63, 169, 255, 0.18);
+		opacity: 0;
+		pointer-events: none;
+	}
+	@keyframes scan-open {
+		from {
+			clip-path: inset(0 0 100% 0 round 36px);
+		}
+		to {
+			clip-path: inset(0 0 0 0 round 36px);
+		}
+	}
+	@keyframes scan-line {
+		0% {
+			top: 0;
+			opacity: 0;
+		}
+		8%,
+		82% {
+			opacity: 1;
+		}
+		100% {
+			top: 100%;
+			opacity: 0;
+		}
+	}
+	:global(.js-motion) .console-wrap:not(:global(.is-in)) .console {
+		clip-path: inset(0 0 100% 0 round 36px);
+	}
+	/* fill-mode backwards: после прохода clip-path снимается и не срезает тень консоли */
+	:global(.js-motion) .console-wrap:global(.is-in) .console {
+		animation: scan-open 1.5s cubic-bezier(0.45, 0, 0.15, 1) 120ms backwards;
+	}
+	:global(.js-motion) .console-wrap:global(.is-in) .boot-line {
+		animation: scan-line 1.5s cubic-bezier(0.45, 0, 0.15, 1) 120ms both;
+	}
 	.console {
 		/* МРТ — голубой, КТ — фиолетовый; оранжевый остаётся у записи и выделенной зоны */
 		--acc: #3fa9ff;

@@ -2,6 +2,7 @@
 	import { u } from '#lib/url.js';
 	import Icon from '#lib/components/Icon.svelte';
 	import DoctorCard from '#lib/components/DoctorCard.svelte';
+	import { reveal } from '#lib/motion.js';
 
 	/** @type {{ groups: { id: string, title: string, doctors: any[] }[], total: number }} */
 	let { groups, total } = $props();
@@ -20,7 +21,7 @@
 <section class="section" id="doctors">
 	<div class="container">
 		<div class="section-head">
-			<div>
+			<div use:reveal data-stagger="head">
 				<p class="tag">Специалисты</p>
 				<h2 class="section-title">Наши врачи</h2>
 				<p class="section-lead">{total} специалистов: кандидаты медицинских наук, врачи высшей категории, заведующие отделениями.</p>
@@ -28,7 +29,7 @@
 			<a class="link-arrow" href={u('/specialisty-poliklinicheskogo-otdeleniya.html')}>Все специалисты <Icon name="arrow" size={18} /></a>
 		</div>
 
-		<div class="pills tabs" role="tablist" aria-label="Отделения">
+		<div class="pills tabs" use:reveal data-reveal style="--d:300ms" role="tablist" aria-label="Отделения">
 			{#each groups as g (g.id)}
 				<button class="pill" role="tab" aria-selected={g.id === active} onclick={() => pick(g.id)}>
 					{g.title} <span class="n">{g.doctors.length}</span>
@@ -36,9 +37,9 @@
 			{/each}
 		</div>
 
-		<ul class="grid">
-			{#each list as d (d.name + d.address)}
-				<li><DoctorCard doctor={d} /></li>
+		<ul class="grid" use:reveal data-stagger>
+			{#each list as d, i (d.name + d.address)}
+				<li style="--i:{i}"><DoctorCard doctor={d} /></li>
 			{/each}
 		</ul>
 

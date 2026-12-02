@@ -4,6 +4,7 @@
 	import SearchBox from '#lib/components/SearchBox.svelte';
 	import { popularQueries, symptoms, branches, directions, AZ_HREF } from '#lib/data/site.js';
 	import { currentBranch, openBooking } from '#lib/state.svelte.js';
+	import { countUp, parallax } from '#lib/motion.js';
 
 	/** @type {{ doctorsCount: number }} */
 	let { doctorsCount } = $props();
@@ -19,15 +20,18 @@
 
 <section class="hero">
 	<div class="bg" aria-hidden="true">
-		<div class="grid-lines"></div>
-		<div class="blob b1"></div>
-		<div class="blob b2"></div>
+		<div class="grid-lines" use:parallax={{ speed: 0.25 }}></div>
+		<div class="blob b1" use:parallax={{ speed: 0.12 }}></div>
 	</div>
 
 	<div class="container hero-in">
 		<div class="left">
 			<p class="tag">Медицинский центр «ИмиджЛаб»</p>
-			<h1>Многопрофильный медицинский центр <span>в&nbsp;Нижнем Новгороде</span></h1>
+			<!-- слова поднимаются из-под маски по очереди; текст для поиска и экранных чтецов не меняется -->
+			<h1>
+				<span class="w" style="--w:0"><span>Многопрофильный</span></span> <span class="w" style="--w:1"><span>медицинский</span></span> <span class="w" style="--w:2"><span>центр</span></span>
+				<span class="city"><span class="w" style="--w:3"><span>в&nbsp;Нижнем</span></span> <span class="w" style="--w:4"><span>Новгороде</span></span></span>
+			</h1>
 			<p class="lead">
 				Диагностика, лечение и хирургия для взрослых и детей. Найдите врача или услугу —
 				и запишитесь онлайн за пару минут.
@@ -43,9 +47,10 @@
 			</div>
 
 			<dl class="stats">
-				{#each stats as s (s.t)}
-					<div>
-						<dt>{s.n}</dt>
+				{#each stats as s, i (s.t)}
+					<div style="--i:{i}">
+						<!-- счётчик анимируется в скрытой от чтецов копии; чтец сразу слышит итоговое число -->
+						<dt><span class="sr-only">{s.n}</span><span aria-hidden="true" use:countUp={{ delay: 800, early: true }}>{s.n}</span></dt>
 						<dd>{s.t}</dd>
 					</div>
 				{/each}
@@ -60,7 +65,7 @@
 			<p class="helper-s">Подскажем, к какому специалисту обратиться</p>
 			<ul>
 				{#each symptoms.slice(0, 6) as s, i (s.label)}
-					<li class:extra={i >= 4}>
+					<li class:extra={i >= 4} style="--i:{i}">
 						<a href={u(s.href)}>
 							<span class="st">{s.label}</span>
 							<span class="sh">{s.hint}</span>
@@ -105,24 +110,17 @@
 		background-size: 48px 48px;
 		mask-image: radial-gradient(ellipse 80% 70% at 30% 30%, #000 30%, transparent 80%);
 	}
+	/* один мягкий холодный свет за карточкой — без тёплых пятен, строже */
 	.blob {
 		position: absolute;
 		border-radius: 50%;
-		filter: blur(60px);
 	}
 	.b1 {
-		width: 520px;
-		height: 520px;
-		right: -120px;
-		top: -160px;
-		background: radial-gradient(circle, rgba(47, 143, 208, 0.28), transparent 65%);
-	}
-	.b2 {
-		width: 380px;
-		height: 380px;
-		right: 22%;
-		bottom: -180px;
-		background: radial-gradient(circle, rgba(240, 124, 50, 0.18), transparent 65%);
+		width: 760px;
+		height: 760px;
+		right: -220px;
+		top: -280px;
+		background: radial-gradient(circle, rgba(47, 143, 208, 0.2), rgba(47, 143, 208, 0.06) 45%, transparent 70%);
 	}
 	.hero-in {
 		position: relative;
@@ -132,13 +130,83 @@
 		align-items: center;
 	}
 	h1 {
-		font-size: clamp(36px, 4.6vw, 60px);
+		/* второе ограничение — чтобы «Многопрофильный» (~9 кеглей шириной) влезал в 320 px */
+		font-size: max(28px, min(clamp(36px, 4.9vw, 66px), calc((100vw - 2 * var(--gutter)) / 9.4)));
 		font-weight: 800;
-		letter-spacing: -0.035em;
-		line-height: 1.04;
+		letter-spacing: -0.04em;
+		line-height: 1.02;
 	}
-	h1 span {
+	.city {
+		display: block;
 		color: var(--blue-600);
+	}
+	/* маска слова: запас снизу под выносные элементы «р», «у», «ф» */
+	.w {
+		display: inline-block;
+		overflow: clip;
+		vertical-align: top;
+		padding-bottom: 0.1em;
+		margin-bottom: -0.1em;
+	}
+	.w > span {
+		display: inline-block;
+	}
+
+	/* ===== Первый экран: одна связная сцена при загрузке =====
+	   метка → слова заголовка → текст → поиск → цифры; карточка подбора выезжает параллельно */
+	@keyframes word {
+		from {
+			translate: 0 108%;
+		}
+	}
+	@keyframes rise {
+		from {
+			opacity: 0;
+			translate: 0 18px;
+		}
+	}
+	@keyframes card {
+		from {
+			opacity: 0;
+			translate: 0 28px;
+			scale: 0.985;
+		}
+	}
+	:global(.js-motion) .w > span {
+		animation: word 0.9s var(--ease-out-expo) both;
+		animation-delay: calc(120ms + var(--w) * 70ms);
+	}
+	:global(.js-motion) .left > .tag,
+	:global(.js-motion) .lead,
+	:global(.js-motion) .search,
+	:global(.js-motion) .popular,
+	:global(.js-motion) .stats > div {
+		animation: rise 0.8s var(--ease-out-expo) both;
+	}
+	:global(.js-motion) .left > .tag {
+		animation-delay: 0ms;
+	}
+	:global(.js-motion) .lead {
+		animation-delay: 480ms;
+	}
+	:global(.js-motion) .search {
+		animation-delay: 570ms;
+	}
+	:global(.js-motion) .popular {
+		animation-delay: 660ms;
+	}
+	:global(.js-motion) .stats > div {
+		animation-delay: calc(740ms + var(--i, 0) * 70ms);
+	}
+	:global(.js-motion) .helper {
+		animation: card 1s var(--ease-out-expo) 260ms both;
+	}
+	:global(.js-motion) .helper li {
+		animation: rise 0.7s var(--ease-out-expo) both;
+		animation-delay: calc(520ms + var(--i, 0) * 60ms);
+	}
+	dt {
+		font-variant-numeric: tabular-nums;
 	}
 	.lead {
 		font-size: 19px;
