@@ -11,6 +11,9 @@
 	let mega = $state(false);
 	let branchOpen = $state(false);
 	let scrolled = $state(false);
+	let progress = $state(0);
+	let navEl = $state();
+	let ind = $state({ x: 0, w: 0, on: false });
 	let openGroup = $state('diag');
 	let closeTimer;
 
@@ -43,11 +46,46 @@
 		ui.search = false;
 	});
 
+	// при прокрутке шапка сжимается в «капсулу»; линия снизу — сколько страницы прочитано
 	$effect(() => {
-		const onScroll = () => (scrolled = window.scrollY > 40);
+		let raf = 0;
+		const onScroll = () => {
+			cancelAnimationFrame(raf);
+			raf = requestAnimationFrame(() => {
+				scrolled = window.scrollY > 40;
+				const max = document.documentElement.scrollHeight - innerHeight;
+				progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+			});
+		};
 		onScroll();
 		window.addEventListener('scroll', onScroll, { passive: true });
-		return () => window.removeEventListener('scroll', onScroll);
+		window.addEventListener('resize', onScroll, { passive: true });
+		return () => {
+			cancelAnimationFrame(raf);
+			window.removeEventListener('scroll', onScroll);
+			window.removeEventListener('resize', onScroll);
+		};
+	});
+
+	// подсветка-«капля», которая перетекает между пунктами меню
+	function moveInd(el) {
+		if (!el || !navEl) return;
+		const a = el.getBoundingClientRect();
+		const b = navEl.getBoundingClientRect();
+		ind = { x: a.left - b.left, w: a.width, on: true };
+	}
+	function restInd() {
+		const el = mega ? navEl?.querySelector('.mega-trigger') : navEl?.querySelector('[aria-current="page"]');
+		if (el) moveInd(el);
+		else ind = { ...ind, on: false };
+	}
+	$effect(() => {
+		page.url.pathname;
+		mega;
+		scrolled;
+		// после перестройки шапки (сжатие) — пересчитать положение
+		const t = setTimeout(restInd, scrolled ? 420 : 0);
+		return () => clearTimeout(t);
 	});
 
 	$effect(() => {
@@ -113,24 +151,34 @@
 <!-- Основная шапка -->
 <header class="header" class:scrolled class:mega-open={mega}>
 	<div class="container header-in">
+		<span class="prog" style="transform: scaleX({progress})" aria-hidden="true"></span>
 		<a class="logo" href={u('/')} aria-label="ИмиджЛаб — на главную">
 			<img src={u('/img/logo.png')} alt="Медицинский центр ИмиджЛаб" width="179" height="41" />
 		</a>
 
-		<nav class="nav" aria-label="Основное меню">
+		<nav class="nav" aria-label="Основное меню" bind:this={navEl} onmouseleave={restInd}>
+			<span class="ind" class:on={ind.on} style="transform: translateX({ind.x}px); width: {ind.w}px" aria-hidden="true"></span>
 			<button
 				class="nav-link mega-trigger"
 				class:on={mega}
 				aria-expanded={mega}
 				aria-controls="mega"
 				onclick={toggleMega}
-				onmouseenter={openMega}
+				onmouseenter={(e) => (openMega(), moveInd(e.currentTarget))}
+				onfocus={(e) => moveInd(e.currentTarget)}
 				onmouseleave={closeMegaSoon}
 			>
 				Отделения <Icon name="down" size={16} />
 			</button>
 			{#each mainNav as item (item.title)}
-				<a class="nav-link" href={u(item.href)} aria-current={page.url.pathname === u(item.href) ? 'page' : undefined}>{item.title}</a>
+				<a
+					class="nav-link"
+					href={u(item.href)}
+					aria-current={page.url.pathname === u(item.href) ? 'page' : undefined}
+					onmouseenter={(e) => moveInd(e.currentTarget)}
+					onfocus={(e) => moveInd(e.currentTarget)}
+					onblur={restInd}>{item.title}</a
+				>
 			{/each}
 		</nav>
 
@@ -138,7 +186,8 @@
 			<button class="icon-btn" aria-label="Поиск" onclick={() => (ui.search = true)}>
 				<Icon name="search" size={20} />
 			</button>
-			<a class="phone" href="tel:{branch.phone}">
+			<a class="phone" href="tel:{branch.phone}" aria-label="Позвонить: {branch.phoneLabel}">
+				<span class="phone-ic" aria-hidden="true"><Icon name="phone" size={18} /></span>
 				<span class="phone-num">{branch.phoneLabel}</span>
 				<span class="phone-sub">{branch.short}</span>
 			</a>
@@ -375,34 +424,115 @@
 	}
 
 	/* header */
+	/*
+	 * Шапка: вверху страницы — широкая полоса; при прокрутке сжимается
+	 * в парящую «капсулу» по центру, становится ниже и уже.
+	 */
 	.header {
+		--cap: cubic-bezier(0.65, 0, 0.2, 1);
 		position: sticky;
 		top: 0;
 		z-index: 30;
+		height: var(--header-h);
 		background: rgba(255, 255, 255, 0.92);
 		backdrop-filter: saturate(1.4) blur(14px);
-		border-bottom: 1px solid transparent;
-		transition: box-shadow 0.25s, border-color 0.25s;
+		transition: background 0.35s var(--cap), backdrop-filter 0.35s;
 	}
-	.header.scrolled,
-	.header.mega-open {
-		border-color: var(--line);
-		box-shadow: 0 8px 30px -20px rgba(15, 45, 70, 0.4);
+	.header.scrolled {
+		background: transparent;
+		backdrop-filter: none;
 	}
 	.header-in {
+		position: relative;
 		display: flex;
 		align-items: center;
 		gap: 28px;
 		height: var(--header-h);
+		border-radius: 0;
+		border: 1px solid transparent;
+		transition:
+			max-width 0.55s var(--cap),
+			height 0.45s var(--cap),
+			margin-top 0.45s var(--cap),
+			padding 0.45s var(--cap),
+			border-radius 0.45s var(--cap),
+			background 0.35s,
+			box-shadow 0.45s,
+			border-color 0.35s;
+	}
+	.scrolled .header-in {
+		max-width: 1080px;
+		height: calc(var(--header-h) - 16px);
+		margin-top: 8px;
+		padding-inline: 10px 8px;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.82);
+		backdrop-filter: saturate(1.6) blur(18px);
+		-webkit-backdrop-filter: saturate(1.6) blur(18px);
+		border-color: rgba(255, 255, 255, 0.9);
+		box-shadow:
+			0 18px 40px -18px rgba(15, 45, 70, 0.35),
+			0 0 0 1px rgba(15, 45, 70, 0.06);
+		gap: 14px;
+	}
+	/* линия прочитанного вдоль нижнего края капсулы */
+	.prog {
+		position: absolute;
+		left: 28px;
+		right: 28px;
+		bottom: -1px;
+		height: 2px;
+		border-radius: 2px;
+		background: linear-gradient(90deg, var(--blue), var(--orange));
+		transform-origin: 0 50%;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.3s;
+	}
+	.scrolled .prog {
+		opacity: 1;
+	}
+	.logo {
+		flex: none;
+		display: block;
+		padding-left: 4px;
 	}
 	.logo img {
+		display: block;
 		width: 168px;
 		height: auto;
+		transition: width 0.45s var(--cap);
+	}
+	.scrolled .logo img {
+		width: 132px;
 	}
 	.nav {
+		position: relative;
 		display: flex;
 		align-items: center;
 		gap: 4px;
+	}
+	.ind {
+		position: absolute;
+		left: 0;
+		top: 50%;
+		height: 38px;
+		margin-top: -19px;
+		border-radius: var(--pill);
+		background: var(--blue-50);
+		opacity: 0;
+		pointer-events: none;
+		transition:
+			transform 0.45s cubic-bezier(0.34, 1.4, 0.5, 1),
+			width 0.45s cubic-bezier(0.34, 1.4, 0.5, 1),
+			opacity 0.25s;
+	}
+	.ind.on {
+		opacity: 1;
+	}
+	.scrolled .ind {
+		height: 34px;
+		margin-top: -17px;
 	}
 	.nav-link {
 		display: inline-flex;
@@ -416,13 +546,17 @@
 		text-decoration: none;
 		background: none;
 		border: 0;
-		transition: background 0.2s, color 0.2s;
+		position: relative;
+		transition: color 0.2s, padding 0.45s var(--cap), font-size 0.45s var(--cap);
 	}
 	.nav-link:hover,
 	.nav-link.on,
 	.nav-link[aria-current='page'] {
-		background: var(--blue-50);
 		color: var(--blue-700);
+	}
+	.scrolled .nav-link {
+		padding-inline: 10px;
+		font-size: 15px;
 	}
 	.mega-trigger :global(svg) {
 		transition: transform 0.2s;
@@ -445,7 +579,11 @@
 		border: 0;
 		background: var(--bg);
 		color: var(--ink);
-		transition: background 0.2s;
+		transition: background 0.2s, width 0.45s var(--cap), height 0.45s var(--cap);
+	}
+	.scrolled .icon-btn {
+		width: 40px;
+		height: 40px;
 	}
 	.icon-btn:hover {
 		background: var(--blue-50);
@@ -453,9 +591,52 @@
 	}
 	.phone {
 		display: grid;
+		grid-template-columns: auto auto;
+		align-items: center;
+		column-gap: 8px;
 		text-decoration: none;
 		line-height: 1.2;
 		text-align: right;
+	}
+	.phone-ic {
+		grid-row: span 2;
+		display: grid;
+		place-items: center;
+		width: 0;
+		height: 40px;
+		border-radius: 50%;
+		background: var(--orange-50);
+		color: var(--orange-600);
+		overflow: hidden;
+		opacity: 0;
+		transition: width 0.45s var(--cap), opacity 0.3s;
+	}
+	.scrolled .phone-ic {
+		width: 40px;
+		opacity: 1;
+		animation: ring 2.4s 0.6s ease-in-out 2;
+	}
+	@keyframes ring {
+		0%, 20%, 100% {
+			transform: rotate(0);
+		}
+		4%, 12% {
+			transform: rotate(-14deg);
+		}
+		8%, 16% {
+			transform: rotate(14deg);
+		}
+	}
+	.phone-num,
+	.phone-sub {
+		grid-column: 2;
+	}
+	.scrolled .phone-sub,
+	.scrolled .phone-num {
+		display: none;
+	}
+	.scrolled .phone {
+		column-gap: 0;
 	}
 	.phone-num {
 		font-weight: 800;
@@ -470,22 +651,37 @@
 	.burger {
 		display: none;
 	}
+	.book {
+		transition: height 0.45s var(--cap), padding 0.45s var(--cap), box-shadow 0.3s;
+	}
+	.scrolled .book {
+		height: 44px;
+		padding-inline: 20px;
+		box-shadow: 0 8px 20px -8px rgba(240, 124, 50, 0.7);
+	}
 
 	/* mega */
 	.mega {
 		position: absolute;
-		left: 0;
-		right: 0;
-		top: 100%;
+		left: 50%;
+		translate: -50% 0;
+		top: calc(100% + 8px);
+		width: min(calc(var(--container) + var(--gutter) * 2), calc(100vw - 24px));
 		background: #fff;
-		border-bottom: 1px solid var(--line);
-		box-shadow: 0 40px 60px -40px rgba(15, 45, 70, 0.35);
-		animation: drop 0.22s var(--ease);
+		border: 1px solid var(--line);
+		border-radius: 28px;
+		overflow: hidden;
+		box-shadow: 0 40px 80px -30px rgba(15, 45, 70, 0.4);
+		animation: drop 0.28s var(--ease);
+		transform-origin: 50% 0;
+	}
+	.scrolled .mega {
+		top: calc(100% + 4px);
 	}
 	@keyframes drop {
 		from {
 			opacity: 0;
-			transform: translateY(-6px);
+			transform: translateY(-8px) scale(0.98);
 		}
 	}
 	.mega-in {
@@ -822,8 +1018,37 @@
 		.logo img {
 			width: 140px;
 		}
+		.scrolled .logo img {
+			width: 124px;
+		}
 		.actions {
 			gap: 8px;
+		}
+		.scrolled .header-in {
+			margin-inline: 8px;
+			width: auto;
+			height: calc(var(--header-h) - 12px);
+			margin-top: 6px;
+			padding-inline: 14px 6px;
+		}
+		.prog {
+			left: 20px;
+			right: 20px;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.header,
+		.header-in,
+		.logo img,
+		.ind,
+		.nav-link,
+		.icon-btn,
+		.phone-ic,
+		.book {
+			transition: none;
+		}
+		.scrolled .phone-ic {
+			animation: none;
 		}
 	}
 </style>

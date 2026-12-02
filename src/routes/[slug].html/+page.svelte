@@ -19,7 +19,6 @@
 	const isDoctor = $derived(data.type === 'doctor');
 	let sideOpen = $state(false);
 	let activeToc = $state('');
-	let progress = $state(0);
 	let query = $state('');
 	let priceQuery = $state('');
 	let priceEmpty = $state(false);
@@ -60,22 +59,6 @@
 		return () => io.disconnect();
 	});
 
-	// полоса прогресса чтения
-	$effect(() => {
-		data.path;
-		if (!data.long) return;
-		const on = () => {
-			const el = proseEl;
-			if (!el) return;
-			const r = el.getBoundingClientRect();
-			const total = r.height - innerHeight * 0.6;
-			progress = Math.min(1, Math.max(0, -r.top / Math.max(1, total)));
-		};
-		on();
-		addEventListener('scroll', on, { passive: true });
-		return () => removeEventListener('scroll', on);
-	});
-
 	// поиск по прайсу: скрываем строки таблиц, которые не подходят
 	$effect(() => {
 		const q = priceQuery.trim().toLowerCase();
@@ -94,9 +77,6 @@
 
 <Seo title={data.seo.title} head={data.seo.head} />
 
-{#if data.long}
-	<div class="progress" style="transform: scaleX({progress})" aria-hidden="true"></div>
-{/if}
 
 {#snippet crumbsNav()}
 	<nav class="crumbs" aria-label="Навигационная цепочка">
@@ -377,17 +357,6 @@
 {/if}
 
 <style>
-	.progress {
-		position: fixed;
-		top: 0;
-		left: 0;
-		right: 0;
-		height: 3px;
-		background: linear-gradient(90deg, var(--blue), var(--orange));
-		transform-origin: 0 50%;
-		z-index: 40;
-		pointer-events: none;
-	}
 	.page-head {
 		background: linear-gradient(180deg, #f1f7fc, #fff);
 		padding: 28px 0 32px;
