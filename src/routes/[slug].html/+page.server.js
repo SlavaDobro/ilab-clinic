@@ -3,6 +3,7 @@ import index from '#lib/data/pages-index.json';
 import home from '#lib/data/home.json';
 import { directions, directionGroups } from '#lib/data/site.js';
 import { prefixHtml } from '#lib/url.js';
+import { uniqDoctors } from '#lib/doctors.js';
 
 const files = import.meta.glob('#lib/data/pages/*.json', { import: 'default' });
 
@@ -141,7 +142,7 @@ export async function load({ params }) {
 		deptDoctors,
 		profile,
 		related,
-		doctors: page.doctors || [],
+		doctors: uniqDoctors(page.doctors || []),
 		// для поиска по всем отделениям на страницах «Специалисты» (включая врачей без отдельной страницы)
 		allDoctors: page.type === 'doctors-list' ? everyDoctor : [],
 		tabs: page.tabs || [],

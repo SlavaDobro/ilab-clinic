@@ -9,7 +9,7 @@
 </script>
 
 <svelte:head>
-	<title>{notMoved ? 'Страница переносится' : 'Страница не найдена'} — ИмиджЛаб</title>
+	<title>{notMoved ? 'Страница переносится' : page.status === 404 ? 'Страница не найдена' : 'Ошибка'} — ИмиджЛаб</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
@@ -28,9 +28,13 @@
 				</a>
 				<a class="btn btn-ghost" href={u('/')}>На главную</a>
 			</div>
-		{:else}
+		{:else if page.status === 404}
 			<h1>Страница не найдена</h1>
 			<p>Возможно, адрес изменился. Воспользуйтесь поиском или вернитесь на главную.</p>
+			<div class="acts"><a class="btn btn-primary" href={u('/')}>На главную</a></div>
+		{:else}
+			<h1>Что-то пошло не так</h1>
+			<p>Страница не открылась из-за ошибки. Обновите её или вернитесь на главную — мы уже разбираемся.</p>
 			<div class="acts"><a class="btn btn-primary" href={u('/')}>На главную</a></div>
 		{/if}
 	</div>
