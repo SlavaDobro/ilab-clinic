@@ -125,7 +125,7 @@
 	}
 	@media (max-width: 1100px) {
 		ul {
-			grid-template-columns: repeat(2, 1fr);
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 	@media (max-width: 560px) {
@@ -154,6 +154,8 @@
 		}
 		.t {
 			font-size: 15px;
+			hyphens: auto;
+			overflow-wrap: break-word;
 		}
 		.arr {
 			display: none;

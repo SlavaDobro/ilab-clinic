@@ -65,8 +65,18 @@
 }
 html {
 	-webkit-text-size-adjust: 100%;
-	scroll-behavior: smooth;
 	scroll-padding-top: calc(var(--header-h) + 16px);
+}
+/* плавная прокрутка к якорям — только если пользователь не просил уменьшить движение */
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+/* открыто меню, поиск или запись — страница под окном не прокручивается (Header.svelte) */
+html.scroll-locked,
+html.scroll-locked body {
+	overflow: hidden;
 }
 body {
 	margin: 0;
@@ -116,7 +126,7 @@ p {
 	margin: 0;
 }
 :focus-visible {
-	outline: 3px solid color-mix(in srgb, var(--blue) 55%, transparent);
+	outline: 3px solid var(--blue-600);
 	outline-offset: 2px;
 	border-radius: 6px;
 }
@@ -663,7 +673,21 @@ p {
 }
 
 /* ============ Адаптив ============ */
+/* сенсорные экраны: кнопки и ссылки-действия не меньше 44px по высоте */
+@media (max-width: 900px), (pointer: coarse) {
+	.btn-sm,
+	.pill {
+		min-height: 44px;
+	}
+	.link-arrow {
+		min-height: 44px;
+	}
+}
+
 @media (max-width: 900px) {
+	html {
+		scroll-padding-bottom: 88px; /* нижняя панель */
+	}
 	:root {
 		--gutter: 18px;
 		--header-h: 64px;
@@ -673,7 +697,7 @@ p {
 		padding-bottom: 72px; /* нижняя панель */
 	}
 	.section {
-		padding-block: 60px;
+		padding-block: 44px;
 	}
 	.section-head {
 		margin-bottom: 24px;

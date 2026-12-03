@@ -280,4 +280,10 @@
 			padding-inline: var(--gutter);
 		}
 	}
+	@media (max-width: 900px), (pointer: coarse) {
+		.about,
+		.toggle {
+			min-height: 44px;
+		}
+	}
 </style>

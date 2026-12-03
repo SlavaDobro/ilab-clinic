@@ -92,6 +92,7 @@
 						>
 							<g class="pin-in" style="--i:{i}">
 								<circle r="22" class="halo" />
+								<circle r="20" cy="-6" class="hit" />
 								<path d="M0 -26 C -11 -26 -17 -17 -17 -10 C -17 2 0 14 0 14 C 0 14 17 2 17 -10 C 17 -17 11 -26 0 -26 Z" class="drop" />
 								<circle cy="-10" r="5.5" fill="#fff" />
 							</g>
@@ -270,6 +271,9 @@
 	.pin.dent .drop {
 		fill: #7a8a99;
 	}
+	.pin .hit {
+		fill: transparent;
+	}
 	.pin .halo {
 		fill: var(--orange);
 		opacity: 0;
@@ -355,9 +359,34 @@
 			min-height: 340px;
 		}
 	}
+	/* телефон: филиалы — лента карточек, листается вбок, под ней схема с выбранным адресом */
 	@media (max-width: 600px) {
+		.layout {
+			gap: 14px;
+		}
 		.list {
-			grid-template-columns: 1fr;
+			display: flex;
+			gap: 10px;
+			overflow-x: auto;
+			overscroll-behavior-x: contain;
+			scroll-snap-type: x mandatory;
+			scroll-padding-inline: var(--gutter);
+			margin-inline: calc(var(--gutter) * -1);
+			padding: 2px var(--gutter) 10px;
+			scrollbar-width: none;
+		}
+		.list::-webkit-scrollbar {
+			display: none;
+		}
+		.list .br {
+			flex: 0 0 78%;
+			scroll-snap-align: start;
+			padding: 14px 16px 6px;
+		}
+		.row a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
 		}
 		.map {
 			display: flex;

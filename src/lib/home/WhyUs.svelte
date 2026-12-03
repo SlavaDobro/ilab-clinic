@@ -92,6 +92,12 @@
 		color: var(--ink);
 		font-size: 17px;
 		line-height: 1.3;
+		/* «Высококвалифицированные» не помещается в строку на 320px — переносим по слогам */
+		hyphens: auto;
+		overflow-wrap: break-word;
+	}
+	.adv li > div {
+		min-width: 0;
 	}
 	.s {
 		color: var(--muted);
@@ -210,13 +216,13 @@
 	}
 	@media (max-width: 1000px) {
 		.why-in {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 			gap: 40px;
 		}
 	}
 	@media (max-width: 600px) {
 		.adv {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 			gap: 18px;
 			margin-top: 24px;
 		}
@@ -225,6 +231,11 @@
 		}
 		.panel-card {
 			padding: 22px;
+		}
+	}
+	@media (max-width: 900px), (pointer: coarse) {
+		.pc-links a {
+			min-height: 44px;
 		}
 	}
 </style>

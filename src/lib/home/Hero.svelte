@@ -423,7 +423,7 @@
 
 	@media (max-width: 1000px) {
 		.hero-in {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 			gap: 36px;
 		}
 		.helper {
@@ -457,6 +457,18 @@
 		}
 		.tag {
 			font-size: 13px;
+		}
+	}
+	/* сенсорные экраны: подсказки поиска и телефон — удобная область касания */
+	@media (max-width: 900px), (pointer: coarse) {
+		.popular a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+			padding-inline: 15px;
+		}
+		.helper-foot a {
+			min-height: 44px;
 		}
 	}
 </style>

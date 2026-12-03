@@ -945,10 +945,10 @@
 			min-height: 0;
 		}
 		.frame {
-			height: 400px;
+			height: 340px;
 		}
 		.ruler {
-			height: 400px;
+			height: 340px;
 			left: 6px;
 		}
 		.m-val,
@@ -972,9 +972,37 @@
 		.spot-label {
 			display: none;
 		}
+		/* точка остаётся маленькой, а область касания — 44px */
+		.spot {
+			width: 44px;
+			height: 44px;
+			margin: -22px 0 0 -22px;
+		}
+		.spot::before {
+			inset: 17px;
+		}
+		.spot::after {
+			inset: 9px;
+		}
+		.switch button {
+			min-height: 44px;
+		}
+		.credit a {
+			display: inline-block;
+			padding-block: 6px;
+		}
 		.detail-card {
-			padding: 22px;
+			padding: 20px;
 			border-radius: 22px;
+		}
+		.dc-meta {
+			margin: 16px 0;
+		}
+		.dc-actions .btn {
+			flex: 1;
+		}
+		.dc-actions .link-arrow {
+			min-height: 44px;
 		}
 		h3 {
 			font-size: 22px;

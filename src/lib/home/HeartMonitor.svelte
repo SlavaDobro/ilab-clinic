@@ -42,8 +42,9 @@
 			canvas.width = W * dpr;
 			canvas.height = H * dpr;
 			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-			base = H * 0.7;
-			amp = H * 0.56;
+			// на телефоне — запас сверху, чтобы R-зубец не упирался в шапку
+			base = W >= 900 ? H * 0.7 : H * 0.76;
+			amp = W >= 900 ? H * 0.56 : H * 0.5;
 			// на телефоне луч медленнее, чтобы удары не слипались
 			speed = W >= 900 ? 240 : 130;
 			ys = new Float32Array(W).fill(NaN);
@@ -237,10 +238,14 @@
 	}
 	@media (max-width: 640px) {
 		.monitor {
-			height: 84px;
+			height: 92px;
 		}
 		.ctrl {
 			padding-top: 8px;
+		}
+		.pause {
+			width: 44px;
+			height: 44px;
 		}
 	}
 </style>

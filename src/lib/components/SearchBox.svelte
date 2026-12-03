@@ -144,6 +144,8 @@
 	}
 	input {
 		flex: 1;
+		/* ширина 0 + flex: 1 — поле не распирает форму на узких экранах, а растягивается на всё свободное место */
+		width: 0;
 		min-width: 0;
 		border: 0;
 		outline: 0;
@@ -249,14 +251,18 @@
 		font-size: 15px;
 	}
 	@media (max-width: 600px) {
+		/* на телефоне кнопка остаётся — компактная, чтобы поле не стало узким */
 		.go {
-			display: none;
-		}
-		.field {
-			padding-right: 16px;
+			min-height: 44px;
+			padding-inline: 16px;
+			font-size: 15px;
 		}
 		.type {
 			display: none;
+		}
+		/* 16px — минимум, при котором iOS не увеличивает страницу при фокусе; подсказка помещается целиком */
+		input {
+			font-size: 16px;
 		}
 	}
 </style>

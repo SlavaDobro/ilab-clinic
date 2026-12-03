@@ -181,4 +181,9 @@
 		line-height: 1.15;
 		text-align: center;
 	}
+	@media (max-width: 900px), (pointer: coarse) {
+		.acts .btn {
+			min-height: 44px;
+		}
+	}
 </style>

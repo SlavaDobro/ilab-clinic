@@ -128,10 +128,37 @@
 			grid-template-columns: repeat(3, 1fr);
 		}
 	}
+	/* телефон: лента в два ряда, листается вбок; край следующей колонки подсказывает, что есть ещё */
 	@media (max-width: 760px) {
 		.grid {
-			grid-template-columns: repeat(2, 1fr);
+			grid-template-columns: none;
+			grid-template-rows: auto auto;
+			grid-auto-flow: column;
+			grid-auto-columns: 42%;
 			gap: 10px;
+			overflow-x: auto;
+			overscroll-behavior-x: contain;
+			scroll-snap-type: x mandatory;
+			scroll-padding-inline: var(--gutter);
+			margin-inline: calc(var(--gutter) * -1);
+			padding: 2px var(--gutter) 10px;
+			scrollbar-width: none;
+		}
+		.grid::-webkit-scrollbar {
+			display: none;
+		}
+		.grid li {
+			scroll-snap-align: start;
+		}
+		/* один-два пункта после фильтра — обычной сеткой, без ленты */
+		.grid:has(li:only-child),
+		.grid:has(li:nth-child(2):last-child) {
+			grid-auto-flow: row;
+			grid-template-rows: none;
+			grid-template-columns: 1fr 1fr;
+			overflow: visible;
+			margin-inline: 0;
+			padding-inline: 0;
 		}
 		.dir {
 			min-height: 0;
@@ -158,6 +185,9 @@
 		}
 		.pill {
 			flex: none;
+		}
+		.pills::-webkit-scrollbar {
+			display: none;
 		}
 	}
 </style>

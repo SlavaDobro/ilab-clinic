@@ -34,7 +34,7 @@
 	<button onclick={() => openBooking()} class="main"><Icon name="calendar" size={22} /><span>Запись</span></button>
 	<a href="tel:{branch.phone}"><Icon name="phone" size={22} /><span>Позвонить</span></a>
 	<a href={u(RESULTS_URL)} target="_blank" rel="noopener"><Icon name="tube" size={22} /><span>Анализы</span></a>
-	<button onclick={() => (ui.menu = true)}><Icon name="menu" size={22} /><span>Меню</span></button>
+	<button onclick={() => (ui.menu = true)} aria-expanded={ui.menu} aria-controls="mobile-menu"><Icon name="menu" size={22} /><span>Меню</span></button>
 </nav>
 
 <!-- Cookie -->
@@ -130,12 +130,27 @@
 			transform: translateY(10px);
 		}
 	}
+	/* телефон: узкая плашка над нижней панелью, ничего не перекрывает */
 	@media (max-width: 900px) {
 		.cookie {
-			left: 10px;
-			right: 10px;
-			bottom: calc(76px + env(safe-area-inset-bottom));
+			left: 8px;
+			right: 8px;
+			bottom: calc(var(--tabbar-h, 64px) + 8px + env(safe-area-inset-bottom));
 			max-width: none;
+			gap: 10px;
+			padding: 6px 6px 6px 14px;
+			border-radius: 14px;
+			font-size: 13px;
+			line-height: 1.35;
+		}
+		.cookie a {
+			display: inline-block;
+			padding-block: 4px;
+		}
+		.cookie .btn {
+			flex: none;
+			min-height: 44px;
+			padding-inline: 16px;
 		}
 	}
 
