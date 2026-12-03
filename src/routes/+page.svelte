@@ -9,18 +9,22 @@
 	import Doctors from '#lib/home/Doctors.svelte';
 	import Reviews from '#lib/home/Reviews.svelte';
 	import Branches from '#lib/home/Branches.svelte';
+	import PulseSpine from '#lib/home/PulseSpine.svelte';
 
 	let { data } = $props();
 </script>
 
 <Seo title={data.seo.title} head={data.seo.head} />
 
-<Hero doctorsCount={data.doctorsCount} />
-<QuickActions />
-<Directions />
-<Scans />
-<Promos />
-<WhyUs />
-<Doctors groups={data.doctorGroups} total={data.doctorsCount} />
-<Reviews reviews={data.reviews} count={data.reviewsCount} />
-<Branches />
+<!-- Концепция «Пульс»: кардиограмма первого экрана продолжается линией через всю страницу -->
+<PulseSpine>
+	<Hero doctorsCount={data.doctorsCount} />
+	<QuickActions />
+	<Directions />
+	<Scans />
+	<Promos />
+	<WhyUs />
+	<Doctors groups={data.doctorGroups} total={data.doctorsCount} />
+	<Reviews reviews={data.reviews} count={data.reviewsCount} />
+	<Branches />
+</PulseSpine>

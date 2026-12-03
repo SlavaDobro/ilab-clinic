@@ -5,10 +5,23 @@
 	import { popularQueries, symptoms, branches, directions, AZ_HREF } from '#lib/data/site.js';
 	import { currentBranch, openBooking } from '#lib/state.svelte.js';
 	import { countUp, parallax } from '#lib/motion.js';
+	import HeartMonitor from './HeartMonitor.svelte';
 
 	/** @type {{ doctorsCount: number }} */
 	let { doctorsCount } = $props();
 	const branch = $derived(currentBranch());
+
+	// оранжевая точка «Что вас беспокоит?» вспыхивает в такт каждому удару на мониторе
+	let pulseDot;
+	function beat() {
+		pulseDot?.animate(
+			[
+				{ boxShadow: '0 0 0 0 rgba(240, 124, 50, 0.65)', scale: 1.15 },
+				{ boxShadow: '0 0 0 11px rgba(240, 124, 50, 0)', scale: 1 }
+			],
+			{ duration: 700, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+		);
+	}
 
 	const stats = $derived([
 		{ n: `${Math.floor(directions.length / 5) * 5}+`, t: 'направлений' },
@@ -23,6 +36,8 @@
 		<div class="grid-lines" use:parallax={{ speed: 0.25 }}></div>
 		<div class="blob b1" use:parallax={{ speed: 0.12 }}></div>
 	</div>
+
+	<HeartMonitor onbeat={beat} />
 
 	<div class="container hero-in">
 		<div class="left">
@@ -59,7 +74,7 @@
 
 		<aside class="helper" aria-labelledby="helper-t">
 			<div class="helper-head">
-				<span class="pulse" aria-hidden="true"></span>
+				<span class="pulse" aria-hidden="true" bind:this={pulseDot}></span>
 				<p id="helper-t">Что вас беспокоит?</p>
 			</div>
 			<p class="helper-s">Подскажем, к какому специалисту обратиться</p>
@@ -93,8 +108,16 @@
 	.hero {
 		position: relative;
 		overflow: clip;
-		padding: 56px 0 120px;
-		background: linear-gradient(180deg, #f1f7fc 0%, #f7fafd 60%, #fff 100%);
+		padding: 0 0 128px;
+		/* первый экран — ночной монитор: глубокий синий, светлый текст, живая кардиограмма сверху */
+		--h-ink: #fff;
+		--h-text: #b4cbde;
+		--h-dim: #8eabc3;
+		--h-line: rgba(255, 255, 255, 0.14);
+		color: var(--h-text);
+		background:
+			radial-gradient(90% 70% at 80% 0%, #17405f 0%, transparent 60%),
+			linear-gradient(180deg, #0b2134 0%, #0e2a42 70%, #10304b 100%);
 	}
 	.bg {
 		position: absolute;
@@ -105,10 +128,10 @@
 		position: absolute;
 		inset: 0;
 		background-image:
-			linear-gradient(to right, rgba(47, 143, 208, 0.07) 1px, transparent 1px),
-			linear-gradient(to bottom, rgba(47, 143, 208, 0.07) 1px, transparent 1px);
+			linear-gradient(to right, rgba(126, 196, 255, 0.06) 1px, transparent 1px),
+			linear-gradient(to bottom, rgba(126, 196, 255, 0.06) 1px, transparent 1px);
 		background-size: 48px 48px;
-		mask-image: radial-gradient(ellipse 80% 70% at 30% 30%, #000 30%, transparent 80%);
+		mask-image: radial-gradient(ellipse 90% 80% at 30% 20%, #000 30%, transparent 85%);
 	}
 	/* один мягкий холодный свет за карточкой — без тёплых пятен, строже */
 	.blob {
@@ -120,14 +143,22 @@
 		height: 760px;
 		right: -220px;
 		top: -280px;
-		background: radial-gradient(circle, rgba(47, 143, 208, 0.2), rgba(47, 143, 208, 0.06) 45%, transparent 70%);
+		background: radial-gradient(circle, rgba(63, 169, 255, 0.16), rgba(63, 169, 255, 0.05) 45%, transparent 70%);
 	}
 	.hero-in {
 		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr);
 		gap: 56px;
-		align-items: center;
+		align-items: start;
+	}
+	.left {
+		padding-top: 6px;
+	}
+	.left > .tag {
+		background: rgba(255, 255, 255, 0.07);
+		color: #cfe4f5;
+		box-shadow: inset 0 0 0 1px var(--h-line);
 	}
 	h1 {
 		/* второе ограничение — чтобы «Многопрофильный» (~9 кеглей шириной) влезал в 320 px */
@@ -135,10 +166,11 @@
 		font-weight: 800;
 		letter-spacing: -0.04em;
 		line-height: 1.02;
+		color: var(--h-ink);
 	}
 	.city {
 		display: block;
-		color: var(--blue-600);
+		color: #7cc4ff;
 	}
 	/* маска слова: запас снизу под выносные элементы «р», «у», «ф» */
 	.w {
@@ -210,7 +242,7 @@
 	}
 	.lead {
 		font-size: 19px;
-		color: var(--muted);
+		color: var(--h-text);
 		margin: 20px 0 30px;
 		max-width: 560px;
 	}
@@ -224,21 +256,27 @@
 		gap: 8px;
 		margin-top: 16px;
 		font-size: 15px;
-		color: var(--muted);
+		color: var(--h-dim);
 	}
 	.popular a {
-		background: #fff;
-		border: 1px solid var(--line);
+		background: rgba(255, 255, 255, 0.05);
+		border: 1px solid var(--h-line);
 		border-radius: var(--pill);
 		padding: 5px 13px;
 		font-weight: 650;
 		text-decoration: none;
-		color: var(--text);
-		transition: all 0.2s;
+		color: #e4f0fa;
+		transition:
+			background-color 0.2s,
+			border-color 0.2s;
 	}
 	.popular a:hover {
-		border-color: var(--blue);
-		color: var(--blue-700);
+		background: rgba(255, 255, 255, 0.1);
+		border-color: rgba(159, 214, 255, 0.5);
+		color: #fff;
+	}
+	.popular a:focus-visible {
+		outline-color: #9fd6ff;
 	}
 	.stats {
 		display: flex;
@@ -252,24 +290,28 @@
 	dt {
 		font-size: 30px;
 		font-weight: 800;
-		color: var(--ink);
+		color: var(--h-ink);
 		letter-spacing: -0.03em;
 		line-height: 1.1;
 	}
 	dd {
 		margin: 0;
-		color: var(--muted);
+		color: var(--h-dim);
 		font-size: 15px;
 	}
 
 	/* helper card */
+	/* карточка подбора заходит на полосу монитора: луч уходит за неё и выходит справа */
 	.helper {
-		background: rgba(255, 255, 255, 0.86);
-		backdrop-filter: blur(10px);
-		border: 1px solid rgba(220, 237, 249, 0.9);
+		position: relative;
+		margin-top: -44px;
+		color: var(--text);
+		background: #fff;
 		border-radius: var(--r-xl);
 		padding: 28px;
-		box-shadow: var(--shadow-lg);
+		box-shadow:
+			0 0 0 1px rgba(255, 255, 255, 0.6),
+			0 40px 80px -30px rgba(0, 0, 0, 0.55);
 	}
 	.helper-head {
 		display: flex;
@@ -287,16 +329,7 @@
 		height: 10px;
 		border-radius: 50%;
 		background: var(--orange);
-		box-shadow: 0 0 0 0 rgba(240, 124, 50, 0.6);
-		animation: pulse 2s infinite;
-	}
-	@keyframes pulse {
-		70% {
-			box-shadow: 0 0 0 10px rgba(240, 124, 50, 0);
-		}
-		100% {
-			box-shadow: 0 0 0 0 rgba(240, 124, 50, 0);
-		}
+		/* вспышка — в такт монитору, см. beat() */
 	}
 	.helper-s {
 		color: var(--muted);
@@ -393,10 +426,13 @@
 			grid-template-columns: 1fr;
 			gap: 36px;
 		}
+		.helper {
+			margin-top: 0;
+		}
 	}
 	@media (max-width: 640px) {
 		.hero {
-			padding: 28px 0 90px;
+			padding: 0 0 90px;
 		}
 		.lead {
 			font-size: 17px;
