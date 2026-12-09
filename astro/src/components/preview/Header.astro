@@ -3,7 +3,7 @@ interface Props { dir: string }
 const { dir } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const nav = [
-  { href: `${base}/specialisty.html`, label: 'Врачи' },
+  { href: `${base}/preview/${dir}-doctors.html`, label: 'Врачи' },
   { href: `${base}/otdeleniya.html`, label: 'Услуги и отделения' },
   { href: `${base}/ceny.html`, label: 'Цены' },
   { href: `${base}/laboratornye-issledovaniya.html`, label: 'Анализы' },

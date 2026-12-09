@@ -12,7 +12,53 @@
     hints = [] as string[],
     phone = '+7 (831) 420-55-55',
     autofocus = false,
-  }: { indexUrl: string; label?: string; placeholder?: string; hints?: string[]; phone?: string; autofocus?: boolean } = $props();
+    doctorsUrl = '',
+  }: { indexUrl: string; label?: string; placeholder?: string; hints?: string[]; phone?: string; autofocus?: boolean; doctorsUrl?: string } = $props();
+
+  // Symptom → which doctor people usually start with. A rule-based hint, not a diagnosis;
+  // an AI assistant can replace these rules later on the clinic's backend.
+  const SYMPTOMS: { re: RegExp; spec: string; q: string }[] = [
+    { re: /голов.*(бол|круж)|(бол|круж).*голов|мигрен|онемен|бессонниц|не могу уснуть|спина|поясниц|шея|шею/, spec: 'невролога', q: 'невролог' },
+    { re: /давлени|сердц|сердеч|одышк|в груди/, spec: 'кардиолога', q: 'кардиолог' },
+    { re: /кашел|кашля|температур|простуд|слабост|орви/, spec: 'терапевта', q: 'терапевт' },
+    { re: /горл|(^|\s)(нос|ухо|уши|ушах|ухе)|насморк|пазух|заложен/, spec: 'ЛОР-врача', q: 'отоларинголог' },
+    { re: /зуб|десн|челюст|прикус/, spec: 'стоматолога', q: 'стоматолог' },
+    { re: /колен|сустав|плеч|локот|перелом|растяжен|травм|вывих/, spec: 'травматолога-ортопеда', q: 'травматолог' },
+    { re: /живот|желуд|изжог|тошнот|кишечн|стул/, spec: 'гастроэнтеролога или терапевта', q: 'гастроэнтеролог' },
+    { re: /беремен|месячн|цикл|выделени|молочн|грудь/, spec: 'гинеколога', q: 'гинеколог' },
+    { re: /мочеисп|почк|простат|потенц/, spec: 'уролога', q: 'уролог' },
+    { re: /кож|сып|прыщ|акне|родинк|зуд/, spec: 'дерматолога', q: 'дерматовенеролог' },
+    { re: /щитовид|сахар|диабет|лишн\S* вес|гормон/, spec: 'эндокринолога', q: 'эндокринолог' },
+    { re: /(^|\s)вен|варикоз|отек|отёк|тяжесть в ногах/, spec: 'флеболога', q: 'флеболог' },
+    { re: /глаз|зрени/, spec: 'офтальмолога', q: 'офтальмолог' },
+    { re: /ребен|ребён|малыш|сын|дочь|дочк/, spec: 'педиатра', q: 'педиатр' },
+  ];
+  let symptom = $derived.by(() => {
+    const t = norm(q).trim();
+    // Only complaints ("болит колено"), not services ("мрт колена").
+    if (/мрт|(^|\s)кт|мскт|узи|анализ|рентген|имплант|брекет|чистк|удален|массаж|цен|прием|приём/.test(t)) return null;
+    if (!/бол|ноет|беспоко|кашел|кашля|температур|давлени|сып|зуд|отек|отёк|тошнот|изжог|одышк|круж|онемен|не могу|плохо|слабост|выделени|задерж|насморк|заложен|кровоточ|сердцебиен|колет|жжет|жжёт/.test(t)) return null;
+    return SYMPTOMS.find((s) => s.re.test(t)) ?? null;
+  });
+
+  // Voice input where the browser supports it (Chrome, Safari, Edge; Yandex Browser).
+  let canListen = $state(false);
+  let listening = $state(false);
+  let recog: any = null;
+  function listen() {
+    const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SR) return;
+    if (listening) { recog?.stop(); return; }
+    recog = new SR();
+    recog.lang = 'ru-RU';
+    recog.interimResults = true;
+    recog.onresult = (e: any) => { q = Array.from(e.results).map((r: any) => r[0].transcript).join(' '); open = true; };
+    recog.onend = () => { listening = false; input.focus(); };
+    recog.onerror = () => { listening = false; };
+    load();
+    listening = true;
+    recog.start();
+  }
 
   const uid = Math.random().toString(36).slice(2, 8);
   let items: Item[] | null = $state(null);
@@ -69,10 +115,13 @@
     { id: 'doc', title: 'Врачи', kinds: ['doc'], max: 4 },
   ];
 
-  let results = $derived.by(() => {
-    const query = norm(q).trim();
+  let results = $derived(search(symptom ? symptom.q : q));
+  function search(raw: string) {
+    const query = norm(raw).trim();
     if (!items || query.length < 2) return [] as { id: string; title: string; list: Item[] }[];
-    const tokens = query.split(/[^a-zа-я0-9]+/).filter(Boolean);
+    // Light stemming so "колена" finds "коленного", "головная" finds "головного".
+    const stem = (t: string) => (t.length > 4 ? t.replace(/(ами|ями|ого|его|ому|ему|ой|ей|ом|ем|ам|ям|ах|ях|ов|ев|ых|их|ую|юю|ая|яя|ое|ее|а|я|ы|и|у|ю|е|о|ь)$/, '') : t);
+    const tokens = query.split(/[^a-zа-я0-9]+/).filter(Boolean).map((t) => (SYN[t] ? t : stem(t)));
     const scored: { item: Item; score: number }[] = [];
     for (const row of prepared) {
       let score = 0;
@@ -102,12 +151,14 @@
         .filter((it) => { const key = it.k + norm(it.t); if (seen.has(key)) return false; seen.add(key); return true; })
         .slice(0, g.max),
     })).filter((g) => g.list.length);
-  });
+  }
 
   let flat = $derived(results.flatMap((g) => g.list));
   let showPanel = $derived(open && norm(q).trim().length >= 2);
   let status = $derived(
-    !showPanel ? '' : loading ? 'Загружаем список услуг' : failed ? 'Поиск не загрузился' : flat.length ? `Найдено: ${flat.length}` : 'Ничего не нашлось'
+    !showPanel ? '' : loading ? 'Загружаем список услуг' : failed ? 'Поиск не загрузился'
+      : symptom ? `Подсказка: обычно начинают с приёма ${symptom.spec}. Найдено: ${flat.length}`
+      : flat.length ? `Найдено: ${flat.length}` : 'Ничего не нашлось'
   );
 
   const price = (n?: number | null) => (n == null ? '' : n === 0 ? 'Бесплатно' : new Intl.NumberFormat('ru-RU').format(n) + ' ₽');
@@ -134,6 +185,7 @@
     const onDoc = (e: PointerEvent) => { if (!root.contains(e.target as Node)) open = false; };
     document.addEventListener('pointerdown', onDoc);
     if (autofocus && matchMedia('(min-width: 900px)').matches) input.focus();
+    canListen = !!((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition);
     return () => document.removeEventListener('pointerdown', onDoc);
   });
 </script>
@@ -160,14 +212,26 @@
       oninput={() => (open = true)}
       onkeydown={onKey}
     />
+    {#if canListen}
+      <button type="button" class="ss-mic" class:is-on={listening} aria-pressed={listening} aria-label={listening ? 'Остановить голосовой ввод' : 'Сказать голосом'} onclick={listen}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      </button>
+    {/if}
     {#if q}
-      <button type="button" class="ss-clear" aria-label="Очистить поиск" onclick={() => { q = ''; input.focus(); }}>
+      <button type="button" class="ss-clear" class:has-mic={canListen} aria-label="Очистить поиск" onclick={() => { q = ''; input.focus(); }}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
       </button>
     {/if}
   </div>
 
   <div class="ss-panel" hidden={!showPanel}>
+    {#if symptom}
+      <div class="ss-advice">
+        <p class="ss-advice__t">С такой жалобой обычно начинают с приёма {symptom.spec}.</p>
+        <p class="ss-advice__s">Это подсказка, а не диагноз. Врач уточнит причину на приёме.</p>
+        {#if doctorsUrl}<a class="ss-advice__a" href={`${doctorsUrl}?q=${encodeURIComponent(symptom.q)}`}>Выбрать врача и время</a>{/if}
+      </div>
+    {/if}
     <div id="ss-list-{uid}" role="listbox" aria-label="Результаты поиска">
       {#each results as g}
        <ul role="group" aria-labelledby="ss-g-{uid}-{g.id}">
@@ -229,6 +293,20 @@
   input::-webkit-search-cancel-button { display: none; }
   .ss-clear { position: absolute; right: 0.5rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border: 0; background: none; color: var(--ss-placeholder, #5f6f84); border-radius: 50%; cursor: pointer; }
   .ss-clear svg { width: 1.2rem; height: 1.2rem; }
+  .ss-clear.has-mic { right: 3.25rem; }
+  .ss-field:has(.ss-mic) input { padding-right: 6.4rem; }
+  .ss-mic { position: absolute; right: 0.5rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--ss-mic-bg, #eef3f9); color: var(--ss-icon, #001a8b); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+  .ss-mic svg { width: 1.25rem; height: 1.25rem; }
+  .ss-mic:hover { background: var(--ss-hint-bg-hover, #e1e9f4); }
+  .ss-mic.is-on { background: var(--ss-focus, #001a8b); color: #fff; }
+  .ss-mic:focus-visible { outline: 2px solid var(--ss-focus, #001a8b); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) { .ss-mic.is-on { animation: ss-pulse 1.4s ease-in-out infinite; } }
+  @keyframes ss-pulse { 50% { box-shadow: 0 0 0 6px var(--ss-focus-ring, rgba(0, 26, 139, 0.18)); } }
+  .ss-advice { display: grid; gap: 0.3rem; margin: 0.2rem 0.2rem 0.4rem; padding: 0.85rem 0.9rem; border-radius: calc(var(--ss-radius, 14px) - 6px); background: var(--ss-advice-bg, #fff4e8); }
+  .ss-advice p { margin: 0; }
+  .ss-advice__t { font-weight: 600; line-height: 1.35; }
+  .ss-advice__s { font-size: 0.875rem; color: var(--ss-muted, #4d5d72); }
+  .ss-advice__a { justify-self: start; margin-top: 0.3rem; font-weight: 600; color: var(--ss-book, #001a8b); }
   .ss-clear:hover { color: var(--ss-ink, #10223a); }
   .ss-clear:focus-visible { outline: 2px solid var(--ss-focus, #001a8b); }
   .ss-hints { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.85rem; }

@@ -1,0 +1,56 @@
+---
+// "Врачи" page body: prepares doctor data (optimized photos, experience, first-visit price) for the client-side finder.
+import { getImage } from 'astro:assets';
+import DoctorFinder from '../DoctorFinder.svelte';
+import { doctors, groups, addresses, deptById, doctorPhoto, roleLine, demoSlots, doctorSince, firstVisitPrice, isKidsDoctor } from '../../lib/data';
+import { PREVIEW_DOCTOR } from '../../lib/featured';
+interface Props { dir: string }
+const { dir } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const DAYS = ['Сегодня', 'Завтра', 'Пт, 12 дек'];
+
+const list = await Promise.all(
+  doctors
+    // Doctors with a photo first: patients choose faces they can see.
+    .toSorted((a, b) => Number(!!b.photo) - Number(!!a.photo))
+    .map(async (d) => {
+      const img = doctorPhoto(d);
+      const photo = img ? (await getImage({ src: img, width: 360, format: 'webp' })).src : null;
+      const s = demoSlots(d.id);
+      return {
+        id: d.id,
+        name: d.name,
+        role: roleLine(d),
+        href: d.id === PREVIEW_DOCTOR ? `${base}/preview/${dir}-doctor.html` : `${base}/${d.id}.html`,
+        photo,
+        initials: d.name.split(' ').slice(0, 2).map((p) => p[0]).join(''),
+        groups: [...new Set(d.departments.map((x) => deptById.get(x)?.group).filter((g): g is string => !!g))],
+        addresses: d.addresses,
+        kids: isKidsDoctor(d),
+        price: firstVisitPrice(d),
+        since: doctorSince(d),
+        day: s.day,
+        times: s.times,
+      };
+    }),
+);
+const addrs = addresses.filter((a) => a.hours).map((a) => ({ id: a.id, title: a.title }));
+---
+<nav class="crumbs wrap" aria-label="Вы здесь">
+  <ol>
+    <li><a href={`${base}/preview/${dir}.html`}>Главная</a></li>
+    <li><span aria-current="page">Врачи</span></li>
+  </ol>
+</nav>
+<section class="wrap doctors-page" aria-labelledby="doctors-title">
+  <div class="section-head">
+    <h1 id="doctors-title" class="h1 doctors-page__title">Врачи клиники</h1>
+    <p class="lead">{doctors.length} специалистов. Выберите направление, адрес или день, когда удобно прийти.</p>
+  </div>
+  <DoctorFinder client:load doctors={list} groups={groups} addresses={addrs} days={DAYS} />
+</section>
+
+<style>
+  .doctors-page { padding-block: 16px 96px; }
+  .doctors-page__title { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); }
+</style>

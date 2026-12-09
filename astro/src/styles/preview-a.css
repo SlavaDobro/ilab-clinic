@@ -68,6 +68,14 @@
 .a-prices th { font-weight: 400; padding-right: 16px; }
 .a-prices td { text-align: right; font-weight: 600; white-space: nowrap; }
 .a-feature .btn { justify-self: start; }
+.a-featured__grid:has(> .a-feature--wide:only-child) { grid-template-columns: 1fr; }
+.a-feature--wide { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); grid-template-rows: auto auto 1fr; column-gap: clamp(28px, 5vw, 72px); }
+.a-feature--wide > :not(.a-prices) { grid-column: 1; }
+.a-feature--wide > .a-prices { grid-column: 2; grid-row: 1 / span 3; }
+@media (max-width: 1023px) {
+  .a-feature--wide { grid-template-columns: 1fr; }
+  .a-feature--wide > .a-prices { grid-column: 1; grid-row: auto; }
+}
 
 .a-steps { background: var(--surface); border-block: 1px solid var(--line); }
 .a-steps__list { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); margin-top: clamp(28px, 3vw, 44px); }

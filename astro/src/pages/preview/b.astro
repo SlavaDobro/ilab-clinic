@@ -2,6 +2,7 @@
 import Preview from '../../layouts/Preview.astro';
 import '../../styles/preview-b.css';
 import SmartSearch from '../../components/SmartSearch.svelte';
+import ScanSection from '../../components/preview/ScanSection.astro';
 import ScanFlower from '../../components/preview/ScanFlower.astro';
 import DoctorCard from '../../components/preview/DoctorCard.astro';
 import { groups, groupDepartments, deptName, deptFromPrice, doctors, services, addresses, rub } from '../../lib/data';
@@ -21,7 +22,7 @@ const mainAddrs = addresses.filter((a) => a.hours);
         <h1 id="b-hero-title" class="b-hero__title">Обследование и&nbsp;лечение в&nbsp;одной клинике</h1>
         <p class="b-hero__sub">МРТ 1,5 Тл и КТ, своя лаборатория, {doctors.length} врачей в {groups.length} направлениях. Найдите услугу, цену или врача.</p>
         <div class="b-hero__search" id="booking">
-          <SmartSearch client:load indexUrl={`${base}/search-index.json`} label="Поиск по услугам, ценам и врачам" placeholder="МРТ колена, УЗИ, имплант" hints={HINTS} />
+          <SmartSearch client:load indexUrl={`${base}/search-index.json`} label="Поиск по услугам, ценам и врачам" placeholder="МРТ колена, УЗИ, имплант" hints={HINTS} doctorsUrl={`${base}/preview/b-doctors.html`} />
         </div>
       </div>
       <div class="b-hero__art">
@@ -59,20 +60,7 @@ const mainAddrs = addresses.filter((a) => a.hours);
     </div>
   </section>
 
-  <section class="section b-diag" aria-labelledby="b-diag-title">
-    <div class="wrap b-diag__grid">
-      <div class="b-diag__text">
-        <h2 id="b-diag-title" class="h2">МРТ и КТ: цены</h2>
-        <p class="lead">Исследования на томографе 1,5 Тл. Полный прайс по каждому виду исследования открыт на странице отделения.</p>
-        <a class="btn btn--primary" href={`${base}/diagnosticheskoe-otdelenie.html#booking`}>Записаться на МРТ или КТ</a>
-      </div>
-      <table class="b-prices">
-        <caption class="visually-hidden">Популярные исследования и цены</caption>
-        <thead><tr><th scope="col">Исследование</th><th scope="col">Цена</th></tr></thead>
-        <tbody>{diag.map((p) => <tr><th scope="row">{shortPriceName(p.name)}</th><td>{rub(p.price)}</td></tr>)}</tbody>
-      </table>
-    </div>
-  </section>
+  <div class="b-scan"><ScanSection title="МРТ и КТ по областям" /></div>
 
   <section class="section b-dent" aria-labelledby="b-dent-title">
     <div class="wrap b-diag__grid">
@@ -93,7 +81,7 @@ const mainAddrs = addresses.filter((a) => a.hours);
     <div class="wrap">
       <div class="b-team__head">
         <h2 id="b-team-title" class="h2">Врачи</h2>
-        <a class="btn btn--ghost" href={`${base}/specialisty.html`}>Все {doctors.length} врачей</a>
+        <a class="btn btn--ghost" href={`${base}/preview/b-doctors.html`}>Все {doctors.length} врачей</a>
       </div>
       <div class="doc-grid">{team.map((d) => <DoctorCard doctor={d} href={docHref(d.id)} />)}</div>
     </div>

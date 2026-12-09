@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Preview from '../../layouts/Preview.astro';
 import '../../styles/preview-c.css';
 import SmartSearch from '../../components/SmartSearch.svelte';
+import ScanSection from '../../components/preview/ScanSection.astro';
 import Directory from '../../components/preview/Directory.astro';
 import DoctorCard from '../../components/preview/DoctorCard.astro';
 import { groups, doctors, deptById, doctorPhoto, roleLine, promos, addresses, rub } from '../../lib/data';
@@ -36,7 +37,7 @@ const mainAddrs = addresses.filter((a) => a.hours);
         <h1 id="c-hero-title" class="c-hero__title">Найдём врача, который нужен именно вам</h1>
         <p class="c-hero__sub">{doctors.length} специалистов в одной клинике. У каждого врача на странице опыт, график, цены и свободное время.</p>
         <div class="c-hero__search" id="booking">
-          <SmartSearch client:load indexUrl={`${base}/search-index.json`} label="Кого или что ищете" placeholder="Фамилия врача или услуга" hints={HINTS} />
+          <SmartSearch client:load indexUrl={`${base}/search-index.json`} label="Кого или что ищете" placeholder="Фамилия врача или услуга" hints={HINTS} doctorsUrl={`${base}/preview/c-doctors.html`} />
         </div>
       </div>
       <ul class="c-wall" aria-label="Врачи клиники">
@@ -72,9 +73,11 @@ const mainAddrs = addresses.filter((a) => a.hours);
           </div>
         ))}
       </div>
-      <a class="btn btn--ghost c-all" href={`${base}/specialisty.html`}>Все врачи клиники</a>
+      <a class="btn btn--ghost c-all" href={`${base}/preview/c-doctors.html`}>Все врачи клиники</a>
     </div>
   </section>
+
+  <ScanSection />
 
   <section class="section c-promo" aria-labelledby="c-promo-title">
     <div class="wrap">

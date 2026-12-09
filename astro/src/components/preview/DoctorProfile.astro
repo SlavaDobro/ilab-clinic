@@ -2,7 +2,7 @@
 // Doctor page body: who the doctor is, booking first, then details that patients check before a visit.
 import { Image } from 'astro:assets';
 import SlotPicker from '../SlotPicker.svelte';
-import { type Doctor, doctorPhoto, roleLine, deptName, deptById, addressById, demoSlots } from '../../lib/data';
+import { type Doctor, doctorPhoto, roleLine, deptName, deptById, addressById, demoSlots, doctorSince, firstVisitPrice, rub } from '../../lib/data';
 interface Props { doctor: Doctor; dir: string }
 const { doctor, dir } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -12,11 +12,15 @@ const dayLabels = ['Сегодня', 'Завтра', 'Пт, 12 дек', 'Сб, 1
 const days = dayLabels.map((label, i) => ({ id: `d${i}`, label, times: (() => { const s = demoSlots(doctor.id + i, 6); return s.times; })() }));
 const dept = doctor.departments[0];
 const bio = doctor.bio.filter((p) => !/^[«"“]/.test(p)).slice(0, 6);
+const since = doctorSince(doctor);
+const visit = firstVisitPrice(doctor);
+const yearsWord = (n: number) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? 'год' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'года' : 'лет'; };
+const exp = since ? new Date().getFullYear() - since : null;
 ---
 <nav class="crumbs wrap" aria-label="Вы здесь">
   <ol>
     <li><a href={`${base}/preview/${dir}.html`}>Главная</a></li>
-    <li><a href={`${base}/specialisty.html`}>Врачи</a></li>
+    <li><a href={`${base}/preview/${dir}-doctors.html`}>Врачи</a></li>
     {dept && <li><a href={`${base}${deptById.get(dept)?.oldUrl}`}>{deptName(dept)}</a></li>}
   </ol>
 </nav>
@@ -29,6 +33,12 @@ const bio = doctor.bio.filter((p) => !/^[«"“]/.test(p)).slice(0, 6);
     <div class="doctor__intro">
       <h1 class="doctor__name">{doctor.name}</h1>
       <p class="doctor__role">{roleLine(doctor)}</p>
+      {(exp || visit) && (
+        <dl class="doctor__keys">
+          {exp && <div><dt>Опыт</dt><dd>{exp} {yearsWord(exp)}</dd></div>}
+          {visit && <div><dt>Первичный приём</dt><dd>{rub(visit)}</dd></div>}
+        </dl>
+      )}
       <ul class="doctor__facts">
         {doctor.degree && <li>{doctor.degree}</li>}
         {doctor.departments.map((d) => <li><a href={`${base}${deptById.get(d)?.oldUrl}`}>{deptName(d)}</a></li>)}

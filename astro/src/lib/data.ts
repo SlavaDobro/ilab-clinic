@@ -89,6 +89,39 @@ export function roleLine(d: Doctor) {
   return r ? r[0].toUpperCase() + r.slice(1) : '';
 }
 
+/** Year the doctor started practising: the earliest year in the education list. The clinic confirms it. */
+export function doctorSince(d: Doctor): number | null {
+  const years = d.education.flatMap((e) => [...e.matchAll(/\b(19[5-9]\d|20[0-2]\d)\b/g)].map((m) => +m[1]));
+  return years.length ? Math.min(...years) : null;
+}
+
+/** Children's doctor: works in the kids' clinic or the role says so. */
+export const isKidsDoctor = (d: Doctor) => d.departments.includes('imagekroha') || /детск|педиатр|неонатолог/i.test(d.role);
+
+// Specialty stems used to match a doctor with the "first visit" line of the price lists.
+const SPEC_STEMS = ['ортодонт', 'стоматолог', 'гинеколог-репродуктолог', 'гинеколог', 'андролог', 'уролог', 'терапевт-кардиолог', 'кардиолог', 'терапевт', 'невролог', 'нейрохирург', 'эндокринолог', 'ревматолог', 'пульмонолог', 'инфекционист', 'гематолог', 'гастроэнтеролог', 'офтальмолог', 'педиатр', 'косметолог', 'пластическ', 'хирург', 'рефлексотерапевт', 'фтизиатр'];
+const firstVisitItems = departments.flatMap((dep) =>
+  dep.prices.flatMap((pl) => pl.sections.flatMap((s) => s.items.filter((i) => i.price && /первичн/i.test(i.name)).map((i) => ({ ...i, dept: dep.id })))),
+);
+
+/** Price of the first visit to this doctor, from the clinic's price lists (by surname, then by specialty). */
+export function firstVisitPrice(d: Doctor): number | null {
+  const surname = d.name.split(' ')[0];
+  const stem = surname.slice(0, Math.max(4, surname.length - 2));
+  const personal = firstVisitItems.find((i) => new RegExp(`(^|[^а-яё])${stem}`, 'i').test(i.name));
+  if (personal) return personal.price;
+  const role = d.role.toLowerCase();
+  const spec = SPEC_STEMS.find((s) => role.includes(s));
+  if (!spec) return null;
+  const kids = isKidsDoctor(d);
+  const pool = firstVisitItems.filter((i) => i.name.toLowerCase().includes(spec) && !/[А-ЯЁ]\.[А-ЯЁ]\./.test(i.name) && /детск/i.test(i.name) === kids);
+  const own = pool.filter((i) => d.departments.includes(i.dept));
+  const list = own.length ? own : pool;
+  const degree = !!d.degree;
+  const pick = list.find((i) => /кмн|к\.м\.н/i.test(i.name) === degree) ?? list[0];
+  return pick?.price ?? null;
+}
+
 /**
  * DEMO ONLY: deterministic "nearest free slots" so the design can show the booking flow.
  * The clinic's backend replaces this with real Infoclinica schedule data.

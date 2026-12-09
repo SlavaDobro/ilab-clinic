@@ -1,0 +1,57 @@
+---
+// MRI/CT section: interactive body map + "МРТ или КТ" comparison (texts are general; the clinic's doctors check them).
+import BodyMap from '../BodyMap.svelte';
+import { scanZones } from '../../lib/featured';
+import { rub } from '../../lib/data';
+interface Props { title?: string; lead?: string; headingId?: string }
+const { title = 'МРТ и КТ: выберите, что нужно обследовать', lead = 'Нажмите на область, чтобы увидеть цены, длительность и ближайшее время.', headingId = 'scan-title' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const zones = scanZones();
+const min = (k: 'mri' | 'ct') => Math.min(...zones.flatMap((z) => z[k].map((s) => s.price)));
+const rows: [string, string, string][] = [
+  ['Как работает', 'Магнитное поле и радиоволны', 'Рентгеновское излучение'],
+  ['Облучение', 'Нет', 'Есть, небольшая доза'],
+  ['Лучше видно', 'Мозг, связки, хрящи, диски, органы', 'Кости, лёгкие, камни, свежие травмы'],
+  ['Длительность', '20–40 минут', '5–15 минут'],
+  ['Ограничения', 'Кардиостимулятор и металл в теле', 'Беременность'],
+  ['Стоимость', `от ${rub(min('mri'))}`, `от ${rub(min('ct'))}`],
+];
+---
+<section class="section scan-section" aria-labelledby={headingId}>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id={headingId} class="h2">{title}</h2>
+      <p class="lead">{lead}</p>
+    </div>
+    <BodyMap client:visible zones={zones} pricesHref={`${base}/diagnosticheskoe-otdelenie.html#prices`} bookHref={`${base}/diagnosticheskoe-otdelenie.html#booking`} />
+
+    <div class="scan-compare">
+      <h3 class="h3">МРТ или КТ: чем отличаются</h3>
+      <div class="scan-compare__scroll">
+        <table>
+          <thead><tr><td></td><th scope="col">МРТ</th><th scope="col">КТ</th></tr></thead>
+          <tbody>{rows.map(([k, a, b]) => <tr><th scope="row">{k}</th><td>{a}</td><td>{b}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="scan-compare__note">Какое исследование подойдёт именно вам, решает врач. Не знаете, что выбрать? Позвоните <a href="tel:+78314205555">+7 (831) 420-55-55</a>, администратор подскажет.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .scan-compare { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 900px; }
+  .scan-compare__scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; background: var(--surface); border-radius: var(--radius-m); overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+  thead th { font-family: var(--font-display); font-size: 1.125rem; text-align: left; padding: 14px 18px; border-bottom: 2px solid var(--ink); }
+  thead td { border-bottom: 2px solid var(--ink); }
+  tbody th { text-align: left; font-weight: 600; padding: 12px 18px; color: var(--muted); width: 26%; }
+  tbody td { padding: 12px 18px; }
+  tbody tr + tr > * { border-top: 1px solid var(--line); }
+  tbody tr:last-child td { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .scan-compare__note { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+  @media (max-width: 640px) {
+    table { font-size: 0.875rem; hyphens: auto; }
+    tbody th { width: 28%; padding: 10px 10px; }
+    tbody td, thead th { padding: 10px 10px; }
+  }
+</style>

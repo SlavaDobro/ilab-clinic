@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Preview from '../../layouts/Preview.astro';
 import '../../styles/preview-a.css';
 import SmartSearch from '../../components/SmartSearch.svelte';
+import ScanSection from '../../components/preview/ScanSection.astro';
 import Directory from '../../components/preview/Directory.astro';
 import DoctorCard from '../../components/preview/DoctorCard.astro';
 import { addresses, doctors, doctorPhoto, roleLine, demoSlots, rub } from '../../lib/data';
@@ -23,7 +24,7 @@ const mainAddrs = addresses.filter((a) => a.hours);
         <h1 id="a-hero-title" class="a-hero__title">Здравствуйте! К&nbsp;кому вас записать?</h1>
         <p class="a-hero__sub">Найдите врача, услугу или анализ. Сразу покажем цену и свободное время.</p>
         <div class="a-hero__search">
-          <SmartSearch client:load indexUrl={`${base}/search-index.json`} label="Врач, услуга или анализ" placeholder="Например, МРТ колена" hints={HINTS} />
+          <SmartSearch client:load indexUrl={`${base}/search-index.json`} label="Врач, услуга или анализ" placeholder="Например, МРТ колена" hints={HINTS} doctorsUrl={`${base}/preview/a-doctors.html`} />
         </div>
       </div>
 
@@ -69,20 +70,11 @@ const mainAddrs = addresses.filter((a) => a.hours);
 
   <Directory title="Куда обратиться" intro="Все отделения клиники, стоимость приёма и сколько врачей принимает." />
 
-  <section class="section a-featured" aria-label="Популярные направления">
+  <ScanSection />
+
+  <section class="section a-featured" aria-label="Стоматология">
     <div class="wrap a-featured__grid">
-      <article class="a-feature a-feature--diag" aria-labelledby="a-f-diag">
-        <h2 id="a-f-diag" class="h2">МРТ и КТ</h2>
-        <p class="a-feature__lead">Магнитно-резонансный томограф 1,5 Тл и компьютерная томография. Цены из прайса клиники.</p>
-        <table class="a-prices">
-          <caption class="visually-hidden">Цены на МРТ</caption>
-          <tbody>
-            {diag.map((p) => <tr><th scope="row">{shortPriceName(p.name)}</th><td>{rub(p.price)}</td></tr>)}
-          </tbody>
-        </table>
-        <a class="btn btn--ghost" href={`${base}/diagnosticheskoe-otdelenie.html#prices`}>Все цены на диагностику</a>
-      </article>
-      <article class="a-feature a-feature--dent" aria-labelledby="a-f-dent">
+      <article class="a-feature a-feature--dent a-feature--wide" aria-labelledby="a-f-dent">
         <h2 id="a-f-dent" class="h2">Стоматология и ортодонтия</h2>
         <p class="a-feature__lead">Лечение, имплантация и брекеты для взрослых и детей. Детская стоматология в «ИмиджКрохе».</p>
         <table class="a-prices">
@@ -111,7 +103,7 @@ const mainAddrs = addresses.filter((a) => a.hours);
     <div class="wrap">
       <div class="section-head a-team__head">
         <h2 id="a-team-title" class="h2">Врачи клиники</h2>
-        <a class="btn btn--ghost" href={`${base}/specialisty.html`}>Все врачи ({doctors.length})</a>
+        <a class="btn btn--ghost" href={`${base}/preview/a-doctors.html`}>Все врачи ({doctors.length})</a>
       </div>
       <div class="doc-grid">
         {team.map((d) => <DoctorCard doctor={d} href={docHref(d.id)} />)}
