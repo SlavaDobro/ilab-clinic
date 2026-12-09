@@ -1,0 +1,124 @@
+// Typed access to the content extracted from the old site (src/data/*.json).
+// Field names follow the future WordPress fields (see docs/requirements.md, section 8).
+import type { ImageMetadata } from 'astro';
+import addressesJson from '../data/addresses.json';
+import groupsJson from '../data/groups.json';
+import departmentsJson from '../data/departments.json';
+import doctorsJson from '../data/doctors.json';
+import servicesJson from '../data/services.json';
+import analysesJson from '../data/analyses.json';
+import promosJson from '../data/promos.json';
+
+export interface Address { id: string; title: string; full: string; phone: string; hours: string; note?: string }
+export interface Group { id: string; title: string }
+export interface PriceItem { name: string; price: number | null; from?: boolean; promo?: boolean; priceText?: string | null }
+export interface PriceList { source: string; title: string; sections: { title: string; items: PriceItem[] }[] }
+export interface Department { id: string; title: string; group: string; html: string; prices: PriceList[]; services: string[]; doctors: string[]; oldUrl: string }
+export interface Doctor {
+  id: string; name: string; role: string; degree: string; departments: string[]; addresses: string[]; photo: string | null;
+  quote: string; bio: string[]; schedule: string[]; accreditation: string[]; education: string[]; infoclinicaIds: string[]; oldUrl: string | null; hasPage: boolean;
+}
+export interface Service { id: string; title: string; department: string | null; parent: string | null; intro: string; html: string; oldUrl: string }
+export interface Analysis { id: string; name: string; section: string; price: number | null }
+export interface Promo { id: string; title: string; section: string; price: number | null; priceText: string | null }
+
+export const addresses = addressesJson as Address[];
+export const groups = groupsJson as Group[];
+export const departments = departmentsJson as Department[];
+export const doctors = doctorsJson as Doctor[];
+export const services = servicesJson as Service[];
+export const analyses = (analysesJson as { items: Analysis[] }).items;
+export const promos = (promosJson as { items: Promo[] }).items;
+
+export const deptById = new Map(departments.map((d) => [d.id, d]));
+export const doctorById = new Map(doctors.map((d) => [d.id, d]));
+export const addressById = new Map(addresses.map((a) => [a.id, a]));
+
+// Short, patient-facing names for departments (the old titles are long or internal).
+const SHORT: Record<string, string> = {
+  'diagnosticheskoe-otdelenie': 'МРТ, КТ и УЗИ',
+  'laboratornye-issledovaniya': 'Анализы',
+  stomatologiya: 'Стоматология и ЧЛХ',
+  'ortodonticheskaya-klinika': 'Ортодонтия ИмиджБрекетЛаб',
+  'poliklinicheskoe-otdelenie': 'Терапия и узкие специалисты',
+  woman: 'Женское здоровье',
+  urologiya: 'Мужское здоровье',
+  'tsentr-kardiologii': 'Кардиология',
+  'lor-otdelenie': 'ЛОР',
+  'meditsinskie-spravki': 'Медицинские справки',
+  imagekroha: 'Детская клиника ИмиджКроха',
+  xirurgiya: 'Хирургия',
+  'tsentr-nejrohirurgii': 'Нейрохирургия',
+  'flebologicheskoe-otdelenie': 'Флебология',
+  'travmatologiya-i-ortopediya': 'Травматология и ортопедия',
+  'tsentr-onkologii': 'Химиотерапия',
+  'plasticheskaya-xirurgiya': 'Пластическая хирургия',
+  kosmetologiya: 'Косметология',
+  fizioterapiya: 'Физиотерапия',
+  'tsentr-reabilitatsii': 'Реабилитация',
+  'tsentr-sportivnoj-meditsiny': 'Спортивная медицина',
+};
+export const deptName = (id: string) => SHORT[id] ?? deptById.get(id)?.title ?? id;
+export const groupDepartments = (groupId: string) => departments.filter((d) => d.group === groupId);
+
+// Doctor photos live in src/assets/doctors so Astro can optimize them.
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/doctors/*.jpg', { eager: true });
+export function doctorPhoto(d: Doctor): ImageMetadata | null {
+  if (!d.photo) return null;
+  return photos[`../assets/doctors/${d.photo}`]?.default ?? null;
+}
+
+export const rub = (n: number | null | undefined) => (n == null ? '' : n === 0 ? 'Бесплатно' : new Intl.NumberFormat('ru-RU').format(n) + ' ₽');
+
+/** Lowest price in a department ("от 1 200 ₽"). */
+export function deptFromPrice(d: Department): number | null {
+  let min: number | null = null;
+  for (const pl of d.prices) for (const s of pl.sections) for (const it of s.items) if (it.price && it.price >= 300 && (min === null || it.price < min)) min = it.price;
+  return min;
+}
+
+/** Short first name + patronymic for friendly mentions: "Сергей Евгеньевич". */
+export const nameParts = (name: string) => {
+  const [last, ...rest] = name.split(' ');
+  return { last, given: rest.join(' ') };
+};
+
+/** Clean role for cards: drop degree duplicates, capitalize. */
+export function roleLine(d: Doctor) {
+  const r = d.role.replace(/^(кандидат|доктор) медицинских наук,?\s*/i, '').replace(/^(к|д)\.?\s?м\.?\s?н\.?,?\s*/i, '').trim();
+  return r ? r[0].toUpperCase() + r.slice(1) : '';
+}
+
+/**
+ * DEMO ONLY: deterministic "nearest free slots" so the design can show the booking flow.
+ * The clinic's backend replaces this with real Infoclinica schedule data.
+ */
+export function demoSlots(seed: string, count = 3) {
+  let h = 0;
+  for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const days = ['Сегодня', 'Завтра', 'Пт, 12 дек', 'Сб, 13 дек'];
+  const day = days[h % 3];
+  const out: string[] = [];
+  let t = 9 * 60 + (h % 18) * 30;
+  for (let i = 0; i < count; i++) {
+    out.push(`${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`);
+    t += 30 + ((h >>> (i + 2)) % 3) * 30;
+  }
+  return { day, times: out };
+}
+
+// ---------- search index ----------
+export interface SearchItem { k: 'svc' | 'doc' | 'dept' | 'price' | 'lab'; t: string; s?: string; h: string; p?: number | null }
+
+export function searchIndex(base: string, docHref: (d: Doctor) => string): SearchItem[] {
+  const items: SearchItem[] = [];
+  for (const d of departments) items.push({ k: 'dept', t: deptName(d.id), s: d.title !== deptName(d.id) ? d.title : groups.find((g) => g.id === d.group)?.title, h: `${base}${d.oldUrl}` });
+  for (const d of doctors) items.push({ k: 'doc', t: d.name, s: roleLine(d), h: docHref(d) });
+  for (const s of services) items.push({ k: 'svc', t: s.title, s: s.department ? deptName(s.department) : undefined, h: `${base}${s.oldUrl}` });
+  for (const d of departments)
+    for (const pl of d.prices)
+      for (const sec of pl.sections)
+        for (const it of sec.items) if (it.price != null) items.push({ k: 'price', t: it.name, s: deptName(d.id), h: `${base}${d.oldUrl}#prices`, p: it.price });
+  for (const a of analyses) items.push({ k: 'lab', t: a.name, s: 'Анализы', h: `${base}/laboratornye-issledovaniya.html#prices`, p: a.price });
+  return items;
+}

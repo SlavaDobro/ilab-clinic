@@ -1,0 +1,22 @@
+{
+  "name": "ilab-clinic",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "extract": "node --max-old-space-size=4096 scripts/extract/extract.mjs"
+  },
+  "dependencies": {
+    "@astrojs/svelte": "^7.2.0",
+    "astro": "^5.15.0",
+    "svelte": "^5.40.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.9.0"
+  }
+}

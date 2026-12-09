@@ -1,0 +1,38 @@
+---
+// Catalogue of the clinic: 7 groups, each with its departments, lowest price and doctor count.
+import { groups, groupDepartments, deptName, deptFromPrice, rub } from '../../lib/data';
+interface Props { headingId?: string; title?: string; intro?: string }
+const { headingId = 'directory', title = 'Отделения клиники', intro } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const plural = (n: number, a: string, b: string, c: string) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? b : c; };
+---
+<section class="directory section" aria-labelledby={headingId}>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id={headingId} class="h2">{title}</h2>
+      {intro && <p class="lead">{intro}</p>}
+    </div>
+    <div class="directory__grid">
+      {groups.map((g) => (
+        <section class={`directory__group directory__group--${g.id}`} aria-labelledby={`grp-${g.id}`}>
+          <h3 id={`grp-${g.id}`} class="directory__title">{g.title}</h3>
+          <ul class="directory__list">
+            {groupDepartments(g.id).map((d) => {
+              const from = deptFromPrice(d);
+              return (
+                <li>
+                  <a href={`${base}${d.oldUrl}`}>
+                    <span class="directory__name">{deptName(d.id)}</span>
+                    <span class="directory__meta">
+                      {from ? `от ${rub(from)}` : ''}{from && d.doctors.length ? ', ' : ''}{d.doctors.length ? `${d.doctors.length} ${plural(d.doctors.length, 'врач', 'врача', 'врачей')}` : ''}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</section>

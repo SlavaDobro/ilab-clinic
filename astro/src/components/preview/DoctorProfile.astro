@@ -1,0 +1,73 @@
+---
+// Doctor page body: who the doctor is, booking first, then details that patients check before a visit.
+import { Image } from 'astro:assets';
+import SlotPicker from '../SlotPicker.svelte';
+import { type Doctor, doctorPhoto, roleLine, deptName, deptById, addressById, demoSlots } from '../../lib/data';
+interface Props { doctor: Doctor; dir: string }
+const { doctor, dir } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const photo = doctorPhoto(doctor);
+const addrs = doctor.addresses.map((a) => addressById.get(a)!).filter(Boolean);
+const dayLabels = ['Сегодня', 'Завтра', 'Пт, 12 дек', 'Сб, 13 дек'];
+const days = dayLabels.map((label, i) => ({ id: `d${i}`, label, times: (() => { const s = demoSlots(doctor.id + i, 6); return s.times; })() }));
+const dept = doctor.departments[0];
+const bio = doctor.bio.filter((p) => !/^[«"“]/.test(p)).slice(0, 6);
+---
+<nav class="crumbs wrap" aria-label="Вы здесь">
+  <ol>
+    <li><a href={`${base}/preview/${dir}.html`}>Главная</a></li>
+    <li><a href={`${base}/specialisty.html`}>Врачи</a></li>
+    {dept && <li><a href={`${base}${deptById.get(dept)?.oldUrl}`}>{deptName(dept)}</a></li>}
+  </ol>
+</nav>
+
+<div class="wrap doctor">
+  <div class="doctor__head">
+    <div class="doctor__photo">
+      {photo ? <Image src={photo} alt={`${doctor.name}, фото`} widths={[320, 480, 640]} sizes="(min-width: 1100px) 360px, 80vw" loading="eager" /> : <span class="doc-card__initials" aria-hidden="true">{doctor.name.split(' ').slice(0, 2).map((p) => p[0]).join('')}</span>}
+    </div>
+    <div class="doctor__intro">
+      <h1 class="doctor__name">{doctor.name}</h1>
+      <p class="doctor__role">{roleLine(doctor)}</p>
+      <ul class="doctor__facts">
+        {doctor.degree && <li>{doctor.degree}</li>}
+        {doctor.departments.map((d) => <li><a href={`${base}${deptById.get(d)?.oldUrl}`}>{deptName(d)}</a></li>)}
+        {addrs.map((a) => <li>{a.title}</li>)}
+      </ul>
+      {doctor.quote && <blockquote class="doctor__quote"><p>{doctor.quote}</p></blockquote>}
+    </div>
+    <aside class="doctor__booking" id="booking" aria-labelledby="booking-title">
+      <h2 id="booking-title" class="doctor__booking-title">Запись на приём</h2>
+      <SlotPicker client:visible doctor={doctor.name} days={days} addresses={addrs.map((a) => ({ id: a.id, title: a.title }))} />
+      <p class="doctor__booking-alt">Удобнее по телефону? <a href="tel:+78314205555">+7 (831) 420-55-55</a></p>
+    </aside>
+  </div>
+
+  <div class="doctor__body">
+    {bio.length > 0 && (
+      <section aria-labelledby="about" class="doctor__section">
+        <h2 id="about" class="h3">О враче</h2>
+        {bio.map((p) => <p>{p}</p>)}
+      </section>
+    )}
+    {doctor.schedule.length > 0 && (
+      <section aria-labelledby="schedule" class="doctor__section">
+        <h2 id="schedule" class="h3">График приёма</h2>
+        <ul class="plain-list">{doctor.schedule.map((s) => <li>{s}</li>)}</ul>
+      </section>
+    )}
+    {doctor.education.length > 0 && (
+      <details class="doctor__details">
+        <summary>Образование и повышение квалификации</summary>
+        <ul class="plain-list">{doctor.education.map((s) => <li>{s}</li>)}</ul>
+      </details>
+    )}
+    {doctor.accreditation.length > 0 && (
+      <details class="doctor__details">
+        <summary>Сведения об аккредитации</summary>
+        <ul class="plain-list">{doctor.accreditation.map((s) => <li>{s}</li>)}</ul>
+      </details>
+    )}
+    <p class="doctor__warn">Имеются противопоказания, необходима консультация специалиста.</p>
+  </div>
+</div>

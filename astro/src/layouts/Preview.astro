@@ -1,0 +1,42 @@
+---
+// Layout for design previews (directions A, B, C). Not indexed by search engines.
+import '../styles/preview-base.css';
+import Header from '../components/preview/Header.astro';
+import Footer from '../components/preview/Footer.astro';
+import MobileBar from '../components/preview/MobileBar.astro';
+
+interface Props { dir: 'a' | 'b' | 'c'; title: string; description?: string }
+const { dir, title, description = 'Медицинский центр ИмиджЛаб в Нижнем Новгороде: 20 отделений, МРТ и КТ, своя лаборатория. Онлайн-запись к врачу.' } = Astro.props;
+const FONTS: Record<string, string> = {
+  a: 'family=Golos+Text:wght@400..700&family=Ysabeau+Office:wght@500..800',
+  b: 'family=Geologica:wght@300..700',
+  c: 'family=Literata:opsz,wght@7..72,400..700&family=Wix+Madefor+Text:wght@400..700',
+};
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="ru" data-dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?${FONTS[dir]}&display=swap`} />
+    <slot name="head" />
+  </head>
+  <body class={`dir-${dir}`}>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <div class="preview-flag" role="note">
+      Превью направления {dir.toUpperCase()}. <a href={`${base}/preview.html`}>Все направления</a>
+    </div>
+    <Header dir={dir} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <MobileBar />
+  </body>
+</html>

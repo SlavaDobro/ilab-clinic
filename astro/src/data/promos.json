@@ -1,0 +1,345 @@
+{
+ "items": [
+  {
+   "id": "konsultatsiya-vracha-terapevta-sedova-e-v",
+   "title": "Консультация врача терапевта (Седова Е.В.)",
+   "section": "ПОЛИКЛИНИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 1500,
+   "priceText": "1 500р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "pervichnaya-konsultatsiya-vracha-fizioterapevta-aktsiya",
+   "title": "Первичная консультация врача-физиотерапевта",
+   "section": "ПОЛИКЛИНИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 1500,
+   "priceText": "1 500р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "ad-monitor-ekg-monitor-postanovka-odnovremenno",
+   "title": "АД-монитор + ЭКГ-монитор (постановка одновременно)",
+   "section": "ПОЛИКЛИНИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 3700,
+   "priceText": "3 700р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "obscheklinicheskij-analiz-krovi",
+   "title": "Общеклинический анализ крови",
+   "section": "ПОЛИКЛИНИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 510,
+   "priceText": "510р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "pervichnyj-priem-vracha-koloproktologa-konsultatsiya-i-paltsevoj-osmotr-aktsiya",
+   "title": "Первичный прием врача-колопроктолога (консультация и пальцевой осмотр)",
+   "section": "ПОЛИКЛИНИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 2500,
+   "priceText": "2 500р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "mrt-1-5tl-molochnyh-zhelez",
+   "title": "МРТ 1,5Тл. молочных желез",
+   "section": "ДИАГНОСТИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 9000,
+   "priceText": "9 000р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "selektivnaya-koronarografiya",
+   "title": "Селективная коронарография",
+   "section": "ДИАГНОСТИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 23000,
+   "priceText": "23 000р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "kompleksnoe-obsledovanie-zhkt-efgds-i-ks-aktsiya",
+   "title": "Комплексное обследование ЖКТ (ЭФГДС и КС)",
+   "section": "ДИАГНОСТИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 10000,
+   "priceText": "10 000р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "uzi-organov-malogo-taza-aktsiya",
+   "title": "УЗИ органов малого таза",
+   "section": "ДИАГНОСТИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 2000,
+   "priceText": "2 000р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "besplatnaya-konsultatsiya-genetika-pri-neinvazivnom-prenatalnom-skrininge-nips",
+   "title": "Бесплатная консультация генетика при неинвазивном пренатальном скрининге НИПС",
+   "section": "КЛИНИКА ЖЕНСКОГО ЗДОРОВЬЯ",
+   "price": 0,
+   "priceText": "Бесплатно",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "nahozhdenie-v-statsionare-v-den-punktsii-podsadki",
+   "title": "Нахождение в стационаре в день пункции/подсадки",
+   "section": "КЛИНИКА ЖЕНСКОГО ЗДОРОВЬЯ",
+   "price": 0,
+   "priceText": "Бесплатно",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "konsultatsiya-reproduktologa-po-eko-po-oms",
+   "title": "Консультация репродуктолога по ЭКО по ОМС",
+   "section": "КЛИНИКА ЖЕНСКОГО ЗДОРОВЬЯ",
+   "price": 0,
+   "priceText": "Бесплатно",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "uzi-organov-malogo-taza-aktsiya",
+   "title": "УЗИ органов малого таза",
+   "section": "КЛИНИКА ЖЕНСКОГО ЗДОРОВЬЯ",
+   "price": 2000,
+   "priceText": "2 000р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "chek-ap-zhenskij",
+   "title": "Чек-ап женский",
+   "section": "КЛИНИКА ЖЕНСКОГО ЗДОРОВЬЯ",
+   "price": 52000,
+   "priceText": "52 000р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "eko-pod-klyuch",
+   "title": "ЭКО под ключ",
+   "section": "КЛИНИКА ЖЕНСКОГО ЗДОРОВЬЯ",
+   "price": 120000,
+   "priceText": "120 000р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "disport-1-edinitsa",
+   "title": "Диспорт ( 1 единица)",
+   "section": "КОСМЕТОЛОГИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 170,
+   "priceText": "170р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "miotoks-1-ed",
+   "title": "Миотокс 1 ед.",
+   "section": "КОСМЕТОЛОГИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 310,
+   "priceText": "310р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "ultrazvukovaya-chistka-litsa-maska",
+   "title": "Ультразвуковая чистка лица + маска",
+   "section": "КОСМЕТОЛОГИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 3000,
+   "priceText": "3 000р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "lazernaya-epilyatsiya-3-h-zon",
+   "title": "Лазерная эпиляция 3-х зон",
+   "section": "КОСМЕТОЛОГИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 9500,
+   "priceText": "9 500р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "gidropiling-litsa",
+   "title": "Гидропилинг лица",
+   "section": "КОСМЕТОЛОГИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 6000,
+   "priceText": "6 000р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "fotoomolozhenie-ipl-vse-litso",
+   "title": "Фотоомоложение IPL все лицо",
+   "section": "КОСМЕТОЛОГИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 12000,
+   "priceText": "12 000р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "konsultatsiya-kosmetologa-pered-v-den-protsedury",
+   "title": "Консультация косметолога перед/в день процедуры",
+   "section": "КОСМЕТОЛОГИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 0,
+   "priceText": "Бесплатно",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "chistka-zubov-sistemoj-air-flow-ultrazvuk",
+   "title": "Чистка зубов системой Air Flow + ультразвук",
+   "section": "СТОМАТОЛОГИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 5500,
+   "priceText": "5 500р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "lechenie-kariesa-pri-ortodonticheskom-lechenii",
+   "title": "Лечение кариеса при ортодонтическом лечении",
+   "section": "СТОМАТОЛОГИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 5500,
+   "priceText": "5 500р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "ustanovka-metallicheskih-breket-sistem",
+   "title": "Установка металлических брекет систем",
+   "section": "СТОМАТОЛОГИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 19900,
+   "priceText": "19 900р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "koronki-iz-dioksida-tsirkoniya",
+   "title": "Коронки из диоксида циркония",
+   "section": "СТОМАТОЛОГИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 30000,
+   "priceText": "30 000р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "implantatsiya-implantium-ortopedicheskij-etap",
+   "title": "Имплантация Implantium ортопедический этап",
+   "section": "СТОМАТОЛОГИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 36000,
+   "priceText": "36 000р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "implantatsiya-super-line-ortopedicheskij-etap",
+   "title": "Имплантация Super Line ортопедический этап",
+   "section": "СТОМАТОЛОГИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 45000,
+   "priceText": "45 000р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "implantatsiya-astra-ortopedicheskij-etap",
+   "title": "Имплантация Astra ортопедический этап",
+   "section": "СТОМАТОЛОГИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 52000,
+   "priceText": "52 000р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "implantatsiya-straumann-ortopedicheskij-etap",
+   "title": "Имплантация Straumann ортопедический этап",
+   "section": "СТОМАТОЛОГИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 55000,
+   "priceText": "55 000р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "implantatsiya-nobel-ortopedicheskij-etap",
+   "title": "Имплантация Nobel ортопедический этап",
+   "section": "СТОМАТОЛОГИЧЕСКОЕ ОТДЕЛЕНИЕ",
+   "price": 70000,
+   "priceText": "70 000р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "check-up-muzhskoj",
+   "title": "Check up мужской",
+   "section": "КАРДИОЛОГИЯ, CHECK UP ДИАГНОСТИКА",
+   "price": 43000,
+   "priceText": "43 000р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "sutochnyj-ekg-monitoring",
+   "title": "Суточный экг мониторинг",
+   "section": "КАРДИОЛОГИЯ, CHECK UP ДИАГНОСТИКА",
+   "price": 2000,
+   "priceText": "2 000р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  },
+  {
+   "id": "chek-ap-zabota-o-serdtse-aktsiya",
+   "title": "Чек-ап \"Забота о сердце\"",
+   "section": "КАРДИОЛОГИЯ, CHECK UP ДИАГНОСТИКА",
+   "price": 5900,
+   "priceText": "5 900р.",
+   "oldPrice": null,
+   "validUntil": null,
+   "conditions": ""
+  }
+ ],
+ "notesHtml": "<p>Скидки по дисконтным картам \"ИмиджЛаб\":</p><ul><li>От 5000 руб - 5%, от 10 000 руб - 10%</li><li>На ортодонтию, ортопедию, хирургию в стоматологии - 5%</li></ul><p>* Скидки не суммируются и не распространяются на акционные позиции.</p>\n<p><!-- ba43e2d5df51db9a83cc0d1ac3dcf64e --></p>"
+}

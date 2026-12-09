@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import Preview from '../../layouts/Preview.astro';
+import '../../styles/preview-a.css';
+import SmartSearch from '../../components/SmartSearch.svelte';
+import Directory from '../../components/preview/Directory.astro';
+import DoctorCard from '../../components/preview/DoctorCard.astro';
+import { addresses, doctors, doctorPhoto, roleLine, demoSlots, rub } from '../../lib/data';
+import { diagnosticsTop, dentalTop, pickDoctors, HOME_DOCTORS, HINTS, PREVIEW_DOCTOR, shortPriceName } from '../../lib/featured';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const docHref = (id: string) => (id === PREVIEW_DOCTOR ? `${base}/preview/a-doctor.html` : `${base}/${id}.html`);
+const nearest = pickDoctors(HOME_DOCTORS.slice(0, 4));
+const team = pickDoctors(HOME_DOCTORS);
+const diag = diagnosticsTop();
+const dental = dentalTop();
+const mainAddrs = addresses.filter((a) => a.hours);
+---
+<Preview dir="a" title="ИмиджЛаб: запись к врачу в Нижнем Новгороде (превью A)">
+  <section class="a-hero" aria-labelledby="a-hero-title">
+    <div class="wrap a-hero__grid">
+      <div class="a-hero__main">
+        <h1 id="a-hero-title" class="a-hero__title">Здравствуйте! К&nbsp;кому вас записать?</h1>
+        <p class="a-hero__sub">Найдите врача, услугу или анализ. Сразу покажем цену и свободное время.</p>
+        <div class="a-hero__search">
+          <SmartSearch client:load indexUrl={`${base}/search-index.json`} label="Врач, услуга или анализ" placeholder="Например, МРТ колена" hints={HINTS} />
+        </div>
+      </div>
+
+      <aside class="a-window" id="booking" aria-labelledby="a-window-title">
+        <h2 id="a-window-title" class="a-window__title">Ближайшее свободное время</h2>
+        <ul class="a-window__list">
+          {nearest.map((d) => {
+            const s = demoSlots(d.id);
+            const photo = doctorPhoto(d);
+            return (
+              <li class="a-slot">
+                <div class="a-slot__who">
+                  {photo && <Image class="a-slot__photo" src={photo} alt="" width={112} height={112} />}
+                  <div>
+                    <a class="a-slot__name" href={docHref(d.id)}>{d.name}</a>
+                    <p class="a-slot__role">{roleLine(d)}</p>
+                  </div>
+                </div>
+                <div class="a-slot__times" role="group" aria-label={`${d.name}: свободное время, ${s.day.toLowerCase()}`}>
+                  <span class="a-slot__day">{s.day}</span>
+                  {s.times.map((t) => <a class="a-time" href={`${docHref(d.id)}#booking`}>{t}</a>)}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <p class="a-window__note">В макете время условное. На сайте оно придёт из расписания клиники.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="a-strip" aria-label="Адреса и часы работы">
+    <div class="wrap a-strip__row">
+      {mainAddrs.map((a) => (
+        <div class="a-strip__item">
+          <span class="a-strip__addr">{a.title}</span>
+          <span class="a-strip__meta">{a.hours}, <a href={`tel:${a.phone.replace(/[^+\d]/g, '')}`}>{a.phone}</a></span>
+        </div>
+      ))}
+      <a class="a-strip__lk" href="https://lk.ilab-clinic.ru/">Результаты анализов в личном кабинете</a>
+    </div>
+  </section>
+
+  <Directory title="Куда обратиться" intro="Все отделения клиники, стоимость приёма и сколько врачей принимает." />
+
+  <section class="section a-featured" aria-label="Популярные направления">
+    <div class="wrap a-featured__grid">
+      <article class="a-feature a-feature--diag" aria-labelledby="a-f-diag">
+        <h2 id="a-f-diag" class="h2">МРТ и КТ</h2>
+        <p class="a-feature__lead">Магнитно-резонансный томограф 1,5 Тл и компьютерная томография. Цены из прайса клиники.</p>
+        <table class="a-prices">
+          <caption class="visually-hidden">Цены на МРТ</caption>
+          <tbody>
+            {diag.map((p) => <tr><th scope="row">{shortPriceName(p.name)}</th><td>{rub(p.price)}</td></tr>)}
+          </tbody>
+        </table>
+        <a class="btn btn--ghost" href={`${base}/diagnosticheskoe-otdelenie.html#prices`}>Все цены на диагностику</a>
+      </article>
+      <article class="a-feature a-feature--dent" aria-labelledby="a-f-dent">
+        <h2 id="a-f-dent" class="h2">Стоматология и ортодонтия</h2>
+        <p class="a-feature__lead">Лечение, имплантация и брекеты для взрослых и детей. Детская стоматология в «ИмиджКрохе».</p>
+        <table class="a-prices">
+          <caption class="visually-hidden">Цены на стоматологию</caption>
+          <tbody>
+            {dental.map((p) => <tr><th scope="row">{p.name}</th><td>{p.from ? 'от ' : ''}{rub(p.price)}</td></tr>)}
+          </tbody>
+        </table>
+        <a class="btn btn--ghost" href={`${base}/stomatologiya.html#prices`}>Все цены на стоматологию</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section a-steps" aria-labelledby="a-steps-title">
+    <div class="wrap">
+      <h2 id="a-steps-title" class="h2">Как записаться онлайн</h2>
+      <ol class="a-steps__list">
+        <li><span class="a-steps__n" aria-hidden="true">1</span><h3 class="h3">Найдите врача или услугу</h3><p>Поиском вверху страницы или в разделе отделения.</p></li>
+        <li><span class="a-steps__n" aria-hidden="true">2</span><h3 class="h3">Выберите день и время</h3><p>Показываем только свободные окна на ближайшие дни.</p></li>
+        <li><span class="a-steps__n" aria-hidden="true">3</span><h3 class="h3">Оставьте имя и телефон</h3><p>Администратор позвонит и подтвердит запись.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section a-team" aria-labelledby="a-team-title">
+    <div class="wrap">
+      <div class="section-head a-team__head">
+        <h2 id="a-team-title" class="h2">Врачи клиники</h2>
+        <a class="btn btn--ghost" href={`${base}/specialisty.html`}>Все врачи ({doctors.length})</a>
+      </div>
+      <div class="doc-grid">
+        {team.map((d) => <DoctorCard doctor={d} href={docHref(d.id)} />)}
+      </div>
+    </div>
+  </section>
+</Preview>

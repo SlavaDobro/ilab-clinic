@@ -1,0 +1,30 @@
+[
+ {
+  "id": "diagnostika",
+  "title": "Диагностика и анализы"
+ },
+ {
+  "id": "stomatologiya",
+  "title": "Стоматология"
+ },
+ {
+  "id": "vzroslym",
+  "title": "Взрослым"
+ },
+ {
+  "id": "detyam",
+  "title": "Детям"
+ },
+ {
+  "id": "hirurgiya",
+  "title": "Хирургия и онкология"
+ },
+ {
+  "id": "krasota",
+  "title": "Красота"
+ },
+ {
+  "id": "vosstanovlenie",
+  "title": "Восстановление"
+ }
+]

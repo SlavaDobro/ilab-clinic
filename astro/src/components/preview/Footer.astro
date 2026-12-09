@@ -1,0 +1,53 @@
+---
+import { addresses } from '../../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const shown = addresses.filter((a) => a.phone);
+---
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <section aria-labelledby="f-addr">
+      <h2 id="f-addr" class="site-footer__title">Адреса</h2>
+      <ul class="site-footer__list">
+        {shown.map((a) => (
+          <li>
+            <span class="site-footer__strong">{a.title}</span>
+            <a href={`tel:${a.phone.replace(/[^+\d]/g, '')}`}>{a.phone}</a>
+            {a.hours && <span>{a.hours}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+    <nav aria-labelledby="f-pat">
+      <h2 id="f-pat" class="site-footer__title">Пациентам</h2>
+      <ul class="site-footer__list">
+        <li><a href={`${base}/ceny.html`}>Цены</a></li>
+        <li><a href={`${base}/laboratornye-issledovaniya.html`}>Анализы</a></li>
+        <li><a href="https://lk.ilab-clinic.ru/">Результаты анализов в личном кабинете</a></li>
+        <li><a href={`${base}/online-consult.html`}>Онлайн-консультация</a></li>
+        <li><a href={`${base}/patsientam.html`}>Как подготовиться к приёму</a></li>
+        <li><a href={`${base}/specialnye-predlogeniya.html`}>Акции</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="f-doc">
+      <h2 id="f-doc" class="site-footer__title">Документы</h2>
+      <ul class="site-footer__list">
+        <li><a href={`${base}/svedeniya.html`}>Сведения о медицинской организации</a></li>
+        <li><a href={`${base}/licenzii.html`}>Лицензии</a></li>
+        <li><a href={`${base}/policy.html`}>Политика конфиденциальности</a></li>
+        <li><a href={`${base}/soglasie.html`}>Согласие на обработку персональных данных</a></li>
+      </ul>
+    </nav>
+    <section aria-labelledby="f-msg">
+      <h2 id="f-msg" class="site-footer__title">Написать нам</h2>
+      <ul class="site-footer__list">
+        <li><a href="#" data-todo="ссылка клиники">Telegram</a></li>
+        <li><a href="#" data-todo="ссылка клиники">MAX</a></li>
+        <li><a href="#" data-todo="ссылка клиники">ВКонтакте</a></li>
+      </ul>
+    </section>
+  </div>
+  <div class="wrap site-footer__legal">
+    <p class="site-footer__warn">Имеются противопоказания, необходима консультация специалиста.</p>
+    <p>ООО «ИмиджЛаб», Нижний Новгород. Цены на сайте носят справочный характер, точную стоимость уточняйте у администратора.</p>
+  </div>
+</footer>

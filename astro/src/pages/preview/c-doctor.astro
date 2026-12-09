@@ -1,0 +1,11 @@
+---
+import Preview from '../../layouts/Preview.astro';
+import '../../styles/preview-c.css';
+import DoctorProfile from '../../components/preview/DoctorProfile.astro';
+import { doctorById } from '../../lib/data';
+import { PREVIEW_DOCTOR } from '../../lib/featured';
+const doctor = doctorById.get(PREVIEW_DOCTOR)!;
+---
+<Preview dir="c" title={`${doctor.name}: запись на приём (превью C)`}>
+  <DoctorProfile doctor={doctor} dir="c" />
+</Preview>

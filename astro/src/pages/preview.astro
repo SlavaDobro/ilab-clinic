@@ -1,0 +1,62 @@
+---
+// Index of the three design directions and the proposed grouping of departments.
+import '../styles/preview-base.css';
+import { groups, groupDepartments, deptName } from '../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const dirs = [
+  { id: 'a', name: 'A. Регистратура', text: 'Сайт встречает как хорошая регистратура: «Здравствуйте! К кому вас записать?», поиск и ближайшее свободное время к врачам прямо на первом экране. Спокойные светлые поверхности, синий бренда для действий.', font: 'Ysabeau Office + Golos Text' },
+  { id: 'b', name: 'B. Срез', text: 'Точность диагностики. Насыщенный синий первый экран, нарцисс из логотипа собран из срезов томографа и проявляется одним проходом сканирующей линии. Цены как в протоколе исследования.', font: 'Geologica' },
+  { id: 'c', name: 'C. Лица', text: 'Клиника — это её врачи. Первый экран из настоящих портретов, тёплый книжный шрифт в заголовках, подбор врача по направлению в один тап.', font: 'Literata + Wix Madefor Text' },
+];
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>ИмиджЛаб: направления дизайна</title>
+    <style>
+      .ix { padding-block: 48px 96px; }
+      .ix h1 { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); margin-bottom: 12px; }
+      .ix__dirs { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; margin: 40px 0 72px; }
+      .ix__dir { display: grid; gap: 12px; align-content: start; padding: 28px; background: #fff; border: 1px solid var(--line); border-radius: 20px; }
+      .ix__dir h2 { font-size: 1.5rem; }
+      .ix__dir p { margin: 0; color: var(--muted); }
+      .ix__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+      .ix__groups { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 24px 32px; margin-top: 24px; }
+      .ix__groups h3 { font-size: 1.125rem; margin-bottom: 8px; }
+      .ix__groups ul { list-style: none; color: var(--muted); display: grid; gap: 4px; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap ix">
+      <img src={`${base}/brand/logo-imidzhlab.png`} width="180" height="40" alt="ИмиджЛаб" />
+      <h1 style="margin-top:32px">Три направления дизайна</h1>
+      <p class="lead">Главная и страница врача в каждом направлении. Цены, врачи и отделения взяты из базы текущего сайта. Свободное время в записи условное: его подставит расписание клиники.</p>
+      <ul class="ix__dirs">
+        {dirs.map((d) => (
+          <li class="ix__dir">
+            <h2>{d.name}</h2>
+            <p>{d.text}</p>
+            <p>Шрифты: {d.font}</p>
+            <div class="ix__links">
+              <a class="btn btn--primary" href={`${base}/preview/${d.id}.html`}>Главная</a>
+              <a class="btn btn--ghost" href={`${base}/preview/${d.id}-doctor.html`}>Страница врача</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <h2 class="h2">Отделения в {groups.length} группах</h2>
+      <p class="lead">Предложение для меню и каталога. Старые адреса страниц сохраняются.</p>
+      <ul class="ix__groups">
+        {groups.map((g) => (
+          <li>
+            <h3>{g.title}</h3>
+            <ul>{groupDepartments(g.id).map((d) => <li>{deptName(d.id)}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+    </main>
+  </body>
+</html>

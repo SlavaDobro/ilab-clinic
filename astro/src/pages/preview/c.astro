@@ -1,0 +1,131 @@
+---
+import { Image } from 'astro:assets';
+import Preview from '../../layouts/Preview.astro';
+import '../../styles/preview-c.css';
+import SmartSearch from '../../components/SmartSearch.svelte';
+import Directory from '../../components/preview/Directory.astro';
+import DoctorCard from '../../components/preview/DoctorCard.astro';
+import { groups, doctors, deptById, doctorPhoto, roleLine, promos, addresses, rub } from '../../lib/data';
+import { pickDoctors, HOME_DOCTORS, HINTS, PREVIEW_DOCTOR } from '../../lib/featured';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const docHref = (id: string) => (id === PREVIEW_DOCTOR ? `${base}/preview/c-doctor.html` : `${base}/${id}.html`);
+const wall = pickDoctors(HOME_DOCTORS);
+const groupOf = (deptIds: string[]) => [...new Set(deptIds.map((d) => deptById.get(d)?.group).filter(Boolean))] as string[];
+// A balanced selection of doctors with photos: up to 3 per group.
+const perGroup = new Map<string, number>();
+const browse = doctors.filter((d) => {
+  if (!d.photo || !d.hasPage) return false;
+  const g = groupOf(d.departments)[0];
+  if (!g) return false;
+  const n = perGroup.get(g) ?? 0;
+  if (n >= 3) return false;
+  perGroup.set(g, n + 1);
+  return true;
+});
+const usedGroups = groups.filter((g) => perGroup.has(g.id));
+// One offer per department, so the block shows the breadth of the clinic.
+const promoPick = [...new Map(promos.filter((p) => p.price && p.price > 0).map((p) => [p.section, p] as const)).values()]
+  .slice(0, 4);
+const mainAddrs = addresses.filter((a) => a.hours);
+---
+<Preview dir="c" title="ИмиджЛаб: врачи и запись на приём в Нижнем Новгороде (превью C)">
+  <section class="c-hero" aria-labelledby="c-hero-title">
+    <div class="wrap c-hero__grid">
+      <div class="c-hero__main">
+        <h1 id="c-hero-title" class="c-hero__title">Найдём врача, который нужен именно вам</h1>
+        <p class="c-hero__sub">{doctors.length} специалистов в одной клинике. У каждого врача на странице опыт, график, цены и свободное время.</p>
+        <div class="c-hero__search" id="booking">
+          <SmartSearch client:load indexUrl={`${base}/search-index.json`} label="Кого или что ищете" placeholder="Фамилия врача или услуга" hints={HINTS} />
+        </div>
+      </div>
+      <ul class="c-wall" aria-label="Врачи клиники">
+        {wall.map((d, i) => {
+          const photo = doctorPhoto(d);
+          return (
+            <li class="c-wall__item" style={`--i:${i}`}>
+              <a href={docHref(d.id)}>
+                {photo && <Image src={photo} alt="" widths={[200, 300, 400]} sizes="(min-width: 1100px) 170px, 40vw" loading={i < 4 ? 'eager' : 'lazy'} />}
+                <span class="c-wall__cap"><span class="c-wall__name">{d.name.split(' ').slice(0, 2).join(' ')}</span><span class="c-wall__role">{roleLine(d).split(',')[0]}</span></span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section c-browse" aria-labelledby="c-browse-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="c-browse-title" class="h2">Врачи по направлениям</h2>
+      </div>
+      <div class="c-filter" role="group" aria-label="Показать врачей направления">
+        <button type="button" class="c-chip" aria-pressed="true" data-filter="all">Все</button>
+        {usedGroups.map((g) => <button type="button" class="c-chip" aria-pressed="false" data-filter={g.id}>{g.title}</button>)}
+      </div>
+      <p class="visually-hidden" role="status" aria-live="polite" id="c-filter-status"></p>
+      <div class="doc-grid c-grid">
+        {browse.map((d) => (
+          <div data-groups={groupOf(d.departments).join(' ')}>
+            <DoctorCard doctor={d} href={docHref(d.id)} />
+          </div>
+        ))}
+      </div>
+      <a class="btn btn--ghost c-all" href={`${base}/specialisty.html`}>Все врачи клиники</a>
+    </div>
+  </section>
+
+  <section class="section c-promo" aria-labelledby="c-promo-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="c-promo-title" class="h2">Акции этого месяца</h2>
+      </div>
+      <ul class="c-promo__list">
+        {promoPick.map((p) => (
+          <li class="c-promo__item">
+            <span class="c-promo__dept">{p.section.charAt(0) + p.section.slice(1).toLowerCase()}</span>
+            <span class="c-promo__title">{p.title}</span>
+            <span class="c-promo__price">{rub(p.price)}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="c-promo__warn">Имеются противопоказания, необходима консультация специалиста. <a href={`${base}/specialnye-predlogeniya.html`}>Все акции и условия</a></p>
+    </div>
+  </section>
+
+  <Directory title="Все отделения" />
+
+  <section class="section c-visit" aria-labelledby="c-visit-title">
+    <div class="wrap c-visit__grid">
+      <h2 id="c-visit-title" class="h2">Ждём вас</h2>
+      {mainAddrs.map((a) => (
+        <div class="c-visit__item">
+          <h3 class="h3">{a.title}</h3>
+          <p>{a.full}</p>
+          {a.note && <p class="c-visit__note">{a.note}</p>}
+          <p><a href={`tel:${a.phone.replace(/[^+\d]/g, '')}`}>{a.phone}</a>, {a.hours.toLowerCase()}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</Preview>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.c-chip');
+  const cards = document.querySelectorAll<HTMLElement>('.c-grid > [data-groups]');
+  const status = document.getElementById('c-filter-status');
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const f = chip.dataset.filter!;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      let shown = 0;
+      cards.forEach((card) => {
+        const on = f === 'all' || card.dataset.groups!.split(' ').includes(f);
+        card.hidden = !on;
+        if (on) shown++;
+      });
+      if (status) status.textContent = `Показано врачей: ${shown}`;
+    })
+  );
+</script>

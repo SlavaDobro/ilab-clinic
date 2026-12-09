@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import { type Doctor, doctorPhoto, roleLine, demoSlots, addressById } from '../../lib/data';
+interface Props { doctor: Doctor; href: string; slots?: boolean; headingLevel?: 'h3' | 'h4'; sizes?: string }
+const { doctor, href, slots = true, headingLevel: H = 'h3', sizes = '(min-width: 1100px) 280px, 45vw' } = Astro.props;
+const photo = doctorPhoto(doctor);
+const s = demoSlots(doctor.id);
+const addr = doctor.addresses.map((a) => addressById.get(a)?.title).filter(Boolean).join('; ');
+---
+<article class="doc-card">
+  <div class="doc-card__photo">
+    {photo ? (
+      <Image src={photo} alt="" widths={[240, 360, 480]} sizes={sizes} loading="lazy" />
+    ) : (
+      <span class="doc-card__initials" aria-hidden="true">{doctor.name.split(' ').slice(0, 2).map((p) => p[0]).join('')}</span>
+    )}
+  </div>
+  <div class="doc-card__body">
+    <H class="doc-card__name"><a href={href}>{doctor.name}</a></H>
+    <p class="doc-card__role">{roleLine(doctor)}{doctor.degree ? `, ${doctor.degree.toLowerCase()}` : ''}</p>
+    {addr && <p class="doc-card__addr">{addr}</p>}
+    {slots && (
+      <p class="doc-card__slots">
+        <span class="doc-card__slots-day">{s.day}:</span> {s.times.slice(0, 3).join(', ')}
+      </p>
+    )}
+  </div>
+</article>

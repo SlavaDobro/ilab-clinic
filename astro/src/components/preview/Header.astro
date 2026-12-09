@@ -1,0 +1,67 @@
+---
+interface Props { dir: string }
+const { dir } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const nav = [
+  { href: `${base}/specialisty.html`, label: 'Врачи' },
+  { href: `${base}/otdeleniya.html`, label: 'Услуги и отделения' },
+  { href: `${base}/ceny.html`, label: 'Цены' },
+  { href: `${base}/laboratornye-issledovaniya.html`, label: 'Анализы' },
+  { href: `${base}/specialnye-predlogeniya.html`, label: 'Акции' },
+  { href: `${base}/kontakty.html`, label: 'Контакты' },
+];
+---
+<header class="site-header">
+  <div class="wrap site-header__row">
+    <a class="logo" href={`${base}/preview/${dir}.html`}>
+      <img src={`${base}/brand/logo-imidzhlab.png`} width="180" height="40" alt="ИмиджЛаб, медицинский центр" />
+    </a>
+    <nav class="site-nav" aria-label="Основные разделы">
+      <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="header-phone" href="tel:+78314205555">
+        <span class="header-phone__num">+7 (831) 420-55-55</span>
+        <span class="header-phone__note">ежедневно 8:00–20:00</span>
+      </a>
+      <a class="btn btn--primary header-book" href="#booking">Записаться</a>
+      <a class="icon-btn header-call" href="tel:+78314205555" aria-label="Позвонить: +7 (831) 420-55-55">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor" /></svg>
+      </a>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="menu-toggle__open" d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path class="menu-toggle__close" d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Меню">
+      <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+    <div class="mobile-menu__contacts">
+      <a class="mobile-menu__phone" href="tel:+78314205555">+7 (831) 420-55-55</a>
+      <p>Ежедневно с 8:00 до 20:00</p>
+      <ul class="messengers" aria-label="Написать в мессенджер">
+        <li><a href="#" data-todo="ссылка клиники">Telegram</a></li>
+        <li><a href="#" data-todo="ссылка клиники">MAX</a></li>
+        <li><a href="#" data-todo="ссылка клиники">ВКонтакте</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  if (btn && menu) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      menu.hidden = !open;
+      document.documentElement.classList.toggle('menu-open', open);
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+    menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+    matchMedia('(min-width: 1100px)').addEventListener('change', (e) => e.matches && set(false));
+  }
+</script>

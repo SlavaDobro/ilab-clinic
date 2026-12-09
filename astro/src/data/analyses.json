@@ -1,0 +1,435 @@
+{
+ "source": "/laboratornye-issledovaniya-2.html",
+ "items": [
+  {
+   "id": "obscheklinicheskij-razvernutyj-analiz-krovi-s-soe",
+   "name": "Общеклинический развернутый анализ крови с СОЭ",
+   "section": "",
+   "price": 550,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-retikulotsitov-v-krovi",
+   "name": "Определение уровня ретикулоцитов в крови",
+   "section": "",
+   "price": 400,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "koagulogramma-gemostaziogramma-achtv-mno-pv-tv-f-protrombin-po-kviku",
+   "name": "Коагулограмма (гемостазиограмма) (АЧТВ, МНО, ПВ, ТВ, Ф, протромбин по Квику)",
+   "section": "",
+   "price": 2000,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "aktivirovannoe-chastichnoe-tromboplastinovoe-vremya-achtv",
+   "name": "Активированное частичное тромбопластиновое время (АЧТВ)",
+   "section": "",
+   "price": 470,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-fibrinogena-v-krovi",
+   "name": "Определение уровня фибриногена в крови",
+   "section": "",
+   "price": 470,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "protrombin-po-kviku",
+   "name": "Протромбин по Квику",
+   "section": "",
+   "price": 470,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-kaliya-natriya-hlora-v-krovi",
+   "name": "Определение уровня калия, натрия, хлора в крови",
+   "section": "",
+   "price": 720,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-zheleza-syvorotki-krovi",
+   "name": "Определение уровня железа сыворотки крови",
+   "section": "",
+   "price": 330,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-obschego-prostatospetsificheskogo-antigena-psa-psa-obschij-v-krovi",
+   "name": "Определение общего простатоспецифического антигена (PSA/ПСА общий) в крови",
+   "section": "",
+   "price": 790,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-opuholeassotsiirovannogo-markera-ca-125-v-krovi-yaichniki",
+   "name": "Определение уровня опухолеассоциированного маркера CA 125 в крови (яичники)",
+   "section": "",
+   "price": 990,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-glyukozy-v-syvorotke-krovi",
+   "name": "Определение уровня глюкозы в сыворотке крови",
+   "section": "",
+   "price": 300,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-obschego-bilirubina-v-krovi",
+   "name": "Определение уровня общего билирубина в крови",
+   "section": "",
+   "price": 310,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-obschego-belka-v-krovi",
+   "name": "Определение уровня общего белка в крови",
+   "section": "",
+   "price": 320,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-holesterina-obschego-obschij-holesterol-hs-obschij-v-krovi",
+   "name": "Определение уровня холестерина общего (общий холестерол, ХС общий) в крови",
+   "section": "",
+   "price": 300,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-aktivnosti-alaninaminotransferazy-alat-v-krovi",
+   "name": "Определение активности аланинаминотрансферазы (АлАТ) в крови",
+   "section": "",
+   "price": 300,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-aktivnosti-aspartataminotransferazy-asat-v-krovi",
+   "name": "Определение активности аспартатаминотрансферазы (АсАТ) в крови",
+   "section": "",
+   "price": 300,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-aktivnosti-amilazy-v-krovi",
+   "name": "Определение активности амилазы в крови",
+   "section": "",
+   "price": 400,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-aktivnosti-pankreaticheskoj-alfa-amilazy-v-krovi",
+   "name": "Определение активности панкреатической альфа-амилазы в крови",
+   "section": "",
+   "price": 320,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-aktivnosti-gamma-glutamiltransferazy-ggt-ggtp-v-krovi",
+   "name": "Определение активности гамма-глутамилтрансферазы (ГГТ,ГГТП) в крови",
+   "section": "",
+   "price": 320,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-vitamina-d-obschego-25-on-d-vitamin-d-kaltsiferol-v-krovi",
+   "name": "Определение уровня витамина D общего (25(ОН)D), (витамин Д, кальциферол) в крови",
+   "section": "",
+   "price": 2500,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-trijodtironina-obschego-t3-obschij-v-krovi",
+   "name": "Определение уровня трийодтиронина общего (Т3 общий) в крови",
+   "section": "",
+   "price": 650,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-trijodtironina-svobodnogo-t3-svobodnyj-v-krovi",
+   "name": "Определение уровня трийодтиронина свободного (Т3 свободный) в крови",
+   "section": "",
+   "price": 650,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-tiroksina-obschego-v-krovi-t4-obschij-v-krovi",
+   "name": "Определение уровня тироксина общего в крови (Т4 общий) в крови",
+   "section": "",
+   "price": 550,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-tiroksina-svobodnogo-t4-svobodnyj-v-krovi",
+   "name": "Определение уровня тироксина свободного (Т4 свободный) в крови",
+   "section": "",
+   "price": 630,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-tireoglobulina-tg-v-krovi",
+   "name": "Определение уровня тиреоглобулина (ТГ) в крови",
+   "section": "",
+   "price": 650,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-insulina-v-krovi",
+   "name": "Определение уровня инсулина в крови",
+   "section": "",
+   "price": 850,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-proinsulina-v-krovi",
+   "name": "Определение уровня проинсулина в крови",
+   "section": "",
+   "price": 880,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-s-peptida-v-krovi",
+   "name": "Определение уровня с-пептида в крови",
+   "section": "",
+   "price": 850,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-kortizola-gidrokortizon-v-krovi",
+   "name": "Определение уровня кортизола (гидрокортизон) в крови",
+   "section": "",
+   "price": 640,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-degidroepiandrosteron-sulfata-dgea-sulfat-v-krovi",
+   "name": "Определение уровня дегидроэпиандростерон сульфата (ДГЭА-сульфат) в крови",
+   "section": "",
+   "price": 620,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-immunoglobulina-e-ige-obschij-v-krovi-kolichestvenno",
+   "name": "Определение иммуноглобулина Е, IgE общий в крови (количественно)",
+   "section": "",
+   "price": 770,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-summarnyh-antitel-igm-igg-k-blednoj-treponeme-treponema-pallidum-voz",
+   "name": "Определение суммарных антител (IgM,IgG) к бледной трепонеме (Treponema pallidum, возбудитель сифилиса) методом ИФА в крови (качественно+КП), (RW)",
+   "section": "",
+   "price": 530,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-testosterona-obschego-v-krovi",
+   "name": "Определение уровня тестостерона общего в крови",
+   "section": "",
+   "price": 630,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-estradiola-e2-v-krovi",
+   "name": "Определение уровня эстрадиола (Е2) в крови",
+   "section": "",
+   "price": 630,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-urovnya-progesterona-v-krovi",
+   "name": "Определение уровня прогестерона в крови",
+   "section": "",
+   "price": 630,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "opredelenie-summarnyh-antitel-igm-igg-k-vich-1-2-i-antigena-r24-hiv1-2-agp24-met",
+   "name": "Определение суммарных антител (IgM, IgG) к ВИЧ-1/2 и антигена р24 (HIV1/2+Agp24) методом ИФА в крови (качественно)",
+   "section": "",
+   "price": 650,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "13s-ureaznyj-dyhatelnyj-test-na-helicobacter-pylori",
+   "name": "13С-уреазный дыхательный тест на Helicobacter Pylori",
+   "section": "",
+   "price": 3200,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "obschij-analiz-mokroty",
+   "name": "Общий анализ мокроты",
+   "section": "",
+   "price": 650,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "androflor-skrin-issledovanie-mikroflory-urogenitalnogo-trakta-muzhchin-metodom-p",
+   "name": "\"АНДРОФЛОР-СКРИН\" - исследование микрофлоры урогенитального тракта мужчин методом ПЦР",
+   "section": "",
+   "price": 3000,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "femoflor-13-skrin-issledovanie-mikroflory-urogenitalnogo-trakta-zhenschin-metodo",
+   "name": "\"ФЕМОФЛОР-13-СКРИН\" - исследование микрофлоры урогенитального тракта женщин методом ПЦР",
+   "section": "",
+   "price": 2900,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "obschij-analiz-postorgazmennoj-mochi-s-mikroskopiej-osadka",
+   "name": "Общий анализ посторгазменной мочи с микроскопией осадка",
+   "section": "",
+   "price": 470,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "kreatinin-mochi-razovaya-mocha",
+   "name": "Креатинин мочи (разовая моча)",
+   "section": "",
+   "price": 300,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  },
+  {
+   "id": "mochevaya-kislota-v-moche-razovaya-mocha",
+   "name": "Мочевая кислота в моче (разовая моча)",
+   "section": "",
+   "price": 370,
+   "code": "",
+   "term": "",
+   "preparation": "",
+   "biomaterial": ""
+  }
+ ]
+}

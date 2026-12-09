@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+*.sql
+*.sql.tmp
+.env
+.env.*
+.DS_Store
+Thumbs.db
