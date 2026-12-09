@@ -33,7 +33,7 @@ const dirs = [
     <main class="wrap ix">
       <img src={`${base}/brand/logo-imidzhlab.png`} width="180" height="40" alt="ИмиджЛаб" />
       <h1 style="margin-top:32px">Три направления дизайна</h1>
-      <p class="lead">Главная и страница врача в каждом направлении. Цены, врачи и отделения взяты из базы текущего сайта. Свободное время в записи условное: его подставит расписание клиники.</p>
+      <p class="lead">В каждом направлении есть главная, каталог врачей, страница врача и отзывы. Цены, врачи и отделения взяты из базы текущего сайта. Свободное время и отзывы в макете условные: их заменят расписание клиники и настоящие отзывы.</p>
       <ul class="ix__dirs">
         {dirs.map((d) => (
           <li class="ix__dir">
@@ -42,7 +42,9 @@ const dirs = [
             <p>Шрифты: {d.font}</p>
             <div class="ix__links">
               <a class="btn btn--primary" href={`${base}/preview/${d.id}.html`}>Главная</a>
+              <a class="btn btn--ghost" href={`${base}/preview/${d.id}-doctors.html`}>Врачи</a>
               <a class="btn btn--ghost" href={`${base}/preview/${d.id}-doctor.html`}>Страница врача</a>
+              <a class="btn btn--ghost" href={`${base}/preview/${d.id}-reviews.html`}>Отзывы</a>
             </div>
           </li>
         ))}
