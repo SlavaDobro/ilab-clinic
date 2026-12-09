@@ -4,15 +4,18 @@
   export interface FinderDoctor {
     id: string; name: string; role: string; href: string; photo: string | null; initials: string;
     groups: string[]; addresses: string[]; kids: boolean; price: number | null; since: number | null;
-    day: string; times: string[];
+    day: string; times: string[]; rating: { avg: number; count: number } | null;
   }
   let {
     doctors,
     groups,
     addresses,
     days,
+    reviewsUrl = '',
     pageSize = 12,
-  }: { doctors: FinderDoctor[]; groups: { id: string; title: string }[]; addresses: { id: string; title: string }[]; days: string[]; pageSize?: number } = $props();
+  }: { doctors: FinderDoctor[]; groups: { id: string; title: string }[]; addresses: { id: string; title: string }[]; days: string[]; reviewsUrl?: string; pageSize?: number } = $props();
+  const fmtRating = (n: number) => n.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const reviewsWord = (n: number) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? 'отзыв' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'отзыва' : 'отзывов'; };
 
   let q = $state('');
   let who = $state<'all' | 'adults' | 'kids'>('all');
@@ -125,6 +128,14 @@
           <div class="df-body">
             <h3 class="df-name"><a href={d.href}>{d.name}</a></h3>
             <p class="df-role">{d.role}</p>
+            {#if d.rating}
+              <a class="df-rating" href={`${reviewsUrl}?doctor=${d.id}`}>
+                <span class="df-rating__star" aria-hidden="true">★</span>
+                <span class="df-rating__n">{fmtRating(d.rating.avg)}</span>
+                <span class="df-rating__c">{d.rating.count} {reviewsWord(d.rating.count)}</span>
+                <span class="sr">, рейтинг {fmtRating(d.rating.avg)} из 5</span>
+              </a>
+            {/if}
             <dl class="df-facts">
               {#if d.since}<div><dt>Опыт</dt><dd>{years(d.since)}</dd></div>{/if}
               {#if d.price}<div><dt>Приём</dt><dd>{rub(d.price)}</dd></div>{/if}
@@ -185,6 +196,13 @@
   .df-name a { color: var(--ink, #13233a); text-decoration: none; }
   .df-name a:hover { color: var(--brand, #001a8b); text-decoration: underline; }
   .df-role { margin: 0; font-size: 0.9375rem; line-height: 1.4; color: var(--muted, #4f5e72); }
+  .df-rating { display: inline-flex; gap: 6px; justify-self: start; min-height: 32px; align-items: center; color: var(--ink, #13233a); text-decoration: none; font-size: 0.9375rem; }
+  .df-rating__star { color: var(--accent, #e86c00); font-size: 1.05rem; line-height: 1; }
+  .df-rating__n { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .df-rating__c { color: var(--muted, #4f5e72); text-decoration: underline; text-decoration-color: var(--line-strong, #b9c5d6); text-underline-offset: 0.2em; }
+  .df-rating:hover .df-rating__c { color: var(--brand, #001a8b); text-decoration-color: currentColor; }
+  .df-rating:focus-visible { outline: 3px solid var(--focus, #001a8b); outline-offset: 2px; border-radius: 4px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .df-facts { display: flex; gap: 20px; margin: 4px 0 0; }
   .df-facts div { display: grid; gap: 0; }
   .df-facts dt { font-size: 0.8125rem; color: var(--muted, #4f5e72); }

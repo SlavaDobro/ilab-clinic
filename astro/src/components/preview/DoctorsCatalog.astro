@@ -4,6 +4,7 @@ import { getImage } from 'astro:assets';
 import DoctorFinder from '../DoctorFinder.svelte';
 import { doctors, groups, addresses, deptById, doctorPhoto, roleLine, demoSlots, doctorSince, firstVisitPrice, isKidsDoctor } from '../../lib/data';
 import { PREVIEW_DOCTOR } from '../../lib/featured';
+import { ratingFor } from '../../lib/reviews';
 interface Props { dir: string }
 const { dir } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -31,6 +32,7 @@ const list = await Promise.all(
         since: doctorSince(d),
         day: s.day,
         times: s.times,
+        rating: ratingFor(d.id),
       };
     }),
 );
@@ -47,7 +49,7 @@ const addrs = addresses.filter((a) => a.hours).map((a) => ({ id: a.id, title: a.
     <h1 id="doctors-title" class="h1 doctors-page__title">Врачи клиники</h1>
     <p class="lead">{doctors.length} специалистов. Выберите направление, адрес или день, когда удобно прийти.</p>
   </div>
-  <DoctorFinder client:load doctors={list} groups={groups} addresses={addrs} days={DAYS} />
+  <DoctorFinder client:load doctors={list} groups={groups} addresses={addrs} days={DAYS} reviewsUrl={`${base}/preview/${dir}-reviews.html`} />
 </section>
 
 <style>

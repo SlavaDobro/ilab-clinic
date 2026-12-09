@@ -2,6 +2,7 @@
 // Doctor page body: who the doctor is, booking first, then details that patients check before a visit.
 import { Image } from 'astro:assets';
 import SlotPicker from '../SlotPicker.svelte';
+import { reviewsFor, ratingFor, reviewsWord, ratingText, formatDate } from '../../lib/reviews';
 import { type Doctor, doctorPhoto, roleLine, deptName, deptById, addressById, demoSlots, doctorSince, firstVisitPrice, rub } from '../../lib/data';
 interface Props { doctor: Doctor; dir: string }
 const { doctor, dir } = Astro.props;
@@ -16,6 +17,9 @@ const since = doctorSince(doctor);
 const visit = firstVisitPrice(doctor);
 const yearsWord = (n: number) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? 'год' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'года' : 'лет'; };
 const exp = since ? new Date().getFullYear() - since : null;
+const rating = ratingFor(doctor.id);
+const docReviews = reviewsFor(doctor.id).slice(0, 3);
+const reviewsHref = `${base}/preview/${dir}-reviews.html?doctor=${doctor.id}`;
 ---
 <nav class="crumbs wrap" aria-label="Вы здесь">
   <ol>
@@ -33,10 +37,11 @@ const exp = since ? new Date().getFullYear() - since : null;
     <div class="doctor__intro">
       <h1 class="doctor__name">{doctor.name}</h1>
       <p class="doctor__role">{roleLine(doctor)}</p>
-      {(exp || visit) && (
+      {(exp || visit || rating) && (
         <dl class="doctor__keys">
           {exp && <div><dt>Опыт</dt><dd>{exp} {yearsWord(exp)}</dd></div>}
           {visit && <div><dt>Первичный приём</dt><dd>{rub(visit)}</dd></div>}
+          {rating && <div><dt>Рейтинг</dt><dd><a class="doctor__rating" href="#reviews"><span aria-hidden="true">★</span> {ratingText(rating.avg)}<span class="doctor__rating-c">{rating.count} {reviewsWord(rating.count)}</span></a></dd></div>}
         </dl>
       )}
       <ul class="doctor__facts">
@@ -58,6 +63,27 @@ const exp = since ? new Date().getFullYear() - since : null;
       <section aria-labelledby="about" class="doctor__section">
         <h2 id="about" class="h3">О враче</h2>
         {bio.map((p) => <p>{p}</p>)}
+      </section>
+    )}
+    {docReviews.length > 0 && rating && (
+      <section aria-labelledby="reviews" class="doctor__section doctor__reviews">
+        <div class="doctor__reviews-head">
+          <h2 id="reviews" class="h3">Отзывы пациентов</h2>
+          <p class="doctor__reviews-sum"><span aria-hidden="true">★</span> {ratingText(rating.avg)} из 5, {rating.count} {reviewsWord(rating.count)}</p>
+        </div>
+        <ul class="doctor__reviews-list">
+          {docReviews.map((r) => (
+            <li class="doctor__review">
+              <p class="doctor__review-head"><b>{r.name}</b> <span class="doctor__review-stars" aria-hidden="true">{'★'.repeat(r.rating)}<span>{'★'.repeat(5 - r.rating)}</span></span><span class="visually-hidden">Оценка {r.rating} из 5</span></p>
+              <p class="doctor__review-text">{r.text}</p>
+              <p class="doctor__review-meta"><time datetime={r.date}>{formatDate(r.date)}</time>, {r.source}</p>
+            </li>
+          ))}
+        </ul>
+        {rating.count > docReviews.length
+          ? <a class="doctor__reviews-all" href={reviewsHref}>Все {rating.count} {reviewsWord(rating.count)} о враче</a>
+          : <a class="doctor__reviews-all" href={`${base}/preview/${dir}-reviews.html`}>Отзывы о других врачах</a>}
+        <p class="doctor__reviews-note">В макете отзывы — примеры.</p>
       </section>
     )}
     {doctor.schedule.length > 0 && (
