@@ -79,35 +79,45 @@ body.c-body {
 .c-btn--big { min-height: 56px; padding: 0 28px; font-size: 1.0625rem; }
 .c-link { font-weight: 600; }
 
-/* ---------- the assistant orb ---------- */
-.c-orb { --orb: 96px; position: relative; display: inline-block; flex: none; width: var(--orb); height: var(--orb); border-radius: 50%; isolation: isolate; transition: transform 0.5s var(--c-ease); }
-.c-orb__glow { position: absolute; inset: -35%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(70, 92, 255, 0.32), rgba(232, 108, 0, 0.12) 60%, transparent); transition: opacity 0.4s ease, transform 0.5s var(--c-ease); opacity: 0.7; }
-.c-orb__core {
-  position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
-  background: conic-gradient(from 210deg, #001a8b, #2f49e8, #8fa0ff, #ffb36b, #e86c00, #3348e0, #001a8b);
-  box-shadow: inset -10px -12px 26px rgba(0, 8, 60, 0.45), inset 8px 10px 22px rgba(255, 255, 255, 0.55), 0 14px 34px -12px rgba(0, 26, 139, 0.55);
+/* ---------- the assistant: mascot ----------
+   One character everywhere the assistant appears. The element keeps the old orb box (--orb = body
+   diameter); the picture is larger than the box so the droplet hands can reach outside it.
+   Poses: waving (default), thinking (data-state="thinking"), pointing right (next to an answer). */
+.c-orb {
+  --orb: 96px; --pose: url('./mascot/1-privet-512.webp');
+  position: relative; display: inline-block; flex: none; width: var(--orb); height: var(--orb); isolation: isolate;
+  transition: transform 0.5s var(--c-ease);
 }
-.c-orb__core::before { content: ''; position: absolute; inset: 12% 18% 40% 14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.85), transparent); filter: blur(4px); }
-.c-orb__core::after { content: ''; position: absolute; width: 60%; height: 60%; right: -8%; bottom: -6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 160, 70, 0.95), transparent); filter: blur(6px); }
-.c-orb[data-state='typing'] { transform: scale(1.07); }
+.c-orb--s { --orb: 36px; --pose: url('./mascot/1-privet-160.webp'); }
+.c-says > .c-orb, .as-bot > .c-orb { --pose: url('./mascot/3-nashel-512.webp'); }
+.c-says > .c-orb--s, .as-bot > .c-orb--s { --pose: url('./mascot/3-nashel-160.webp'); }
+.c-orb[data-state='thinking'] { --pose: url('./mascot/2-dumaet-512.webp'); }
+.c-orb--s[data-state='thinking'] { --pose: url('./mascot/2-dumaet-160.webp'); }
+.c-orb__glow { position: absolute; inset: -30%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(70, 92, 255, 0.26), rgba(232, 108, 0, 0.1) 60%, transparent); transition: opacity 0.4s ease, transform 0.5s var(--c-ease); opacity: 0.7; }
+.c-orb__core {
+  position: absolute; inset: -26%;
+  background: var(--pose) center / contain no-repeat;
+  filter: drop-shadow(0 calc(var(--orb) * 0.08) calc(var(--orb) * 0.1) rgba(0, 26, 139, 0.22));
+}
+.c-orb--s .c-orb__core { filter: drop-shadow(0 2px 3px rgba(0, 26, 139, 0.2)); }
+/* Warm the cache so the first pose change doesn't blink empty. */
+.c-orb::after { content: ''; position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; background-image: url('./mascot/2-dumaet-512.webp'), url('./mascot/3-nashel-512.webp'); }
+.c-orb--s::after { background-image: url('./mascot/2-dumaet-160.webp'), url('./mascot/3-nashel-160.webp'); }
+.c-orb[data-state='typing'] { transform: scale(1.06); }
 .c-orb[data-state='typing'] .c-orb__glow { opacity: 1; transform: scale(1.12); }
-.c-orb[data-state='listening'] .c-orb__glow { opacity: 1; background: radial-gradient(closest-side, rgba(232, 108, 0, 0.4), rgba(70, 92, 255, 0.18) 60%, transparent); }
-.c-orb--s { --orb: 36px; }
-.c-orb--s .c-orb__core { box-shadow: inset -4px -5px 10px rgba(0, 8, 60, 0.45), inset 3px 4px 8px rgba(255, 255, 255, 0.55); }
+.c-orb[data-state='listening'] .c-orb__glow { opacity: 1; background: radial-gradient(closest-side, rgba(232, 108, 0, 0.36), rgba(70, 92, 255, 0.16) 60%, transparent); }
 .c-orb--s .c-orb__glow { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .c-orb__core { animation: c-orb-spin 16s linear infinite; }
-  .c-orb__core::after { animation: c-orb-drift 7s ease-in-out infinite alternate; }
+  /* Big mascots float gently; small avatars stay still so text next to them stays calm. */
+  .c-orb:not(.c-orb--s) .c-orb__core { animation: c-orb-float 4.8s ease-in-out infinite; }
   .c-orb__glow { animation: c-orb-breathe 5.5s ease-in-out infinite; }
-  .c-orb[data-state='typing'] .c-orb__core { animation-duration: 5s; }
   .c-orb[data-state='listening'] .c-orb__glow { animation: c-orb-listen 1.1s ease-in-out infinite; }
-  .c-orb[data-state='thinking'] .c-orb__core { animation: c-orb-spin 2.4s linear infinite, c-orb-morph 1.2s ease-in-out infinite; }
+  .c-orb[data-state='thinking'] .c-orb__core { animation: c-orb-ponder 1.6s ease-in-out infinite; }
 }
-@keyframes c-orb-spin { to { transform: rotate(360deg); } }
-@keyframes c-orb-drift { from { transform: translate(0, 0); } to { transform: translate(-40%, -30%); } }
+@keyframes c-orb-float { 50% { transform: translateY(-4%); } }
+@keyframes c-orb-ponder { 50% { transform: translateY(-2%) rotate(-3deg); } }
 @keyframes c-orb-breathe { 50% { transform: scale(1.08); opacity: 0.9; } }
 @keyframes c-orb-listen { 50% { transform: scale(1.25); opacity: 1; } }
-@keyframes c-orb-morph { 50% { border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%; } }
 
 /* ---------- bubbles ---------- */
 .c-bubble { padding: 18px 22px; border-radius: var(--c-r-bot); background: var(--c-surface); box-shadow: 0 1px 0 rgba(16, 22, 63, 0.04), 0 18px 40px -30px rgba(16, 22, 63, 0.45); }
