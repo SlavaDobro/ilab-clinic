@@ -404,9 +404,6 @@ body.c-body {
   .c-dock__labi:active .c-dock__orb { transform: scale(0.92); }
   .c-dock__labi[aria-expanded='true'] .c-dock__orb { transform: translateY(-10px) scale(1.12); }
   .c-dock__labi[aria-expanded='true'] .c-dock__halo { transform: translateY(-10px) scale(1.6); opacity: 1; }
-  .c-dock__x { position: absolute; z-index: 2; top: -32px; right: 6px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--c-ink); color: #fff; box-shadow: 0 0 0 3px var(--c-surface); opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.35s var(--c-ease); }
-  .c-dock__x svg { width: 13px; height: 13px; }
-  .c-dock__labi[aria-expanded='true'] .c-dock__x { opacity: 1; transform: translateY(-10px); }
 
   /* Menu rises over the dock instead of dropping from the capsule. */
   .c-mobile-menu { position: fixed; top: auto; left: 10px; right: 10px; bottom: var(--c-dock-top); max-height: calc(100dvh - var(--c-dock-top) - 24px); transform-origin: 85% 100%; }
@@ -434,7 +431,7 @@ body.c-body {
   .c-body .c-dock__it { font-size: 0.625rem; letter-spacing: -0.02em; }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
-  .c-dock__orb, .c-dock__halo, .c-dock__x, .c-dock__burger i, .c-labi__panel, .c-labi.is-open .c-labi__panel, .c-labi__panel > *, .c-labi::before { transition: none; }
+  .c-dock__orb, .c-dock__halo, .c-dock__burger i, .c-labi__panel, .c-labi.is-open .c-labi__panel, .c-labi__panel > *, .c-labi::before { transition: none; }
 }
 
 /* ---------- breadcrumbs ---------- */
