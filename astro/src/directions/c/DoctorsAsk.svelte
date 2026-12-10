@@ -1,12 +1,13 @@
 <script lang="ts">
   // Direction C catalogue: one assistant line understands a phrase ("детский ЛОР рядом с Горьковской, завтра")
   // and turns it into filters shown as removable chips. The specialty rail, the filter panel and the sort share the same state.
-  // Each doctor is a «талон»: who the doctor is on top, the nearest free time and «Записаться» on the tear-off part.
+  // Each doctor is a vertical card (DocCard.svelte) with «Записаться»; time is chosen on the doctor page.
   // Free days and times are DEMO data; the clinic's backend replaces them with the Infoclinica schedule.
   import { onMount } from 'svelte';
   import { fly } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
   import type { CDoc } from './data';
+  import DocCard from './DocCard.svelte';
 
   let {
     doctors, groups, addresses, days, reviewsUrl, complaintSpecs, pageSize = 12,
@@ -235,11 +236,8 @@
   function resetAll() { phrase = ''; manual = {}; shown = pageSize; prevParsed = { frags: {} }; }
   function example(t: string) { phrase = t; manual = {}; prevParsed = parse(t); shown = pageSize; }
 
-  const rub = (n: number) => new Intl.NumberFormat('ru-RU').format(n) + ' ₽';
-  const fmt = (n: number) => n.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const plural = (n: number, one: string, few: string, many: string) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many; };
   const slot = (d: CDoc, t: string) => `${d.href}?day=${encodeURIComponent(d.day)}&time=${encodeURIComponent(t)}#booking`;
-  const shortAddr = (id: string) => addrTitle(id).replace(/^ул\.\s*/, '').replace(/\s*шоссе/, ' ш.');
   let summary = $derived(
     filtered.length === 0 ? 'Таких врачей не нашёл.'
       : `Нашёл ${filtered.length} ${plural(filtered.length, 'врача', 'врачей', 'врачей')}${chips.length ? '' : ' в клинике'}.${sort === 'soon' ? ' Сначала те, у кого раньше свободно.' : ''}`
@@ -380,32 +378,7 @@
       {:else}
         <ul class="dk-grid">
           {#each visible as d (d.id)}
-            <li class="dk-card">
-              <article class="dk-ticket" aria-labelledby={`dk-n-${d.id}`}>
-                <a class="dk-photo" href={d.href} tabindex="-1" aria-hidden="true">
-                  {#if d.photo}<img src={d.photo} alt="" loading="lazy" width="360" height="450" />{:else}<span class="c-initials">{d.initials}</span>{/if}
-                  {#if d.rating}<span class="dk-rating"><span class="c-star">★</span><b>{fmt(d.rating.avg)}</b></span>{/if}
-                </a>
-                <div class="dk-info">
-                  <h3 class="dk-name" id={`dk-n-${d.id}`}><a href={d.href}>{d.name}</a></h3>
-                  <p class="dk-role">{d.specs[0]}{#if d.specs.length > 1}{' '}<span class="dk-role__more">+{d.specs.length - 1} {plural(d.specs.length - 1, 'специальность', 'специальности', 'специальностей')}</span>{/if}</p>
-                  <ul class="dk-tags">
-                    {#if d.since}<li>Опыт {years(d)} {plural(years(d), 'год', 'года', 'лет')}</li>{/if}
-                    {#if d.degree}<li>{d.degree === 'dmn' ? 'Доктор наук' : 'Кандидат наук'}</li>{/if}
-                    {#if d.kids}<li class="dk-tag--kids">Детский врач</li>{/if}
-                  </ul>
-                  {#if d.rating}<a class="dk-reviews" href={`${reviewsUrl}?doctor=${d.id}`}><span class="c-sr">Рейтинг {fmt(d.rating.avg)} из 5, </span>{d.rating.count} {plural(d.rating.count, 'отзыв', 'отзыва', 'отзывов')}</a>{/if}
-                </div>
-                <div class="dk-ticket__cut" aria-hidden="true"></div>
-                <div class="dk-ticket__book">
-                  <p class="dk-meta">
-                    {#if d.addresses[0]}<span class="dk-addr">{shortAddr(d.addresses[0])}{#if d.addresses.length > 1}{' '}и ещё {d.addresses.length - 1}{/if}</span>{/if}
-                    {#if d.price != null}<span class="dk-price">{#if d.price === 0}Консультация <b>бесплатно</b>{:else}Приём <b>{rub(d.price)}</b>{/if}</span>{/if}
-                  </p>
-                  <a class="c-btn c-btn--primary dk-cta" href={`${d.href}#booking`}>Записаться<span class="c-sr"> к врачу {d.name}</span></a>
-                </div>
-              </article>
-            </li>
+            <li class="dk-card"><DocCard {d} {reviewsUrl} /></li>
           {/each}
         </ul>
         {#if filtered.length > shown}
@@ -489,44 +462,9 @@
   .dk-sort select { min-height: 42px; padding: 0 34px 0 6px; border: 0; border-radius: 999px; background-color: transparent; appearance: none; font-size: 0.9375rem; font-weight: 600; color: var(--c-ink); cursor: pointer;
     background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
 
-  /* The doctor card, a vertical «талон»: portrait and who the doctor is, a tear line, then where, how much and «Записаться». */
-  .dk-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 214px), 1fr)); gap: 20px 16px; }
+  /* Doctor cards (DocCard.svelte). */
+  .dk-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 24px 16px; }
   .dk-card { min-width: 0; }
-  .dk-ticket { --cut: 22px; height: 100%; display: grid; grid-template-rows: auto 1fr auto auto; padding: 10px 10px 0; border-radius: 30px; background: var(--c-surface); overflow: hidden; box-shadow: 0 1px 0 var(--c-line), 0 24px 48px -40px rgba(16, 22, 63, 0.55); transition: box-shadow 0.2s ease, transform 0.25s var(--c-ease); }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .dk-ticket:hover { transform: translateY(-3px); box-shadow: 0 1px 0 var(--c-line), 0 32px 60px -36px rgba(0, 26, 139, 0.45); }
-    .dk-ticket:hover .dk-photo img { transform: scale(1.03); }
-  }
-  .dk-photo { position: relative; display: grid; place-items: center; aspect-ratio: 5 / 5.4; border-radius: 120px 120px 20px 20px; overflow: hidden; background: linear-gradient(160deg, var(--c-brand-soft), #fff1e4); }
-  .dk-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; transition: transform 0.5s var(--c-ease); }
-  .dk-photo :global(.c-initials) { font-size: 2rem; }
-  .dk-rating { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 0.875rem; }
-  .dk-rating .c-star { color: var(--c-accent); }
-  .dk-info { display: grid; gap: 6px; align-content: start; min-width: 0; padding: 14px 8px 16px; }
-  .dk-name { font-size: 1.125rem; line-height: 1.22; letter-spacing: -0.015em; }
-  .dk-name a { color: var(--c-ink); text-decoration: none; }
-  .dk-name a:hover { color: var(--c-brand); text-decoration: underline; text-underline-offset: 0.15em; }
-  .dk-role__more { display: inline-block; color: var(--c-brand); font-weight: 500; }
-  .dk-role { margin: 0; font-size: 0.9375rem; color: var(--c-muted); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .dk-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-  .dk-tags:empty { display: none; }
-  .dk-tags li { padding: 3px 10px; border-radius: 999px; background: var(--c-bg); font-size: 0.8125rem; font-weight: 500; white-space: nowrap; }
-  .dk-tags .dk-tag--kids { background: #fff4e8; color: var(--c-accent-ink); }
-  .dk-reviews { justify-self: start; display: inline-flex; align-items: center; min-height: 32px; font-size: 0.875rem; color: var(--c-muted); text-decoration: underline; text-underline-offset: 0.2em; }
-  .dk-reviews:hover { color: var(--c-ink); }
-
-  .dk-ticket__cut { position: relative; height: 0; margin-inline: 8px; border-top: 2px dashed var(--c-line); }
-  .dk-ticket__cut::before, .dk-ticket__cut::after { content: ''; position: absolute; top: calc(var(--cut) / -2 - 1px); width: var(--cut); height: var(--cut); border-radius: 50%; background: var(--c-bg); }
-  .dk-ticket__cut::before { left: calc(-18px - var(--cut) / 2); }
-  .dk-ticket__cut::after { right: calc(-18px - var(--cut) / 2); }
-
-  .dk-ticket__book { display: grid; gap: 12px; margin-inline: -10px; padding: 14px 18px 18px; background: linear-gradient(180deg, var(--c-surface), color-mix(in srgb, var(--c-brand-soft) 50%, var(--c-surface))); }
-  .dk-meta { display: grid; gap: 2px; margin: 0; font-size: 0.875rem; }
-  .dk-addr { color: var(--c-muted); }
-  .dk-price b { white-space: nowrap; }
-  .dk-cta { width: 100%; min-height: 48px; }
-  .dk-cta:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
-
   .dk-more { justify-self: center; }
   .dk-empty { display: grid; gap: 12px; padding: 24px; border-radius: var(--c-r-card); background: var(--c-surface); }
   .dk-empty p { margin: 0; }
@@ -571,14 +509,6 @@
     .dk-rail__more { display: none; }
     .dk-rail > li { flex: none; }
     .dk-grid { grid-template-columns: 1fr 1fr; gap: 14px 10px; }
-    .dk-ticket { padding: 6px 6px 0; border-radius: 24px; }
-    .dk-info { padding: 12px 6px 14px; }
-    .dk-name { font-size: 1rem; }
-    .dk-role { font-size: 0.875rem; }
-    .dk-ticket__book { margin-inline: -6px; padding: 12px 12px 14px; }
-    .dk-ticket__cut::before { left: calc(-12px - var(--cut) / 2); }
-    .dk-ticket__cut::after { right: calc(-12px - var(--cut) / 2); }
-    .dk-cta { min-height: 44px; padding-inline: 8px; }
   }
   @media (max-width: 359px) { .dk-grid { grid-template-columns: 1fr; } }
   @media (max-width: 400px) {

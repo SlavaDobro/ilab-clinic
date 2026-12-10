@@ -87,7 +87,7 @@ const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>'
 
       <div class="ch-panels" data-ch-panels>
         <div class="ch-panel is-on" role="tabpanel" id="ch-panel-book" aria-labelledby="ch-tab-book" tabindex="0">
-          <div class="ch-panel__grid">
+          <div class="ch-panel__grid ch-panel__grid--cards">
             <div class="ch-panel__lead">
               <h3 class="c-h2">Вот к кому можно попасть сегодня и завтра.</h3>
               <p class="c-muted">Нажмите «Записаться», и я покажу свободное время. В макете оно условное.</p>
@@ -266,6 +266,7 @@ const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>'
   }
   @keyframes ch-answer { from { opacity: 0; transform: translateY(10px); } }
   .ch-panel__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+  .ch-panel__grid--cards { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); }
   .ch-panel__lead { display: grid; gap: 16px; justify-items: start; }
   .ch-panel__lead p { margin: 0; }
   .ch-panel__lead--wide { max-width: 760px; margin-bottom: 28px; }

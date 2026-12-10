@@ -1,81 +1,10 @@
 ---
-// Doctor card for static blocks of direction C (home page, department, diagnostics, «Похожие врачи»).
-// Same vertical «талон» as the catalogue: portrait and who the doctor is, a tear line, then where, price and «Записаться».
+// Doctor card for static blocks of direction C (home page, departments, diagnostics, «Похожие врачи»).
+// Renders the same DocCard as the catalogue, as plain HTML without hydration.
 import type { CDoc } from './data';
-import { rub } from '../../lib/data';
-import { yearsWord } from './data';
-import { ratingText } from '../../lib/reviews';
+import { cHref } from './data';
+import DocCard from './DocCard.svelte';
 interface Props { d: CDoc; eager?: boolean }
 const { d, eager = false } = Astro.props;
-const exp = d.since ? 2026 - d.since : null;
-const more = d.specs.length - 1;
-const moreWord = (n: number) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? 'специальность' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'специальности' : 'специальностей'; };
-const addr = d.addresses[0] ? d.addresses[0] : null;
-const ADDR: Record<string, string> = { kazanskoe: 'Казанское ш., 7 к1', novaya: 'Новая, 28', varvarskaya: 'Варварская, 13', piskunova: 'Пискунова, 21/2' };
 ---
-<article class="cp">
-  <a class="cp__photo" href={d.href} tabindex="-1" aria-hidden="true">
-    {d.photo ? <img src={d.photo} alt="" width="360" height="450" loading={eager ? 'eager' : 'lazy'} /> : <span class="c-initials">{d.initials}</span>}
-    {d.rating && <span class="cp__rating"><span class="c-star">★</span><b>{ratingText(d.rating.avg)}</b></span>}
-  </a>
-  <div class="cp__body">
-    <h3 class="cp__name"><a href={d.href}>{d.name}</a></h3>
-    <p class="cp__role">{d.specs[0] ?? d.role}{more > 0 && <> <span class="cp__more">+{more} {moreWord(more)}</span></>}</p>
-    {(exp || d.degree || d.kids) && (
-      <ul class="cp__tags">
-        {exp && <li>Опыт {exp} {yearsWord(exp)}</li>}
-        {d.degree && <li>{d.degree === 'dmn' ? 'Доктор наук' : 'Кандидат наук'}</li>}
-        {d.kids && <li class="cp__kids">Детский врач</li>}
-      </ul>
-    )}
-  </div>
-  <div class="cp__cut" aria-hidden="true"></div>
-  <div class="cp__book">
-    <p class="cp__meta">
-      {addr && <span class="cp__addr">{ADDR[addr] ?? addr}</span>}
-      {d.price != null && <span>{d.price === 0 ? <>Консультация <b>бесплатно</b></> : <>Приём <b class="c-num">{rub(d.price)}</b></>}</span>}
-    </p>
-    <a class="c-btn c-btn--primary cp__cta" href={`${d.href}#booking`}>Записаться<span class="c-sr"> к врачу {d.name}</span></a>
-  </div>
-</article>
-
-<style>
-  .cp { --cut: 22px; height: 100%; display: grid; grid-template-rows: auto 1fr auto auto; min-width: 0; padding: 10px 10px 0; border-radius: 30px; background: var(--c-surface); overflow: hidden; box-shadow: 0 1px 0 var(--c-line), 0 24px 48px -40px rgba(16, 22, 63, 0.55); transition: box-shadow 0.2s ease, transform 0.25s var(--c-ease); }
-  .cp__photo { position: relative; display: grid; place-items: center; aspect-ratio: 5 / 5.4; border-radius: 120px 120px 20px 20px; overflow: hidden; background: linear-gradient(160deg, var(--c-brand-soft), #fff1e4); }
-  .cp__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; transition: transform 0.5s var(--c-ease); }
-  .cp__photo :global(.c-initials) { font-size: 2rem; }
-  .cp__rating { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--c-ink); font-size: 0.875rem; }
-  .cp__rating .c-star { color: var(--c-accent); }
-  .cp__body { display: grid; gap: 6px; align-content: start; min-width: 0; padding: 14px 8px 16px; }
-  .cp__name { font-size: 1.125rem; line-height: 1.22; letter-spacing: -0.015em; }
-  .cp__name a { color: var(--c-ink); text-decoration: none; }
-  .cp__name a:hover { color: var(--c-brand); text-decoration: underline; text-underline-offset: 0.15em; }
-  .cp__role { margin: 0; font-size: 0.9375rem; color: var(--c-muted); line-height: 1.35; }
-  .cp__more { display: inline-block; color: var(--c-brand); font-weight: 500; }
-  .cp__tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; padding: 0; }
-  .cp__tags li { padding: 3px 10px; border-radius: 999px; background: var(--c-bg); font-size: 0.8125rem; font-weight: 500; white-space: nowrap; }
-  .cp__tags .cp__kids { background: #fff4e8; color: var(--c-accent-ink); }
-  .cp__cut { position: relative; height: 0; margin-inline: 8px; border-top: 2px dashed var(--c-line); }
-  .cp__cut::before, .cp__cut::after { content: ''; position: absolute; top: calc(var(--cut) / -2 - 1px); width: var(--cut); height: var(--cut); border-radius: 50%; background: var(--c-bg); }
-  .cp__cut::before { left: calc(-18px - var(--cut) / 2); }
-  .cp__cut::after { right: calc(-18px - var(--cut) / 2); }
-  .cp__book { display: grid; gap: 12px; margin-inline: -10px; padding: 14px 18px 18px; background: linear-gradient(180deg, var(--c-surface), color-mix(in srgb, var(--c-brand-soft) 50%, var(--c-surface))); }
-  .cp__meta { display: grid; gap: 2px; margin: 0; font-size: 0.875rem; }
-  .cp__addr { color: var(--c-muted); }
-  .cp__meta b { white-space: nowrap; }
-  .cp__cta { width: 100%; min-height: 48px; }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .cp:hover { transform: translateY(-3px); box-shadow: 0 1px 0 var(--c-line), 0 32px 60px -36px rgba(0, 26, 139, 0.45); }
-    .cp:hover .cp__photo img { transform: scale(1.03); }
-  }
-  @media (max-width: 640px) {
-    .cp { padding: 6px 6px 0; border-radius: 24px; }
-    .cp__body { padding: 12px 6px 14px; }
-    .cp__name { font-size: 1rem; }
-    .cp__role { font-size: 0.875rem; }
-    .cp__book { margin-inline: -6px; padding: 12px 12px 14px; }
-    .cp__cut::before { left: calc(-12px - var(--cut) / 2); }
-    .cp__cut::after { right: calc(-12px - var(--cut) / 2); }
-    .cp__cta { min-height: 44px; padding-inline: 8px; }
-  }
-</style>
+<DocCard d={d} eager={eager} reviewsUrl={cHref('c-reviews')} />
