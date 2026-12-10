@@ -1,8 +1,34 @@
 ---
-import Preview from '../../layouts/Preview.astro';
-import '../../styles/preview-b.css';
-import ReviewsPage from '../../components/preview/ReviewsPage.astro';
+// Direction B "Приложение", reviews: app-store style summary, chip filters, cards with "Полезно?".
+// Reviews are DEMO placeholders (lib/reviews.ts) until the clinic provides real ones.
+import { getImage } from 'astro:assets';
+import Layout from '../../directions/b/Layout.astro';
+import ReviewsApp from '../../directions/b/ReviewsApp.svelte';
+import { doctors, groups, doctorPhoto, roleLine } from '../../lib/data';
+import { reviews, formatDate } from '../../lib/reviews';
+import { url, docHref, initials, shortName, groupsOf } from '../../directions/b/helpers';
+
+const byId = new Map(doctors.map((d) => [d.id, d]));
+const photos = new Map<string, string | null>();
+for (const id of new Set(reviews.map((r) => r.doctorId).filter((x): x is string => !!x))) {
+  const img = doctorPhoto(byId.get(id)!);
+  photos.set(id, img ? (await getImage({ src: img, width: 96, height: 96, fit: 'cover', position: 'top', format: 'webp' })).src : null);
+}
+const list = reviews.map((r) => {
+  const d = r.doctorId ? byId.get(r.doctorId) : null;
+  return {
+    id: r.id, name: r.name, date: r.date, dateText: formatDate(r.date), rating: r.rating, text: r.text, source: r.source, visited: r.visited,
+    doctor: d ? { id: d.id, name: d.name, short: shortName(d.name), role: roleLine(d), href: docHref(d.id), photo: photos.get(d.id) ?? null, initials: initials(d.name), groups: groupsOf(d) } : null,
+  };
+});
 ---
-<Preview dir="b" title="Отзывы пациентов о врачах ИмиджЛаб (превью B)">
-  <ReviewsPage dir="b" />
-</Preview>
+<Layout title="Отзывы пациентов о врачах ИмиджЛаб (превью B)" tab="reviews">
+  <div class="b-wrap b-page">
+    <header class="b-pagehead">
+      <nav class="b-crumbs" aria-label="Вы здесь"><a href={url.home}>Главная</a><span aria-hidden="true">/</span><span aria-current="page">Отзывы</span></nav>
+      <h1 class="b-pagehead__title">Отзывы пациентов</h1>
+      <p class="b-pagehead__sub">Выберите направление или врача, прочитайте отзывы и сразу запишитесь.</p>
+    </header>
+    <ReviewsApp client:load reviews={list} groups={groups} />
+  </div>
+</Layout>

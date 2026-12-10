@@ -1,11 +1,191 @@
 ---
-import Preview from '../../layouts/Preview.astro';
-import '../../styles/preview-b.css';
-import DoctorProfile from '../../components/preview/DoctorProfile.astro';
-import { doctorById } from '../../lib/data';
+// Direction B "Приложение", doctor profile: header with key numbers, tabs, booking card or bottom sheet.
+import { Image } from 'astro:assets';
+import Layout from '../../directions/b/Layout.astro';
+import Icon from '../../directions/b/Icon.svelte';
+import DoctorBooking from '../../directions/b/DoctorBooking.svelte';
+import { doctorById, doctorPhoto, deptById, deptName, addressById, rub } from '../../lib/data';
 import { PREVIEW_DOCTOR } from '../../lib/featured';
+import { reviewsFor, ratingText, reviewsWord, formatDate } from '../../lib/reviews';
+import { base, url, toBDoc, doctorPrices, yearsText } from '../../directions/b/helpers';
+
 const doctor = doctorById.get(PREVIEW_DOCTOR)!;
+const d = await toBDoc(doctor);
+const photo = doctorPhoto(doctor);
+const addrs = doctor.addresses.map((a) => addressById.get(a)).filter((a): a is NonNullable<typeof a> => !!a);
+const bio = doctor.bio.filter((p) => !/^[«"“]/.test(p));
+const all = reviewsFor(doctor.id);
+const top = all.slice(0, 3);
+const dist = [5, 4, 3, 2, 1].map((n) => ({ n, c: all.filter((r) => r.rating === n).length }));
+const prices = doctorPrices(doctor);
+const dept = doctor.departments[0];
+const deptHref = dept ? `${base}${deptById.get(dept)?.oldUrl}` : `${base}/ceny.html`;
+const reviewsHref = `${url.reviews}?doctor=${doctor.id}`;
+const edu = doctor.education.map((e) => {
+  const m = e.match(/^(\d{4}(?:\s*[-–]\s*\d{4})?)\s*гг?\.?\s*[–-]?\s*(.*)$/);
+  const text = (m ? m[2] : e).trim();
+  return { year: m ? m[1].replace(/\s+/g, '') : '', text: text[0].toUpperCase() + text.slice(1) };
+}).sort((a, b) => (a.year && b.year ? a.year.localeCompare(b.year) : 0));
+const tabs = [
+  { id: 'about', label: 'О враче' },
+  { id: 'reviews', label: 'Отзывы', count: all.length },
+  { id: 'prices', label: 'Цены' },
+  { id: 'edu', label: 'Образование' },
+];
 ---
-<Preview dir="b" title={`${doctor.name}: запись на приём (превью B)`}>
-  <DoctorProfile doctor={doctor} dir="b" />
-</Preview>
+<Layout title={`${doctor.name}: запись на приём (превью B)`} tab="doctors">
+  <div class="b-wrap b-page b-prof">
+    <nav class="b-crumbs" aria-label="Вы здесь">
+      <a href={url.home}>Главная</a><span aria-hidden="true">/</span>
+      <a href={url.doctors}>Врачи</a><span aria-hidden="true">/</span>
+      {dept && <a href={deptHref}>{deptName(dept)}</a>}
+    </nav>
+
+    <div class="b-prof__grid">
+      <div class="b-prof__main">
+        <header class="b-prof__head">
+          <div class="b-prof__ph">
+            {photo ? <Image src={photo} alt={`${doctor.name}, фото`} widths={[240, 400, 560]} sizes="(min-width: 1024px) 220px, 120px" loading="eager" /> : <span>{d.initials}</span>}
+          </div>
+          <div class="b-prof__who">
+            <h1 class="b-prof__name">{doctor.name}</h1>
+            <p class="b-prof__role">{d.role}</p>
+            <ul class="b-det__tags">
+              {doctor.degree && <li>{doctor.degree}</li>}
+              {doctor.departments.map((x) => <li>{deptName(x)}</li>)}
+            </ul>
+          </div>
+          <dl class="b-stats b-prof__stats">
+            <div><dt>Опыт</dt><dd>{d.exp ? yearsText(d.exp) : 'Уточняется'}</dd></div>
+            <div><dt>Первичный приём</dt><dd>{d.price != null ? rub(d.price) : 'Уточните'}</dd></div>
+            <div><dt>Рейтинг</dt><dd>{d.rating ? <a href="#reviews" data-tab-link="reviews"><Icon name="star" size={16} filled stroke={0} />{ratingText(d.rating.avg)}<span class="b-stats__c">{d.rating.count} {reviewsWord(d.rating.count)}</span></a> : 'Нет отзывов'}</dd></div>
+            <div><dt>Ближайшее время</dt><dd class="b-prof__next"><span class="b-dot" aria-hidden="true"></span>{d.next.day}, {d.next.time}</dd></div>
+          </dl>
+        </header>
+
+        <div class="b-tabs" data-tabs>
+          <div class="b-tabs__list" role="tablist" aria-label="Разделы профиля">
+            {tabs.map((t, i) => (
+              <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={t.id}>
+                {t.label}{t.count ? <span class="b-tabs__n">{t.count}</span> : null}
+              </button>
+            ))}
+          </div>
+
+          <section class="b-panel" role="tabpanel" id="panel-about" aria-labelledby="tab-about" tabindex="0">
+            {doctor.quote && <blockquote class="b-prof__quote"><p>{doctor.quote}</p></blockquote>}
+            <div class="b-prof__bio">{bio.map((p) => <p>{p}</p>)}</div>
+            <div class="b-prof__facts">
+              {doctor.schedule.length > 0 && (
+                <div class="b-fact">
+                  <span class="b-tile__ico"><Icon name="clock" /></span>
+                  <div><h2 class="b-fact__t">График приёма</h2>{doctor.schedule.map((s) => <p>{s}</p>)}<p class="b-muted b-small">Точное время уточнит администратор.</p></div>
+                </div>
+              )}
+              {addrs.map((a) => (
+                <div class="b-fact">
+                  <span class="b-tile__ico"><Icon name="pin" /></span>
+                  <div><h2 class="b-fact__t">Где принимает</h2><p>{a.full}</p>{a.hours && <p class="b-muted b-small">{a.hours}</p>}</div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section class="b-panel" role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" tabindex="0" hidden>
+            {d.rating && (
+              <div class="b-rsum b-rsum--compact">
+                <div class="b-rsum__score"><span class="b-rsum__n">{ratingText(d.rating.avg)}</span><span class="b-stars b-stars--l" style={`--v:${d.rating.avg / 5}`} aria-hidden="true"></span><span class="b-muted">{d.rating.count} {reviewsWord(d.rating.count)}</span></div>
+                <ul class="b-rsum__dist" aria-label="Распределение оценок">
+                  {dist.map((x) => <li><span>{x.n}</span><span class="b-rsum__bar" aria-hidden="true"><span style={`width:${all.length ? (x.c / all.length) * 100 : 0}%`}></span></span><span class="b-rsum__c">{x.c}<span class="b-visually-hidden"> {reviewsWord(x.c)} с оценкой {x.n}</span></span></li>)}
+                </ul>
+              </div>
+            )}
+            <ul class="b-rv__list b-rv__list--one">
+              {top.map((r) => (
+                <li class="b-rcard">
+                  <div class="b-rcard__head">
+                    <span class="b-rcard__ava" aria-hidden="true">{r.name[0]}</span>
+                    <p class="b-rcard__who"><b>{r.name}</b><span class="b-muted"><time datetime={r.date}>{formatDate(r.date)}</time>, {r.source}</span></p>
+                    {r.visited && <span class="b-badge b-badge--ok"><Icon name="shield" size={14} />Был на приёме</span>}
+                  </div>
+                  <p class="b-rcard__stars"><span class="b-stars" style={`--v:${r.rating / 5}`} aria-hidden="true"></span><span class="b-visually-hidden">Оценка {r.rating} из 5</span></p>
+                  <p class="b-rcard__text">{r.text}</p>
+                </li>
+              ))}
+            </ul>
+            <div class="b-panel__foot">
+              <a class="b-btn b-btn--soft" href={reviewsHref}>Все {all.length} {reviewsWord(all.length)} о враче</a>
+              <span class="b-small b-muted">Отзывы в макете — примеры</span>
+            </div>
+          </section>
+
+          <section class="b-panel" role="tabpanel" id="panel-prices" aria-labelledby="tab-prices" tabindex="0" hidden>
+            <ul class="b-plist b-plist--prof">
+              {d.price != null && <li><span>Первичный приём</span><b>{rub(d.price)}</b></li>}
+              {prices.map((p) => <li><span>{p.name}</span><b>{rub(p.price)}</b></li>)}
+            </ul>
+            <div class="b-panel__foot">
+              <a class="b-btn b-btn--soft" href={`${deptHref}#prices`}>Все цены отделения</a>
+              <span class="b-small b-muted">Точную стоимость лечения врач назовёт после осмотра.</span>
+            </div>
+          </section>
+
+          <section class="b-panel" role="tabpanel" id="panel-edu" aria-labelledby="tab-edu" tabindex="0" hidden>
+            <h2 class="b-panel__t">Образование и повышение квалификации</h2>
+            <ol class="b-timeline">
+              {edu.map((e) => <li>{e.year && <span class="b-timeline__y">{e.year}</span>}<p>{e.text}</p></li>)}
+            </ol>
+            {doctor.accreditation.length > 0 && (
+              <div class="b-fact b-fact--accr">
+                <span class="b-tile__ico"><Icon name="shield" /></span>
+                <div><h2 class="b-fact__t">Аккредитация</h2>{doctor.accreditation.map((a) => <p>{a}</p>)}</div>
+              </div>
+            )}
+          </section>
+        </div>
+
+        <p class="b-warn b-prof__warn">Имеются противопоказания, необходима консультация специалиста.</p>
+      </div>
+
+      <aside class="b-prof__aside">
+        <DoctorBooking client:load doctor={doctor.name} days={d.days} addresses={d.addresses} next={d.next} price={d.price} />
+      </aside>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  // WAI-ARIA tabs: arrows move between tabs, Home and End jump, links like #reviews open their tab.
+  const root = document.querySelector<HTMLElement>('[data-tabs]');
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const show = (tab: HTMLButtonElement, focus = false) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+      }
+      if (focus) tab.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', (e) => {
+        const k = e.key;
+        const n = k === 'ArrowRight' ? i + 1 : k === 'ArrowLeft' ? i - 1 : k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : null;
+        if (n === null) return;
+        e.preventDefault();
+        show(tabs[(n + tabs.length) % tabs.length], true);
+      });
+    });
+    const open = (id: string) => {
+      const t = tabs.find((x) => x.dataset.tab === id);
+      if (!t) return false;
+      show(t);
+      root.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      return true;
+    };
+    document.querySelectorAll<HTMLAnchorElement>('[data-tab-link]').forEach((a) => a.addEventListener('click', (e) => { if (open(a.dataset.tabLink!)) e.preventDefault(); }));
+    if (location.hash) open(location.hash.slice(1));
+  }
+</script>

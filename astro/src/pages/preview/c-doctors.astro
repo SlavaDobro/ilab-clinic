@@ -1,8 +1,26 @@
 ---
-import Preview from '../../layouts/Preview.astro';
-import '../../styles/preview-c.css';
-import DoctorsCatalog from '../../components/preview/DoctorsCatalog.astro';
+// Direction C: doctors catalogue with the assistant line on top.
+import Layout from '../../directions/c/Layout.astro';
+import DoctorsAsk from '../../directions/c/DoctorsAsk.svelte';
+import { compactDoctors, specs, cHref, DAYS, doctorsWord } from '../../directions/c/data';
+import { doctors, groups, addresses } from '../../lib/data';
+
+const list = await compactDoctors(360);
+const addrs = addresses.filter((a) => a.hours || a.id === 'varvarskaya').map((a) => ({ id: a.id, title: a.title }));
+const complaintSpecs = specs().map((s) => ({ re: s.re, stem: s.stem, nom: s.nom }));
 ---
-<Preview dir="c" title="Врачи клиники ИмиджЛаб: запись на приём (превью C)">
-  <DoctorsCatalog dir="c" />
-</Preview>
+<Layout page="doctors" title="Врачи клиники ИмиджЛаб: подбор и запись на приём (превью C)">
+  <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
+    <ol>
+      <li><a href={cHref('c')}>Главная</a></li>
+      <li><span aria-current="page">Врачи</span></li>
+    </ol>
+  </nav>
+  <section class="c-wrap" aria-labelledby="cd-title">
+    <div class="c-pagehead">
+      <h1 id="cd-title" class="c-h1">Врачи клиники</h1>
+      <p class="c-lead">{doctors.length} {doctorsWord(doctors.length)}. Напишите, кого ищете, и помощник сам выставит фильтры.</p>
+    </div>
+    <DoctorsAsk client:load doctors={list} groups={groups} addresses={addrs} days={DAYS} reviewsUrl={cHref('c-reviews')} complaintSpecs={complaintSpecs} />
+  </section>
+</Layout>

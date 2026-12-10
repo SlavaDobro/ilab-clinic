@@ -1,8 +1,21 @@
 ---
-import Preview from '../../layouts/Preview.astro';
-import '../../styles/preview-b.css';
-import DoctorsCatalog from '../../components/preview/DoctorsCatalog.astro';
+// Direction B "Приложение", doctors: master-detail catalogue with booking next to the list.
+import Layout from '../../directions/b/Layout.astro';
+import DoctorsApp from '../../directions/b/DoctorsApp.svelte';
+import { doctors, groups, addresses } from '../../lib/data';
+import { url, toBDoc, byNearest } from '../../directions/b/helpers';
+
+const list = (await Promise.all(doctors.map((d) => toBDoc(d, { photo: true })))).sort(byNearest);
+const addrs = addresses.filter((a) => a.hours).map((a) => ({ id: a.id, title: a.title }));
+const DAYS = ['Сегодня', 'Завтра', 'Пт, 12 дек'];
 ---
-<Preview dir="b" title="Врачи клиники ИмиджЛаб: запись на приём (превью B)">
-  <DoctorsCatalog dir="b" />
-</Preview>
+<Layout title="Врачи клиники ИмиджЛаб: запись на приём (превью B)" tab="doctors">
+  <div class="b-wrap b-page">
+    <header class="b-pagehead">
+      <nav class="b-crumbs" aria-label="Вы здесь"><a href={url.home}>Главная</a><span aria-hidden="true">/</span><span aria-current="page">Врачи</span></nav>
+      <h1 class="b-pagehead__title">Врачи</h1>
+      <p class="b-pagehead__sub">{doctors.length} специалистов. Нажмите на врача, чтобы выбрать день и время. Запись без перехода на другую страницу.</p>
+    </header>
+    <DoctorsApp client:load doctors={list} groups={groups} addresses={addrs} days={DAYS} reviewsUrl={url.reviews} />
+  </div>
+</Layout>

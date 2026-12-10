@@ -1,8 +1,46 @@
 ---
-import Preview from '../../layouts/Preview.astro';
-import '../../styles/preview-a.css';
-import ReviewsPage from '../../components/preview/ReviewsPage.astro';
+// Reviews, direction A: a dashboard (score, distribution, months, sources) above the feed.
+// Reviews are DEMO placeholders (src/lib/reviews.ts) until the clinic provides real ones.
+import { getImage } from 'astro:assets';
+import Layout from '../../directions/a/Layout.astro';
+import ReviewsDash from '../../directions/a/ReviewsDash.svelte';
+import { doctors, groups, doctorPhoto, roleLine } from '../../lib/data';
+import { reviews, formatDate } from '../../lib/reviews';
+import { aBase as base, aDocHref, initials, doctorGroups } from '../../directions/a/helpers';
+
+const byId = new Map(doctors.map((d) => [d.id, d]));
+const photos = new Map<string, string | null>();
+for (const id of new Set(reviews.map((r) => r.doctorId).filter((x): x is string => !!x))) {
+  const img = doctorPhoto(byId.get(id)!);
+  photos.set(id, img ? (await getImage({ src: img, width: 80, height: 80, fit: 'cover', position: 'top', format: 'webp' })).src : null);
+}
+const list = reviews.map((r) => {
+  const d = r.doctorId ? byId.get(r.doctorId) : null;
+  return {
+    id: r.id, name: r.name, date: r.date, dateText: formatDate(r.date), rating: r.rating, text: r.text, source: r.source, visited: r.visited,
+    doctor: d ? { id: d.id, name: d.name, role: roleLine(d), href: aDocHref(d.id), photo: photos.get(d.id) ?? null, initials: initials(d.name), groups: doctorGroups(d) } : null,
+  };
+});
 ---
-<Preview dir="a" title="Отзывы пациентов о врачах ИмиджЛаб (превью A)">
-  <ReviewsPage dir="a" />
-</Preview>
+<Layout title="Отзывы пациентов о врачах ИмиджЛаб (превью A)" current="reviews" bookHref={`${base}/preview/a-doctors.html`}>
+  <nav class="a-crumbs a-wrap" aria-label="Вы здесь">
+    <ol>
+      <li><a href={`${base}/preview/a.html`}>Главная</a></li>
+      <li><span aria-current="page">Отзывы</span></li>
+    </ol>
+  </nav>
+  <section class="a-wrap revp" aria-labelledby="revp-title">
+    <div class="a-shead">
+      <div class="a-shead__text">
+        <h1 id="revp-title" class="a-h1 revp__title">Отзывы пациентов</h1>
+        <p class="a-lead">Оценки врачей и клиники в цифрах. Выберите направление или врача, прочитайте отзывы и сразу запишитесь.</p>
+      </div>
+    </div>
+    <ReviewsDash client:load reviews={list} groups={groups} />
+  </section>
+</Layout>
+
+<style>
+  .revp { padding-bottom: 24px; }
+  .revp__title { font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.6rem); }
+</style>

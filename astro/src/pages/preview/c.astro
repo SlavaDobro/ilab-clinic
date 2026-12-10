@@ -1,134 +1,284 @@
 ---
-import { Image } from 'astro:assets';
-import Preview from '../../layouts/Preview.astro';
-import '../../styles/preview-c.css';
-import SmartSearch from '../../components/SmartSearch.svelte';
-import ScanSection from '../../components/preview/ScanSection.astro';
-import Directory from '../../components/preview/Directory.astro';
-import DoctorCard from '../../components/preview/DoctorCard.astro';
-import { groups, doctors, deptById, doctorPhoto, roleLine, promos, addresses, rub } from '../../lib/data';
-import { pickDoctors, HOME_DOCTORS, HINTS, PREVIEW_DOCTOR } from '../../lib/featured';
+// Direction C "Ассистент": the home page is a conversation. The first screen is the assistant; below, the assistant offers scenarios.
+import Layout from '../../directions/c/Layout.astro';
+import Assistant from '../../directions/c/Assistant.svelte';
+import ScanAsk from '../../directions/c/ScanAsk.svelte';
+import DocPortrait from '../../directions/c/DocPortrait.astro';
+import { assistantData, compactDoctors, popularLabs, topicCounts, cHref, base, doctorsWord, PHONE, PHONE_HREF } from '../../directions/c/data';
+import { addresses, deptById, doctors, rub } from '../../lib/data';
+import { HOME_DOCTORS, PREVIEW_DOCTOR, scanZones, dentalTop } from '../../lib/featured';
+import { reviews, ratingText, reviewsWord } from '../../lib/reviews';
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const docHref = (id: string) => (id === PREVIEW_DOCTOR ? `${base}/preview/c-doctor.html` : `${base}/${id}.html`);
-const wall = pickDoctors(HOME_DOCTORS);
-const groupOf = (deptIds: string[]) => [...new Set(deptIds.map((d) => deptById.get(d)?.group).filter(Boolean))] as string[];
-// A balanced selection of doctors with photos: up to 3 per group.
-const perGroup = new Map<string, number>();
-const browse = doctors.filter((d) => {
-  if (!d.photo || !d.hasPage) return false;
-  const g = groupOf(d.departments)[0];
-  if (!g) return false;
-  const n = perGroup.get(g) ?? 0;
-  if (n >= 3) return false;
-  perGroup.set(g, n + 1);
-  return true;
-});
-const usedGroups = groups.filter((g) => perGroup.has(g.id));
-// One offer per department, so the block shows the breadth of the clinic.
-const promoPick = [...new Map(promos.filter((p) => p.price && p.price > 0).map((p) => [p.section, p] as const)).values()]
+const data = await assistantData();
+const all = await compactDoctors(360);
+const byId = new Map(all.map((d) => [d.id, d]));
+const DAY = (d: string) => (d === 'Сегодня' ? 0 : d === 'Завтра' ? 1 : 2);
+const bookDocs = HOME_DOCTORS.map((id) => byId.get(id)!).filter(Boolean).toSorted((a, b) => DAY(a.day) - DAY(b.day)).slice(0, 4);
+const kidsDocs = all.filter((d) => d.kids && d.photo && /педиатр/i.test(d.role)).slice(0, 3);
+const dentalDocs = [byId.get(PREVIEW_DOCTOR)!, ...all.filter((d) => d.id !== PREVIEW_DOCTOR && d.photo && d.groups.includes('stomatologiya'))].slice(0, 3);
+const kidsPrices = (deptById.get('imagekroha')?.prices ?? [])
+  .flatMap((pl) => pl.sections.flatMap((s) => s.items))
+  .filter((i) => i.price && /^Первичный прием (\(осмотр, консультация\) )?(врача-)?(педиатра|детского невролога|детского отоларинголога|детского офтальмолога)$/i.test(i.name.trim()))
+  .map((i) => ({ name: i.name.replace(/^Первичный прием (\(осмотр, консультация\) )?(врача-)?/i, 'Приём ').replace(/детского /i, 'детского '), price: i.price! }))
   .slice(0, 4);
+const dental = dentalTop();
+const labs = popularLabs();
+
+const avg = reviews.reduce((s, r) => s + r.rating, 0) / reviews.length;
+const topics = topicCounts(reviews.map((r) => r.text)).slice(0, 4);
+const quotes = reviews.filter((r) => r.rating === 5 && r.doctorId && r.text.length < 170).filter((r, i, arr) => arr.findIndex((x) => x.text === r.text || x.name === r.name) === i).slice(0, 2);
+const quoteDoc = (id: string | null) => (id ? doctors.find((d) => d.id === id) : null);
 const mainAddrs = addresses.filter((a) => a.hours);
+const zones = scanZones();
+const min = (k: 'mri' | 'ct') => Math.min(...zones.flatMap((z) => z[k].map((s) => s.price)));
+const compare: [string, string, string][] = [
+  ['Как работает', 'Магнитное поле и радиоволны', 'Рентгеновское излучение'],
+  ['Облучение', 'Нет', 'Есть, небольшая доза'],
+  ['Лучше видно', 'Мозг, связки, хрящи, диски, органы', 'Кости, лёгкие, камни, свежие травмы'],
+  ['Длительность', '20–40 минут', '5–15 минут'],
+  ['Ограничения', 'Кардиостимулятор и металл в теле', 'Беременность'],
+  ['Стоимость', `от ${rub(min('mri'))}`, `от ${rub(min('ct'))}`],
+];
+const replies = [
+  { href: '#book', label: 'Записаться к врачу' },
+  { href: '#scan', label: 'МРТ или КТ' },
+  { href: '#labs', label: 'Сдать анализы' },
+  { href: '#kids', label: 'Ребёнку' },
+  { href: '#dental', label: 'Стоматология' },
+];
+const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>';
 ---
-<Preview dir="c" title="ИмиджЛаб: врачи и запись на приём в Нижнем Новгороде (превью C)">
-  <section class="c-hero" aria-labelledby="c-hero-title">
-    <div class="wrap c-hero__grid">
-      <div class="c-hero__main">
-        <h1 id="c-hero-title" class="c-hero__title">Найдём врача, который нужен именно вам</h1>
-        <p class="c-hero__sub">{doctors.length} специалистов в одной клинике. У каждого врача на странице опыт, график, цены и свободное время.</p>
-        <div class="c-hero__search" id="booking">
-          <SmartSearch client:load indexUrl={`${base}/search-index.json`} label="Кого или что ищете" placeholder="Фамилия врача или услуга" hints={HINTS} doctorsUrl={`${base}/preview/c-doctors.html`} />
+<Layout page="home" title="ИмиджЛаб: помощник подберёт врача и время приёма (превью C)">
+  <section class="ch-hero" aria-labelledby="ch-hero-title">
+    <div class="c-wrap ch-hero__in">
+      <div class="ch-hero__head">
+        <span class="c-orb ch-hero__orb" data-orb-sync data-state="idle" aria-hidden="true" set:html={orb} />
+        <div class="ch-hero__greet">
+          <p class="ch-hero__who">Помощник ИмиджЛаб</p>
+          <h1 id="ch-hero-title" class="c-display">Расскажите, что беспокоит. Подскажу врача и свободное время.</h1>
         </div>
       </div>
-      <ul class="c-wall" aria-label="Врачи клиники">
-        {wall.map((d, i) => {
-          const photo = doctorPhoto(d);
-          return (
-            <li class="c-wall__item" style={`--i:${i}`}>
-              <a href={docHref(d.id)}>
-                {photo && <Image src={photo} alt="" widths={[200, 300, 400]} sizes="(min-width: 1100px) 170px, 40vw" loading={i < 4 ? 'eager' : 'lazy'} />}
-                <span class="c-wall__cap"><span class="c-wall__name">{d.name.split(' ').slice(0, 2).join(' ')}</span><span class="c-wall__role">{roleLine(d).split(',')[0]}</span></span>
-              </a>
-            </li>
-          );
-        })}
+      <div class="ch-hero__ask">
+        <Assistant client:load data={data} inputId="c-ask-input" />
+      </div>
+      <ul class="ch-trust" aria-label="Коротко о клинике">
+        <li><span class="c-star" aria-hidden="true">★</span> <b class="c-num">{ratingText(avg)}</b> из 5 по {reviews.length} {reviewsWord(reviews.length)}<span class="ch-trust__demo">в макете примеры</span></li>
+        <li><b class="c-num">{doctors.length}</b> {doctorsWord(doctors.length)} в одной клинике</li>
+        <li>Ежедневно 8:00–20:00, <a href={PHONE_HREF}>{PHONE}</a></li>
       </ul>
     </div>
   </section>
 
-  <section class="section c-browse" aria-labelledby="c-browse-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="c-browse-title" class="h2">Врачи по направлениям</h2>
+  <section class="ch-more" aria-labelledby="ch-more-title">
+    <div class="c-wrap">
+      <div class="c-says ch-more__ask">
+        <span class="c-orb c-orb--s" aria-hidden="true" set:html={orb} />
+        <div class="c-bubble ch-more__bubble">
+          <h2 id="ch-more-title" class="ch-more__t">Чем ещё помочь?</h2>
+          <ul class="ch-replies">{replies.map((r) => <li><a class="c-chip" href={r.href}>{r.label}</a></li>)}</ul>
+        </div>
       </div>
-      <div class="c-filter" role="group" aria-label="Показать врачей направления">
-        <button type="button" class="c-chip" aria-pressed="true" data-filter="all">Все</button>
-        {usedGroups.map((g) => <button type="button" class="c-chip" aria-pressed="false" data-filter={g.id}>{g.title}</button>)}
+    </div>
+  </section>
+
+  <section class="ch-scn" id="book" aria-labelledby="ch-book-t">
+    <div class="c-wrap ch-scn__grid">
+      <div class="ch-scn__ask">
+        <h2 id="ch-book-t" class="c-h2">Записаться к врачу? Вот у кого есть время сегодня и завтра.</h2>
+        <p class="c-muted">Нажмите на время, и я открою запись. Время в макете условное.</p>
+        <a class="c-btn c-btn--line" href={cHref('c-doctors')}>Все {doctors.length} {doctorsWord(doctors.length)}</a>
       </div>
-      <p class="visually-hidden" role="status" aria-live="polite" id="c-filter-status"></p>
-      <div class="doc-grid c-grid">
-        {browse.map((d) => (
-          <div data-groups={groupOf(d.departments).join(' ')}>
-            <DoctorCard doctor={d} href={docHref(d.id)} />
+      <div class="ch-scn__answer">
+        <div class="ch-portraits">{bookDocs.map((d, i) => <DocPortrait d={d} eager={i < 2} />)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch-scn" id="scan" aria-labelledby="ch-scan-t">
+    <div class="c-wrap ch-scn__grid ch-scn__grid--wide">
+      <div class="ch-scn__ask">
+        <h2 id="ch-scan-t" class="c-h2">МРТ или КТ? Сначала скажите, что хотите обследовать.</h2>
+        <p class="c-muted">Покажу цены, длительность и когда обычно назначают это исследование.</p>
+      </div>
+      <div class="ch-scn__answer">
+        <ScanAsk client:visible zones={zones} compare={compare} pricesHref={`${base}/diagnosticheskoe-otdelenie.html#prices`} />
+      </div>
+    </div>
+  </section>
+
+  <section class="ch-scn" id="labs" aria-labelledby="ch-labs-t">
+    <div class="c-wrap ch-scn__grid">
+      <div class="ch-scn__ask">
+        <h2 id="ch-labs-t" class="c-h2">Сдать анализы? Вот что сдают чаще всего.</h2>
+        <p class="c-muted">Результаты приходят в личный кабинет. Их можно сразу показать врачу в клинике.</p>
+      </div>
+      <div class="ch-scn__answer">
+        <div class="ch-pricecard">
+          <ul class="ch-prices">{labs.map((l) => <li><span>{l.name}</span><b class="c-num">{rub(l.price)}</b></li>)}</ul>
+          <div class="ch-actions">
+            <a class="c-btn c-btn--primary" href={`${base}/laboratornye-issledovaniya.html`}>Все анализы и цены</a>
+            <a class="c-btn c-btn--line" href="https://lk.ilab-clinic.ru/">Результаты в личном кабинете</a>
           </div>
-        ))}
-      </div>
-      <a class="btn btn--ghost c-all" href={`${base}/preview/c-doctors.html`}>Все врачи клиники</a>
-    </div>
-  </section>
-
-  <ScanSection />
-
-  <section class="section c-promo" aria-labelledby="c-promo-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="c-promo-title" class="h2">Акции этого месяца</h2>
-      </div>
-      <ul class="c-promo__list">
-        {promoPick.map((p) => (
-          <li class="c-promo__item">
-            <span class="c-promo__dept">{p.section.charAt(0) + p.section.slice(1).toLowerCase()}</span>
-            <span class="c-promo__title">{p.title}</span>
-            <span class="c-promo__price">{rub(p.price)}</span>
-          </li>
-        ))}
-      </ul>
-      <p class="c-promo__warn">Имеются противопоказания, необходима консультация специалиста. <a href={`${base}/specialnye-predlogeniya.html`}>Все акции и условия</a></p>
-    </div>
-  </section>
-
-  <Directory title="Все отделения" />
-
-  <section class="section c-visit" aria-labelledby="c-visit-title">
-    <div class="wrap c-visit__grid">
-      <h2 id="c-visit-title" class="h2">Ждём вас</h2>
-      {mainAddrs.map((a) => (
-        <div class="c-visit__item">
-          <h3 class="h3">{a.title}</h3>
-          <p>{a.full}</p>
-          {a.note && <p class="c-visit__note">{a.note}</p>}
-          <p><a href={`tel:${a.phone.replace(/[^+\d]/g, '')}`}>{a.phone}</a>, {a.hours.toLowerCase()}</p>
         </div>
-      ))}
+      </div>
     </div>
   </section>
-</Preview>
 
-<script>
-  const chips = document.querySelectorAll<HTMLButtonElement>('.c-chip');
-  const cards = document.querySelectorAll<HTMLElement>('.c-grid > [data-groups]');
-  const status = document.getElementById('c-filter-status');
-  chips.forEach((chip) =>
-    chip.addEventListener('click', () => {
-      const f = chip.dataset.filter!;
-      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-      let shown = 0;
-      cards.forEach((card) => {
-        const on = f === 'all' || card.dataset.groups!.split(' ').includes(f);
-        card.hidden = !on;
-        if (on) shown++;
-      });
-      if (status) status.textContent = `Показано врачей: ${shown}`;
-    })
-  );
-</script>
+  <section class="ch-scn" id="kids" aria-labelledby="ch-kids-t">
+    <div class="c-wrap ch-scn__grid">
+      <div class="ch-scn__ask">
+        <h2 id="ch-kids-t" class="c-h2">Ребёнку? Вот детские врачи с ближайшим временем.</h2>
+        <p class="c-muted">Принимают в детской клинике ИмиджКроха.</p>
+        <ul class="ch-prices ch-prices--plain">{kidsPrices.map((p) => <li><span>{p.name}</span><b class="c-num">{rub(p.price)}</b></li>)}</ul>
+        <a class="c-btn c-btn--line" href={`${cHref('c-doctors')}?kids=1`}>Все детские врачи</a>
+      </div>
+      <div class="ch-scn__answer">
+        <div class="ch-portraits ch-portraits--3">{kidsDocs.map((d) => <DocPortrait d={d} />)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch-scn" id="dental" aria-labelledby="ch-dental-t">
+    <div class="c-wrap ch-scn__grid">
+      <div class="ch-scn__ask">
+        <h2 id="ch-dental-t" class="c-h2">Стоматология? Вот цены на частые услуги и врачи.</h2>
+        <ul class="ch-prices ch-prices--plain">{dental.map((p) => <li><span>{p.name}</span><b class="c-num">{rub(p.price)}</b></li>)}</ul>
+        <p class="c-warn ch-warn">Имеются противопоказания, необходима консультация специалиста.</p>
+      </div>
+      <div class="ch-scn__answer">
+        <div class="ch-portraits ch-portraits--3">{dentalDocs.map((d) => <DocPortrait d={d} />)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch-scn ch-trustblock" aria-labelledby="ch-trust-t">
+    <div class="c-wrap ch-scn__grid">
+      <div class="ch-scn__ask">
+        <h2 id="ch-trust-t" class="c-h2">Что говорят пациенты</h2>
+        <p class="ch-score"><b class="c-num">{ratingText(avg)}</b><span>из 5, {reviews.length} {reviewsWord(reviews.length)}</span></p>
+        <p class="c-muted c-small">В макете отзывы — примеры. На сайте будут настоящие отзывы со ссылкой на источник.</p>
+      </div>
+      <div class="ch-scn__answer ch-trust__answer">
+        <div class="c-says">
+          <span class="c-orb c-orb--s" aria-hidden="true" set:html={orb} />
+          <div class="c-bubble">
+            <p class="ch-trust__lead">Чаще всего в отзывах отмечают:</p>
+            <ul class="ch-topics">{topics.map((t) => <li><a class="c-chip" href={`${cHref('c-reviews')}?topic=${t.id}`}>{t.title}<span class="ch-topics__n c-num">{t.count}</span></a></li>)}</ul>
+          </div>
+        </div>
+        <ul class="ch-quotes">
+          {quotes.map((r) => {
+            const d = quoteDoc(r.doctorId);
+            return (
+              <li>
+                <blockquote class="c-bubble c-bubble--you"><p>{r.text}</p></blockquote>
+                <p class="ch-quotes__by">{r.name}{d && <>, о враче <a href={d.id === PREVIEW_DOCTOR ? cHref('c-doctor') : `${base}/${d.id}.html`}>{d.name}</a></>}</p>
+              </li>
+            );
+          })}
+        </ul>
+        <a class="c-btn c-btn--line" href={cHref('c-reviews')}>Все отзывы</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch-scn" aria-labelledby="ch-addr-t">
+    <div class="c-wrap ch-scn__grid">
+      <div class="ch-scn__ask">
+        <h2 id="ch-addr-t" class="c-h2">Где принимаем</h2>
+      </div>
+      <div class="ch-scn__answer">
+        <ul class="ch-addrs">
+          {mainAddrs.map((a) => (
+            <li>
+              <h3 class="c-h3">{a.title}</h3>
+              <p>{a.full}</p>
+              {a.note && <p class="c-muted c-small">{a.note}</p>}
+              <p><a href={`tel:${a.phone.replace(/[^+\d]/g, '')}`}>{a.phone}</a>, {a.hours.toLowerCase()}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .ch-hero { position: relative; padding-block: clamp(28px, 5vw, 72px) clamp(40px, 5vw, 72px); overflow: clip; }
+  .ch-hero::before {
+    content: ''; position: absolute; inset: -20% -10% auto; height: 120%; z-index: -1; pointer-events: none;
+    background: radial-gradient(40% 50% at 18% 20%, rgba(120, 140, 255, 0.28), transparent 70%), radial-gradient(30% 40% at 85% 10%, rgba(255, 170, 100, 0.22), transparent 70%);
+  }
+  .ch-hero__in { max-width: calc(1000px + 2 * var(--c-gutter)); display: grid; gap: clamp(20px, 3vw, 36px); }
+  .ch-hero__head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 2.5vw, 32px); align-items: center; }
+  .ch-hero__orb { --orb: clamp(72px, 4rem + 4vw, 128px); }
+  .ch-hero__who { margin: 0 0 8px; font-weight: 600; color: var(--c-brand); }
+  .ch-hero__greet h1 { max-width: 21ch; }
+  .ch-trust { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 0.9375rem; color: var(--c-muted); }
+  .ch-trust b { color: var(--c-ink); }
+  .ch-trust__demo { margin-left: 8px; font-size: 0.8125rem; }
+
+  .ch-more { padding-block: clamp(24px, 4vw, 48px) 0; }
+  .ch-more__bubble { display: grid; gap: 14px; padding: 20px 24px; }
+  .ch-more__t { font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); }
+  .ch-replies { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .ch-replies .c-chip { background: var(--c-brand-soft); box-shadow: none; color: var(--c-brand); font-weight: 600; }
+  .ch-replies .c-chip:hover { background: var(--c-brand-soft-2); }
+
+  .ch-scn { padding-block: clamp(48px, 6vw, 96px) 0; scroll-margin-top: calc(var(--c-header-h) + 8px); }
+  .ch-scn__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+  .ch-scn__grid--wide { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .ch-scn__grid--wide .ch-scn__ask { position: static; max-width: 760px; }
+  .ch-scn h2 { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); }
+  .ch-scn__ask { position: sticky; top: calc(var(--c-header-h) + 24px); display: grid; gap: 16px; justify-items: start; }
+  .ch-scn__ask p { margin: 0; }
+  .ch-scn__answer { min-width: 0; display: grid; gap: 16px; justify-items: start; }
+  .ch-scn__answer > * { width: 100%; }
+  .ch-scn__answer > .c-btn { width: auto; }
+  .ch-portraits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; }
+  .ch-portraits--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .ch-pricecard { display: grid; gap: 20px; padding: clamp(20px, 2.5vw, 32px); border-radius: var(--c-r-card); background: var(--c-surface); }
+  .ch-prices { list-style: none; width: 100%; }
+  .ch-prices li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px dashed var(--c-line-strong); }
+  .ch-prices li:last-child { border-bottom: 0; }
+  .ch-prices b { white-space: nowrap; }
+  .ch-prices--plain li { font-size: 0.9375rem; padding: 10px 0; }
+  .ch-prices--plain li:last-child { border-bottom: 1px dashed var(--c-line-strong); }
+  .ch-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .ch-warn { font-size: 0.875rem; }
+
+  .ch-score { display: flex; align-items: baseline; gap: 10px; }
+  .ch-score b { font-size: clamp(3rem, 2rem + 3vw, 4.5rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+  .ch-score span { color: var(--c-muted); }
+  .ch-trust__lead { margin: 0 0 12px; font-size: 1.125rem; font-weight: 500; }
+  .ch-topics { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .ch-topics__n { padding: 2px 8px; border-radius: 999px; background: var(--c-brand-soft); color: var(--c-brand); font-size: 0.8125rem; font-weight: 700; }
+  .ch-quotes { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .ch-quotes blockquote { margin: 0; }
+  .ch-quotes blockquote p { margin: 0; }
+  .ch-quotes__by { margin: 8px 0 0; padding-right: 12px; text-align: right; font-size: 0.875rem; color: var(--c-muted); }
+
+  .ch-addrs { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .ch-addrs li { padding: 24px; border-radius: var(--c-r-card); background: var(--c-surface); }
+  .ch-addrs p { margin: 6px 0 0; }
+
+  @media (max-width: 1100px) {
+    .ch-scn__grid, .ch-scn__grid--wide { grid-template-columns: minmax(0, 1fr); }
+    .ch-scn__ask { position: static; }
+    .ch-portraits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ch-portraits--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .ch-hero__head { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .ch-hero__orb { --orb: 64px; }
+    .ch-portraits, .ch-portraits--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+    .ch-portraits--3 > :global(:nth-child(3)) { display: none; }
+    .ch-quotes, .ch-addrs { grid-template-columns: 1fr; }
+    .ch-more__bubble { padding: 16px 18px; }
+    .ch-more :global(.c-says > .c-orb) { display: none; }
+    .ch-more :global(.c-says) { grid-template-columns: minmax(0, 1fr); }
+    .ch-trust__answer :global(.c-says) { grid-template-columns: minmax(0, 1fr); }
+    .ch-trust__answer :global(.c-says > .c-orb) { display: none; }
+  }
+</style>

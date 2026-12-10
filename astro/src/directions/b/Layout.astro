@@ -1,0 +1,167 @@
+---
+// Direction B "Приложение": app bar on top, tab bar at the bottom on phones and tablets.
+import './b.css';
+import Icon from './Icon.svelte';
+import { addresses } from '../../lib/data';
+import { base, url, PHONE, PHONE_HREF } from './helpers';
+
+interface Props { title: string; description?: string; tab?: 'home' | 'doctors' | 'reviews' | 'booking' | 'none' }
+const { title, description = 'Медицинский центр ИмиджЛаб в Нижнем Новгороде: врачи, МРТ и КТ, своя лаборатория. Онлайн-запись к врачу.', tab = 'none' } = Astro.props;
+
+const nav = [
+  { href: url.doctors, label: 'Врачи', key: 'doctors' },
+  { href: `${base}/otdeleniya.html`, label: 'Услуги и отделения', key: '' },
+  { href: `${base}/ceny.html`, label: 'Цены', key: '' },
+  { href: `${base}/laboratornye-issledovaniya.html`, label: 'Анализы', key: '' },
+  { href: url.reviews, label: 'Отзывы', key: 'reviews' },
+  { href: `${base}/kontakty.html`, label: 'Контакты', key: '' },
+];
+const tabs = [
+  { href: url.home, label: 'Главная', key: 'home', icon: 'home' },
+  { href: url.doctors, label: 'Врачи', key: 'doctors', icon: 'doctors' },
+  { href: `${url.home}#booking`, label: 'Запись', key: 'booking', icon: 'calendar' },
+  { href: url.reviews, label: 'Отзывы', key: 'reviews', icon: 'star' },
+];
+const more = [
+  { href: `${base}/otdeleniya.html`, label: 'Услуги и отделения', icon: 'list' },
+  { href: `${base}/ceny.html`, label: 'Цены', icon: 'tag' },
+  { href: `${base}/laboratornye-issledovaniya.html`, label: 'Анализы', icon: 'flask' },
+  { href: `${base}/online-consult.html`, label: 'Онлайн-консультация', icon: 'video' },
+  { href: `${base}/specialnye-predlogeniya.html`, label: 'Акции', icon: 'sparkle' },
+  { href: `${base}/kontakty.html`, label: 'Контакты', icon: 'pin' },
+];
+const open = addresses.filter((a) => a.hours);
+---
+<!doctype html>
+<html lang="ru" data-dir="b">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" />
+  </head>
+  <body class="b-app">
+    <a class="b-skip" href="#main">Перейти к содержимому</a>
+
+    <header class="b-appbar">
+      <div class="b-wrap b-appbar__row">
+        <a class="b-appbar__logo" href={url.home}>
+          <img src={`${base}/brand/logo-imidzhlab.png`} width="162" height="36" alt="ИмиджЛаб, медицинский центр" />
+        </a>
+        <nav class="b-appbar__nav" aria-label="Основные разделы">
+          <ul>
+            {nav.map((n) => <li><a href={n.href} aria-current={n.key && n.key === tab ? 'page' : undefined}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+        <div class="b-appbar__end">
+          <a class="b-appbar__phone" href={PHONE_HREF}>
+            <span class="b-appbar__num">{PHONE}</span>
+            <span class="b-appbar__hours">ежедневно 8:00–20:00</span>
+          </a>
+          <a class="b-btn b-btn--primary b-appbar__book" href={`${url.home}#booking`}>Записаться</a>
+          <a class="b-iconbtn b-appbar__call" href={PHONE_HREF} aria-label={`Позвонить: ${PHONE}`}><Icon name="phone" size={22} /></a>
+        </div>
+      </div>
+    </header>
+    <p class="b-preview-note b-wrap">Превью направления B «Приложение». <a href={`${base}/preview.html`}>Все направления</a></p>
+
+    <main id="main" class="b-main">
+      <slot />
+    </main>
+
+    <footer class="b-footer">
+      <div class="b-wrap b-footer__grid">
+        <div class="b-footer__brand">
+          <img src={`${base}/brand/logo-imidzhlab.png`} width="144" height="32" alt="ИмиджЛаб" loading="lazy" />
+          <a class="b-footer__phone" href={PHONE_HREF}>{PHONE}</a>
+          <p class="b-muted">Ежедневно с 8:00 до 20:00</p>
+        </div>
+        <ul class="b-footer__addr" aria-label="Адреса">
+          {open.map((a) => <li><b>{a.title}</b><span>{a.hours}</span></li>)}
+        </ul>
+        <nav aria-label="Пациентам">
+          <ul class="b-footer__links">
+            <li><a href={`${base}/ceny.html`}>Цены</a></li>
+            <li><a href="https://lk.ilab-clinic.ru/">Результаты анализов</a></li>
+            <li><a href={`${base}/patsientam.html`}>Как подготовиться к приёму</a></li>
+            <li><a href={`${base}/svedeniya.html`}>Сведения о медицинской организации</a></li>
+            <li><a href={`${base}/licenzii.html`}>Лицензии</a></li>
+            <li><a href={`${base}/policy.html`}>Политика конфиденциальности</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="b-wrap b-footer__legal">
+        <p class="b-warn">Имеются противопоказания, необходима консультация специалиста.</p>
+        <p class="b-muted b-small">ООО «ИмиджЛаб», Нижний Новгород. Цены справочные, точную стоимость назовёт администратор.</p>
+      </div>
+    </footer>
+
+    <nav class="b-tabbar" aria-label="Быстрые разделы">
+      <ul>
+        {tabs.map((t) => (
+          <li>
+            <a href={t.href} class:list={['b-tab', { 'b-tab--book': t.key === 'booking' }]} aria-current={t.key === tab ? 'page' : undefined}>
+              <span class="b-tab__ico"><Icon name={t.icon} size={24} /></span>
+              <span class="b-tab__l">{t.label}</span>
+            </a>
+          </li>
+        ))}
+        <li>
+          <button type="button" class="b-tab" aria-haspopup="dialog" aria-controls="b-more" data-more-open>
+            <span class="b-tab__ico"><Icon name="more" size={24} /></span>
+            <span class="b-tab__l">Ещё</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <dialog class="b-sheet" id="b-more" aria-labelledby="b-more-t">
+      <div class="b-sheet__inner">
+        <div class="b-sheet__grab" aria-hidden="true"></div>
+        <header class="b-sheet__head">
+          <h2 class="b-sheet__title" id="b-more-t">Меню</h2>
+          <button type="button" class="b-iconbtn b-sheet__close" aria-label="Закрыть" data-more-close><Icon name="close" size={22} /></button>
+        </header>
+        <div class="b-sheet__body">
+          <ul class="b-menu">
+            {more.map((m) => <li><a href={m.href}><span class="b-menu__ico"><Icon name={m.icon} size={22} /></span>{m.label}<Icon name="chevR" size={18} class="b-menu__chev" /></a></li>)}
+          </ul>
+          <a class="b-callcard" href={PHONE_HREF}>
+            <span class="b-callcard__ico"><Icon name="phone" size={22} /></span>
+            <span><b>{PHONE}</b><span>Ежедневно с 8:00 до 20:00</span></span>
+          </a>
+          <ul class="b-menu__addr">
+            {open.map((a) => <li><Icon name="pin" size={18} /><span>{a.full}</span></li>)}
+          </ul>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      // "Ещё" sheet in the tab bar: native <dialog>, with a short close animation.
+      const dlg = document.getElementById('b-more') as HTMLDialogElement | null;
+      const opener = document.querySelector<HTMLButtonElement>('[data-more-open]');
+      if (dlg && opener) {
+        const close = () => {
+          if (!dlg.open) return;
+          const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          dlg.classList.add('is-closing');
+          setTimeout(() => { dlg.close(); dlg.classList.remove('is-closing'); document.documentElement.classList.remove('b-locked'); opener.focus(); }, reduce ? 0 : 200);
+        };
+        opener.addEventListener('click', () => { dlg.showModal(); document.documentElement.classList.add('b-locked'); });
+        dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+        dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target as HTMLElement).closest('[data-more-close]')) close(); });
+      }
+      // App bar gets a hairline once the page scrolls under it.
+      const bar = document.querySelector('.b-appbar');
+      const onScroll = () => bar?.classList.toggle('is-scrolled', scrollY > 4);
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    </script>
+  </body>
+</html>

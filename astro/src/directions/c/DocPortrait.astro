@@ -1,0 +1,52 @@
+---
+// Portrait doctor card for static blocks of direction C (home page scenarios).
+import type { CDoc } from './data';
+import { rub } from '../../lib/data';
+import { yearsWord } from './data';
+import { ratingText, reviewsWord } from '../../lib/reviews';
+interface Props { d: CDoc; eager?: boolean }
+const { d, eager = false } = Astro.props;
+const exp = d.since ? 2026 - d.since : null;
+const slot = (t: string) => `${d.href}?day=${encodeURIComponent(d.day)}&time=${encodeURIComponent(t)}#booking`;
+---
+<article class="cp">
+  <a class="cp__photo" href={d.href} tabindex="-1" aria-hidden="true">
+    {d.photo ? <img src={d.photo} alt="" width="360" height="450" loading={eager ? 'eager' : 'lazy'} /> : <span class="c-initials">{d.initials}</span>}
+    <span class="cp__badge">{d.day}, {d.times[0]}</span>
+  </a>
+  <div class="cp__body">
+    <h3 class="cp__name"><a href={d.href}>{d.name}</a></h3>
+    <p class="cp__role">{d.role}</p>
+    <p class="cp__facts">
+      {d.rating && <span><span class="c-star" aria-hidden="true">★</span> <b class="c-num">{ratingText(d.rating.avg)}</b><span class="c-sr"> из 5</span>, {d.rating.count} {reviewsWord(d.rating.count)}</span>}
+      {exp && <span>Опыт {exp} {yearsWord(exp)}</span>}
+      {d.price != null && <span>Приём <b class="c-num">{d.price === 0 ? 'бесплатно' : rub(d.price)}</b></span>}
+    </p>
+    <div class="cp__slots" role="group" aria-label={`Свободное время: ${d.day.toLowerCase()}`}>
+      {d.times.map((t) => <a class="cp__time" href={slot(t)} aria-label={`${d.day}, ${t}: записаться к врачу ${d.name}`}>{t}</a>)}
+    </div>
+  </div>
+</article>
+
+<style>
+  .cp { display: grid; grid-template-rows: auto 1fr; gap: 14px; min-width: 0; }
+  .cp__photo { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: var(--c-brand-soft); }
+  .cp__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; transition: transform 0.6s var(--c-ease); }
+  .cp:hover .cp__photo img { transform: scale(1.03); }
+  .cp__badge { position: absolute; left: 10px; bottom: 10px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--c-ink); font-size: 0.875rem; font-weight: 600; }
+  .cp__body { display: grid; gap: 6px; align-content: start; }
+  .cp__name { font-size: 1.125rem; line-height: 1.25; letter-spacing: -0.01em; }
+  .cp__name a { color: var(--c-ink); text-decoration: none; }
+  .cp__name a:hover { color: var(--c-brand); text-decoration: underline; }
+  .cp__role { margin: 0; font-size: 0.9375rem; color: var(--c-muted); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .cp__facts { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0; font-size: 0.875rem; }
+  .cp__slots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .cp__time { flex: 1 1 0; display: inline-grid; place-items: center; min-height: 44px; min-width: 0; max-width: 88px; padding: 0 6px; border-radius: 14px; background: var(--c-brand-soft); color: var(--c-brand) !important; font-weight: 600; text-decoration: none !important; transition: background-color 0.15s ease, color 0.15s ease; }
+  .cp__time:hover { background: var(--c-brand); color: #fff !important; }
+  @media (prefers-reduced-motion: reduce) { .cp__photo img { transition: none; } .cp:hover .cp__photo img { transform: none; } }
+  @media (max-width: 640px) {
+    .cp__photo { border-radius: 22px; }
+    .cp__time { font-size: 0.9375rem; }
+    .cp__badge { font-size: 0.8125rem; padding: 4px 10px; left: 8px; bottom: 8px; }
+  }
+</style>

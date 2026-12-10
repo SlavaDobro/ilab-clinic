@@ -1,11 +1,260 @@
 ---
-import Preview from '../../layouts/Preview.astro';
-import '../../styles/preview-a.css';
-import DoctorProfile from '../../components/preview/DoctorProfile.astro';
-import { doctorById } from '../../lib/data';
+// Doctor page, direction A: "карта специалиста". Key figures first, booking as a control panel on the right,
+// details as report blocks.
+import { Image } from 'astro:assets';
+import Layout from '../../directions/a/Layout.astro';
+import ABooking from '../../directions/a/ABooking.svelte';
+import { doctorById, doctorPhoto, roleLine, deptName, deptById, addressById, demoSlots, doctorSince, firstVisitPrice, rub } from '../../lib/data';
 import { PREVIEW_DOCTOR } from '../../lib/featured';
+import { reviewsFor, ratingFor, reviewsWord, ratingText, formatDate } from '../../lib/reviews';
+import { aBase as base, initials, yearsWord } from '../../directions/a/helpers';
+
 const doctor = doctorById.get(PREVIEW_DOCTOR)!;
+const photo = doctorPhoto(doctor);
+const addrs = doctor.addresses.map((a) => addressById.get(a)!).filter(Boolean);
+const dayLabels = ['Сегодня', 'Завтра', 'Пт, 12 дек', 'Сб, 13 дек'];
+const days = dayLabels.map((label, i) => ({ id: `d${i}`, label, times: demoSlots(doctor.id + i, 6).times }));
+const dept = doctor.departments[0];
+const bio = doctor.bio.filter((p) => !/^[«"“]/.test(p)).slice(0, 6);
+const since = doctorSince(doctor);
+const visit = firstVisitPrice(doctor);
+const exp = since ? new Date().getFullYear() - since : null;
+const rating = ratingFor(doctor.id);
+const docReviews = reviewsFor(doctor.id).slice(0, 3);
+const reviewsHref = `${base}/preview/a-reviews.html?doctor=${doctor.id}`;
+// "2006 г. – окончил НГМА." -> year column + text, like a report table.
+const edu = doctor.education.map((e) => {
+  const m = e.match(/^(\d{4}(?:\s*[-–]\s*\d{4})?)\s*(?:гг?\.)?\s*[–-]\s*(.+)$/);
+  return m ? { year: m[1].replace(/\s*[-–]\s*/, '–'), text: m[2] } : { year: '', text: e };
+});
+const EDU_SHOWN = 6;
+const role = roleLine(doctor);
 ---
-<Preview dir="a" title={`${doctor.name}: запись на приём (превью A)`}>
-  <DoctorProfile doctor={doctor} dir="a" />
-</Preview>
+<Layout title={`${doctor.name}, ${role.toLowerCase()}: запись на приём (превью A)`} current="doctor">
+  <nav class="a-crumbs a-wrap" aria-label="Вы здесь">
+    <ol>
+      <li><a href={`${base}/preview/a.html`}>Главная</a></li>
+      <li><a href={`${base}/preview/a-doctors.html`}>Врачи</a></li>
+      {dept && <li><a href={`${base}${deptById.get(dept)?.oldUrl}`}>{deptName(dept)}</a></li>}
+    </ol>
+  </nav>
+
+  <div class="a-wrap doc">
+    <header class="doc__card">
+      <div class="doc__photo a-frame">
+        {photo
+          ? <Image src={photo} alt={`${doctor.name}, фото`} widths={[240, 360, 480]} sizes="(min-width: 761px) 220px, 120px" loading="eager" />
+          : <span class="doc__initials" aria-hidden="true">{initials(doctor.name)}</span>}
+      </div>
+      <div class="doc__intro">
+        <p class="doc__role">{role}</p>
+        <h1 class="a-h1 doc__name">{doctor.name}</h1>
+        <ul class="doc__tags">
+          {doctor.degree && <li>{doctor.degree}</li>}
+          {doctor.departments.map((d) => <li><a href={`${base}${deptById.get(d)?.oldUrl}`}>{deptName(d)}</a></li>)}
+          {addrs.map((a) => <li>{a.title}</li>)}
+        </ul>
+        {doctor.quote && <blockquote class="doc__quote"><p>{doctor.quote}</p></blockquote>}
+      </div>
+    </header>
+
+    <dl class="doc__metrics" aria-label="Коротко о враче">
+      <div><dt>Опыт</dt><dd><span class="a-num">{exp ?? '—'}</span>{exp && <span class="doc__unit">{yearsWord(exp)}</span>}</dd>{since && <p class="doc__sub">с {since} года</p>}</div>
+      <div><dt>Первичный приём</dt><dd><span class="a-num">{visit ? rub(visit) : '—'}</span></dd>{!visit && <p class="doc__sub">цену назовёт администратор</p>}</div>
+      <div><dt>Рейтинг</dt><dd><span class="a-num">{rating ? ratingText(rating.avg) : '—'}</span>{rating && <span class="doc__unit">из 5</span>}</dd>{rating && <span class="a-stars doc__stars" style={`--v:${rating.avg / 5}`} aria-hidden="true"></span>}</div>
+      <div><dt>Отзывы</dt><dd><a class="a-num doc__revlink" href="#reviews">{rating?.count ?? 0}<span class="a-sr"> {reviewsWord(rating?.count ?? 0)}, перейти к отзывам</span></a></dd><p class="doc__sub">{rating ? `${reviewsWord(rating.count)} пациентов` : 'пока нет'}</p></div>
+    </dl>
+
+    <aside class="doc__book" id="booking" aria-labelledby="book-title">
+      <div class="doc__book-head">
+        <h2 id="book-title" class="doc__book-title">Запись на приём</h2>
+        <p class="doc__book-live"><span aria-hidden="true"></span>Онлайн</p>
+      </div>
+      <div class="doc__book-body">
+        <ABooking client:load doctor={doctor.name} days={days} price={visit} addresses={addrs.map((a) => ({ id: a.id, title: a.title }))} />
+      </div>
+      <p class="doc__book-alt">Удобнее по телефону? <a href="tel:+78314205555">+7&nbsp;(831)&nbsp;420-55-55</a></p>
+    </aside>
+
+    <div class="doc__report">
+      {bio.length > 0 && (
+        <section class="rep" aria-labelledby="about">
+          <div class="rep__head"><h2 id="about" class="rep__title">О враче</h2></div>
+          <div class="rep__body rep__text">{bio.map((p) => <p>{p}</p>)}</div>
+        </section>
+      )}
+
+      {docReviews.length > 0 && rating && (
+        <section class="rep" aria-labelledby="reviews" id="reviews-block">
+          <div class="rep__head">
+            <h2 id="reviews" class="rep__title">Отзывы пациентов</h2>
+            <p class="rep__meta"><span class="a-stars" style={`--v:${rating.avg / 5}`} aria-hidden="true"></span> {ratingText(rating.avg)} из 5, {rating.count} {reviewsWord(rating.count)}</p>
+          </div>
+          <div class="rep__body">
+            <ul class="revs">
+              {docReviews.map((r) => (
+                <li class="revs__item">
+                  <p class="revs__meta">
+                    <b>{r.name}</b>
+                    <span class="a-stars" style={`--v:${r.rating / 5}`} aria-hidden="true"></span><span class="a-sr">Оценка {r.rating} из 5</span>
+                    <span class="revs__date"><time datetime={r.date}>{formatDate(r.date)}</time>, {r.source}</span>
+                  </p>
+                  <p class="revs__text">{r.text}</p>
+                </li>
+              ))}
+            </ul>
+            <div class="rep__actions">
+              <a class="a-btn a-btn--line" href={reviewsHref}>Все {rating.count} {reviewsWord(rating.count)} о враче</a>
+              <p class="a-note">В макете отзывы — примеры.</p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {doctor.schedule.length > 0 && (
+        <section class="rep" aria-labelledby="schedule">
+          <div class="rep__head"><h2 id="schedule" class="rep__title">График приёма</h2></div>
+          <div class="rep__body">
+            <table class="a-table rep__table rep__table--sched">
+              <caption class="a-sr">График приёма</caption>
+              <tbody>
+                {doctor.schedule.map((s) => <tr><th scope="row">{addrs[0]?.title ?? 'Клиника'}</th><td>{s.replace(/c (\d{2})-(\d{2}) до (\d{2})-(\d{2})/, 'с $1:$2 до $3:$4')}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {edu.length > 0 && (
+        <section class="rep" aria-labelledby="edu">
+          <div class="rep__head"><h2 id="edu" class="rep__title">Образование</h2><p class="rep__meta">Вуз, интернатура и курсы повышения квалификации: {edu.length}</p></div>
+          <div class="rep__body">
+            <table class="a-table rep__table">
+              <caption class="a-sr">Образование и курсы</caption>
+              <tbody>{edu.slice(0, EDU_SHOWN).map((e) => <tr><th scope="row" class="rep__year">{e.year}</th><td>{e.text}</td></tr>)}</tbody>
+            </table>
+            {edu.length > EDU_SHOWN && (
+              <details class="rep__more">
+                <summary>Показать ещё {edu.length - EDU_SHOWN}</summary>
+                <table class="a-table rep__table">
+                  <tbody>{edu.slice(EDU_SHOWN).map((e) => <tr><th scope="row" class="rep__year">{e.year}</th><td>{e.text}</td></tr>)}</tbody>
+                </table>
+              </details>
+            )}
+          </div>
+        </section>
+      )}
+
+      {doctor.accreditation.length > 0 && (
+        <section class="rep" aria-labelledby="accr">
+          <div class="rep__head"><h2 id="accr" class="rep__title">Аккредитация</h2></div>
+          <div class="rep__body rep__text">{doctor.accreditation.map((s) => <p>{s}</p>)}</div>
+        </section>
+      )}
+
+      <p class="a-warn" role="note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><path d="M12 10v5M12 17.5v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+        Имеются противопоказания, необходима консультация специалиста.
+      </p>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .doc {
+    display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-areas: 'card book' 'metrics book' 'report book';
+    gap: 0 40px; align-items: start; padding-top: 12px;
+  }
+  .doc__card { grid-area: card; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; align-items: start; padding-bottom: 28px; }
+  .doc__photo { aspect-ratio: 4 / 5; border-radius: var(--a-r2); background: var(--a-panel); }
+  .doc__photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; border-radius: var(--a-r2); }
+  .doc__initials { display: grid; place-items: center; height: 100%; font: 500 2.5rem/1 var(--a-display); color: var(--a-blue-ink); }
+  .doc__intro { display: grid; gap: 14px; padding-top: 4px; }
+  .doc__role { color: var(--a-signal-hi); font-weight: 500; }
+  .doc__name { font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.6rem); }
+  .doc__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .doc__tags li { display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; border: 1px solid var(--a-line-2); border-radius: var(--a-r1); font-size: 0.875rem; color: var(--a-ink-2); }
+  .doc__tags a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -7px; color: var(--a-ink); text-decoration: none; }
+  .doc__tags a:hover { text-decoration: underline; }
+  .doc__quote { margin: 4px 0 0; padding: 2px 0 2px 16px; border-left: 2px solid var(--a-line-2); color: var(--a-ink-2); font-size: 1rem; line-height: 1.55; max-width: 62ch; }
+
+  .doc__metrics { grid-area: metrics; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border: 1px solid var(--a-line); border-radius: var(--a-r2); background: var(--a-bg-2); }
+  .doc__metrics > div { display: grid; align-content: start; gap: 6px; padding: 16px 18px; position: relative; }
+  .doc__metrics > div { border-left: 1px solid var(--a-line); }
+  .doc__metrics > div:first-child { border-left: 0; }
+  .doc__metrics > div::before { content: ''; position: absolute; left: -1px; top: -1px; width: 20px; height: 2px; background: var(--a-signal); }
+  .doc__metrics dt { font-size: 0.8125rem; color: var(--a-muted); }
+  .doc__metrics dd { margin: 0; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .doc__metrics .a-num { font-size: clamp(1.5rem, 1.1rem + 1vw, 2.125rem); line-height: 1.05; color: var(--a-ink); white-space: nowrap; }
+  .doc__unit { color: var(--a-ink-2); font-size: 0.9375rem; }
+  .doc__sub { font-size: 0.8125rem; color: var(--a-muted); }
+  .doc__stars { --size: 14px; }
+  .doc__revlink { display: inline-flex; align-items: center; min-height: 44px; margin-block: -8px; text-decoration: underline; text-decoration-color: var(--a-line-2); text-underline-offset: 0.18em; }
+  .doc__revlink:hover { text-decoration-color: var(--a-signal); color: var(--a-ink); }
+
+  .doc__book { grid-area: book; position: sticky; top: calc(var(--a-header-h) + 16px); border: 1px solid var(--a-line-2); border-radius: var(--a-r3); background: var(--a-panel); overflow: hidden; }
+  .doc__book-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--a-line); background: var(--a-panel-2); }
+  .doc__book-title { font: 500 1.0625rem/1.2 var(--a-display); }
+  .doc__book-live { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8125rem; color: var(--a-ink-2); }
+  .doc__book-live span { width: 7px; height: 7px; border-radius: 50%; background: var(--a-ok); box-shadow: 0 0 0 3px rgba(95, 211, 154, 0.18); }
+  .doc__book-body { padding: 18px; }
+  .doc__book-alt { padding: 12px 18px 16px; border-top: 1px solid var(--a-line); font-size: 0.9375rem; color: var(--a-ink-2); }
+
+  .doc__report { grid-area: report; display: grid; gap: 0; padding-top: 36px; }
+  .rep { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px 32px; padding-block: 26px; border-top: 1px solid var(--a-line-2); }
+  .rep__head { display: grid; align-content: start; gap: 8px; }
+  .rep__title { font: 400 1.125rem/1.3 var(--a-display); }
+  .rep__meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.875rem; color: var(--a-muted); }
+  .rep__body { min-width: 0; display: grid; gap: 14px; }
+  .rep__text { max-width: 68ch; color: var(--a-ink-2); }
+  .rep__text p + p { margin-top: 2px; }
+  .rep__table th, .rep__table td { padding-inline: 0 16px; }
+  .rep__table tbody tr:first-child > * { border-top: 0; padding-top: 2px; }
+  .rep__table tbody th { color: var(--a-muted); white-space: nowrap; width: 1%; }
+  .rep__year { font-weight: 600 !important; color: var(--a-ink) !important; }
+  .rep__more summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--a-blue-ink); cursor: pointer; list-style: none; }
+  .rep__more summary::-webkit-details-marker { display: none; }
+  .rep__more summary::before { content: ''; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform 0.2s var(--a-ease); }
+  .rep__more[open] summary::before { transform: rotate(225deg) translateY(-2px); }
+  .rep__more[open] summary { margin-bottom: 4px; }
+  .rep__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+  .revs { display: grid; }
+  .revs__item { display: grid; gap: 6px; padding-block: 14px; border-top: 1px solid var(--a-line); }
+  .revs__item:first-child { border-top: 0; padding-top: 0; }
+  .revs__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+  .revs__date { font-size: 0.8125rem; color: var(--a-muted); }
+  .revs__text { max-width: 68ch; color: var(--a-ink-2); line-height: 1.55; }
+  .doc__report > .a-warn { margin-top: 12px; }
+
+  @media (max-width: 1239px) {
+    .doc { grid-template-columns: minmax(0, 1fr) 340px; gap: 0 28px; }
+    .doc__metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .doc__metrics > div:nth-child(3) { border-left: 0; }
+    .doc__metrics > div:nth-child(n + 3) { border-top: 1px solid var(--a-line); }
+    .rep { grid-template-columns: 180px minmax(0, 1fr); }
+  }
+  @media (max-width: 1099px) {
+    .doc { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'card' 'metrics' 'book' 'report'; }
+    .doc__book { position: static; margin-top: 20px; }
+    .doc__metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .doc__metrics > div:nth-child(3) { border-left: 1px solid var(--a-line); }
+    .doc__metrics > div:nth-child(n + 3) { border-top: 0; }
+  }
+  @media (max-width: 760px) {
+    .doc__card { grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding-bottom: 20px; }
+    .doc__intro { display: contents; }
+    .doc__photo { grid-row: 1 / span 2; }
+    .doc__role { grid-column: 2; align-self: end; font-size: 0.9375rem; }
+    .doc__name { grid-column: 2; align-self: start; font-size: 1.5rem; }
+    .doc__tags, .doc__quote { grid-column: 1 / -1; }
+    .doc__metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .doc__metrics > div { padding: 14px; }
+    .doc__metrics > div:nth-child(3) { border-left: 0; }
+    .doc__metrics > div:nth-child(n + 3) { border-top: 1px solid var(--a-line); }
+    .doc__book-body { padding: 16px; }
+    .doc__report { padding-top: 28px; }
+    .rep { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-block: 22px; }
+    .rep__table tbody th { white-space: normal; width: 22%; }
+    .rep__table--sched tbody th { width: 42%; }
+  }
+</style>

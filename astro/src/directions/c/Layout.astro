@@ -1,0 +1,178 @@
+---
+// Direction C "Ассистент": own shell. The assistant is reachable from every page:
+// on the home page the header button and the floating button focus the big field; elsewhere they open a dialog with the same assistant.
+import './c.css';
+import Assistant from './Assistant.svelte';
+import { addresses } from '../../lib/data';
+import { assistantData, base, cHref, PHONE, PHONE_HREF } from './data';
+
+interface Props { title: string; description?: string; page: 'home' | 'doctors' | 'doctor' | 'reviews' }
+const { title, description = 'Медицинский центр ИмиджЛаб в Нижнем Новгороде. Помощник подскажет врача по жалобе и запишет на свободное время.', page } = Astro.props;
+const home = page === 'home';
+const dialogData = home ? null : await assistantData();
+const nav = [
+  { href: cHref('c-doctors'), label: 'Врачи', key: 'doctors' },
+  { href: `${base}/otdeleniya.html`, label: 'Услуги и отделения', key: '' },
+  { href: `${base}/ceny.html`, label: 'Цены', key: '' },
+  { href: `${base}/laboratornye-issledovaniya.html`, label: 'Анализы', key: '' },
+  { href: cHref('c-reviews'), label: 'Отзывы', key: 'reviews' },
+  { href: `${base}/kontakty.html`, label: 'Контакты', key: '' },
+];
+const footAddrs = addresses.filter((a) => a.phone);
+const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>';
+---
+<!doctype html>
+<html lang="ru" data-dir="c">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap" />
+  </head>
+  <body class="c-body" data-page={page}>
+    <a class="c-skip" href="#main">Перейти к содержимому</a>
+    <div class="c-flag" role="note">Превью направления C «Ассистент». <a href={`${base}/preview.html`}>Все направления</a></div>
+    <header class="c-header">
+      <div class="c-wrap c-header__row">
+        <a class="c-logo" href={cHref('c')}>
+          <img src={`${base}/brand/logo-imidzhlab.png`} width="180" height="40" alt="ИмиджЛаб, медицинский центр, на главную" />
+        </a>
+        <nav class="c-nav" aria-label="Основные разделы">
+          <ul>{nav.map((n) => <li><a href={n.href} aria-current={n.key === page ? 'page' : undefined}>{n.label}</a></li>)}</ul>
+        </nav>
+        <div class="c-header__actions">
+          <a class="c-phone" href={PHONE_HREF}><b>{PHONE}</b><span>ежедневно 8:00–20:00</span></a>
+          <button type="button" class="c-btn c-btn--soft c-askbtn" data-ask><span class="c-orb c-orb--s" aria-hidden="true" set:html={orb} /><span>Спросить<span class="c-askbtn__more">&nbsp;помощника</span></span></button>
+          <a class="c-btn c-btn--primary c-bookbtn" href={cHref('c-doctors')}>Записаться</a>
+          <a class="c-icon-btn" href={PHONE_HREF} aria-label={`Позвонить: ${PHONE}`}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor" /></svg>
+          </a>
+          <button class="c-icon-btn c-menu-toggle" type="button" aria-expanded="false" aria-controls="c-mobile-menu" aria-label="Открыть меню">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="c-bars" d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path class="c-x" d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="c-mobile-menu" id="c-mobile-menu" hidden>
+        <nav aria-label="Меню"><ul>{nav.map((n) => <li><a href={n.href} aria-current={n.key === page ? 'page' : undefined}>{n.label}</a></li>)}</ul></nav>
+        <div class="c-mobile-menu__contacts">
+          <a href={PHONE_HREF}>{PHONE}</a>
+          <span class="c-muted">Ежедневно с 8:00 до 20:00</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="c-footer">
+      <div class="c-wrap">
+        <div class="c-footer__ask">
+          <span class="c-orb" style="--orb:64px" aria-hidden="true" set:html={orb} />
+          <p>Не нашли ответ? Спросите помощника или позвоните: <a href={PHONE_HREF}>{PHONE}</a></p>
+        </div>
+        <div class="c-footer__grid">
+          <section aria-labelledby="cf-addr">
+            <h2 id="cf-addr">Адреса</h2>
+            <ul>{footAddrs.map((a) => <li class="c-footer__addr"><b>{a.title}</b><a href={`tel:${a.phone.replace(/[^+\d]/g, '')}`}>{a.phone}</a>{a.hours && <span>{a.hours}</span>}</li>)}</ul>
+          </section>
+          <nav aria-labelledby="cf-pat">
+            <h2 id="cf-pat">Пациентам</h2>
+            <ul>
+              <li><a href={`${base}/ceny.html`}>Цены</a></li>
+              <li><a href={`${base}/laboratornye-issledovaniya.html`}>Анализы</a></li>
+              <li><a href="https://lk.ilab-clinic.ru/">Результаты анализов в личном кабинете</a></li>
+              <li><a href={`${base}/online-consult.html`}>Онлайн-консультация</a></li>
+              <li><a href={`${base}/patsientam.html`}>Как подготовиться к приёму</a></li>
+              <li><a href={`${base}/specialnye-predlogeniya.html`}>Акции</a></li>
+            </ul>
+          </nav>
+          <nav aria-labelledby="cf-doc">
+            <h2 id="cf-doc">Документы</h2>
+            <ul>
+              <li><a href={`${base}/svedeniya.html`}>Сведения о медицинской организации</a></li>
+              <li><a href={`${base}/licenzii.html`}>Лицензии</a></li>
+              <li><a href={`${base}/policy.html`}>Политика конфиденциальности</a></li>
+              <li><a href={`${base}/soglasie.html`}>Согласие на обработку персональных данных</a></li>
+            </ul>
+          </nav>
+          <section aria-labelledby="cf-msg">
+            <h2 id="cf-msg">Написать нам</h2>
+            <ul>
+              <li><a href="#" data-todo="ссылка клиники">Telegram</a></li>
+              <li><a href="#" data-todo="ссылка клиники">MAX</a></li>
+              <li><a href="#" data-todo="ссылка клиники">ВКонтакте</a></li>
+            </ul>
+          </section>
+        </div>
+        <div class="c-footer__legal">
+          <p class="c-footer__warn">Имеются противопоказания, необходима консультация специалиста.</p>
+          <p>ООО «ИмиджЛаб», Нижний Новгород. Цены на сайте справочные, точную стоимость уточняйте у администратора.</p>
+        </div>
+      </div>
+    </footer>
+
+    <button type="button" class="c-fab" data-ask><span class="c-orb c-orb--s" aria-hidden="true" set:html={orb} />Спросить помощника</button>
+
+    {dialogData && (
+      <dialog class="c-dialog" id="c-ask-dialog" aria-labelledby="c-ask-dialog-title">
+        <div class="c-dialog__in">
+          <div class="c-dialog__head">
+            <h2 id="c-ask-dialog-title">Помощник клиники</h2>
+            <button type="button" class="c-dialog__close" data-close aria-label="Закрыть помощника">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+            </button>
+          </div>
+          <div class="c-dialog__body">
+            <Assistant client:idle data={dialogData} inputId="c-ask-dialog-input" compact />
+          </div>
+        </div>
+      </dialog>
+    )}
+  </body>
+</html>
+
+<script>
+  // Mobile menu.
+  const btn = document.querySelector<HTMLButtonElement>('.c-menu-toggle');
+  const menu = document.getElementById('c-mobile-menu');
+  if (btn && menu) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      menu.hidden = !open;
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+    matchMedia('(min-width: 1181px)').addEventListener('change', (e) => e.matches && set(false));
+  }
+
+  // "Спросить помощника": focus the hero field on the home page, open the dialog elsewhere.
+  const dialog = document.getElementById('c-ask-dialog') as HTMLDialogElement | null;
+  const focusField = (id: string) => {
+    const field = document.getElementById(id) as HTMLTextAreaElement | null;
+    if (!field) return false;
+    field.focus({ preventScroll: true });
+    field.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    return true;
+  };
+  document.querySelectorAll<HTMLElement>('[data-ask]').forEach((el) =>
+    el.addEventListener('click', () => {
+      if (dialog) {
+        dialog.showModal();
+        requestAnimationFrame(() => (document.getElementById('c-ask-dialog-input') as HTMLElement | null)?.focus());
+      } else focusField('c-ask-input');
+    }),
+  );
+  dialog?.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
+  dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+  // Hide the floating button while the main field is on screen.
+  const fab = document.querySelector<HTMLElement>('.c-fab');
+  const hero = document.getElementById('c-ask-input');
+  if (fab && hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => fab.classList.toggle('is-hidden', e.isIntersecting)).observe(hero);
+  }
+</script>
