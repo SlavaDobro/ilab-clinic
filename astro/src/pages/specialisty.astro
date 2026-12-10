@@ -1,0 +1,26 @@
+---
+// Doctors catalogue with the assistant line on top.
+import Layout from '../site/Layout.astro';
+import DoctorsAsk from '../site/DoctorsAsk.svelte';
+import { pageHref, compactDoctors, specs, DAYS, doctorsWord } from '../site/data';
+import { doctors, groups, addresses } from '../lib/data';
+
+const list = await compactDoctors(360);
+const addrs = addresses.filter((a) => a.hours || a.id === 'varvarskaya').map((a) => ({ id: a.id, title: a.title }));
+const complaintSpecs = specs().map((s) => ({ re: s.re, stem: s.stem, nom: s.nom }));
+---
+<Layout page="doctors" title="Врачи клиники ИмиджЛаб: подбор и запись на приём">
+  <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
+    <ol>
+      <li><a href={pageHref('home')}>Главная</a></li>
+      <li><span aria-current="page">Врачи</span></li>
+    </ol>
+  </nav>
+  <section class="c-wrap" aria-labelledby="cd-title">
+    <div class="c-pagehead">
+      <h1 id="cd-title" class="c-h1">Врачи клиники</h1>
+      <p class="c-lead">{doctors.length} {doctorsWord(doctors.length)}. Напишите, кого ищете, или выберите специальность. Нажмите на время, чтобы сразу записаться.</p>
+    </div>
+    <DoctorsAsk client:load doctors={list} groups={groups} addresses={addrs} days={DAYS} reviewsUrl={pageHref('reviews')} complaintSpecs={complaintSpecs} />
+  </section>
+</Layout>

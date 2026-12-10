@@ -1,0 +1,10 @@
+---
+// Doctor card for static blocks (home page, departments, diagnostics, «Похожие врачи»).
+// Renders the same DocCard as the catalogue, as plain HTML without hydration.
+import type { CDoc } from './data';
+import { pageHref } from './data';
+import DocCard from './DocCard.svelte';
+interface Props { d: CDoc; eager?: boolean }
+const { d, eager = false } = Astro.props;
+---
+<DocCard d={d} eager={eager} reviewsUrl={pageHref('reviews')} />

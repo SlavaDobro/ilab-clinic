@@ -1,0 +1,18 @@
+---
+// Departments and doctors at their old WordPress addresses: /urologiya.html, /zhdanov-sergej-evgenevich.html.
+// The laboratory department is left out: its address belongs to the analyses page (laboratornye-issledovaniya.astro).
+import DeptPage from '../site/DeptPage.astro';
+import DoctorPage from '../site/DoctorPage.astro';
+import { LABS_DEPT } from '../site/data';
+import { departments, doctors, type Department } from '../lib/data';
+
+export function getStaticPaths() {
+  return [
+    ...departments.filter((d) => d.id !== LABS_DEPT).map((d) => ({ params: { slug: d.id }, props: { dept: d, doctorId: null } })),
+    ...doctors.map((d) => ({ params: { slug: d.id }, props: { dept: null, doctorId: d.id } })),
+  ];
+}
+interface Props { dept: Department | null; doctorId: string | null }
+const { dept, doctorId } = Astro.props;
+---
+{dept ? <DeptPage d={dept} /> : <DoctorPage id={doctorId!} />}

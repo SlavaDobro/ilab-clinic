@@ -1,4 +1,4 @@
-// Hand-picked content for the home page previews (from the real price lists).
+// Hand-picked content for the home page (from the real price lists).
 import { deptById, doctorById, type PriceItem, type Doctor } from './data';
 
 function findPrices(deptId: string, patterns: RegExp[]): PriceItem[] {
@@ -91,4 +91,4 @@ export const HOME_DOCTORS = [
 ];
 
 export const HINTS = ['МРТ', 'Стоматолог', 'Анализ крови', 'Болит спина'];
-export const PREVIEW_DOCTOR = 'zhdanov-sergej-evgenevich';
+export const FEATURED_DOCTOR = 'zhdanov-sergej-evgenevich';

@@ -1,0 +1,24 @@
+---
+// «Цены». Every line of the clinic's price lists plus the analyses, searchable by the assistant.
+import Layout from '../site/Layout.astro';
+import PricesAsk from '../site/PricesAsk.svelte';
+import { pageHref, DEPT_HREF_TEMPLATE, PHONE, PHONE_HREF } from '../site/data';
+import { priceCatalog, LABS_ID } from '../site/prices-data';
+
+const { raw } = priceCatalog();
+---
+<Layout page="prices" title="Цены на услуги клиники ИмиджЛаб" description="Цены на приёмы врачей, диагностику, анализы и процедуры клиники ИмиджЛаб в Нижнем Новгороде. Помощник найдёт услугу и назовёт цену.">
+  <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
+    <ol>
+      <li><a href={pageHref('home')}>Главная</a></li>
+      <li><span aria-current="page">Цены</span></li>
+    </ol>
+  </nav>
+  <section class="c-wrap" aria-labelledby="cp-title">
+    <div class="c-pagehead">
+      <h1 id="cp-title" class="c-h1">Цены</h1>
+      <p class="c-lead">Все прайсы клиники на одной странице: приёмы врачей, диагностика, анализы и процедуры. Напишите услугу своими словами, помощник найдёт её и назовёт цену.</p>
+    </div>
+    <PricesAsk client:load raw={raw} deptHref={DEPT_HREF_TEMPLATE} labsHref={pageHref('labs')} labsId={LABS_ID} phone={PHONE} phoneHref={PHONE_HREF} />
+  </section>
+</Layout>

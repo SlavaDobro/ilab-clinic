@@ -147,7 +147,8 @@ export function searchIndex(base: string, docHref: (d: Doctor) => string): Searc
   const items: SearchItem[] = [];
   for (const d of departments) items.push({ k: 'dept', t: deptName(d.id), s: d.title !== deptName(d.id) ? d.title : groups.find((g) => g.id === d.group)?.title, h: `${base}${d.oldUrl}` });
   for (const d of doctors) items.push({ k: 'doc', t: d.name, s: roleLine(d), h: docHref(d) });
-  for (const s of services) items.push({ k: 'svc', t: s.title, s: s.department ? deptName(s.department) : undefined, h: `${base}${s.oldUrl}` });
+  // Services have no pages of their own yet: a service opens its department (or the list of departments).
+  for (const s of services) items.push({ k: 'svc', t: s.title, s: s.department ? deptName(s.department) : undefined, h: s.department ? `${base}/${s.department}.html` : `${base}/otdeleniya.html` });
   for (const d of departments)
     for (const pl of d.prices)
       for (const sec of pl.sections)

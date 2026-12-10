@@ -1,8 +1,8 @@
-// DEMO reviews for the design previews. Texts, names, dates and ratings are placeholders,
+// DEMO reviews (placeholders until real ones are connected). Texts, names, dates and ratings are placeholders,
 // generated deterministically. On the real site they are replaced with genuine reviews
 // (from the clinic's own form and from ПроДокторов, Яндекс Карты, 2ГИС) with a link to the source.
 import { type Doctor, doctors, deptById } from './data';
-import { PREVIEW_DOCTOR } from './featured';
+import { FEATURED_DOCTOR } from './featured';
 
 export type ReviewSource = 'Сайт клиники' | 'ПроДокторов' | 'Яндекс Карты' | '2ГИС';
 export interface Review {
@@ -95,7 +95,7 @@ function build(): Review[] {
   for (const d of doctors) {
     const h = hash(d.id);
     // Not every doctor has reviews: about two thirds of doctors with a photo or a page.
-    const demo = d.id === PREVIEW_DOCTOR; // the sample doctor page always shows reviews
+    const demo = d.id === FEATURED_DOCTOR; // the featured doctor always shows reviews
     if (!demo && (!(d.photo || d.hasPage) || h % 3 === 0)) continue;
     const count = demo ? 7 : 1 + (h % 9);
     const texts = TEXTS[kindOf(d)].concat(TEXTS.general.slice(0, 2));

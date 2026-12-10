@@ -1,0 +1,127 @@
+---
+// «Услуги и отделения». The assistant searches services and complaints on top;
+// below, all departments grouped by the clinic's groups (works without JS).
+import Layout from '../site/Layout.astro';
+import ServicesAsk from '../site/ServicesAsk.svelte';
+import { pageHref, deptHref, doctorsWord, PHONE, PHONE_HREF } from '../site/data';
+import { catalogue, complaintHints, servicesWord, deptsWord } from '../site/services-data';
+import { departments, doctors, services, deptName, rub } from '../lib/data';
+
+const docCount = (id: string) => doctors.filter((d) => d.departments.includes(id)).length;
+const cat = catalogue(docCount);
+const rows = services.filter((s) => s.department).map((s) => ({ t: s.title, d: s.department! }));
+const depts = departments.map((d) => ({ id: d.id, name: deptName(d.id), full: d.title, href: deptHref(d.id) }));
+---
+<Layout page="services" title="Услуги и отделения клиники ИмиджЛаб" description="Все отделения и услуги клиники ИмиджЛаб в Нижнем Новгороде. Напишите услугу или жалобу, и помощник покажет, где это делают.">
+  <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
+    <ol>
+      <li><a href={pageHref('home')}>Главная</a></li>
+      <li><span aria-current="page">Услуги и отделения</span></li>
+    </ol>
+  </nav>
+
+  <section class="c-wrap" aria-labelledby="cs-title">
+    <div class="c-pagehead">
+      <h1 id="cs-title" class="c-h1">Услуги и отделения</h1>
+      <p class="c-lead">{departments.length} {deptsWord(departments.length)} и {rows.length} {servicesWord(rows.length)}. Напишите, что нужно, и помощник покажет, где это делают.</p>
+    </div>
+    <ServicesAsk client:load rows={rows} depts={depts} hints={complaintHints()} total={rows.length} />
+
+    <nav class="cs-jump" aria-label="Направления">
+      <ul>
+        {cat.map((g) => <li><a class="c-chip" href={`#g-${g.id}`}>{g.title}<span class="cs-jump__n c-num">{g.depts.length}</span></a></li>)}
+      </ul>
+    </nav>
+  </section>
+
+  <div class="c-wrap cs-list">
+    {cat.map((g) => (
+      <section class="cs-group" id={`g-${g.id}`} aria-labelledby={`g-${g.id}-t`}>
+        <header class="cs-group__head">
+          <h2 id={`g-${g.id}-t`} class="cs-group__t">{g.title}</h2>
+          <p class="cs-group__n c-muted">{`${g.depts.length} ${deptsWord(g.depts.length)}${g.services ? `, ${g.services} ${servicesWord(g.services)}` : ""}`}</p>
+        </header>
+        <ul class="cs-depts">
+          {g.depts.map((d) => (
+            <li>
+              <a class="cs-dept" href={deptHref(d.id)}>
+                <span class="cs-dept__main">
+                  <span class="cs-dept__name">{d.name}</span>
+                  {d.full && <span class="cs-dept__full">{d.full}</span>}
+                </span>
+                <span class="cs-dept__facts">
+                  {d.doctors || d.services ? <>
+                    <span>{d.doctors > 0 && <><b class="c-num">{d.doctors}</b>{` ${doctorsWord(d.doctors)}`}</>}</span>
+                    <span>{d.services > 0 && <><b class="c-num">{d.services}</b>{` ${servicesWord(d.services)}`}</>}</span>
+                  </> : <span class="cs-dept__ask">Уточните у администратора</span>}
+                </span>
+                <span class="cs-dept__price c-num">{d.from ? <>от <b>{rub(d.from)}</b></> : null}</span>
+                <svg class="cs-dept__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <div class="cs-foot">
+      <p class="c-warn">Имеются противопоказания, необходима консультация специалиста.</p>
+      <p class="c-small c-muted">Цены справочные, точную стоимость уточняйте у администратора: <a href={PHONE_HREF}>{PHONE}</a>.</p>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .cs-jump { margin-top: clamp(20px, 3vw, 32px); }
+  .cs-jump ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .cs-jump__n { min-width: 24px; padding: 0 7px; border-radius: 999px; background: var(--c-bg); color: var(--c-muted); font-size: 0.8125rem; text-align: center; line-height: 1.6; }
+
+  .cs-list { display: grid; gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(28px, 4vw, 48px); }
+  .cs-group { display: grid; grid-template-columns: minmax(220px, 0.32fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 48px); padding: clamp(20px, 2.6vw, 32px); border-radius: 32px; background: var(--c-surface); scroll-margin-top: calc(var(--c-header-h) + 16px); }
+  .cs-group__head { align-self: start; position: sticky; top: calc(var(--c-header-h) + 24px); display: grid; gap: 6px; padding-top: 10px; }
+  .cs-group__t { font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); letter-spacing: -0.03em; }
+  .cs-group__n { margin: 0; font-size: 0.9375rem; }
+
+  .cs-depts { list-style: none; display: grid; }
+  .cs-depts li + li { border-top: 1px solid var(--c-line); }
+  .cs-dept {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto 112px 24px; align-items: center; gap: 8px 20px;
+    min-height: 76px; padding: 14px 14px; margin-inline: -14px; border-radius: 18px; color: var(--c-ink) !important; text-decoration: none !important;
+    transition: background-color 0.15s ease;
+  }
+  .cs-dept:hover { background: var(--c-bg); }
+  .cs-dept:hover .cs-dept__name { color: var(--c-brand); }
+  .cs-dept__main { display: grid; gap: 2px; min-width: 0; }
+  .cs-dept__name { font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+  .cs-dept__full { font-size: 0.875rem; color: var(--c-muted); }
+  .cs-dept__facts { display: grid; grid-template-columns: 96px 96px; gap: 2px 14px; font-size: 0.9375rem; color: var(--c-muted); }
+  .cs-dept__ask { grid-column: 1 / -1; }
+  .cs-dept__facts b { color: var(--c-ink); font-weight: 600; }
+  .cs-dept__price { text-align: right; font-size: 0.9375rem; color: var(--c-muted); white-space: nowrap; }
+  .cs-dept__price b { color: var(--c-ink); font-weight: 600; }
+  .cs-dept__go { width: 22px; height: 22px; color: var(--c-brand); transition: transform 0.2s var(--c-ease); }
+  .cs-dept:hover .cs-dept__go { transform: translateX(3px); }
+  .cs-foot { display: grid; gap: 8px; margin-top: 8px; }
+  .cs-foot p { margin: 0; }
+  @media (prefers-reduced-motion: reduce) { .cs-dept__go, .cs-dept { transition: none; } }
+
+  @media (max-width: 1023px) {
+    .cs-group { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .cs-group__head { position: static; padding-top: 0; }
+    .cs-dept { grid-template-columns: minmax(0, 1fr) auto 22px; grid-template-areas: 'main price go' 'facts facts go'; }
+    .cs-dept__main { grid-area: main; }
+    .cs-dept__facts { grid-area: facts; }
+    .cs-dept__price { grid-area: price; }
+    .cs-dept__go { grid-area: go; }
+  }
+  @media (max-width: 640px) {
+    .cs-group { border-radius: 24px; padding: 18px 16px 8px; }
+    .cs-dept { grid-template-columns: minmax(0, 1fr) 22px; grid-template-areas: 'main go' 'facts go' 'price go'; gap: 4px 12px; padding: 12px 10px; margin-inline: -10px; min-height: 0; }
+    .cs-dept__name { font-size: 1.0625rem; }
+    .cs-dept__facts { display: flex; flex-wrap: wrap; }
+    .cs-dept__facts span:empty { display: none; }
+    .cs-dept__price { text-align: left; }
+    .cs-dept__price:empty { display: none; }
+    .cs-jump ul { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--c-gutter)); padding: 2px var(--c-gutter) 6px; scrollbar-width: none; }
+    .cs-jump li { flex: none; }
+  }
+</style>
