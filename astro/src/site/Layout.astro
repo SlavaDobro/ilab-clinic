@@ -164,11 +164,36 @@ const orb = ORB_HTML;
     btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.dataset.open === 'true') { set(false); btn.focus(); } });
     document.addEventListener('pointerdown', (e) => { const t = e.target as Node; if (menu.dataset.open === 'true' && !menu.contains(t) && !btn.contains(t)) set(false); });
-    matchMedia('(min-width: 1181px)').addEventListener('change', (e) => e.matches && set(false));
+    // Close it when the burger goes away (the window got wide enough for the full nav).
+    addEventListener('c-header-fit', () => { if (getComputedStyle(btn).display === 'none') set(false); });
   }
 
   // The capsule gets a firmer shadow once the page moves under it.
   const header = document.querySelector<HTMLElement>('[data-header]');
+  // Fit: widths depend on the font the browser really uses, so instead of guessing breakpoints the header
+  // measures itself and folds step by step until nothing sticks out of the capsule:
+  // 1) the phone becomes a round icon and «Спросить помощника» becomes «Спросить», 2) the nav gets tighter, 3) the nav goes into the burger.
+  const row = header?.querySelector<HTMLElement>('.c-header__row');
+  if (header && row) {
+    const STEPS = ['fit-1', 'fit-2', 'fit-3'];
+    // Nothing in the row shrinks, so it fits when logo + nav + buttons + gaps are no wider than the capsule's inside.
+    const fits = () => {
+      const cs = getComputedStyle(row);
+      const inner = row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const items = [...row.children].filter((el) => getComputedStyle(el).display !== 'none');
+      const need = items.reduce((sum, el) => sum + el.getBoundingClientRect().width, 0) + (parseFloat(cs.columnGap) || 0) * (items.length - 1);
+      return need <= inner + 0.5;
+    };
+    const fit = () => {
+      header.classList.remove(...STEPS);
+      for (const s of STEPS) { if (fits()) break; header.classList.add(s); }
+      window.dispatchEvent(new Event('c-header-fit'));
+    };
+    fit();
+    new ResizeObserver(fit).observe(row);
+    document.fonts?.ready.then(fit);
+    document.fonts?.addEventListener('loadingdone', fit);
+  }
   if (header) {
     const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 8);
     addEventListener('scroll', onScroll, { passive: true });
@@ -205,7 +230,7 @@ const orb = ORB_HTML;
     const settle = () => { pill.classList.add('no-anim'); place(current); requestAnimationFrame(() => requestAnimationFrame(() => pill.classList.remove('no-anim'))); };
     settle();
     document.fonts?.ready.then(settle);
-    addEventListener('resize', settle);
+    addEventListener('c-header-fit', settle);
     navEl.querySelectorAll<HTMLElement>('a').forEach((a) => { a.addEventListener('pointerenter', () => place(a)); a.addEventListener('focus', () => place(a)); });
     navEl.addEventListener('pointerleave', () => place(current));
     navEl.addEventListener('focusout', (e) => { if (!navEl.contains(e.relatedTarget as Node)) place(current); });

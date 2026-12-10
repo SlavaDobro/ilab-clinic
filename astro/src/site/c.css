@@ -22,6 +22,8 @@
   --c-wrap: 1240px;
   --c-gutter: clamp(16px, 4vw, 40px);
   --c-header-h: 80px;
+  /* Space the floating header takes at the top of the page (top gap + capsule); the header itself overlays the page. */
+  --c-header-flow: 74px;
   --c-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --c-r-field: 28px;
   --c-r-card: 24px;
@@ -210,7 +212,8 @@ body.c-body {
 .c-star { color: var(--c-accent); }
 
 /* ---------- header: a floating capsule ---------- */
-.c-header { position: sticky; top: 0; z-index: 40; padding-top: 10px; pointer-events: none; }
+.c-header { position: sticky; top: 0; z-index: 40; margin-bottom: calc(-1 * var(--c-header-flow)); padding-top: 10px; pointer-events: none; }
+#main { padding-top: var(--c-header-flow); }
 .c-header__wrap { position: relative; }
 .c-header__row { pointer-events: auto; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 8px 8px 8px 22px; border-radius: 999px;
   background: color-mix(in srgb, var(--c-surface) 80%, transparent); backdrop-filter: saturate(1.6) blur(18px); -webkit-backdrop-filter: saturate(1.6) blur(18px);
@@ -220,7 +223,7 @@ body.c-body {
 .c-logo img { width: 150px; height: auto; }
 
 /* Nav: the soft pill slides between links; the current page also gets an orange dot. */
-.c-nav { position: relative; margin-inline: auto; }
+.c-nav { position: relative; flex: none; margin-inline: auto; }
 .c-nav ul { position: relative; z-index: 1; list-style: none; display: flex; gap: 2px; }
 .c-nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 13px; border-radius: 999px; color: var(--c-ink); text-decoration: none; font-weight: 500; font-size: 0.9875rem; white-space: nowrap; transition: color 0.2s ease; }
 .c-nav a:hover { color: var(--c-brand); }
@@ -277,7 +280,15 @@ body.c-body {
 .c-mobile-menu__foot .c-call__txt { display: grid; }
 .c-mobile-menu__foot .c-call__dot { box-shadow: 0 0 0 2px var(--c-bg); }
 .c-mobile-menu__foot .c-btn { width: 100%; }
-@media (min-width: 1181px) { .c-mobile-menu { display: none; } }
+@media (min-width: 1181px) { .c-header:not(.fit-3) .c-mobile-menu { display: none; } }
+/* Fit steps, set by the script when the capsule would overflow (see Layout.astro). */
+.c-header.fit-1 .c-header__actions > .c-call { padding: 4px; }
+.c-header.fit-1 .c-header__actions > .c-call .c-call__txt, .c-header.fit-1 .c-askbtn__more { display: none; }
+.c-header.fit-2 .c-header__row { gap: 8px; }
+.c-header.fit-2 .c-nav a { padding: 0 9px; font-size: 0.9375rem; }
+.c-header.fit-3 .c-nav { display: none; }
+.c-header.fit-3 .c-burger { display: block; }
+.c-header.fit-3 .c-header__actions { margin-left: auto; }
 /* While the menu is open the page behind dims a little, so the card reads as the one thing to look at. */
 .c-header::before { content: ''; position: fixed; inset: 0; background: rgba(16, 22, 63, 0.28); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
 .c-header:has(.c-mobile-menu[data-open='true'])::before { opacity: 1; }
@@ -297,7 +308,7 @@ body.c-body {
   .c-header__row { min-height: 60px; padding: 6px 6px 6px 16px; }
   .c-logo img { width: 128px; }
   .c-header__actions .c-askbtn, .c-header__actions .c-bookbtn { display: none; }
-  :root { --c-header-h: 72px; }
+  :root { --c-header-h: 72px; --c-header-flow: 68px; }
 }
 
 /* ---------- floating "ask" button (mobile) ---------- */
