@@ -38,31 +38,37 @@ const orb = ORB_HTML;
   <body class="c-body" data-page={page}>
     <Fragment set:html={MASCOT_DEFS} />
     <a class="c-skip" href="#main">Перейти к содержимому</a>
-    <header class="c-header">
-      <div class="c-wrap c-header__row">
-        <a class="c-logo" href={pageHref('home')}>
-          <img src={`${base}/brand/logo-imidzhlab.png`} width="180" height="40" alt="ИмиджЛаб, медицинский центр, на главную" />
-        </a>
-        <nav class="c-nav" aria-label="Основные разделы">
-          <ul>{nav.map((n) => <li><a href={n.href} aria-current={n.key === page ? 'page' : undefined}>{n.label}</a></li>)}</ul>
-        </nav>
-        <div class="c-header__actions">
-          <a class="c-phone" href={PHONE_HREF}><b>{PHONE}</b><span>ежедневно 8:00–20:00</span></a>
-          {home && <button type="button" class="c-btn c-btn--soft c-askbtn" data-ask><span class="c-orb c-orb--s" aria-hidden="true" set:html={orb} /><span>Спросить<span class="c-askbtn__more">&nbsp;помощника</span></span></button>}
-          <a class="c-btn c-btn--primary c-bookbtn" href={pageHref('doctors')}>Записаться</a>
-          <a class="c-icon-btn" href={PHONE_HREF} aria-label={`Позвонить: ${PHONE}`}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor" /></svg>
+    <!-- Header: a floating capsule. The nav highlight slides to the link under the cursor;
+         the call button says whether the clinic is open right now (hours 8:00–20:00, Moscow time). -->
+    <header class="c-header" data-header>
+      <div class="c-wrap c-header__wrap">
+        <div class="c-header__row">
+          <a class="c-logo" href={pageHref('home')}>
+            <img src={`${base}/brand/logo-imidzhlab.png`} width="180" height="40" alt="ИмиджЛаб, медицинский центр, на главную" />
           </a>
-          <button class="c-icon-btn c-menu-toggle" type="button" aria-expanded="false" aria-controls="c-mobile-menu" aria-label="Открыть меню">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="c-bars" d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path class="c-x" d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
-          </button>
+          <nav class="c-nav" aria-label="Основные разделы">
+            <span class="c-nav__pill" aria-hidden="true"></span>
+            <ul>{nav.map((n) => <li><a href={n.href} aria-current={n.key === page ? 'page' : undefined}>{n.label}</a></li>)}</ul>
+          </nav>
+          <div class="c-header__actions">
+            <a class="c-call" href={PHONE_HREF} data-hours aria-label={`Позвонить: ${PHONE}`}>
+              <span class="c-call__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor" /></svg><i class="c-call__dot"></i></span>
+              <span class="c-call__txt"><b>{PHONE}</b><span class="c-call__st">Ежедневно 8:00–20:00</span></span>
+            </a>
+            {home && <button type="button" class="c-btn c-btn--soft c-askbtn" data-ask><span class="c-orb c-orb--s" aria-hidden="true" set:html={orb} /><span>Спросить<span class="c-askbtn__more">&nbsp;помощника</span></span></button>}
+            <a class="c-btn c-btn--primary c-bookbtn" href={pageHref('doctors')}>Записаться</a>
+            <button class="c-burger c-menu-toggle" type="button" aria-expanded="false" aria-controls="c-mobile-menu" aria-label="Открыть меню"><span></span><span></span></button>
+          </div>
         </div>
-      </div>
-      <div class="c-mobile-menu" id="c-mobile-menu" hidden>
-        <nav aria-label="Меню"><ul>{nav.map((n) => <li><a href={n.href} aria-current={n.key === page ? 'page' : undefined}>{n.label}</a></li>)}</ul></nav>
-        <div class="c-mobile-menu__contacts">
-          <a href={PHONE_HREF}>{PHONE}</a>
-          <span class="c-muted">Ежедневно с 8:00 до 20:00</span>
+        <div class="c-mobile-menu" id="c-mobile-menu" data-open="false" inert>
+          <nav aria-label="Меню"><ul>{nav.map((n) => <li><a href={n.href} aria-current={n.key === page ? 'page' : undefined}>{n.label}</a></li>)}</ul></nav>
+          <div class="c-mobile-menu__foot">
+            <a class="c-call" href={PHONE_HREF} data-hours>
+              <span class="c-call__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor" /></svg><i class="c-call__dot"></i></span>
+              <span class="c-call__txt"><b>{PHONE}</b><span class="c-call__st">Ежедневно 8:00–20:00</span></span>
+            </a>
+            <a class="c-btn c-btn--primary" href={pageHref('doctors')}>Записаться к врачу</a>
+          </div>
         </div>
       </div>
     </header>
@@ -145,18 +151,64 @@ const orb = ORB_HTML;
 </html>
 
 <script>
-  // Mobile menu.
+  // Mobile menu: a card that drops from the capsule.
   const btn = document.querySelector<HTMLButtonElement>('.c-menu-toggle');
   const menu = document.getElementById('c-mobile-menu');
   if (btn && menu) {
     const set = (open: boolean) => {
       btn.setAttribute('aria-expanded', String(open));
       btn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
-      menu.hidden = !open;
+      menu.dataset.open = String(open);
+      menu.inert = !open;
     };
     btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.dataset.open === 'true') { set(false); btn.focus(); } });
+    document.addEventListener('pointerdown', (e) => { const t = e.target as Node; if (menu.dataset.open === 'true' && !menu.contains(t) && !btn.contains(t)) set(false); });
     matchMedia('(min-width: 1181px)').addEventListener('change', (e) => e.matches && set(false));
+  }
+
+  // The capsule gets a firmer shadow once the page moves under it.
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  if (header) {
+    const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 8);
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // Open now? The clinics work daily 8:00–20:00 (Nizhny Novgorod, Moscow time).
+  const clock = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' });
+  const hours = () => {
+    const p = Object.fromEntries(clock.formatToParts(new Date()).map((x) => [x.type, x.value]));
+    const m = Number(p.hour) * 60 + Number(p.minute);
+    const open = m >= 480 && m < 1200;
+    const text = open ? 'Открыто до 20:00' : m < 480 ? 'Откроемся в 8:00' : 'Откроемся завтра в 8:00';
+    document.querySelectorAll<HTMLElement>('[data-hours]').forEach((el) => {
+      el.dataset.state = open ? 'open' : 'closed';
+      const st = el.querySelector('.c-call__st');
+      if (st) st.textContent = text;
+    });
+  };
+  hours();
+  setInterval(hours, 60_000);
+
+  // Nav: one soft pill rests on the current page and slides to whatever link is under the cursor or focus.
+  const navEl = document.querySelector<HTMLElement>('.c-nav');
+  const pill = navEl?.querySelector<HTMLElement>('.c-nav__pill');
+  if (navEl && pill) {
+    const current = navEl.querySelector<HTMLElement>('a[aria-current="page"]');
+    const place = (a: HTMLElement | null) => {
+      if (!a) { pill.classList.remove('is-on'); return; }
+      pill.style.setProperty('--x', `${a.offsetLeft}px`);
+      pill.style.setProperty('--w', `${a.offsetWidth}px`);
+      pill.classList.add('is-on');
+    };
+    const settle = () => { pill.classList.add('no-anim'); place(current); requestAnimationFrame(() => requestAnimationFrame(() => pill.classList.remove('no-anim'))); };
+    settle();
+    document.fonts?.ready.then(settle);
+    addEventListener('resize', settle);
+    navEl.querySelectorAll<HTMLElement>('a').forEach((a) => { a.addEventListener('pointerenter', () => place(a)); a.addEventListener('focus', () => place(a)); });
+    navEl.addEventListener('pointerleave', () => place(current));
+    navEl.addEventListener('focusout', (e) => { if (!navEl.contains(e.relatedTarget as Node)) place(current); });
   }
 
   // "Спросить помощника" on the home page: focus the hero field.
