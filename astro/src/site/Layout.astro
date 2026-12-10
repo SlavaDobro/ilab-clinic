@@ -12,7 +12,7 @@ const { title, description = 'Медицинский центр ИмиджЛаб
 const home = page === 'home';
 const dialogData = home ? null : await assistantData();
 const nav = [
-  { href: pageHref('doctors'), label: 'Врачи', key: 'doctors' },
+  { href: pageHref('doctors'), label: 'Специалисты', key: 'doctors' },
   { href: pageHref('services'), label: 'Услуги и отделения', key: 'services' },
   { href: pageHref('prices'), label: 'Цены', key: 'prices' },
   { href: pageHref('labs'), label: 'Анализы', key: 'labs' },

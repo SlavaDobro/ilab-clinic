@@ -151,6 +151,21 @@
   let rail = $derived(SPECS.map((s) => ({ label: s.label, n: railBase.filter((d) => s.stems.some((x) => norm(d.role).includes(x))).length })).filter((s) => s.n > 0 || s.label === spec?.label).sort((a, b) => b.n - a.n));
   // The specialty picker lists them alphabetically, so the eye can find one; the counts still follow the other filters.
   let specList = $derived(rail.filter((s) => norm(s.label).includes(norm(specQ.trim()))).toSorted((a, b) => a.label.localeCompare(b.label, 'ru')));
+  // Stories: the ten most common specialties as round portraits of real doctors, like stories in a messenger.
+  // Order and faces are fixed (counted over the whole clinic), so the row doesn't jump while filters change.
+  const STORIES = (() => {
+    const used = new Set<string>();
+    return SPECS.map((s) => ({ s, all: doctors.filter((d) => s.stems.some((x) => norm(d.role).includes(x))) }))
+      .filter((x) => x.all.length).sort((a, b) => b.all.length - a.all.length).slice(0, 10)
+      .map(({ s, all }) => { const face = all.find((d) => d.photo && !used.has(d.id)) ?? all.find((d) => d.photo); if (face) used.add(face.id); return { label: s.label, photo: face?.photo ?? null }; });
+  })();
+  const railN = (label: string) => rail.find((r) => r.label === label)?.n ?? 0;
+  // «Не знаете, к кому?» sits in the grid after the second row and wakes Labi in the corner.
+  const TILE_AT = 7;
+  function askLabi() {
+    const btn = document.querySelector<HTMLButtonElement>('.c-labi__btn');
+    if (btn && btn.getAttribute('aria-expanded') !== 'true') btn.click();
+  }
   function closeSpec(focus = false) { specOpen = false; specQ = ''; if (focus) specBtn?.focus(); }
   function chooseSpec(label: string) { setManual('spec', label); closeSpec(true); }
 
@@ -277,6 +292,22 @@
 {#snippet chev()}<svg class="dk-fld__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>{/snippet}
 
 <div class="dk">
+  <nav class="dk-stories" aria-label="Популярные специальности">
+    <ul class="dk-stories__list">
+      <li><button type="button" class="dk-story" aria-pressed={!spec} onclick={() => setManual('spec', '')}>
+        <span class="dk-story__ring"><span class="dk-story__all">{railBase.length}</span></span>
+        <span class="dk-story__l">Все</span>
+      </button></li>
+      {#each STORIES as st (st.label)}
+        {@const n = railN(st.label)}
+        <li><button type="button" class="dk-story" aria-pressed={spec?.label === st.label} disabled={!n && spec?.label !== st.label} onclick={() => pickSpec(st.label)}>
+          <span class="dk-story__ring">{#if st.photo}<img src={st.photo} alt="" loading="lazy" width="80" height="80" />{/if}<span class="dk-story__n">{n}</span></span>
+          <span class="dk-story__l">{st.label}</span>
+        </button></li>
+      {/each}
+    </ul>
+  </nav>
+
   <div class="dk-ask">
     <!-- A plain search: a name or a specialty. It still understands «детский ЛОР завтра» and turns it into filters below. -->
     <div class="dk-field">
@@ -372,7 +403,10 @@
 
   <div class="dk-results">
     <div class="dk-head">
-      <p class="dk-answer" role="status" aria-live="polite">{summary}</p>
+      <div class="dk-answer-wrap">
+        <p class="dk-answer" role="status" aria-live="polite">{summary}</p>
+        <p class="c-honest dk-honest">Свободное время в макете условное, на сайте придёт из расписания клиники.</p>
+      </div>
       <label class="dk-sort">
         <span class="dk-sort__l">Сначала</span>
         <select bind:value={sort} onchange={() => (shown = pageSize)}>
@@ -391,8 +425,18 @@
       </div>
     {:else}
       <ul class="dk-grid">
-        {#each visible as d (d.id)}
-          <li class="dk-card"><DocCard {d} {reviewsUrl} /></li>
+        {#each visible as d, i (d.id)}
+          {#if i === Math.min(TILE_AT, visible.length - 1) && !spec}
+            <li class="dk-card dk-tile">
+              <p class="dk-tile__t">Не знаете, к какому врачу?</p>
+              <p class="dk-tile__s">Опишите, что беспокоит. Лаби подскажет специалиста и ближайшее время.</p>
+              <button type="button" class="dk-tile__btn" onclick={askLabi}>Спросить Лаби</button>
+              <span class="dk-tile__hint" aria-hidden="true">она живёт в углу экрана
+                <svg viewBox="0 0 60 40"><path d="M4 6c14 0 28 6 38 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 6" /><path d="M34 28l9 2 2-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+            </li>
+          {/if}
+          <li class="dk-card"><DocCard {d} {reviewsUrl} slots={{ day: d.day, times: d.times.slice(0, 3).map((t) => ({ t, href: slot(d, t) })) }} /></li>
         {/each}
       </ul>
       {#if filtered.length > shown}
@@ -506,11 +550,47 @@
   .dk-tick input:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
   .dk-tick:hover input:not(:checked) { box-shadow: inset 0 0 0 1.5px var(--c-brand); }
 
+  /* ---------- stories: popular specialties as round portraits ---------- */
+  .dk-stories { margin-inline: calc(var(--c-gutter) * -1); }
+  .dk-stories__list { list-style: none; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 4px var(--c-gutter) 2px; scroll-padding-inline: var(--c-gutter); }
+  .dk-stories__list::-webkit-scrollbar { display: none; }
+  .dk-stories__list > li { flex: none; }
+  .dk-story { display: grid; justify-items: center; align-content: start; gap: 8px; width: 104px; padding: 4px 2px 6px; border: 0; border-radius: 20px; background: none; color: var(--c-ink); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .dk-story:disabled { cursor: default; opacity: 0.4; }
+  .dk-story:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 0; }
+  /* The ring: quiet by default; the chosen one gets the logo's blue-to-orange and turns once. */
+  .dk-story__ring { --a: 0deg; position: relative; display: grid; place-items: center; width: 84px; height: 84px; padding: 3px; border-radius: 50%; background: var(--c-line); transition: background 0.2s ease, transform 0.35s var(--c-ease); }
+  .dk-story__ring img, .dk-story__all { display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--c-bg); object-fit: cover; object-position: 50% 15%; background: var(--c-surface); }
+  .dk-story__all { display: grid; place-items: center; box-sizing: border-box; background: var(--c-brand); color: #fff; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .dk-story__n { position: absolute; right: -2px; bottom: 0; min-width: 26px; padding: 2px 7px; border-radius: 999px; background: var(--c-surface); box-shadow: 0 0 0 2px var(--c-bg); color: var(--c-ink); font-size: 0.75rem; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+  .dk-story__l { max-width: 100%; font-size: 0.8125rem; font-weight: 600; line-height: 1.2; text-align: center; text-wrap: balance; }
+  .dk-story[aria-pressed='true'] .dk-story__ring { background: conic-gradient(from var(--a), #001a8b, #3c55e6, #e86c00, #ffb067, #001a8b); }
+  .dk-story[aria-pressed='true'] .dk-story__l { color: var(--c-brand); }
+  @media (hover: hover) { .dk-story:not(:disabled):hover .dk-story__ring { transform: translateY(-3px); } }
+  @property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  @media (prefers-reduced-motion: no-preference) {
+    .dk-story[aria-pressed='true'] .dk-story__ring { animation: dk-spin 0.9s var(--c-ease); }
+  }
+  @keyframes dk-spin { from { --a: -180deg; } to { --a: 0deg; } }
+
+  /* ---------- «Не знаете, к кому?»: a tile that hands the visitor over to Labi ---------- */
+  .dk-tile { position: relative; display: grid; align-content: start; gap: 12px; padding: 24px 22px; border-radius: 26px; overflow: hidden; color: #fff;
+    background: radial-gradient(120% 70% at 100% 100%, rgba(232, 108, 0, 0.95), rgba(232, 108, 0, 0) 60%), linear-gradient(160deg, #001a8b 10%, #2a3fc4 70%); }
+  .dk-tile__t { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+  .dk-tile__s { margin: 0; font-size: 0.9375rem; line-height: 1.45; color: rgba(255, 255, 255, 0.86); }
+  .dk-tile__btn { justify-self: start; min-height: 48px; margin-top: 4px; padding: 0 22px; border: 0; border-radius: 16px; background: #fff; color: var(--c-brand); font: inherit; font-weight: 700; cursor: pointer; transition: transform 0.25s var(--c-ease); }
+  .dk-tile__btn:hover { transform: translateY(-2px); }
+  .dk-tile__btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .dk-tile__hint { position: absolute; right: 18px; bottom: 16px; display: flex; align-items: flex-end; gap: 4px; font-size: 0.8125rem; font-weight: 600; color: rgba(255, 255, 255, 0.92); }
+  .dk-tile__hint svg { width: 46px; height: 32px; }
+
   /* ---------- results ---------- */
   .dk-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; min-width: 0; }
   .dk-results > * { min-width: 0; }
   .dk-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+  .dk-answer-wrap { display: grid; gap: 2px; }
   .dk-answer { margin: 0; font-size: 1.125rem; font-weight: 600; }
+  .dk-honest { font-size: 0.8125rem; }
   .dk-sort { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 4px 0 16px; border-radius: 999px; background: var(--c-surface); box-shadow: inset 0 0 0 1px var(--c-line); font-size: 0.9375rem; color: var(--c-muted); }
   .dk-sort select { min-height: 42px; padding: 0 34px 0 6px; border: 0; border-radius: 999px; background-color: transparent; appearance: none; font-size: 0.9375rem; font-weight: 600; color: var(--c-ink); cursor: pointer;
     background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
@@ -578,6 +658,11 @@
     .dk-sort { flex: 1; min-width: 0; }
     .dk-sort select { flex: 1; min-width: 0; text-overflow: ellipsis; }
     .dk-grid { grid-template-columns: 1fr 1fr; gap: 14px 10px; }
+    .dk-tile { grid-column: 1 / -1; padding: 20px 18px 56px; }
+    .dk-tile__t { font-size: 1.25rem; }
+    .dk-story { width: 84px; gap: 6px; }
+    .dk-story__ring { width: 70px; height: 70px; }
+    .dk-story__l { font-size: 0.75rem; }
   }
   @media (max-width: 359px) { .dk-grid { grid-template-columns: 1fr; } .dk-fields { grid-template-columns: minmax(0, 1fr); } }
 </style>

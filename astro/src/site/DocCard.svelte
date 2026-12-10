@@ -6,7 +6,10 @@
   // The whole card opens the doctor page (stretched name link); reviews and «Записаться» stay separate targets.
   import type { CDoc } from './data';
 
-  let { d, reviewsUrl, eager = false }: { d: CDoc; reviewsUrl: string; eager?: boolean } = $props();
+  // slots: the catalogue passes the nearest free times, so a patient can book a slot straight from the card
+  // (the other way in is «Записаться», which opens the doctor's full schedule).
+  type Slots = { day: string; times: { t: string; href: string }[] };
+  let { d, reviewsUrl, eager = false, slots }: { d: CDoc; reviewsUrl: string; eager?: boolean; slots?: Slots } = $props();
 
   const plural = (n: number, one: string, few: string, many: string) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many; };
   const fmt = (n: number) => n.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -59,6 +62,15 @@
     {/if}
   </div>
 
+  {#if slots?.times.length}
+    <div class="dc-slots">
+      <p class="dc-slots__t"><span class="dc-slots__dot" aria-hidden="true"></span>Свободно <b>{slots.day}</b></p>
+      <ul class="dc-slots__list">
+        {#each slots.times as s}<li><a class="dc-slot" href={s.href}>{s.t}<span class="c-sr">, {slots.day}, записаться к врачу {d.name}</span></a></li>{/each}
+      </ul>
+    </div>
+  {/if}
+
   <a class="c-btn c-btn--primary dc-cta" href={`${d.href}#booking`}>
     <span>Записаться</span><span class="c-sr"> к врачу {d.name}</span>
     <svg class="dc-cta__arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -69,7 +81,7 @@
   .dc {
     --pad: 8px;
     position: relative; container-type: inline-size;
-    height: 100%; display: grid; grid-template-rows: auto 1fr auto; min-width: 0;
+    height: 100%; display: grid; grid-template-rows: auto 1fr auto auto; min-width: 0;
     padding: var(--pad); border-radius: 26px; background: var(--c-surface);
     box-shadow: 0 0 0 1px rgba(16, 22, 63, 0.05), 0 18px 40px -30px rgba(16, 22, 63, 0.45);
     transition: transform 0.3s var(--c-ease), box-shadow 0.3s var(--c-ease);
@@ -130,6 +142,15 @@
   .dc-addr svg { flex: none; color: var(--c-brand); }
   .dc-addr > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+  /* Nearest free times: three soft chips; each one opens booking with that slot already picked. */
+  .dc-slots { display: grid; gap: 6px; padding: 0 6px 10px; }
+  .dc-slots__t { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 0.75rem; color: var(--c-muted); }
+  .dc-slots__t b { color: var(--c-ink); font-weight: 600; }
+  .dc-slots__dot { width: 7px; height: 7px; border-radius: 50%; background: #2fa55a; box-shadow: 0 0 0 3px rgba(47, 165, 90, 0.18); }
+  .dc-slots__list { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; }
+  .dc-slot { position: relative; z-index: 1; display: grid; place-items: center; min-height: 40px; border-radius: 12px; background: var(--c-brand-soft); color: var(--c-brand); font-size: 0.875rem; font-weight: 650; font-variant-numeric: tabular-nums; text-decoration: none; transition: background-color 0.15s ease, color 0.15s ease; }
+  .dc-slot:hover { background: var(--c-brand); color: #fff; }
+  .dc-slot:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
   .dc-cta { position: relative; z-index: 1; width: 100%; min-height: 48px; gap: 8px; border-radius: 16px; }
   .dc-cta__arrow { flex: none; transition: transform 0.25s var(--c-ease); }
   .dc-cta:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
@@ -155,6 +176,10 @@
     .dc-facts dt { font-size: 0.6875rem; }
     .dc-facts dd { font-size: 0.875rem; }
     .dc-addr { font-size: 0.75rem; }
+    .dc-slots { padding: 0 2px 8px; gap: 5px; }
+    .dc-slots__t { font-size: 0.6875rem; }
+    .dc-slots__list { gap: 4px; }
+    .dc-slot { min-height: 36px; border-radius: 10px; font-size: 0.8125rem; }
     .dc-cta { min-height: 44px; padding-inline: 6px; font-size: 0.9375rem; border-radius: 14px; }
     .dc-cta__arrow { display: none; }
   }
