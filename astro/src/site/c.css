@@ -185,6 +185,9 @@ body.c-body {
 .c-bubble { padding: 18px 22px; border-radius: var(--c-r-bot); background: var(--c-surface); box-shadow: 0 1px 0 rgba(16, 22, 63, 0.04), 0 18px 40px -30px rgba(16, 22, 63, 0.45); }
 .c-bubble--you { border-radius: var(--c-r-you); background: var(--c-user); box-shadow: none; }
 .c-says { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; }
+/* Inner pages keep the layout of a reply but not the speaker: without Labi it is a plain card. */
+.c-says:not(:has(> .c-orb)) { grid-template-columns: minmax(0, 1fr); }
+.c-says:not(:has(> .c-orb)) .c-bubble:not(.c-bubble--you) { border-radius: var(--c-r-card); }
 .c-honest { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 0.875rem; color: var(--c-muted); }
 .c-honest::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--c-accent); flex: none; }
 
@@ -260,22 +263,55 @@ body.c-body {
   body.c-body { padding-bottom: 84px; }
 }
 
-/* ---------- ask dialog ---------- */
-.c-dialog { width: min(820px, 100vw - 32px); max-height: min(88vh, 900px); padding: 0; border: 0; border-radius: 32px; background: var(--c-bg); color: var(--c-ink); box-shadow: 0 40px 90px -30px rgba(16, 22, 63, 0.55); overflow: hidden; }
-.c-dialog::backdrop { background: rgba(16, 22, 63, 0.4); backdrop-filter: blur(4px); }
-.c-dialog__in { display: grid; grid-template-rows: auto minmax(0, 1fr); max-height: inherit; }
-.c-dialog__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px 0 24px; }
-.c-dialog__head h2 { font-size: 1.125rem; }
-.c-dialog__close { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--c-surface); cursor: pointer; }
-.c-dialog__close svg { width: 20px; height: 20px; }
-.c-dialog__body { overflow: auto; overscroll-behavior: contain; padding: 8px 24px 28px; }
-@media (prefers-reduced-motion: no-preference) {
-  .c-dialog[open] { animation: c-pop 0.32s var(--c-ease); }
+/* ---------- Labi in the corner (inner pages) ---------- */
+/* She floats bottom right; a tap grows a small search out of her. One hello per visit, then quiet. */
+.c-labi { position: fixed; z-index: 45; right: max(20px, env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); display: grid; justify-items: end; pointer-events: none; }
+.c-labi > * { pointer-events: auto; }
+.c-labi__btn { position: relative; display: grid; place-items: center; width: 76px; height: 76px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.45s var(--c-ease); }
+.c-labi__btn:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+.c-labi__orb { --orb: 76px; position: relative; z-index: 1; }
+/* A soft ground shadow keeps her from looking pasted on. */
+.c-labi__shadow { position: absolute; left: 50%; bottom: -6px; width: 52px; height: 12px; margin-left: -26px; border-radius: 50%; background: radial-gradient(closest-side, rgba(16, 22, 63, 0.32), transparent); }
+.c-labi__close { position: absolute; z-index: 2; top: 0; right: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--c-ink); color: #fff; box-shadow: 0 0 0 3px var(--c-bg); opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.35s var(--c-ease); }
+.c-labi__close svg { width: 14px; height: 14px; }
+.c-labi.is-open .c-labi__close { opacity: 1; transform: none; }
+.c-labi.is-open .c-labi__btn { transform: scale(0.86); }
+
+/* Hello bubble: a speech bubble with its tail pointing at her. */
+.c-labi__hi { position: absolute; right: 70px; bottom: 54px; max-width: 220px; margin: 0; padding: 12px 16px; border-radius: 20px 20px 6px 20px; background: var(--c-surface); color: var(--c-ink); font-size: 0.9375rem; font-weight: 600; line-height: 1.3; box-shadow: 0 18px 40px -18px rgba(16, 22, 63, 0.45), 0 0 0 1px var(--c-line); width: max-content; white-space: nowrap;
+  opacity: 0; transform: translate(8px, 6px) scale(0.9); transform-origin: 100% 100%; transition: opacity 0.2s ease, transform 0.4s var(--c-ease); pointer-events: none; }
+.c-labi__hi span { display: block; font-weight: 500; color: var(--c-muted); }
+.c-labi.is-hi .c-labi__hi { opacity: 1; transform: none; }
+@media (hover: hover) {
+  .c-labi:not(.is-open) .c-labi__btn:hover ~ .c-labi__hi, .c-labi:not(.is-open):has(.c-labi__btn:hover) .c-labi__hi { opacity: 1; transform: none; }
+  .c-labi:not(.is-open) .c-labi__btn:hover { transform: translateY(-3px); }
 }
-@keyframes c-pop { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
-@media (max-width: 640px) {
-  .c-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; }
-  .c-dialog__body { padding: 4px 16px 24px; }
+
+/* The search card grows from her, corner first. */
+.c-labi__panel { position: absolute; right: 0; bottom: 92px; display: grid; align-content: start; gap: 12px; width: min(400px, calc(100vw - 40px)); max-height: min(640px, calc(100dvh - 140px)); overflow-y: auto; overscroll-behavior: contain; padding: 14px 18px 18px;
+  border-radius: 28px 28px 10px 28px; background: var(--c-bg); color: var(--c-ink); box-shadow: 0 40px 80px -30px rgba(16, 22, 63, 0.55), 0 0 0 1px rgba(16, 22, 63, 0.06);
+  opacity: 0; visibility: hidden; transform: translateY(14px) scale(0.6); transform-origin: calc(100% - 30px) 100%;
+  transition: opacity 0.2s ease, transform 0.42s var(--c-ease), visibility 0s linear 0.42s; }
+.c-labi.is-open .c-labi__panel { opacity: 1; visibility: visible; transform: none; transition: opacity 0.2s ease, transform 0.42s var(--c-ease), visibility 0s; }
+.c-labi__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.c-labi__t { display: flex; align-items: baseline; gap: 8px; margin: 0; }
+.c-labi__t b { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+.c-labi__t span { font-size: 0.875rem; color: var(--c-muted); }
+.c-labi__x { display: grid; place-items: center; width: 40px; height: 40px; margin-right: -6px; border: 0; border-radius: 50%; background: var(--c-surface); color: var(--c-ink); cursor: pointer; }
+.c-labi__x svg { width: 20px; height: 20px; }
+.c-labi__x:hover { background: var(--c-brand-soft); }
+@media (prefers-reduced-motion: reduce) {
+  .c-labi__btn, .c-labi__close, .c-labi__hi, .c-labi__panel, .c-labi.is-open .c-labi__panel { transition: opacity 0.15s ease, visibility 0s linear 0.15s; transform: none; }
+  .c-labi.is-open .c-labi__panel { transition: opacity 0.15s ease; }
+  .c-labi.is-open .c-labi__btn { transform: none; }
+}
+@media (max-width: 760px) {
+  .c-labi { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .c-labi__btn { width: 64px; height: 64px; }
+  .c-labi__orb { --orb: 64px; }
+  .c-labi__hi { right: 58px; bottom: 46px; }
+  .c-labi__panel { position: fixed; left: 10px; right: 10px; bottom: calc(84px + env(safe-area-inset-bottom)); width: auto; max-height: calc(100dvh - 100px - env(safe-area-inset-bottom)); padding: 12px 14px 16px; border-radius: 26px 26px 10px 26px; }
+  body.c-body:has(.c-labi) { padding-bottom: 92px; }
 }
 
 /* ---------- breadcrumbs ---------- */

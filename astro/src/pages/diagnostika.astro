@@ -73,8 +73,6 @@ const plural = (n: number, [one, few, many]: [string, string, string]) => { cons
 const studiesWord = (n: number) => plural(n, ['исследование', 'исследования', 'исследований']);
 const posWord = (n: number) => plural(n, ['позиция', 'позиции', 'позиций']);
 const telOf =(p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
-import { ORB_HTML } from '../site/mascot';
-const orb = ORB_HTML;
 const NOTE_PRICES = 'Цены справочные, точную стоимость уточняйте у администратора.';
 const NOTE_CONTRA = 'Имеются противопоказания, необходима консультация специалиста.';
 ---
@@ -91,9 +89,8 @@ const NOTE_CONTRA = 'Имеются противопоказания, необх
       <h1 id="cs-title" class="c-h1">МРТ, КТ и УЗИ</h1>
     </div>
     <div class="c-says cs-says">
-      <span class="c-orb c-orb--s" aria-hidden="true" set:html={orb} />
       <div class="c-bubble cs-bubble">
-        <p class="cs-bubble__t">Скажите, что обследовать — покажу цену, длительность и подготовку.</p>
+        <p class="cs-bubble__t">Выберите, что обследовать: здесь цена, длительность и подготовка.</p>
         <nav aria-label="На этой странице">
           <ul class="cs-jumps">{jumps.map((j) => <li><a class="c-chip" href={j.href}>{j.label}</a></li>)}</ul>
         </nav>
@@ -167,7 +164,6 @@ const NOTE_CONTRA = 'Имеются противопоказания, необх
         ))}
       </ul>
       <div class="c-says cs-prep__say">
-        <span class="c-orb c-orb--s" aria-hidden="true" set:html={orb} />
         <p class="c-bubble">{always} Точные правила подскажет администратор: <a href={PHONE_HREF} class="c-num">{PHONE}</a>.</p>
       </div>
     </div>

@@ -91,8 +91,6 @@ const sections = [
   doctor.accreditation.length ? { id: 'accreditation', label: 'Аккредитация' } : null,
   similar.length ? { id: 'similar', label: 'Похожие врачи' } : null,
 ].filter(Boolean) as { id: string; label: string }[];
-import { ORB_HTML } from './mascot';
-const orb = ORB_HTML;
 ---
 <Layout page="doctor" title={`${doctor.name}: запись на приём`} description={`${doctor.name}, ${specs.join(', ').toLowerCase()}. Отзывы, опыт, цена первичного приёма и запись в клинику ИмиджЛаб.`}>
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
@@ -129,9 +127,8 @@ const orb = ORB_HTML;
     </header>
 
     <section class="cdp-summary c-says" aria-labelledby="cdp-sum-t">
-      <span class="c-orb c-orb--s" aria-hidden="true" set:html={orb} />
       <div class="c-bubble cdp-summary__b">
-        <h2 id="cdp-sum-t" class="cdp-summary__t">Помощник коротко о враче</h2>
+        <h2 id="cdp-sum-t" class="cdp-summary__t">Коротко о враче</h2>
         <dl class="cdp-facts">{facts.map((f) => <div><dt>{f.l}</dt><dd>{f.t}</dd></div>)}</dl>
         <p class="c-honest">Сводка собрана из данных на этой странице. На сайте её напишет ИИ-помощник клиники.</p>
       </div>

@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { ORB_HTML } from './mascot';
   // «Услуги и отделения»: the assistant finds a service or a complaint among the clinic's services
   // and answers with the matching departments. Rule-based in the mock-up; the full list below works without JS.
   import { onMount } from 'svelte';
@@ -27,10 +26,10 @@
   };
   let summary = $derived.by(() => {
     if (!res) return '';
-    if (!res.total) return res.hint ? 'Такой услуги в списке нет, но подскажу, с чего начать.' : 'Не нашёл такой услуги. Попробуйте другими словами или позвоните, администратор подскажет.';
+    if (!res.total) return res.hint ? 'Такой услуги в списке нет. Вот с чего обычно начинают.' : 'Такой услуги нет. Попробуйте другими словами или позвоните, администратор подскажет.';
     const n = res.total, k = res.groups.length;
-    const head = res.exact ? 'Нашёл' : 'Точного совпадения нет. Похожее:';
-    return `${head} ${n} ${plural(n, 'услугу', 'услуги', 'услуг')} в ${k} ${plural(k, 'отделении', 'отделениях', 'отделениях')}.`;
+    const head = res.exact ? 'Найдено:' : 'Точного совпадения нет. Похожее:';
+    return `${head} ${n} ${plural(n, 'услуга', 'услуги', 'услуг')} в ${k} ${plural(k, 'отделении', 'отделениях', 'отделениях')}.`;
   });
 
   function example(t: string) { q = t; input?.focus(); }
@@ -44,8 +43,7 @@
 <div class="sa">
   <div class="sa-ask">
     <label class="sa-label" for="sa-input">
-      <span class="c-orb c-orb--s" aria-hidden="true">{@html ORB_HTML}</span>
-      <span>Что нужно? Напишите услугу или жалобу</span>
+      Найти услугу или отделение
     </label>
     <div class="sa-field">
       <svg class="sa-field__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
@@ -58,7 +56,6 @@
     {/if}
 
     <div class="sa-answer" class:is-on={!!res}>
-      <span class="c-orb c-orb--s sa-answer__orb" aria-hidden="true">{@html ORB_HTML}</span>
       <div class="sa-answer__b" class:c-bubble={!!res}>
         <p class="sa-summary" id="sa-status" role="status" aria-live="polite">{summary}</p>
         {#if res?.hint}
@@ -99,7 +96,7 @@
 
 <style>
   .sa-ask { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: clamp(18px, 2.5vw, 32px); border-radius: 36px; background: var(--c-surface); box-shadow: 0 40px 80px -60px rgba(0, 26, 139, 0.6); }
-  .sa-label { display: flex; align-items: center; gap: 12px; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+  .sa-label { display: flex; align-items: center; gap: 12px; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
   .sa-field { position: relative; display: flex; align-items: center; border-radius: var(--c-r-field); background: var(--c-bg); transition: box-shadow 0.2s ease; }
   .sa-field:focus-within { box-shadow: inset 0 0 0 2px var(--c-brand), 0 0 0 6px rgba(0, 26, 139, 0.1); }
   .sa-field__icon { position: absolute; left: 22px; width: 22px; height: 22px; color: var(--c-muted); pointer-events: none; }
@@ -111,9 +108,8 @@
   .sa-clear svg { width: 18px; height: 18px; }
   .sa-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
-  .sa-answer { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; }
+  .sa-answer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
   .sa-answer:not(.is-on) { display: block; }
-  .sa-answer:not(.is-on) .sa-answer__orb { display: none; }
   .sa-answer__b { min-width: 0; }
   .sa-answer.is-on .sa-answer__b { background: var(--c-bg); box-shadow: none; }
   .sa-summary { margin: 0; font-size: 1.125rem; font-weight: 600; }
@@ -136,11 +132,9 @@
   @media (prefers-reduced-motion: reduce) { .sa-dept svg { transition: none; } }
   @media (max-width: 640px) {
     .sa-ask { border-radius: 28px; padding: 16px; }
-    .sa-label { font-size: 1.1875rem; }
+    .sa-label { font-size: 1.0625rem; }
     .sa-field input { min-height: 60px; padding: 0 54px 0 48px; }
     .sa-field__icon { left: 16px; }
-    .sa-answer.is-on { grid-template-columns: minmax(0, 1fr); }
-    .sa-answer__orb { display: none; }
     .sa-answer.is-on .sa-answer__b { padding: 14px; }
     .sa-group { padding: 4px 14px 10px; }
     .sa-svcs a { min-height: 44px; }

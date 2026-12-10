@@ -48,8 +48,6 @@ const nav = [
   about && { href: '#about', label: 'Об отделении' },
 ].filter(Boolean) as { href: string; label: string }[];
 const SHOW_DOCS = 8;
-import { ORB_HTML } from './mascot';
-const orb = ORB_HTML;
 ---
 <Layout page="services" title={`${name}: услуги, цены и врачи`} description={`${name} в клинике ИмиджЛаб, Нижний Новгород. ${summary}`}>
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
@@ -67,7 +65,6 @@ const orb = ORB_HTML;
       {simple(d.title) !== simple(name) && <p class="cd-official c-muted">{d.title}</p>}
     </div>
     <div class="c-says cd-say">
-      <span class="c-orb c-orb--s" aria-hidden="true" set:html={orb} />
       <div class="c-bubble cd-say__b">
         <p>{summary}</p>
         <div class="cd-actions">
@@ -155,7 +152,6 @@ const orb = ORB_HTML;
 
     {(!secs.length || !docs.length) && (
       <aside class="cd-help" aria-label="Подскажем по телефону">
-        <span class="c-orb c-orb--s" aria-hidden="true" set:html={orb} />
         <p>
           {isLabs ? <>Цены на анализы — на странице <a href={pageHref('labs')}>«Анализы»</a>. </>
             : empty ? 'Цены и врачей этого отделения на сайте пока не показываем. '
@@ -350,7 +346,7 @@ const orb = ORB_HTML;
   .cd-note { margin: 0; }
 
   /* help line when something is missing */
-  .cd-help { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; padding: 18px 24px; border-radius: 24px; background: var(--c-brand-soft); }
+  .cd-help { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: center; padding: 18px 24px; border-radius: 24px; background: var(--c-brand-soft); }
   .cd-help p { margin: 0; font-weight: 500; }
   .cd-help__tel { font-weight: 600; white-space: nowrap; }
 

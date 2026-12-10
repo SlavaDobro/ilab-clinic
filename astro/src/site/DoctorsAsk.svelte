@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { ORB_HTML } from './mascot';
   // Catalogue: one assistant line understands a phrase ("детский ЛОР рядом с Горьковской, завтра")
   // and turns it into filters shown as removable chips. The filter bar (who, specialty, clinic, day, ticks), «Ещё фильтры» and the sort share the same state.
   // Each doctor is a vertical card (DocCard.svelte) with «Записаться»; time is chosen on the doctor page.
@@ -242,13 +241,12 @@
   function pickSpec(label: string) { setManual('spec', spec?.label === label ? '' : label); }
   function resetFilters() { const m = { ...manual }; for (const k of ['part', 'gender', 'exp', 'price'] as const) delete m[k]; m.group = parsed.group ? '' : undefined; manual = m; shown = pageSize; }
   function resetAll() { phrase = ''; manual = {}; shown = pageSize; prevParsed = { frags: {} }; }
-  function example(t: string) { phrase = t; manual = {}; prevParsed = parse(t); shown = pageSize; }
 
   const plural = (n: number, one: string, few: string, many: string) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many; };
   const slot = (d: CDoc, t: string) => `${d.href}?day=${encodeURIComponent(d.day)}&time=${encodeURIComponent(t)}#booking`;
   let summary = $derived(
-    filtered.length === 0 ? 'Таких врачей не нашёл.'
-      : `Нашёл ${filtered.length} ${plural(filtered.length, 'врача', 'врачей', 'врачей')}${chips.length ? '' : ' в клинике'}.${sort === 'soon' ? ' Сначала те, у кого раньше свободно.' : ''}`
+    filtered.length === 0 ? 'Таких врачей нет.'
+      : `${filtered.length} ${plural(filtered.length, 'врач', 'врача', 'врачей')}${chips.length ? '' : ' в клинике'}`
   );
 
   function openFilters() { dlg?.showModal(); }
@@ -265,7 +263,6 @@
     document.addEventListener('pointerdown', away);
     return () => document.removeEventListener('pointerdown', away);
   });
-  const EXAMPLES = ['Детский ЛОР на сегодня', 'Стоматолог рядом с Горьковской', 'Гинеколог на Новой, завтра', 'Болит колено'];
 </script>
 
 {#snippet seg(p: string, id: string, title: string, items: [string, string][], isOn: (v: string) => boolean, pick: (v: string) => void)}
@@ -281,20 +278,16 @@
 
 <div class="dk">
   <div class="dk-ask">
-    <label class="dk-ask__label" for="dk-phrase">
-      <span class="c-orb c-orb--s" aria-hidden="true">{@html ORB_HTML}</span>
-      <span>Кого ищем? Напишите своими словами</span>
-    </label>
+    <!-- A plain search: a name or a specialty. It still understands «детский ЛОР завтра» and turns it into filters below. -->
     <div class="dk-field">
-      <textarea id="dk-phrase" rows="1" bind:value={phrase} oninput={onPhrase} onkeydown={(e) => e.key === 'Enter' && e.preventDefault()} placeholder="Например: детский ЛОР рядом с Горьковской, завтра" autocomplete="off" aria-describedby="dk-understood"></textarea>
-      {#if phrase}<button type="button" class="dk-clear" onclick={() => { phrase = ''; onPhrase(); }} aria-label="Очистить фразу"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>{/if}
+      <svg class="dk-field__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      <label class="c-sr" for="dk-phrase">Имя врача или специальность</label>
+      <input id="dk-phrase" type="search" bind:value={phrase} oninput={onPhrase} onkeydown={(e) => e.key === 'Enter' && e.preventDefault()} placeholder="Имя врача или специальность" autocomplete="off" enterkeyhint="search" />
+      {#if phrase}<button type="button" class="dk-clear" onclick={() => { phrase = ''; onPhrase(); }} aria-label="Очистить поиск"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>{/if}
     </div>
-    {#if !phrase}
-      <div class="dk-examples"><span class="c-muted">Например:</span>{#each EXAMPLES as e}<button type="button" class="c-chip" onclick={() => example(e)}>{e}</button>{/each}</div>
-    {/if}
-    <div class="dk-understood" id="dk-understood">
-      {#if chips.length}
-        <span class="dk-understood__t">Ищу:</span>
+    {#if chips.length}
+      <div class="dk-understood">
+        <span class="dk-understood__t">Выбрано:</span>
         <ul class="dk-chips">
           {#each chips as ch (ch.key)}
             <li in:fly={{ y: 8, duration: reduce ? 0 : 220, easing: cubicOut }}>
@@ -306,11 +299,8 @@
           {/each}
           <li><button type="button" class="dk-reset" onclick={resetAll}>Сбросить всё</button></li>
         </ul>
-      {:else}
-        <span class="c-muted dk-understood__t">Разберу фразу на фильтры: кому, какой врач, адрес и день.</span>
-      {/if}
-    </div>
-    <p class="c-honest">В макете фраза разбирается по правилам. На сайте — ИИ-помощник клиники.</p>
+      </div>
+    {/if}
 
     <!-- The filter bar: who, then three fields that read like a sentence — specialty, clinic, day. -->
     <div class="dk-bar" aria-label="Фильтры" role="group">
@@ -339,7 +329,7 @@
                 {#each specList as s (s.label)}
                   <li><button type="button" class="dk-specopt" aria-pressed={spec?.label === s.label} onclick={() => chooseSpec(s.label)}><span>{s.label}</span><span class="dk-specopt__n">{s.n}</span></button></li>
                 {:else}
-                  <li class="dk-specpanel__none">Такой специальности нет. Опишите жалобу в строке выше, подскажу врача.</li>
+                  <li class="dk-specpanel__none">Такой специальности нет. Опишите жалобу Лаби в углу экрана, она подскажет врача.</li>
                 {/each}
               </ul>
             </div>
@@ -382,10 +372,7 @@
 
   <div class="dk-results">
     <div class="dk-head">
-      <div class="c-says dk-answer">
-        <span class="c-orb c-orb--s" aria-hidden="true">{@html ORB_HTML}</span>
-        <p class="c-bubble dk-answer__b" role="status" aria-live="polite">{summary}{#if filtered.length}{' '}Время в макете условное.{/if}</p>
-      </div>
+      <p class="dk-answer" role="status" aria-live="polite">{summary}</p>
       <label class="dk-sort">
         <span class="dk-sort__l">Сначала</span>
         <select bind:value={sort} onchange={() => (shown = pageSize)}>
@@ -444,18 +431,18 @@
 <style>
   .dk { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 2.5vw, 32px); }
   .dk > * { min-width: 0; }
-  .dk-ask { display: grid; gap: 14px; padding: clamp(18px, 2.5vw, 32px); border-radius: 36px; background: var(--c-surface); box-shadow: 0 40px 80px -60px rgba(0, 26, 139, 0.6); }
+  .dk-ask { display: grid; gap: 14px; padding: clamp(16px, 2vw, 24px); border-radius: 32px; background: var(--c-surface); box-shadow: 0 40px 80px -60px rgba(0, 26, 139, 0.6); }
   .dk-ask > * { min-width: 0; }
-  .dk-ask__label { display: flex; align-items: center; gap: 12px; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 600; letter-spacing: -0.02em; }
   .dk-field { position: relative; display: flex; align-items: center; border-radius: var(--c-r-field); background: var(--c-bg); box-shadow: inset 0 0 0 2px transparent; transition: box-shadow 0.2s ease; }
   .dk-field:focus-within { box-shadow: inset 0 0 0 2px var(--c-brand), 0 0 0 6px rgba(0, 26, 139, 0.1); }
-  .dk-field textarea { flex: 1; min-width: 0; padding: 22px 60px 22px 24px; border: 0; background: transparent; resize: none; field-sizing: content; min-height: 1.3em; max-height: 6em; font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem); font-weight: 500; line-height: 1.3; }
-  .dk-field textarea::placeholder { color: var(--c-muted); opacity: 1; }
-  .dk-field textarea:focus-visible { outline: none; }
+  .dk-field__icon { position: absolute; left: 20px; width: 22px; height: 22px; color: var(--c-muted); pointer-events: none; }
+  .dk-field input { flex: 1; min-width: 0; min-height: 60px; padding: 0 60px 0 54px; border: 0; background: transparent; font: inherit; font-size: 1.0625rem; font-weight: 500; appearance: none; }
+  .dk-field input::-webkit-search-cancel-button { display: none; }
+  .dk-field input::placeholder { color: var(--c-muted); opacity: 1; }
+  .dk-field input:focus-visible { outline: none; }
   .dk-clear { position: absolute; right: 10px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--c-surface); cursor: pointer; }
   .dk-clear svg { width: 18px; height: 18px; }
-  .dk-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .dk-understood { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 44px; }
+  .dk-understood { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .dk-understood__t { font-weight: 600; }
   .dk-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
   .dk-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px 0 18px; border: 0; border-radius: 999px; background: var(--c-brand); color: #fff; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease; }
@@ -466,7 +453,7 @@
   .dk-count { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--c-brand); color: #fff; font-size: 0.8125rem; font-weight: 700; line-height: 1.4; text-align: center; }
 
   /* ---------- filter bar ---------- */
-  .dk-bar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding-top: 18px; border-top: 1px solid var(--c-line); }
+  .dk-bar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; }
   .dk-bar > * { min-width: 0; }
 
   /* Who: a segmented switch whose thumb slides to the choice. */
@@ -523,8 +510,7 @@
   .dk-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; min-width: 0; }
   .dk-results > * { min-width: 0; }
   .dk-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
-  .dk-answer { justify-items: start; }
-  .dk-answer__b { margin: 0; justify-self: start; font-size: 1.0625rem; font-weight: 500; }
+  .dk-answer { margin: 0; font-size: 1.125rem; font-weight: 600; }
   .dk-sort { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 4px 0 16px; border-radius: 999px; background: var(--c-surface); box-shadow: inset 0 0 0 1px var(--c-line); font-size: 0.9375rem; color: var(--c-muted); }
   .dk-sort select { min-height: 42px; padding: 0 34px 0 6px; border: 0; border-radius: 999px; background-color: transparent; appearance: none; font-size: 0.9375rem; font-weight: 600; color: var(--c-ink); cursor: pointer;
     background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
@@ -579,12 +565,8 @@
   }
   @media (max-width: 640px) {
     .dk-ask { border-radius: 28px; padding: 16px; }
-    .dk-ask__label { font-size: 1.1875rem; }
-    /* Examples become one swipeable row instead of a tall stack. */
-    .dk-examples { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
-    .dk-examples::-webkit-scrollbar { display: none; }
-    .dk-examples > * { flex: none; }
-    .dk-field textarea { padding: 16px 52px 16px 16px; }
+    .dk-field input { min-height: 54px; padding: 0 52px 0 48px; }
+    .dk-field__icon { left: 16px; }
     .dk-who { min-width: 0; justify-self: stretch; min-height: 52px; }
     .dk-who__opt { padding: 0 6px; font-size: 0.875rem; }
     .dk-fld { min-height: 56px; padding: 8px 10px 8px 16px; border-radius: 18px; }
@@ -593,10 +575,7 @@
     .dk-ticks::-webkit-scrollbar { display: none; }
     .dk-ticks { mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); padding-right: 40px; }
     .dk-tick { flex: none; }
-    .dk-answer { grid-template-columns: minmax(0, 1fr); }
-    .dk-answer :global(.c-orb) { display: none; }
-    .dk-head { align-items: stretch; }
-    .dk-sort { width: 100%; }
+    .dk-sort { flex: 1; min-width: 0; }
     .dk-sort select { flex: 1; min-width: 0; text-overflow: ellipsis; }
     .dk-grid { grid-template-columns: 1fr 1fr; gap: 14px 10px; }
   }

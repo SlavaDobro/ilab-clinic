@@ -23,7 +23,7 @@ const depts = departments.map((d) => ({ id: d.id, name: deptName(d.id), full: d.
   <section class="c-wrap" aria-labelledby="cs-title">
     <div class="c-pagehead">
       <h1 id="cs-title" class="c-h1">Услуги и отделения</h1>
-      <p class="c-lead">{departments.length} {deptsWord(departments.length)} и {rows.length} {servicesWord(rows.length)}. Напишите, что нужно, и помощник покажет, где это делают.</p>
+      <p class="c-lead">{departments.length} {deptsWord(departments.length)} и {rows.length} {servicesWord(rows.length)}. Найдите услугу, и сразу будет видно, в каком отделении её делают.</p>
     </div>
     <ServicesAsk client:load rows={rows} depts={depts} hints={complaintHints()} total={rows.length} />
 

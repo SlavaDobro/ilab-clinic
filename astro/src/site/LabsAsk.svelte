@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { ORB_HTML } from './mascot';
   // «Анализы»: the assistant collects a list of analyses and adds up the sum.
   // Desktop: the list on the left, a sticky receipt on the right. Phones: a compact bar that sticks above the floating assistant button.
   // The selection is kept in localStorage, so the list survives a reload.
@@ -58,10 +57,7 @@
 <div class="lb" class:has-items={n > 0}>
   <div class="lb-main">
     <div class="lb-ask">
-      <div class="c-says lb-ask__say">
-        <span class="c-orb lb-orb" aria-hidden="true">{@html ORB_HTML}</span>
-        <p class="c-bubble lb-ask__b">Соберу список анализов и посчитаю сумму. Отмечайте нужные, итог появится в списке.</p>
-      </div>
+      <p class="lb-ask__b">Отмечайте нужные анализы, сумма посчитается в списке.</p>
       <div class="lb-tools">
         <label class="lb-search">
           <span class="c-sr">Найти анализ</span>
@@ -123,7 +119,6 @@
 
   <aside class="lb-sum" aria-labelledby="lb-sum-t">
     <div class="lb-sum__head">
-      <span class="c-orb c-orb--s" aria-hidden="true">{@html ORB_HTML}</span>
       <h2 class="lb-sum__t" id="lb-sum-t">Ваш список</h2>
     </div>
     <p class="lb-sum__say">{say}</p>
@@ -156,8 +151,6 @@
 
   /* ---- the assistant line + tools ---- */
   .lb-ask { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; }
-  .lb-orb { --orb: 56px; }
-  .lb-ask__say { align-items: center; }
   .lb-ask__b { margin: 0; justify-self: start; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
   .lb-tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 18px; border-radius: var(--c-r-card); background: var(--c-surface); }
   .lb-search { position: relative; display: flex; align-items: center; border-radius: 999px; background: var(--c-bg); transition: box-shadow 0.2s ease; }
@@ -246,7 +239,6 @@
   }
   @media (max-width: 640px) {
     .lb-sum__actions .c-btn { padding-inline: 16px; font-size: 0.9375rem; }
-    .lb-orb { --orb: 40px; }
     .lb-ask__b { font-size: 1.0625rem; }
     .lb-tools { padding: 14px; border-radius: 20px; }
     .lb-sets__list { flex-wrap: nowrap; overflow-x: auto; margin-inline: -14px; padding: 2px 14px 6px; scrollbar-width: none; }

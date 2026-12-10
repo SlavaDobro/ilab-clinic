@@ -14,8 +14,6 @@ const list = addresses.map((a, i) => ({ ...a, n: i + 1 }));
 const PINS: Record<string, [number, number]> = { kazanskoe: [500, 292], novaya: [268, 250], varvarskaya: [332, 236], piskunova: [300, 176] };
 const pins = list.map((a) => ({ n: a.n, xy: PINS[a.id] })).filter((p) => p.xy);
 const messengers = ['Telegram', 'MAX', 'ВКонтакте'];
-import { ORB_HTML } from '../site/mascot';
-const orb = ORB_HTML;
 ---
 <Layout page="contacts" title="Контакты клиники ИмиджЛаб: адреса, телефоны, маршрут">
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
@@ -31,9 +29,8 @@ const orb = ORB_HTML;
         <h1 id="cc-title" class="c-h1">Контакты</h1>
       </div>
       <div class="c-says cc-says">
-        <span class="c-orb c-orb--s" aria-hidden="true" set:html={orb} />
         <div class="c-bubble cc-bubble">
-          <p class="cc-bubble__t">Куда вам удобнее? Подскажу адрес, телефон и как добраться.</p>
+          <p class="cc-bubble__t">Четыре клиники в Нижнем Новгороде. Адреса, телефоны и как добраться.</p>
           <ul class="cc-jumps">
             {list.map((a) => <li><a class="c-chip" href={`#addr-${a.id}`}><span class="cc-num" aria-hidden="true">{a.n}</span>{a.title}</a></li>)}
           </ul>

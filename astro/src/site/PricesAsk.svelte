@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { ORB_HTML } from './mascot';
   // «Цены»: the assistant asks what service you need and answers with a price range,
   // then shows the matching lines of the clinic's price lists grouped by department → section.
   // Without JS the server-rendered default shows the start of every department; the rest sits in <details>.
@@ -93,11 +92,11 @@
     const scope = view.flatMap((g) => (hits ? g.d.items.filter((it) => hits!.has(it.i)) : g.d.items));
     const n = scope.length;
     if (!n) {
-      if (dept && hits && hits.size) return { text: `В разделе «${dName}» такого нет, а во всех отделениях нашёл ${hits.size} ${plural(hits.size, 'позицию', 'позиции', 'позиций')}.`, widen: true };
-      return { text: `Не нашёл «${q.trim()}» в прайсе. Попробуйте короче или другим словом, например «МРТ» или «приём». Или позвоните, администратор подскажет.`, call: true };
+      if (dept && hits && hits.size) return { text: `В разделе «${dName}» такого нет, а во всех отделениях есть ${hits.size} ${plural(hits.size, 'позицию', 'позиции', 'позиций')}.`, widen: true };
+      return { text: `«${q.trim()}» в прайсе нет. Попробуйте короче или другим словом, например «МРТ» или «приём». Или позвоните, администратор подскажет.`, call: true };
     }
     const head = hits
-      ? `Нашёл ${n} ${plural(n, 'позицию', 'позиции', 'позиций')}${dept ? ` в разделе «${dName}»` : ''}`
+      ? `Найдено: ${n} ${plural(n, 'позиция', 'позиции', 'позиций')}${dept ? ` в разделе «${dName}»` : ''}`
       : `В разделе «${dName}» ${n} ${plural(n, 'позиция', 'позиции', 'позиций')}`;
     const paid = scope.filter((it) => it.p != null && it.p > 0);
     const free = scope.filter((it) => it.p === 0).length;
@@ -136,8 +135,7 @@
 
 <div class="pa">
   <form class="pa-ask" role="search" aria-label="Поиск по ценам" onsubmit={(e) => { e.preventDefault(); input?.blur(); }}>
-    <span class="c-orb pa-orb" aria-hidden="true">{@html ORB_HTML}</span>
-    <label class="c-bubble pa-question" for="pa-q">Какую услугу ищете? Назову цену.</label>
+    <label class="pa-question" for="pa-q">Найти услугу и цену</label>
     <div class="pa-field">
       <svg class="pa-field__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
       <input id="pa-q" type="search" bind:this={input} value={q} oninput={(e) => setQuery((e.currentTarget as HTMLInputElement).value)}
@@ -218,12 +216,10 @@
 
   /* ---- the assistant: question, field, answer ---- */
   .pa-ask {
-    display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; row-gap: 14px; align-items: start;
+    display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 14px; align-items: start;
     padding: clamp(20px, 3vw, 36px); border-radius: 36px; background: var(--c-surface); box-shadow: 0 40px 80px -60px rgba(0, 26, 139, 0.6);
   }
-  .pa-orb { --orb: 64px; grid-row: 1 / span 4; }
-  .pa-ask > :not(.pa-orb) { grid-column: 2; }
-  .pa-question { justify-self: start; margin: 0; background: var(--c-bg); box-shadow: none; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+  .pa-question { justify-self: start; margin: 0; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
   .pa-field { position: relative; display: flex; align-items: center; border-radius: var(--c-r-field); background: var(--c-bg); box-shadow: inset 0 0 0 2px transparent; transition: box-shadow 0.2s ease; }
   .pa-field:focus-within { box-shadow: inset 0 0 0 2px var(--c-brand), 0 0 0 6px rgba(0, 26, 139, 0.1); }
   .pa-field__icon { position: absolute; left: 22px; width: 24px; height: 24px; color: var(--c-muted); pointer-events: none; }
@@ -296,9 +292,7 @@
   }
   @media (max-width: 640px) {
     .pa-ask { padding: 16px; border-radius: 28px; row-gap: 12px; column-gap: 12px; align-items: center; }
-    .pa-orb { --orb: 40px; grid-row: auto; }
-    .pa-ask > :not(.pa-orb, .pa-question) { grid-column: 1 / -1; }
-    .pa-question { font-size: 1.1875rem; padding: 12px 16px; }
+    .pa-question { font-size: 1.0625rem; }
     .pa-field input { min-height: 56px; padding: 0 52px 0 46px; }
     .pa-field__icon { left: 16px; width: 20px; height: 20px; }
     .pa-clear { right: 6px; }

@@ -12,9 +12,10 @@
     data,
     inputId = 'c-ask-input',
     compact = false,
+    mini = false,
     hints = ['Болит голова', 'Ребёнку к ЛОРу', 'МРТ колена', 'Сдать анализ крови', 'Жданов'],
     headingId = '',
-  }: { data: AssistantData; inputId?: string; compact?: boolean; hints?: string[]; headingId?: string } = $props();
+  }: { data: AssistantData; inputId?: string; compact?: boolean; mini?: boolean; hints?: string[]; headingId?: string } = $props();
 
   const PHONE = '+7 (831) 420-55-55';
   const norm = (s: string) => s.toLowerCase().replace(/ё/g, 'е');
@@ -135,7 +136,7 @@
   // The big hero mascot lives outside the widget. It mirrors the field, and after an answer shows the
   // same feeling (cheering instead of pointing, since the answer isn't beside it).
   let heroState = $derived(orbState !== 'idle' || botState === 'idle' ? orbState : botState === 'point' ? 'happy' : botState);
-  $effect(() => { const s = heroState; if (!compact) document.querySelectorAll('[data-orb-sync]').forEach((el) => el.setAttribute('data-state', s)); });
+  $effect(() => { const s = heroState; if (!compact || mini) document.querySelectorAll('[data-orb-sync]').forEach((el) => el.setAttribute('data-state', s)); });
   let zone = $derived(answer?.kind === 'scan' ? data.zones.find((z) => z.id === (zonePick || answer.zone)) ?? null : null);
   let status = $derived(
     !answer || thinking ? '' :
@@ -201,7 +202,8 @@
   });
 </script>
 
-<div class="as" class:as--compact={compact}>
+<!-- mini: the corner Labi on inner pages. Labi herself is the face, so the widget drops its own orbs. -->
+<div class="as" class:as--compact={compact} class:as--mini={mini}>
   <form class="as-form" onsubmit={onSubmit} role="search" aria-label="Помощник клиники">
     <label class="c-sr" for={inputId}>Опишите, что беспокоит, или кого ищете</label>
     <div class="as-field" class:is-live={typing || listening}>
@@ -470,6 +472,20 @@
   .as--compact .as-field { min-height: 68px; }
   .as--compact .as-field textarea { padding-block: 20px; font-size: 1.0625rem; }
   .as--compact .as-mic, .as--compact .as-send { width: 48px; height: 48px; }
+
+  .as--mini { gap: 10px; }
+  .as--mini .as-field { min-height: 56px; padding: 0 6px 0 16px; border-radius: 20px; }
+  .as--mini .as-field textarea { padding: 16px 2px; font-size: 1rem; }
+  .as--mini .as-field__orb, .as--mini .as-bot > .c-orb, .as--mini .as-hints__label { display: none; }
+  .as--mini .as-mic, .as--mini .as-send { width: 44px; height: 44px; }
+  .as--mini .as-hints { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; margin-inline: -18px; padding-inline: 18px; mask-image: linear-gradient(to right, transparent, #000 18px, #000 calc(100% - 28px), transparent); }
+  .as--mini .as-hints::-webkit-scrollbar { display: none; }
+  .as--mini .as-hint { flex: none; min-height: 40px; padding: 0 14px; font-size: 0.875rem; }
+  .as--mini .as-note { font-size: 0.75rem; }
+  .as--mini .as-thread { margin-top: 4px; }
+  .as--mini .as-bot { grid-template-columns: minmax(0, 1fr); }
+  .as--mini .as-scan { grid-template-columns: 1fr; }
+  .as--mini .as-you { max-width: 88%; }
 
   @media (max-width: 640px) {
     .as-field { min-height: 68px; padding: 0 8px 0 12px; gap: 6px; border-radius: 24px; }

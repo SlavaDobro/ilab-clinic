@@ -17,7 +17,7 @@ const { raw } = priceCatalog();
   <section class="c-wrap" aria-labelledby="cp-title">
     <div class="c-pagehead">
       <h1 id="cp-title" class="c-h1">Цены</h1>
-      <p class="c-lead">Все прайсы клиники на одной странице: приёмы врачей, диагностика, анализы и процедуры. Напишите услугу своими словами, помощник найдёт её и назовёт цену.</p>
+      <p class="c-lead">Все прайсы клиники на одной странице: приёмы врачей, диагностика, анализы и процедуры. Найдите услугу по названию или выберите отделение.</p>
     </div>
     <PricesAsk client:load raw={raw} deptHref={DEPT_HREF_TEMPLATE} labsHref={pageHref('labs')} labsId={LABS_ID} phone={PHONE} phoneHref={PHONE_HREF} />
   </section>
