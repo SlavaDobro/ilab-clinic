@@ -368,27 +368,25 @@
         </button>
       </div>
 
-      <div class="dk-ticks">
-        <label class="dk-tick"><input type="checkbox" checked={manual.price === 'free'} onchange={() => toggle('price', 'free')} /><span>Бесплатная консультация</span></label>
-        <label class="dk-tick"><input type="checkbox" checked={!!manual.rated} onchange={() => toggle('rated', true)} /><span>Рейтинг 4,5 и выше</span></label>
-        <label class="dk-tick"><input type="checkbox" checked={!!manual.degree} onchange={() => toggle('degree', true)} /><span>Кандидат или доктор наук</span></label>
+      <div class="dk-foot">
+        <div class="dk-ticks">
+          <label class="dk-tick"><input type="checkbox" checked={manual.price === 'free'} onchange={() => toggle('price', 'free')} /><span>Бесплатная консультация</span></label>
+          <label class="dk-tick"><input type="checkbox" checked={!!manual.rated} onchange={() => toggle('rated', true)} /><span>Рейтинг 4,5 и выше</span></label>
+          <label class="dk-tick"><input type="checkbox" checked={!!manual.degree} onchange={() => toggle('degree', true)} /><span>Кандидат или доктор наук</span></label>
+        </div>
+        <label class="dk-sort">
+          <span class="dk-sort__l">Сначала</span>
+          <select bind:value={sort} onchange={() => (shown = pageSize)}>
+            {#each Object.entries(SORTS) as [k, s]}<option value={k}>{s.label.toLowerCase()}</option>{/each}
+          </select>
+        </label>
       </div>
     </div>
   </div>
 
   <div class="dk-results">
-    <div class="dk-head">
-      <div class="dk-answer-wrap">
-        <p class="dk-answer" role="status" aria-live="polite">{summary}</p>
-        <p class="c-honest dk-honest">Свободное время в макете условное, на сайте придёт из расписания клиники.</p>
-      </div>
-      <label class="dk-sort">
-        <span class="dk-sort__l">Сначала</span>
-        <select bind:value={sort} onchange={() => (shown = pageSize)}>
-          {#each Object.entries(SORTS) as [k, s]}<option value={k}>{s.label.toLowerCase()}</option>{/each}
-        </select>
-      </label>
-    </div>
+    <!-- The count is for screen readers only; on screen the grid itself shows the result. -->
+    <p class="c-sr" role="status" aria-live="polite">{summary}</p>
 
     {#if filtered.length === 0}
       <div class="dk-empty">
@@ -516,7 +514,9 @@
   .dk-specopt[aria-pressed='true'] .dk-specopt__n { color: rgba(255, 255, 255, 0.8); }
 
   /* Ticks: the three filters people reach for most, one click each. */
-  .dk-ticks { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 22px; }
+  /* Bottom row of the card: quick ticks on the left, sort order on the right. */
+  .dk-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; }
+  .dk-ticks { display: flex; min-width: 0; flex-wrap: wrap; gap: 4px 22px; }
   .dk-tick { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; font-size: 0.9375rem; cursor: pointer; }
   .dk-tick input { appearance: none; flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin: 0; border-radius: 7px; box-shadow: inset 0 0 0 1.5px var(--c-line-strong); background: var(--c-surface); cursor: pointer; transition: background-color 0.15s ease, box-shadow 0.15s ease; }
   .dk-tick input::after { content: ''; width: 11px; height: 6px; border: solid #fff; border-width: 0 0 2.2px 2.2px; transform: translateY(-1px) rotate(-45deg) scale(0); transition: transform 0.2s var(--c-ease); }
@@ -539,11 +539,7 @@
   /* ---------- results ---------- */
   .dk-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; min-width: 0; }
   .dk-results > * { min-width: 0; }
-  .dk-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
-  .dk-answer-wrap { display: grid; gap: 2px; }
-  .dk-answer { margin: 0; font-size: 1.125rem; font-weight: 600; }
-  .dk-honest { font-size: 0.8125rem; }
-  .dk-sort { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 4px 0 16px; border-radius: 999px; background: var(--c-surface); box-shadow: inset 0 0 0 1px var(--c-line); font-size: 0.9375rem; color: var(--c-muted); }
+    .dk-sort { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 4px 0 16px; border-radius: 999px; background: var(--c-surface); box-shadow: inset 0 0 0 1px var(--c-line); font-size: 0.9375rem; color: var(--c-muted); }
   .dk-sort select { min-height: 42px; padding: 0 34px 0 6px; border: 0; border-radius: 999px; background-color: transparent; appearance: none; font-size: 0.9375rem; font-weight: 600; color: var(--c-ink); cursor: pointer;
     background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
 
@@ -607,7 +603,8 @@
     .dk-ticks::-webkit-scrollbar { display: none; }
     .dk-ticks { mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); padding-right: 40px; }
     .dk-tick { flex: none; }
-    .dk-sort { flex: 1; min-width: 0; }
+    .dk-foot { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .dk-sort { min-width: 0; background: var(--c-bg); box-shadow: none; }
     .dk-sort select { flex: 1; min-width: 0; text-overflow: ellipsis; }
     .dk-grid { grid-template-columns: 1fr 1fr; gap: 14px 10px; }
     .dk-tile { grid-column: 1 / -1; padding: 20px 18px 56px; }
