@@ -181,20 +181,22 @@
         <ul class="rv-list">
           {#each visible as r (r.id)}
             <li class="rv-item">
-              <div class="c-bubble c-bubble--you rv-bubble">
-                <p class="rv-stars"><span class="c-stars" style={`--v:${r.rating / 5}`} aria-hidden="true"></span><span class="c-sr">Оценка {r.rating} из 5</span></p>
-                <p class="rv-text">{#each parts(r.text) as p}{#if p.m}<mark>{p.s}</mark>{:else}{p.s}{/if}{/each}</p>
-              </div>
-              <p class="rv-meta"><b>{r.name}</b>{#if r.visited}<span class="rv-visited">Приём подтверждён</span>{/if}<span><time datetime={r.date}>{r.dateText}</time>, {r.source}</span></p>
-              {#if r.doctor}
-                <div class="rv-doc">
-                  <a class="rv-doc__photo" href={r.doctor.href} tabindex="-1" aria-hidden="true">{#if r.doctor.photo}<img src={r.doctor.photo} alt="" width="56" height="56" loading="lazy" />{:else}<span class="c-initials">{r.doctor.initials}</span>{/if}</a>
-                  <p class="rv-doc__who"><a href={r.doctor.href}>{r.doctor.name}</a><span>{r.doctor.role}</span></p>
-                  <a class="c-btn c-btn--soft rv-doc__book" href={`${r.doctor.href}#booking`}>Записаться<span class="c-sr"> к врачу {r.doctor.name}</span></a>
+              <p class="rv-meta"><b>{r.name}</b><span><time datetime={r.date}>{r.dateText}</time>, {r.source}</span>{#if r.visited}<span class="rv-visited">Приём подтверждён</span>{/if}</p>
+              <div class="rv-card">
+                <div class="rv-bubble">
+                  <p class="rv-stars"><span class="c-stars" style={`--v:${r.rating / 5}`} aria-hidden="true"></span><span class="c-sr">Оценка {r.rating} из 5</span></p>
+                  <p class="rv-text">{#each parts(r.text) as p}{#if p.m}<mark>{p.s}</mark>{:else}{p.s}{/if}{/each}</p>
                 </div>
-              {:else}
-                <p class="rv-doc rv-doc--clinic">Отзыв о клинике</p>
-              {/if}
+                {#if r.doctor}
+                  <div class="rv-doc">
+                    <a class="rv-doc__photo" href={r.doctor.href} tabindex="-1" aria-hidden="true">{#if r.doctor.photo}<img src={r.doctor.photo} alt="" width="56" height="56" loading="lazy" />{:else}<span class="c-initials">{r.doctor.initials}</span>{/if}</a>
+                    <p class="rv-doc__who"><span>Отзыв о враче</span><a href={r.doctor.href}>{r.doctor.name}</a></p>
+                    <a class="rv-doc__book" href={`${r.doctor.href}#booking`}>Записаться<span class="c-sr"> к врачу {r.doctor.name}</span></a>
+                  </div>
+                {:else}
+                  <p class="rv-doc rv-doc--clinic">Отзыв о клинике</p>
+                {/if}
+              </div>
             </li>
           {/each}
         </ul>
@@ -260,8 +262,10 @@
   .rv-status p { margin: 0; font-weight: 600; }
   .rv-reset { min-height: 44px; border: 0; background: none; padding: 0 4px; color: var(--c-brand); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
   .rv-list { list-style: none; display: grid; gap: 28px; }
-  .rv-item { display: grid; gap: 10px; }
-  .rv-bubble { display: grid; gap: 8px; max-width: 760px; }
+  .rv-item { display: grid; gap: 8px; max-width: 760px; }
+  /* One card: the patient's words on top, the doctor they are about attached underneath. */
+  .rv-card { border-radius: var(--c-r-you); background: var(--c-surface); overflow: hidden; box-shadow: 0 1px 0 var(--c-line); }
+  .rv-bubble { display: grid; gap: 8px; padding: 18px 22px 16px; background: var(--c-user); }
   .rv-bubble p { margin: 0; }
   .rv-stars { line-height: 0; }
   .rv-text { line-height: 1.55; }
@@ -269,16 +273,18 @@
   .rv-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; padding-left: 4px; font-size: 0.875rem; color: var(--c-muted); }
   .rv-meta b { color: var(--c-ink); }
   .rv-visited { padding: 2px 10px; border-radius: 999px; background: var(--c-ok-bg); color: var(--c-ok-ink); font-weight: 600; font-size: 0.8125rem; }
-  .rv-doc { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 12px; max-width: 760px; padding: 10px 10px 10px 12px; border-radius: 22px; background: var(--c-surface); margin: 0; }
-  .rv-doc--clinic { display: block; padding: 10px 16px; font-size: 0.875rem; color: var(--c-muted); justify-self: start; }
-  .rv-doc__photo { display: block; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; background: var(--c-brand-soft); }
+  .rv-doc { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 14px 10px 16px; margin: 0; }
+  .rv-doc--clinic { display: block; font-size: 0.875rem; color: var(--c-muted); }
+  .rv-doc__photo { display: block; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: var(--c-brand-soft); }
   .rv-doc__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
-  .rv-doc__photo :global(.c-initials) { font-size: 1rem; }
-  .rv-doc__who { display: grid; margin: 0; min-width: 0; }
-  .rv-doc__who a { font-weight: 600; color: var(--c-ink); text-decoration: none; }
+  .rv-doc__photo :global(.c-initials) { font-size: 0.875rem; }
+  .rv-doc__who { display: grid; margin: 0; min-width: 0; line-height: 1.3; }
+  .rv-doc__who span { font-size: 0.8125rem; color: var(--c-muted); }
+  .rv-doc__who a { font-weight: 600; color: var(--c-ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .rv-doc__who a:hover { color: var(--c-brand); text-decoration: underline; }
-  .rv-doc__who span { font-size: 0.875rem; color: var(--c-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .rv-more { justify-self: center; }
+  .rv-doc__book { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--c-brand-soft); color: var(--c-brand); font-weight: 600; font-size: 0.9375rem; text-decoration: none; transition: background-color 0.15s ease; }
+  .rv-doc__book:hover { background: var(--c-brand-soft-2); }
+  .rv-doc__book:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }  .rv-more { justify-self: center; }
   .rv-empty { display: grid; gap: 14px; justify-items: start; padding: 24px; border-radius: var(--c-r-card); background: var(--c-surface); }
   .rv-empty p { margin: 0; }
 
@@ -302,8 +308,9 @@
     .rv-filters { padding: 4px 16px; }
     .rv-filters[open] { padding-bottom: 16px; }
     .rv-filters__in { grid-template-columns: 1fr; }
-    .rv-doc { grid-template-columns: 44px minmax(0, 1fr); }
-    .rv-doc__photo { width: 44px; height: 44px; }
-    .rv-doc__book { grid-column: 1 / -1; }
+    .rv-doc__who a { white-space: normal; }
+    .rv-bubble { padding: 16px 18px 14px; }
+    .rv-doc { gap: 10px; padding: 8px 8px 8px 12px; }
+    .rv-doc__book { padding: 0 14px; }
   }
 </style>

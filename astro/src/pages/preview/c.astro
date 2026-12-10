@@ -14,8 +14,10 @@ const all = await compactDoctors(360);
 const byId = new Map(all.map((d) => [d.id, d]));
 const DAY = (d: string) => (d === 'Сегодня' ? 0 : d === 'Завтра' ? 1 : 2);
 const bookDocs = HOME_DOCTORS.map((id) => byId.get(id)!).filter(Boolean).toSorted((a, b) => DAY(a.day) - DAY(b.day)).slice(0, 4);
-const kidsDocs = all.filter((d) => d.kids && d.photo && /педиатр/i.test(d.role)).slice(0, 3);
-const dentalDocs = [byId.get(PREVIEW_DOCTOR)!, ...all.filter((d) => d.id !== PREVIEW_DOCTOR && d.photo && d.groups.includes('stomatologiya'))].slice(0, 3);
+const shown = new Set(bookDocs.map((d) => d.id));
+// Each answer shows different doctors, so the same faces don't repeat on the page.
+const kidsDocs = all.filter((d) => d.kids && d.photo && /педиатр/i.test(d.role) && !shown.has(d.id)).slice(0, 3);
+const dentalDocs = all.filter((d) => d.photo && d.groups.includes('stomatologiya') && !shown.has(d.id)).slice(0, 3);
 const kidsPrices = (deptById.get('imagekroha')?.prices ?? [])
   .flatMap((pl) => pl.sections.flatMap((s) => s.items))
   .filter((i) => i.price && /^Первичный прием (\(осмотр, консультация\) )?(врача-)?(педиатра|детского невролога|детского отоларинголога|детского офтальмолога)$/i.test(i.name.trim()))
@@ -39,12 +41,12 @@ const compare: [string, string, string][] = [
   ['Ограничения', 'Кардиостимулятор и металл в теле', 'Беременность'],
   ['Стоимость', `от ${rub(min('mri'))}`, `от ${rub(min('ct'))}`],
 ];
-const replies = [
-  { href: '#book', label: 'Записаться к врачу' },
-  { href: '#scan', label: 'МРТ или КТ' },
-  { href: '#labs', label: 'Сдать анализы' },
-  { href: '#kids', label: 'Ребёнку' },
-  { href: '#dental', label: 'Стоматология' },
+const scenarios = [
+  { id: 'book', label: 'Записаться к врачу' },
+  { id: 'scan', label: 'МРТ или КТ' },
+  { id: 'labs', label: 'Сдать анализы' },
+  { id: 'kids', label: 'Ребёнку' },
+  { id: 'dental', label: 'Стоматология' },
 ];
 const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>';
 ---
@@ -69,87 +71,115 @@ const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>'
     </div>
   </section>
 
-  <section class="ch-more" aria-labelledby="ch-more-title">
+  <section class="ch-more" id="help" aria-labelledby="ch-more-title">
     <div class="c-wrap">
       <div class="c-says ch-more__ask">
         <span class="c-orb c-orb--s" aria-hidden="true" set:html={orb} />
         <div class="c-bubble ch-more__bubble">
           <h2 id="ch-more-title" class="ch-more__t">Чем ещё помочь?</h2>
-          <ul class="ch-replies">{replies.map((r) => <li><a class="c-chip" href={r.href}>{r.label}</a></li>)}</ul>
+          <div class="ch-tabs__list" role="tablist" aria-label="Чем помочь">
+            {scenarios.map((t, i) => (
+              <button type="button" class="c-chip ch-tab" role="tab" id={`ch-tab-${t.id}`} aria-controls={`ch-panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={t.id}>{t.label}</button>
+            ))}
+          </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="ch-scn" id="book" aria-labelledby="ch-book-t">
-    <div class="c-wrap ch-scn__grid">
-      <div class="ch-scn__ask">
-        <h2 id="ch-book-t" class="c-h2">Записаться к врачу? Вот у кого есть время сегодня и завтра.</h2>
-        <p class="c-muted">Нажмите на время, и я открою запись. Время в макете условное.</p>
-        <a class="c-btn c-btn--line" href={cHref('c-doctors')}>Все {doctors.length} {doctorsWord(doctors.length)}</a>
-      </div>
-      <div class="ch-scn__answer">
-        <div class="ch-portraits">{bookDocs.map((d, i) => <DocPortrait d={d} eager={i < 2} />)}</div>
-      </div>
-    </div>
-  </section>
+      <div class="ch-panels" data-ch-panels>
+        <div class="ch-panel is-on" role="tabpanel" id="ch-panel-book" aria-labelledby="ch-tab-book" tabindex="0">
+          <div class="ch-panel__grid">
+            <div class="ch-panel__lead">
+              <h3 class="c-h2">Вот у кого есть время сегодня и завтра.</h3>
+              <p class="c-muted">Нажмите на время, и я открою запись. Время в макете условное.</p>
+              <a class="c-btn c-btn--line" href={cHref('c-doctors')}>Все {doctors.length} {doctorsWord(doctors.length)}</a>
+            </div>
+            <div class="ch-portraits">{bookDocs.map((d, i) => <DocPortrait d={d} eager={i < 2} />)}</div>
+          </div>
+        </div>
 
-  <section class="ch-scn" id="scan" aria-labelledby="ch-scan-t">
-    <div class="c-wrap ch-scn__grid ch-scn__grid--wide">
-      <div class="ch-scn__ask">
-        <h2 id="ch-scan-t" class="c-h2">МРТ или КТ? Сначала скажите, что хотите обследовать.</h2>
-        <p class="c-muted">Покажу цены, длительность и когда обычно назначают это исследование.</p>
-      </div>
-      <div class="ch-scn__answer">
-        <ScanAsk client:visible zones={zones} compare={compare} pricesHref={`${base}/diagnosticheskoe-otdelenie.html#prices`} />
-      </div>
-    </div>
-  </section>
+        <div class="ch-panel" role="tabpanel" id="ch-panel-scan" aria-labelledby="ch-tab-scan" tabindex="0">
+          <div class="ch-panel__lead ch-panel__lead--wide">
+            <h3 class="c-h2">МРТ или КТ? Сначала скажите, что хотите обследовать.</h3>
+            <p class="c-muted">Покажу цены, длительность и когда обычно назначают это исследование.</p>
+          </div>
+          <ScanAsk client:visible zones={zones} compare={compare} pricesHref={`${base}/diagnosticheskoe-otdelenie.html#prices`} />
+        </div>
 
-  <section class="ch-scn" id="labs" aria-labelledby="ch-labs-t">
-    <div class="c-wrap ch-scn__grid">
-      <div class="ch-scn__ask">
-        <h2 id="ch-labs-t" class="c-h2">Сдать анализы? Вот что сдают чаще всего.</h2>
-        <p class="c-muted">Результаты приходят в личный кабинет. Их можно сразу показать врачу в клинике.</p>
-      </div>
-      <div class="ch-scn__answer">
-        <div class="ch-pricecard">
-          <ul class="ch-prices">{labs.map((l) => <li><span>{l.name}</span><b class="c-num">{rub(l.price)}</b></li>)}</ul>
-          <div class="ch-actions">
-            <a class="c-btn c-btn--primary" href={`${base}/laboratornye-issledovaniya.html`}>Все анализы и цены</a>
-            <a class="c-btn c-btn--line" href="https://lk.ilab-clinic.ru/">Результаты в личном кабинете</a>
+        <div class="ch-panel" role="tabpanel" id="ch-panel-labs" aria-labelledby="ch-tab-labs" tabindex="0">
+          <div class="ch-panel__grid">
+            <div class="ch-panel__lead">
+              <h3 class="c-h2">Вот что сдают чаще всего.</h3>
+              <p class="c-muted">Результаты приходят в личный кабинет. Их можно сразу показать врачу в клинике.</p>
+            </div>
+            <div class="ch-pricecard">
+              <ul class="ch-prices">{labs.map((l) => <li><span>{l.name}</span><b class="c-num">{rub(l.price)}</b></li>)}</ul>
+              <div class="ch-actions">
+                <a class="c-btn c-btn--primary" href={`${base}/laboratornye-issledovaniya.html`}>Все анализы и цены</a>
+                <a class="c-btn c-btn--line" href="https://lk.ilab-clinic.ru/">Результаты в личном кабинете</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ch-panel" role="tabpanel" id="ch-panel-kids" aria-labelledby="ch-tab-kids" tabindex="0">
+          <div class="ch-panel__grid">
+            <div class="ch-panel__lead">
+              <h3 class="c-h2">Детские врачи с ближайшим временем.</h3>
+              <p class="c-muted">Принимают в детской клинике ИмиджКроха.</p>
+              <ul class="ch-prices ch-prices--plain">{kidsPrices.map((p) => <li><span>{p.name}</span><b class="c-num">{rub(p.price)}</b></li>)}</ul>
+              <a class="c-btn c-btn--line" href={`${cHref('c-doctors')}?kids=1`}>Все детские врачи</a>
+            </div>
+            <div class="ch-portraits ch-portraits--3">{kidsDocs.map((d) => <DocPortrait d={d} />)}</div>
+          </div>
+        </div>
+
+        <div class="ch-panel" role="tabpanel" id="ch-panel-dental" aria-labelledby="ch-tab-dental" tabindex="0">
+          <div class="ch-panel__grid">
+            <div class="ch-panel__lead">
+              <h3 class="c-h2">Цены на частые услуги и стоматологи.</h3>
+              <ul class="ch-prices ch-prices--plain">{dental.map((p) => <li><span>{p.name}</span><b class="c-num">{rub(p.price)}</b></li>)}</ul>
+              <p class="c-warn ch-warn">Имеются противопоказания, необходима консультация специалиста.</p>
+            </div>
+            <div class="ch-portraits ch-portraits--3">{dentalDocs.map((d) => <DocPortrait d={d} />)}</div>
           </div>
         </div>
       </div>
     </div>
   </section>
-
-  <section class="ch-scn" id="kids" aria-labelledby="ch-kids-t">
-    <div class="c-wrap ch-scn__grid">
-      <div class="ch-scn__ask">
-        <h2 id="ch-kids-t" class="c-h2">Ребёнку? Вот детские врачи с ближайшим временем.</h2>
-        <p class="c-muted">Принимают в детской клинике ИмиджКроха.</p>
-        <ul class="ch-prices ch-prices--plain">{kidsPrices.map((p) => <li><span>{p.name}</span><b class="c-num">{rub(p.price)}</b></li>)}</ul>
-        <a class="c-btn c-btn--line" href={`${cHref('c-doctors')}?kids=1`}>Все детские врачи</a>
-      </div>
-      <div class="ch-scn__answer">
-        <div class="ch-portraits ch-portraits--3">{kidsDocs.map((d) => <DocPortrait d={d} />)}</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ch-scn" id="dental" aria-labelledby="ch-dental-t">
-    <div class="c-wrap ch-scn__grid">
-      <div class="ch-scn__ask">
-        <h2 id="ch-dental-t" class="c-h2">Стоматология? Вот цены на частые услуги и врачи.</h2>
-        <ul class="ch-prices ch-prices--plain">{dental.map((p) => <li><span>{p.name}</span><b class="c-num">{rub(p.price)}</b></li>)}</ul>
-        <p class="c-warn ch-warn">Имеются противопоказания, необходима консультация специалиста.</p>
-      </div>
-      <div class="ch-scn__answer">
-        <div class="ch-portraits ch-portraits--3">{dentalDocs.map((d) => <DocPortrait d={d} />)}</div>
-      </div>
-    </div>
-  </section>
+  <script is:inline>
+    // Scenario tabs: one answer at a time (WAI-ARIA tabs). Without JS every panel stays visible.
+    (() => {
+      const root = document.getElementById('help');
+      if (!root) return;
+      root.classList.add('is-tabs');
+      const tabs = [...root.querySelectorAll('[role="tab"]')];
+      const select = (id, focus) => {
+        tabs.forEach((t) => {
+          const on = t.dataset.tab === id;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          if (on && focus) t.focus();
+          document.getElementById(t.getAttribute('aria-controls')).classList.toggle('is-on', on);
+        });
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => select(t.dataset.tab));
+        t.addEventListener('keydown', (e) => {
+          const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+          if (k) { e.preventDefault(); select(tabs[(i + k + tabs.length) % tabs.length].dataset.tab, true); }
+          if (e.key === 'Home') { e.preventDefault(); select(tabs[0].dataset.tab, true); }
+          if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1].dataset.tab, true); }
+        });
+      });
+      // Old anchors (#scan, #labs …) and links from the assistant open the matching answer.
+      const fromHash = () => {
+        const id = location.hash.slice(1);
+        if (tabs.some((t) => t.dataset.tab === id)) { select(id); root.scrollIntoView({ block: 'start' }); }
+      };
+      window.addEventListener('hashchange', fromHash);
+      fromHash();
+    })();
+  </script>
 
   <section class="ch-scn ch-trustblock" aria-labelledby="ch-trust-t">
     <div class="c-wrap ch-scn__grid">
@@ -221,9 +251,25 @@ const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>'
   .ch-more { padding-block: clamp(24px, 4vw, 48px) 0; }
   .ch-more__bubble { display: grid; gap: 14px; padding: 20px 24px; }
   .ch-more__t { font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); }
-  .ch-replies { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-  .ch-replies .c-chip { background: var(--c-brand-soft); box-shadow: none; color: var(--c-brand); font-weight: 600; }
-  .ch-replies .c-chip:hover { background: var(--c-brand-soft-2); }
+  .ch-more { scroll-margin-top: calc(var(--c-header-h) + 8px); }
+  .ch-tabs__list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ch-tab { background: var(--c-brand-soft); box-shadow: none; color: var(--c-brand); font-weight: 600; cursor: pointer; transition: background-color 0.2s var(--c-ease), color 0.2s var(--c-ease); }
+  .ch-tab:hover { background: var(--c-brand-soft-2); }
+  .ch-tab[aria-selected='true'] { background: var(--c-brand); color: #fff; }
+  .ch-panels { margin-top: clamp(24px, 3vw, 40px); }
+  :global(#help.is-tabs) .ch-panel:not(.is-on) { display: none; }
+  :global(#help:not(.is-tabs)) .ch-panel + .ch-panel { margin-top: 72px; }
+  .ch-panel { border-radius: 16px; }
+  .ch-panel:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 8px; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(#help.is-tabs) .ch-panel.is-on { animation: ch-answer 0.36s var(--c-ease); }
+  }
+  @keyframes ch-answer { from { opacity: 0; transform: translateY(10px); } }
+  .ch-panel__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+  .ch-panel__lead { display: grid; gap: 16px; justify-items: start; }
+  .ch-panel__lead p { margin: 0; }
+  .ch-panel__lead--wide { max-width: 760px; margin-bottom: 28px; }
+  .ch-panel h3 { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); }
 
   .ch-scn { padding-block: clamp(48px, 6vw, 96px) 0; scroll-margin-top: calc(var(--c-header-h) + 8px); }
   .ch-scn__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
@@ -264,7 +310,7 @@ const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>'
   .ch-addrs p { margin: 6px 0 0; }
 
   @media (max-width: 1100px) {
-    .ch-scn__grid, .ch-scn__grid--wide { grid-template-columns: minmax(0, 1fr); }
+    .ch-scn__grid, .ch-scn__grid--wide, .ch-panel__grid { grid-template-columns: minmax(0, 1fr); }
     .ch-scn__ask { position: static; }
     .ch-portraits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ch-portraits--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }

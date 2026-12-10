@@ -332,7 +332,7 @@
             <p class="as-doc__facts">
               {#if d.rating}<span><span class="c-star" aria-hidden="true">★</span> <b class="c-num">{fmt(d.rating.avg)}</b><span class="c-sr"> из 5</span>, {d.rating.count} {plural(d.rating.count, 'отзыв', 'отзыва', 'отзывов')}</span>{/if}
               {#if d.since}<span>Опыт {yearsText(d.since)}</span>{/if}
-              {#if d.price != null}<span>Приём <b class="c-num">{rub(d.price)}</b></span>{/if}
+              {#if d.price != null}<span>{d.price === 0 ? 'Консультация' : 'Приём'} <b class="c-num">{rub(d.price)}</b></span>{/if}
             </p>
           </div>
           <div class="as-doc__slots" role="group" aria-label={`Свободное время, ${d.day.toLowerCase()}`}>

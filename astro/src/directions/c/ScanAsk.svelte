@@ -25,36 +25,47 @@
     zoneId = id;
   }
   const on = (id: string) => zoneId === id;
+  // Front-view body silhouette (without the head), viewBox 0 0 200 440.
+  const BODY = 'M91 62 L91 78 Q72 84 58 92 Q45 99 43 116 L36 186 Q32 220 29 248 Q26 268 32 276 Q40 281 43 268 L50 200 L56 142 Q59 162 58 182 Q56 218 60 250 Q57 288 64 318 L67 420 Q67 432 79 432 L91 432 Q97 432 97 421 L99 322 L101 322 L103 421 Q103 432 109 432 L121 432 Q133 432 133 420 L136 318 Q143 288 140 250 Q144 218 142 182 Q141 162 144 142 L150 200 L157 268 Q160 281 168 276 Q174 268 171 248 Q168 220 164 186 L157 116 Q155 99 142 92 Q128 84 109 78 L109 62 Z';
 </script>
 
 <div class="sa" class:is-ct={mode === 'ct'}>
   <div class="sa-figure-wrap">
     <!-- Pointer shortcut; the chips next to it are the accessible control. -->
+    <!-- One smooth silhouette; zones are regions clipped to it, so highlights follow the body's outline. -->
     <svg class="sa-figure" viewBox="0 0 200 440" aria-hidden="true" focusable="false">
-      <g class="sa-base">
-        <path d="M54 100 Q40 104 36 130 L26 262 Q25 276 34 278 Q42 279 44 266 L58 150 Z" />
-        <path d="M146 100 Q160 104 164 130 L174 262 Q175 276 166 278 Q158 279 156 266 L142 150 Z" />
-        <path d="M64 300 L60 420 Q60 432 74 432 L92 432 Q98 432 98 422 L100 316 L102 422 Q102 432 108 432 L126 432 Q140 432 140 420 L136 300 Z" />
+      <defs>
+        <clipPath id="sa-body-clip">
+          <ellipse cx="100" cy="38" rx="24" ry="29" />
+          <path d={BODY} />
+        </clipPath>
+      </defs>
+      <ellipse class="sa-base" cx="100" cy="38" rx="24" ry="29" />
+      <path class="sa-base" d={BODY} />
+      <g clip-path="url(#sa-body-clip)">
+        <g class="sa-zone" class:is-on={on('limbs')} onclick={() => choose('limbs')} role="presentation">
+          <rect x="0" y="96" width="55" height="200" /><rect x="145" y="96" width="55" height="200" /><rect x="0" y="320" width="200" height="120" />
+        </g>
+        <ellipse class="sa-zone" class:is-on={on('head')} onclick={() => choose('head')} role="presentation" cx="100" cy="38" rx="24" ry="29" />
+        <rect class="sa-zone" class:is-on={on('neck')} onclick={() => choose('neck')} role="presentation" x="80" y="66" width="40" height="22" />
+        <rect class="sa-zone" class:is-on={on('chest')} onclick={() => choose('chest')} role="presentation" x="55" y="88" width="90" height="98" />
+        <rect class="sa-zone" class:is-on={on('abdomen')} onclick={() => choose('abdomen')} role="presentation" x="55" y="188" width="90" height="62" />
+        <rect class="sa-zone" class:is-on={on('pelvis')} onclick={() => choose('pelvis')} role="presentation" x="55" y="252" width="90" height="66" />
       </g>
-      <g class="sa-zone" class:is-on={on('limbs')} onclick={() => choose('limbs')} role="presentation">
-        <path d="M54 100 Q40 104 36 130 L26 262 Q25 276 34 278 Q42 279 44 266 L58 150 Z" />
-        <path d="M146 100 Q160 104 164 130 L174 262 Q175 276 166 278 Q158 279 156 266 L142 150 Z" />
-        <path d="M64 312 L60 420 Q60 432 74 432 L92 432 Q98 432 98 422 L99 312 Z M101 312 L102 422 Q102 432 108 432 L126 432 Q140 432 140 420 L136 312 Z" />
+      <g class="sa-seams" aria-hidden="true">
+        <path d="M58 187 H142 M60 251 H140 M66 319 H134" />
       </g>
-      <ellipse class="sa-zone" class:is-on={on('head')} onclick={() => choose('head')} role="presentation" cx="100" cy="40" rx="26" ry="31" />
-      <rect class="sa-zone" class:is-on={on('neck')} onclick={() => choose('neck')} role="presentation" x="87" y="70" width="26" height="24" rx="8" />
-      <path class="sa-zone" class:is-on={on('chest')} onclick={() => choose('chest')} role="presentation" d="M60 96 Q100 88 140 96 Q150 100 148 130 L144 186 L56 186 L52 130 Q50 100 60 96 Z" />
-      <path class="sa-zone" class:is-on={on('abdomen')} onclick={() => choose('abdomen')} role="presentation" d="M56 190 L144 190 L142 252 L58 252 Z" />
-      <path class="sa-zone" class:is-on={on('pelvis')} onclick={() => choose('pelvis')} role="presentation" d="M58 256 L142 256 Q144 280 138 306 L62 306 Q56 280 58 256 Z" />
+      <ellipse class="sa-outline" cx="100" cy="38" rx="24" ry="29" />
+      <path class="sa-outline" d={BODY} />
       <g class="sa-zone sa-zone--spine" class:is-on={on('spine')} onclick={() => choose('spine')} role="presentation">
-        <rect x="94" y="76" width="12" height="230" rx="6" class="sa-hit" />
-        {#each Array.from({ length: 17 }, (_, i) => i) as i}<rect x="95" y={80 + i * 13} width="10" height="9" rx="3" />{/each}
+        <rect x="93" y="74" width="14" height="236" rx="7" class="sa-hit" />
+        {#each Array.from({ length: 17 }, (_, i) => i) as i}<rect x="96" y={78 + i * 13.6} width="8" height="9" rx="3" />{/each}
       </g>
       <g class="sa-zone sa-zone--joints" class:is-on={on('joints')} onclick={() => choose('joints')} role="presentation">
-        <circle cx="56" cy="104" r="9" /><circle cx="144" cy="104" r="9" />
-        <circle cx="40" cy="196" r="8" /><circle cx="160" cy="196" r="8" />
-        <circle cx="80" cy="300" r="9" /><circle cx="120" cy="300" r="9" />
-        <circle cx="80" cy="370" r="9" /><circle cx="120" cy="370" r="9" />
+        <circle cx="53" cy="104" r="8" /><circle cx="147" cy="104" r="8" />
+        <circle cx="41" cy="194" r="7" /><circle cx="159" cy="194" r="7" />
+        <circle cx="80" cy="304" r="8" /><circle cx="120" cy="304" r="8" />
+        <circle cx="82" cy="372" r="8" /><circle cx="118" cy="372" r="8" />
       </g>
     </svg>
   </div>
@@ -115,15 +126,18 @@
   .sa.is-ct { --zone: var(--c-accent); }
   .sa-figure-wrap { position: sticky; top: calc(var(--c-header-h) + 24px); padding: 24px 20px; border-radius: 120px 120px 40px 40px; background: radial-gradient(circle at 50% 20%, #fff, var(--c-brand-soft) 70%); }
   .sa-figure { width: 100%; height: auto; display: block; }
-  .sa-base path { fill: #fff; }
-  .sa-zone { fill: #fff; stroke: var(--c-line-strong); stroke-width: 1.5; cursor: pointer; transition: fill 0.25s ease, stroke 0.25s ease; }
-  .sa-zone:hover { fill: color-mix(in srgb, var(--zone) 18%, #fff); }
-  .sa-zone.is-on, g.sa-zone.is-on :is(path, rect, circle) { fill: var(--zone); stroke: var(--zone); }
+  .sa-base { fill: #fff; }
+  .sa-outline { fill: none; stroke: color-mix(in srgb, var(--c-brand) 30%, #fff); stroke-width: 1.5; stroke-linejoin: round; pointer-events: none; }
+  .sa-seams path { fill: none; stroke: var(--c-line); stroke-width: 1; stroke-dasharray: 3 4; pointer-events: none; }
+  .sa-zone { fill: transparent; cursor: pointer; transition: fill 0.25s ease, stroke 0.25s ease; }
+  .sa-zone:hover, g.sa-zone:hover > * { fill: color-mix(in srgb, var(--zone) 16%, transparent); }
+  .sa-zone.is-on, g.sa-zone.is-on > * { fill: color-mix(in srgb, var(--zone) 88%, transparent); }
   g.sa-zone > * { transition: fill 0.25s ease, stroke 0.25s ease; }
-  .sa-zone--spine rect { fill: var(--c-brand-soft); stroke: var(--c-line-strong); }
-  .sa-zone--spine .sa-hit, g.sa-zone--spine.is-on .sa-hit { fill: transparent; stroke: none; }
-  .sa-zone--spine.is-on rect:not(.sa-hit) { fill: var(--zone); stroke: #fff; }
-  .sa-zone--joints circle { fill: var(--c-brand-soft); }
+  .sa-zone--spine rect { fill: var(--c-brand-soft); stroke: color-mix(in srgb, var(--c-brand) 25%, #fff); stroke-width: 1; }
+  .sa-zone--spine .sa-hit, g.sa-zone--spine:hover .sa-hit, g.sa-zone--spine.is-on .sa-hit { fill: transparent; stroke: none; }
+  g.sa-zone--spine.is-on rect:not(.sa-hit) { fill: var(--zone); stroke: #fff; }
+  .sa-zone--joints circle { fill: var(--c-brand-soft); stroke: color-mix(in srgb, var(--c-brand) 25%, #fff); stroke-width: 1; }
+  g.sa-zone--joints.is-on circle { fill: var(--zone); stroke: #fff; stroke-width: 2; }
 
   .sa-talk { display: grid; gap: 16px; min-width: 0; }
   .sa-steps { display: grid; gap: 10px; min-width: 0; }

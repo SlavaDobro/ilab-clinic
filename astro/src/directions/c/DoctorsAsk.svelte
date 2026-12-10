@@ -111,7 +111,9 @@
     });
   }
   let current = $derived<F>({ who, group, address, day, spec: parsed.spec, text: parsed.text });
-  let filtered = $derived(apply(current));
+  // The assistant puts the earliest free time first; doctors with a photo go ahead of those without.
+  const when = (d: CDoc) => days.indexOf(d.day) * 10000 + Number((d.times[0] ?? '23:59').replace(':', '')) + (d.photo ? 0 : 5000);
+  let filtered = $derived(apply(current).toSorted((x, y) => when(x) - when(y)));
   let visible = $derived(filtered.slice(0, shown));
 
   const addrTitle = (id: string) => addresses.find((a) => a.id === id)?.title ?? id;
@@ -189,7 +191,7 @@
   const slot = (d: CDoc, t: string) => `${d.href}?day=${encodeURIComponent(d.day)}&time=${encodeURIComponent(t)}#booking`;
   let summary = $derived(
     filtered.length === 0 ? 'Таких врачей не нашёл.'
-      : `Нашёл ${filtered.length} ${plural(filtered.length, 'врача', 'врачей', 'врачей')}${chips.length ? '' : ' в клинике'}.`
+      : `Нашёл ${filtered.length} ${plural(filtered.length, 'врача', 'врачей', 'врачей')}${chips.length ? '' : ' в клинике'}. Сначала те, у кого раньше свободно.`
   );
 
   onMount(() => {
@@ -284,7 +286,7 @@
         <div class="dk-empty">
           {#if relax.length}
             <p>Вот что найдётся, если убрать часть условий:</p>
-            <ul>{#each relax as r}<li><button type="button" class="c-btn c-btn--soft" onclick={() => dropAll(r.drop)}>Без {r.drop.map((c) => `«${c.label}»`).join(' и ')}: {r.n} {plural(r.n, 'врач', 'врача', 'врачей')}</button></li>{/each}</ul>
+            <ul>{#each relax as r}<li><button type="button" class="c-btn c-btn--soft" onclick={() => dropAll(r.drop)}>Убрать {r.drop.map((c) => `«${c.label}»`).join(' и ')}: {r.n} {plural(r.n, 'врач', 'врача', 'врачей')}</button></li>{/each}</ul>
           {/if}
           <p>Или позвоните: администратор подберёт врача. <a href="tel:+78314205555">+7 (831) 420-55-55</a></p>
         </div>
@@ -302,13 +304,13 @@
                 <p class="dk-facts">
                   {#if d.rating}<a class="dk-rating" href={`${reviewsUrl}?doctor=${d.id}`}><span class="c-star" aria-hidden="true">★</span> <b>{fmt(d.rating.avg)}</b><span class="c-sr"> из 5</span> <span class="dk-rating__c">{d.rating.count} {plural(d.rating.count, 'отзыв', 'отзыва', 'отзывов')}</span></a>{/if}
                   {#if d.since}<span>Опыт {yearsText(d.since)}</span>{/if}
-                  {#if d.price != null}<span>Приём <b>{rub(d.price)}</b></span>{/if}
+                  {#if d.price != null}<span>{d.price === 0 ? 'Консультация' : 'Приём'} <b>{rub(d.price)}</b></span>{/if}
                 </p>
                 <div class="dk-slots" role="group" aria-label={`Свободное время: ${d.day.toLowerCase()}`}>
                   {#each d.times as t}<a class="dk-time" href={slot(d, t)} aria-label={`${d.day}, ${t}: записаться к врачу ${d.name}`}>{t}</a>{/each}
                 </div>
               </div>
-              <a class="c-btn c-btn--primary dk-book" href={`${d.href}#booking`}>Записаться<span class="c-sr"> к врачу {d.name}</span></a>
+              <a class="dk-book" href={`${d.href}#booking`}>Другой день и время<span class="c-sr"> у врача {d.name}</span></a>
             </li>
           {/each}
         </ul>
@@ -361,7 +363,8 @@
   .dk-answer__b { margin: 0; justify-self: start; font-size: 1.125rem; font-weight: 500; }
   .dk-answer { justify-items: start; }
   .dk-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 28px 16px; }
-  .dk-card { display: grid; grid-template-rows: auto 1fr auto; gap: 12px; min-width: 0; }
+  .dk-card { display: grid; grid-template-rows: auto 1fr auto; gap: 12px 0; min-width: 0; }
+  .dk-card > .dk-book { margin-top: -10px; }
   .dk-photo { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: var(--c-brand-soft); }
   .dk-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
   .dk-badge { position: absolute; left: 10px; bottom: 10px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 0.875rem; font-weight: 600; }
@@ -376,7 +379,10 @@
   .dk-slots { display: flex; gap: 6px; margin-top: 4px; }
   .dk-time { flex: 1 1 0; display: inline-grid; place-items: center; min-height: 44px; max-width: 88px; border-radius: 14px; background: var(--c-brand-soft); color: var(--c-brand); font-weight: 600; text-decoration: none; transition: background-color 0.15s ease, color 0.15s ease; }
   .dk-time:hover { background: var(--c-brand); color: #fff; }
-  .dk-book { width: 100%; }
+  /* Time chips are the main action; this quiet link opens the full schedule. */
+  .dk-book { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; font-size: 0.9375rem; font-weight: 600; color: var(--c-brand); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--c-brand) 35%, transparent); text-underline-offset: 0.2em; }
+  .dk-book:hover { text-decoration-color: currentColor; }
+  .dk-book:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; border-radius: 6px; }
   .dk-more { justify-self: center; }
   .dk-empty { display: grid; gap: 12px; padding: 24px; border-radius: var(--c-r-card); background: var(--c-surface); }
   .dk-empty p { margin: 0; }

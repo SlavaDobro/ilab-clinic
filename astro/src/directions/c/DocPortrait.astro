@@ -20,7 +20,7 @@ const slot = (t: string) => `${d.href}?day=${encodeURIComponent(d.day)}&time=${e
     <p class="cp__facts">
       {d.rating && <span><span class="c-star" aria-hidden="true">★</span> <b class="c-num">{ratingText(d.rating.avg)}</b><span class="c-sr"> из 5</span>, {d.rating.count} {reviewsWord(d.rating.count)}</span>}
       {exp && <span>Опыт {exp} {yearsWord(exp)}</span>}
-      {d.price != null && <span>Приём <b class="c-num">{d.price === 0 ? 'бесплатно' : rub(d.price)}</b></span>}
+      {d.price != null && <span>{d.price === 0 ? 'Консультация' : 'Приём'} <b class="c-num">{d.price === 0 ? 'бесплатно' : rub(d.price)}</b></span>}
     </p>
     <div class="cp__slots" role="group" aria-label={`Свободное время: ${d.day.toLowerCase()}`}>
       {d.times.map((t) => <a class="cp__time" href={slot(t)} aria-label={`${d.day}, ${t}: записаться к врачу ${d.name}`}>{t}</a>)}
