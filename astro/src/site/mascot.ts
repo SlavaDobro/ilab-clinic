@@ -5,13 +5,29 @@
 
 // A hand is a short rounded arm that grows out of the body (its base hides behind the sphere);
 // the hand resting at the chin sits in front, so it is a plain droplet.
-const hand = (cls: string, at: string, grad: 'b' | 'o', front = false) =>
-  `<g class="m-hand ${cls}" transform="${at}"><g class="m-hand__in">` +
-  (front
-    ? `<ellipse rx="11.5" ry="19" fill="url(#ilm-hand-${grad})"/>`
-    : `<path d="M-12 26C-12 14-11.5 3-11.5-3A11.5 11.5 0 0 1 11.5-3C11.5 3 12 14 12 26Z" fill="url(#ilm-hand-${grad})"/>`) +
-  `<ellipse cx="-4.2" cy="-5" rx="3.2" ry="5.5" fill="#fff" opacity=".5"/>` +
-  `</g></g>`;
+const hand = (cls: string, at: string, grad: 'b' | 'o', front = false) => {
+  // A plump tip, a curved wrist, and a flared root buried behind the orb.
+  // The closed chin paw tapers softly back into the same surface colour.
+  const shape = front
+    ? 'M-8 13C-12 8-15 1-14-6C-13-14-7-18 0-17C8-16 13-11 13-4C13 3 7 7 6 13C5 19-4 20-8 13Z'
+    : 'M-14 30C-14 21-9 17-9 7C-9-5-17-13-17-25C-17-35-11-43-2-43C8-43 16-36 16-26C16-15 10-7 9 5C8 16 14 22 14 30C7 34-7 34-14 30Z';
+  const [x, y, angle] = at.match(/-?\d+(?:\.\d+)?/g)!.map(Number);
+  const undo = `rotate(${-angle}) translate(${-x} ${-y})`;
+  // Keep the chin's soft local fade. Rear paws borrow the body's colour only
+  // within a four-unit ring at its edge; the rest stays blue or warm orange.
+  const root = ['body', 'warm', 'shade'].map(layer =>
+    `<path d="${shape}" transform="${at}" fill="url(#ilm-hand-${layer})"/>`
+  ).join('');
+  const joint = front
+    ? `<g mask="url(#ilm-hand-root)"><g transform="${undo}">${root}</g></g>`
+    : `<g transform="${undo}"><g mask="url(#ilm-hand-joint)">${root}</g></g>`;
+  const shineY = front ? -9 : -33;
+  return `<g class="m-hand ${cls}" transform="${at}"><g class="m-hand__in">` +
+    `<path d="${shape}" fill="url(#ilm-hand-${grad})"/>` +
+    joint +
+    `<ellipse cx="-5" cy="${shineY}" rx="${front ? 3 : 3.5}" ry="${front ? 4.5 : 5.5}" transform="rotate(25 -5 ${shineY})" fill="#fff" opacity=".5"/>` +
+    `</g></g>`;
+};
 
 const eye = (cx: number) =>
   `<g class="m-eye" style="transform-origin:${cx}px 96px">` +
@@ -24,11 +40,11 @@ export const MASCOT_SVG =
   `<svg class="m" viewBox="0 0 200 200" aria-hidden="true" focusable="false">` +
   `<g class="m-bob">` +
   // hands behind the body
-  hand('m-hl-wave', 'translate(24 82) rotate(-38)', 'b') +
-  hand('m-hl-down', 'translate(31 128) rotate(198)', 'b') +
-  hand('m-hr-down', 'translate(169 128) rotate(162)', 'o') +
-  hand('m-hr-up', 'translate(176 82) rotate(38)', 'o') +
-  hand('m-hr-point', 'translate(178 104) rotate(80)', 'o') +
+  hand('m-hl-wave', 'translate(37 82) rotate(-25)', 'b') +
+  hand('m-hl-down', 'translate(43 132) rotate(198)', 'b') +
+  hand('m-hr-down', 'translate(157 132) rotate(162)', 'o') +
+  hand('m-hr-up', 'translate(163 82) rotate(25)', 'o') +
+  hand('m-hr-point', 'translate(156 76) rotate(90)', 'o') +
   // body
   `<circle cx="100" cy="100" r="66" fill="url(#ilm-body)"/>` +
   `<circle cx="100" cy="100" r="66" fill="url(#ilm-warm)"/>` +
@@ -52,7 +68,7 @@ export const MASCOT_SVG =
   `</g>` +
   `<path class="m-sweat" d="M146 60q6 9 0 12.5q-6-3.5 0-12.5z" fill="#d7e3ff"/>` +
   // hand in front of the body: chin while thinking
-  hand('m-hl-chin', 'translate(70 136) rotate(50)', 'b', true) +
+  hand('m-hl-chin', 'translate(72 132) rotate(50)', 'b', true) +
   `</g>` +
   `<g class="m-dots"><circle cx="150" cy="46" r="4" fill="#8fa0ff"/><circle cx="165" cy="34" r="5" fill="#ffb36b"/><circle cx="181" cy="22" r="6" fill="#2f49e8"/></g>` +
   `</svg>`;
@@ -70,4 +86,13 @@ export const MASCOT_DEFS =
   `<radialGradient id="ilm-gloss"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>` +
   `<linearGradient id="ilm-hand-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a82ff"/><stop offset="1" stop-color="#1f35d2"/></linearGradient>` +
   `<linearGradient id="ilm-hand-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb680"/><stop offset="1" stop-color="#ee6c0c"/></linearGradient>` +
+  // Same 132 x 132 colour field as the body circle, extended onto the roots.
+  `<linearGradient id="ilm-hand-body" href="#ilm-body" gradientUnits="userSpaceOnUse" gradientTransform="translate(34 34) scale(132)"/>` +
+  `<radialGradient id="ilm-hand-warm" href="#ilm-warm" gradientUnits="userSpaceOnUse" gradientTransform="translate(34 34) scale(132)"/>` +
+  `<radialGradient id="ilm-hand-shade" href="#ilm-shade" gradientUnits="userSpaceOnUse" gradientTransform="translate(34 34) scale(132)"/>` +
+  `<linearGradient id="ilm-hand-root-fade" gradientUnits="userSpaceOnUse" x1="0" y1="-12" x2="0" y2="8"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>` +
+  `<mask id="ilm-hand-root" maskUnits="userSpaceOnUse" x="-24" y="-24" width="48" height="64" style="mask-type:luminance"><rect x="-24" y="-24" width="48" height="64" fill="url(#ilm-hand-root-fade)"/></mask>` +
+  // Body-space mask: full matching colour at r=66, none beyond r=70.
+  `<radialGradient id="ilm-hand-joint-fade" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="70"><stop offset=".942857" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>` +
+  `<mask id="ilm-hand-joint" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200" style="mask-type:luminance"><rect width="200" height="200" fill="url(#ilm-hand-joint-fade)"/></mask>` +
   `</defs></svg>`;
