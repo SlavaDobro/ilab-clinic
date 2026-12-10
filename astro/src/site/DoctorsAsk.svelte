@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ORB_HTML } from './mascot';
   // Catalogue: one assistant line understands a phrase ("детский ЛОР рядом с Горьковской, завтра")
   // and turns it into filters shown as removable chips. The specialty rail, the filter panel and the sort share the same state.
   // Each doctor is a vertical card (DocCard.svelte) with «Записаться»; time is chosen on the doctor page.
@@ -298,7 +299,7 @@
 <div class="dk">
   <div class="dk-ask">
     <label class="dk-ask__label" for="dk-phrase">
-      <span class="c-orb c-orb--s" aria-hidden="true"><span class="c-orb__glow"></span><span class="c-orb__core"></span></span>
+      <span class="c-orb c-orb--s" aria-hidden="true">{@html ORB_HTML}</span>
       <span>Кого ищем? Напишите своими словами</span>
     </label>
     <div class="dk-field">
@@ -350,7 +351,7 @@
     <div class="dk-results">
       <div class="dk-head">
         <div class="c-says dk-answer">
-          <span class="c-orb c-orb--s" aria-hidden="true"><span class="c-orb__glow"></span><span class="c-orb__core"></span></span>
+          <span class="c-orb c-orb--s" aria-hidden="true">{@html ORB_HTML}</span>
           <p class="c-bubble dk-answer__b" role="status" aria-live="polite">{summary}{#if filtered.length}{' '}Время в макете условное.{/if}</p>
         </div>
         <div class="dk-tools">

@@ -48,7 +48,8 @@ const nav = [
   about && { href: '#about', label: 'Об отделении' },
 ].filter(Boolean) as { href: string; label: string }[];
 const SHOW_DOCS = 8;
-const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>';
+import { ORB_HTML } from './mascot';
+const orb = ORB_HTML;
 ---
 <Layout page="services" title={`${name}: услуги, цены и врачи`} description={`${name} в клинике ИмиджЛаб, Нижний Новгород. ${summary}`}>
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">

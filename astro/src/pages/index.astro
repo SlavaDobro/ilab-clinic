@@ -48,7 +48,8 @@ const scenarios = [
   { id: 'kids', label: 'Ребёнку' },
   { id: 'dental', label: 'Стоматология' },
 ];
-const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>';
+import { ORB_HTML } from '../site/mascot';
+const orb = ORB_HTML;
 
 // First screen: a sample dialog that types itself next to the big orb, built from real data (doctors, prices).
 const pickDoc = (re: RegExp, kids: boolean) => all.find((d) => d.photo && d.kids === kids && d.specs.some((s) => re.test(s)));
@@ -286,6 +287,21 @@ const demo = [
     const root = document.querySelector<HTMLElement>('[data-demo]');
     const items = root ? [...root.querySelectorAll<HTMLButtonElement>('[data-demo-item]')] : [];
     const orb = document.querySelector<HTMLElement>('.ch-stage__orb');
+    // The big mascot follows the pointer with its eyes (desktop only, and not with reduced motion).
+    if (orb && matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let raf = 0;
+      addEventListener('pointermove', (e) => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          const r = orb.getBoundingClientRect();
+          const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+          const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 360) * 4;
+          orb.style.setProperty('--lx', `${((dx / d) * k).toFixed(2)}px`);
+          orb.style.setProperty('--ly', `${((dy / d) * k).toFixed(2)}px`);
+        });
+      }, { passive: true });
+    }
     const input = document.getElementById('c-ask-input');
     if (root && items.length) {
       items.forEach((b) => b.addEventListener('click', () => window.dispatchEvent(new CustomEvent('c-ask', { detail: b.dataset.ask }))));
@@ -308,7 +324,7 @@ const demo = [
           [...text].forEach((_, k) => later(260 + k * 42, () => { t.textContent = text.slice(0, k + 1); }));
           const typed = 260 + text.length * 42 + 250;
           later(typed, () => { it.classList.remove('is-typing'); it.classList.add('is-thinking'); setOrb('thinking'); });
-          later(typed + 900, () => { it.classList.remove('is-thinking'); it.classList.add('is-answered'); setOrb('idle'); });
+          later(typed + 900, () => { it.classList.remove('is-thinking'); it.classList.add('is-answered'); setOrb('happy'); });
           later(typed + 900 + 5200, () => { i = (n + 1) % items.length; if (visible && !engaged) play(i); });
         };
         // Pausing never leaves a half-typed question: the current example is shown whole.

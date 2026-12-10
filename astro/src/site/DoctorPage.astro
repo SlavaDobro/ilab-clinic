@@ -91,7 +91,8 @@ const sections = [
   doctor.accreditation.length ? { id: 'accreditation', label: 'Аккредитация' } : null,
   similar.length ? { id: 'similar', label: 'Похожие врачи' } : null,
 ].filter(Boolean) as { id: string; label: string }[];
-const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>';
+import { ORB_HTML } from './mascot';
+const orb = ORB_HTML;
 ---
 <Layout page="doctor" title={`${doctor.name}: запись на приём`} description={`${doctor.name}, ${specs.join(', ').toLowerCase()}. Отзывы, опыт, цена первичного приёма и запись в клинику ИмиджЛаб.`}>
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">

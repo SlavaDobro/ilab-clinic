@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ORB_HTML } from './mascot';
   // MRI / CT by body area, told as the assistant's answer: "Что хотите обследовать?" → prices, duration, when it is done.
   // Prices come from the clinic's price list. "Nearest time" is DEMO until the schedule is connected.
   import type { ScanZone } from '../lib/featured';
@@ -72,7 +73,7 @@
 
   <div class="sa-talk">
     <div class="c-says">
-      <span class="c-orb c-orb--s" aria-hidden="true"><span class="c-orb__glow"></span><span class="c-orb__core"></span></span>
+      <span class="c-orb c-orb--s" aria-hidden="true">{@html ORB_HTML}</span>
       <div class="sa-steps">
         <div class="c-bubble sa-q">
           <p>Нажмите на схему или выберите область.</p>

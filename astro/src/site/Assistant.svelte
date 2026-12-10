@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ORB_HTML } from './mascot';
   // The conversational assistant. Rule-based for now (complaint → specialist, plus the site search index);
   // on the real site the same interface talks to the clinic's AI assistant.
   import { onMount } from 'svelte';
@@ -37,9 +38,6 @@
   let timer: ReturnType<typeof setTimeout> | undefined;
   let typingTimer: ReturnType<typeof setTimeout> | undefined;
 
-  let orbState = $derived(listening ? 'listening' : thinking ? 'thinking' : typing ? 'typing' : 'idle');
-  // The big hero orb lives outside the widget; it follows the same state.
-  $effect(() => { const s = orbState; if (!compact) document.querySelectorAll('[data-orb-sync]').forEach((el) => el.setAttribute('data-state', s)); });
 
   // ---------- understanding the question ----------
   const ZONE_RE: [RegExp, string][] = [
@@ -123,6 +121,21 @@
   }
 
   let answer = $derived(resolve(asked, items));
+  // The mascot's face follows the conversation: pleased when it found something, sympathetic
+  // when the visitor describes a complaint, a little sorry when nothing matched.
+  let mood = $derived(
+    !answer ? 'idle'
+      : answer.kind === 'none' ? 'sorry'
+      : answer.kind === 'loading' ? 'thinking'
+      : answer.kind === 'spec' && answer.complaint ? 'care'
+      : 'point'
+  );
+  let botState = $derived(thinking ? 'thinking' : asked.trim().length >= 2 ? mood : 'idle');
+  let orbState = $derived(listening ? 'listening' : thinking ? 'thinking' : typing ? 'typing' : 'idle');
+  // The big hero mascot lives outside the widget. It mirrors the field, and after an answer shows the
+  // same feeling (cheering instead of pointing, since the answer isn't beside it).
+  let heroState = $derived(orbState !== 'idle' || botState === 'idle' ? orbState : botState === 'point' ? 'happy' : botState);
+  $effect(() => { const s = heroState; if (!compact) document.querySelectorAll('[data-orb-sync]').forEach((el) => el.setAttribute('data-state', s)); });
   let zone = $derived(answer?.kind === 'scan' ? data.zones.find((z) => z.id === (zonePick || answer.zone)) ?? null : null);
   let status = $derived(
     !answer || thinking ? '' :
@@ -192,7 +205,7 @@
   <form class="as-form" onsubmit={onSubmit} role="search" aria-label="Помощник клиники">
     <label class="c-sr" for={inputId}>Опишите, что беспокоит, или кого ищете</label>
     <div class="as-field" class:is-live={typing || listening}>
-      <span class="c-orb c-orb--s as-field__orb" data-state={orbState} aria-hidden="true"><span class="c-orb__glow"></span><span class="c-orb__core"></span></span>
+      <span class="c-orb c-orb--s as-field__orb" data-state={orbState} aria-hidden="true">{@html ORB_HTML}</span>
       <textarea
         bind:this={input}
         id={inputId}
@@ -231,7 +244,7 @@
         <p class="as-you c-bubble c-bubble--you" in:fly={tIn()}>{asked}</p>
       {/key}
       <div class="c-says as-bot">
-        <span class="c-orb c-orb--s" data-state={thinking ? 'thinking' : 'idle'} aria-hidden="true"><span class="c-orb__glow"></span><span class="c-orb__core"></span></span>
+        <span class="c-orb c-orb--s" data-state={botState} aria-hidden="true">{@html ORB_HTML}</span>
         {#if thinking}
           <div class="c-bubble as-dots" aria-hidden="true" in:fade={{ duration: 120 }}><span></span><span></span><span></span></div>
         {:else if answer}

@@ -19,7 +19,8 @@ const nav = [
   { href: pageHref('contacts'), label: 'Контакты', key: 'contacts' },
 ];
 const footAddrs = addresses.filter((a) => a.phone);
-const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>';
+import { ORB_HTML, MASCOT_DEFS } from './mascot';
+const orb = ORB_HTML;
 ---
 <!doctype html>
 <html lang="ru" data-dir="c">
@@ -34,6 +35,7 @@ const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>'
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap" />
   </head>
   <body class="c-body" data-page={page}>
+    <Fragment set:html={MASCOT_DEFS} />
     <a class="c-skip" href="#main">Перейти к содержимому</a>
     <header class="c-header">
       <div class="c-wrap c-header__row">

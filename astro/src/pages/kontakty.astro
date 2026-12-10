@@ -14,7 +14,8 @@ const list = addresses.map((a, i) => ({ ...a, n: i + 1 }));
 const PINS: Record<string, [number, number]> = { kazanskoe: [500, 292], novaya: [268, 250], varvarskaya: [332, 236], piskunova: [300, 176] };
 const pins = list.map((a) => ({ n: a.n, xy: PINS[a.id] })).filter((p) => p.xy);
 const messengers = ['Telegram', 'MAX', 'ВКонтакте'];
-const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>';
+import { ORB_HTML } from '../site/mascot';
+const orb = ORB_HTML;
 ---
 <Layout page="contacts" title="Контакты клиники ИмиджЛаб: адреса, телефоны, маршрут">
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">

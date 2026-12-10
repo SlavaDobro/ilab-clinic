@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ORB_HTML } from './mascot';
   // «Услуги и отделения»: the assistant finds a service or a complaint among the clinic's services
   // and answers with the matching departments. Rule-based in the mock-up; the full list below works without JS.
   import { onMount } from 'svelte';
@@ -43,7 +44,7 @@
 <div class="sa">
   <div class="sa-ask">
     <label class="sa-label" for="sa-input">
-      <span class="c-orb c-orb--s" aria-hidden="true"><span class="c-orb__glow"></span><span class="c-orb__core"></span></span>
+      <span class="c-orb c-orb--s" aria-hidden="true">{@html ORB_HTML}</span>
       <span>Что нужно? Напишите услугу или жалобу</span>
     </label>
     <div class="sa-field">
@@ -57,7 +58,7 @@
     {/if}
 
     <div class="sa-answer" class:is-on={!!res}>
-      <span class="c-orb c-orb--s sa-answer__orb" aria-hidden="true"><span class="c-orb__glow"></span><span class="c-orb__core"></span></span>
+      <span class="c-orb c-orb--s sa-answer__orb" aria-hidden="true">{@html ORB_HTML}</span>
       <div class="sa-answer__b" class:c-bubble={!!res}>
         <p class="sa-summary" id="sa-status" role="status" aria-live="polite">{summary}</p>
         {#if res?.hint}

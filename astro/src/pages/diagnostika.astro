@@ -73,7 +73,8 @@ const plural = (n: number, [one, few, many]: [string, string, string]) => { cons
 const studiesWord = (n: number) => plural(n, ['исследование', 'исследования', 'исследований']);
 const posWord = (n: number) => plural(n, ['позиция', 'позиции', 'позиций']);
 const telOf =(p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
-const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>';
+import { ORB_HTML } from '../site/mascot';
+const orb = ORB_HTML;
 const NOTE_PRICES = 'Цены справочные, точную стоимость уточняйте у администратора.';
 const NOTE_CONTRA = 'Имеются противопоказания, необходима консультация специалиста.';
 ---

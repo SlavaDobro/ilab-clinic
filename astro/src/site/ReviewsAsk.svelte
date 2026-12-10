@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ORB_HTML } from './mascot';
   // Reviews: "Сводка помощника" counts what patients mention (keyword rules over the texts),
   // a click on a topic filters the reviews and highlights the words. Plus total, distribution, filters and sorting.
   // Reviews are DEMO data for now; the real site feeds genuine reviews with links to their source.
@@ -84,7 +85,7 @@
 <div class="rv">
   <section class="rv-summary" aria-labelledby="rv-sum-t">
     <div class="c-says rv-summary__talk">
-      <span class="c-orb c-orb--s" aria-hidden="true"><span class="c-orb__glow"></span><span class="c-orb__core"></span></span>
+      <span class="c-orb c-orb--s" aria-hidden="true">{@html ORB_HTML}</span>
       <div class="c-bubble rv-summary__b">
         <h2 id="rv-sum-t" class="rv-summary__t">Сводка помощника</h2>
         <p class="rv-summary__lead">

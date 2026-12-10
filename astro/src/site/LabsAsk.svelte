@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ORB_HTML } from './mascot';
   // «Анализы»: the assistant collects a list of analyses and adds up the sum.
   // Desktop: the list on the left, a sticky receipt on the right. Phones: a compact bar that sticks above the floating assistant button.
   // The selection is kept in localStorage, so the list survives a reload.
@@ -58,7 +59,7 @@
   <div class="lb-main">
     <div class="lb-ask">
       <div class="c-says lb-ask__say">
-        <span class="c-orb lb-orb" aria-hidden="true"><span class="c-orb__glow"></span><span class="c-orb__core"></span></span>
+        <span class="c-orb lb-orb" aria-hidden="true">{@html ORB_HTML}</span>
         <p class="c-bubble lb-ask__b">Соберу список анализов и посчитаю сумму. Отмечайте нужные, итог появится в списке.</p>
       </div>
       <div class="lb-tools">
@@ -122,7 +123,7 @@
 
   <aside class="lb-sum" aria-labelledby="lb-sum-t">
     <div class="lb-sum__head">
-      <span class="c-orb c-orb--s" aria-hidden="true"><span class="c-orb__glow"></span><span class="c-orb__core"></span></span>
+      <span class="c-orb c-orb--s" aria-hidden="true">{@html ORB_HTML}</span>
       <h2 class="lb-sum__t" id="lb-sum-t">Ваш список</h2>
     </div>
     <p class="lb-sum__say">{say}</p>

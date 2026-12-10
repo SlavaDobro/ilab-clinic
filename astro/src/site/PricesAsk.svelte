@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ORB_HTML } from './mascot';
   // «Цены»: the assistant asks what service you need and answers with a price range,
   // then shows the matching lines of the clinic's price lists grouped by department → section.
   // Without JS the server-rendered default shows the start of every department; the rest sits in <details>.
@@ -135,7 +136,7 @@
 
 <div class="pa">
   <form class="pa-ask" role="search" aria-label="Поиск по ценам" onsubmit={(e) => { e.preventDefault(); input?.blur(); }}>
-    <span class="c-orb pa-orb" aria-hidden="true"><span class="c-orb__glow"></span><span class="c-orb__core"></span></span>
+    <span class="c-orb pa-orb" aria-hidden="true">{@html ORB_HTML}</span>
     <label class="c-bubble pa-question" for="pa-q">Какую услугу ищете? Назову цену.</label>
     <div class="pa-field">
       <svg class="pa-field__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
