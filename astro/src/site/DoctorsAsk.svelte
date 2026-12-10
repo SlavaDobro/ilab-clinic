@@ -3,8 +3,8 @@
   // and turns it into filters shown as removable chips. The filter bar (who, specialty, clinic, day, ticks), «Ещё фильтры» and the sort share the same state.
   // Each doctor is a vertical card (DocCard.svelte) with «Записаться»; time is chosen on the doctor page.
   // Free days and times are DEMO data; the clinic's backend replaces them with the Infoclinica schedule.
-  import { onMount } from 'svelte';
-  import { fly } from 'svelte/transition';
+  import { onMount, tick } from 'svelte';
+  import { fly, slide } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
   import type { CDoc } from './data';
   import DocCard from './DocCard.svelte';
@@ -96,11 +96,12 @@
   let sort = $state<Sort>('soon');
   let shown = $state(pageSize);
   let reduce = $state(false);
-  let specOpen = $state(false);
   let specQ = $state('');
-  let specBox: HTMLElement | undefined = $state();
-  let specBtn: HTMLButtonElement | undefined = $state();
-  let dlg: HTMLDialogElement | undefined = $state();
+  // One open list at a time (specialty, clinic, day or sort); «Ещё фильтры» unfold inside the card.
+  type Pop = 'spec' | 'address' | 'day' | 'sort';
+  let pop = $state<Pop | null>(null);
+  let popFrom: HTMLElement | null = null;
+  let more = $state(false);
   let parsed = $derived(parse(phrase));
 
   let who = $derived<Who>(manual.who ?? parsed.who ?? 'all');
@@ -157,8 +158,22 @@
     const btn = document.querySelector<HTMLButtonElement>('.c-labi__btn');
     if (btn && btn.getAttribute('aria-expanded') !== 'true') btn.click();
   }
-  function closeSpec(focus = false) { specOpen = false; specQ = ''; if (focus) specBtn?.focus(); }
-  function chooseSpec(label: string) { setManual('spec', label); closeSpec(true); }
+  async function togglePop(k: Pop, from: HTMLElement) {
+    if (pop === k) { closePop(); return; }
+    pop = k; popFrom = from; specQ = '';
+    await tick();
+    const box = from.parentElement;
+    // With a mouse the specialty search gets the focus; on a phone the keyboard stays closed until asked for.
+    const sel = (k === 'spec' && matchMedia('(hover: hover)').matches ? '.dk-pop__q, ' : '') + '.dk-opt[aria-pressed="true"], .dk-opt:not(:disabled)';
+    box?.querySelector<HTMLElement>(sel)?.focus({ preventScroll: true });
+  }
+  function closePop(focus = false) { pop = null; specQ = ''; if (focus) popFrom?.focus(); }
+  function choose(fn: () => void) { fn(); closePop(true); }
+
+  // Clinic and day lists say how many doctors each choice leaves, like the specialty list.
+  type Opt = { v: string; l: string; on: boolean; n?: number };
+  let addrOpts = $derived<Opt[]>(pop !== 'address' ? [] : [{ v: '', l: 'Любая клиника', on: !address, n: apply({ ...current, address: '' }).length }, ...addresses.map((a) => ({ v: a.id, l: a.title, on: address === a.id, n: apply({ ...current, address: a.id }).length }))]);
+  let dayOpts = $derived<Opt[]>(pop !== 'day' ? [] : [{ v: '', l: 'Любой день', on: !day, n: apply({ ...current, day: '' }).length }, ...days.map((d) => ({ v: d, l: d, on: day === d, n: apply({ ...current, day: d }).length }))]);
 
   const addrTitle = (id: string) => addresses.find((a) => a.id === id)?.title ?? id;
   const groupTitle = (id: string) => groups.find((g) => g.id === id)?.title ?? id;
@@ -244,7 +259,6 @@
     if (m[k] === v) delete m[k]; else m[k] = v;
     manual = m; shown = pageSize;
   }
-  function pickSpec(label: string) { setManual('spec', spec?.label === label ? '' : label); }
   function resetFilters() { const m = { ...manual }; for (const k of ['part', 'gender', 'exp', 'price'] as const) delete m[k]; m.group = parsed.group ? '' : undefined; manual = m; shown = pageSize; }
   function resetAll() { phrase = ''; manual = {}; shown = pageSize; prevParsed = { frags: {} }; }
 
@@ -255,8 +269,6 @@
       : `${filtered.length} ${plural(filtered.length, 'врач', 'врача', 'врачей')}${chips.length ? '' : ' в клинике'}`
   );
 
-  function openFilters() { dlg?.showModal(); }
-  function closeFilters() { dlg?.close(); }
 
   onMount(() => {
     reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -265,7 +277,7 @@
     if (q) { phrase = q; prevParsed = parse(q); }
     if (p.get('kids') === '1') manual = { ...manual, who: 'kids' };
     if (p.get('group')) manual = { ...manual, group: p.get('group')! };
-    const away = (e: PointerEvent) => { if (specOpen && specBox && !specBox.contains(e.target as Node)) closeSpec(); };
+    const away = (e: PointerEvent) => { if (pop && !popFrom?.parentElement?.contains(e.target as Node)) closePop(); };
     document.addEventListener('pointerdown', away);
     return () => document.removeEventListener('pointerdown', away);
   });
@@ -280,7 +292,28 @@
   </div>
 {/snippet}
 
+{#snippet pickField(k: Pop, label: string, value: string, set: boolean, opts: Opt[], pickIt: (v: string) => void, end: boolean)}
+  <div class="dk-pick">
+    <button type="button" class="dk-fld" class:is-set={set} aria-expanded={pop === k} aria-controls={`dk-pop-${k}`} onclick={(e) => togglePop(k, e.currentTarget)}>
+      <span class="dk-fld__l">{label}</span>
+      <span class="dk-fld__v">{value}</span>
+      {@render chev()}
+    </button>
+    {#if pop === k}
+      <div class="dk-pop" class:dk-pop--end={end} id={`dk-pop-${k}`} role="dialog" aria-label={label} in:fly={{ y: -6, duration: reduce ? 0 : 180, easing: cubicOut }}>
+        <ul class="dk-pop__list">
+          {#each opts as o (o.v)}
+            <li><button type="button" class="dk-opt" aria-pressed={o.on} disabled={o.n === 0 && !o.on} onclick={() => choose(() => pickIt(o.v))}><span>{o.l}</span>{#if o.n !== undefined}<span class="dk-opt__n">{o.n}</span>{/if}</button></li>
+          {/each}
+        </ul>
+      </div>
+    {/if}
+  </div>
+{/snippet}
+
 {#snippet chev()}<svg class="dk-fld__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>{/snippet}
+
+<svelte:window onkeydown={(e) => { if (e.key !== 'Escape') return; if (pop) { e.stopImmediatePropagation(); closePop(true); } else if (more) { e.stopImmediatePropagation(); more = false; } }} />
 
 <div class="dk">
   <div class="dk-ask">
@@ -291,24 +324,7 @@
       <input id="dk-phrase" type="search" bind:value={phrase} oninput={onPhrase} onkeydown={(e) => e.key === 'Enter' && e.preventDefault()} placeholder="Имя врача или специальность" autocomplete="off" enterkeyhint="search" />
       {#if phrase}<button type="button" class="dk-clear" onclick={() => { phrase = ''; onPhrase(); }} aria-label="Очистить поиск"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>{/if}
     </div>
-    {#if chips.length}
-      <div class="dk-understood">
-        <span class="dk-understood__t">Выбрано:</span>
-        <ul class="dk-chips">
-          {#each chips as ch (ch.key)}
-            <li in:fly={{ y: 8, duration: reduce ? 0 : 220, easing: cubicOut }}>
-              <button type="button" class="dk-chip" class:is-manual={ch.from === 'manual'} onclick={() => removeChip(ch)} aria-label={`Убрать: ${ch.label}`}>
-                {ch.label}
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
-              </button>
-            </li>
-          {/each}
-          <li><button type="button" class="dk-reset" onclick={resetAll}>Сбросить всё</button></li>
-        </ul>
-      </div>
-    {/if}
-
-    <!-- The filter bar: who, then three fields that read like a sentence — specialty, clinic, day. -->
+    <!-- The filter bar: who, then three fields that read like a sentence — specialty, clinic, day. Every list opens right under its field. -->
     <div class="dk-bar" aria-label="Фильтры" role="group">
       <div class="dk-who" role="radiogroup" aria-label="Кому" style={`--i: ${['all', 'adults', 'kids'].indexOf(who)}`}>
         <span class="dk-who__thumb" aria-hidden="true"></span>
@@ -318,55 +334,55 @@
       </div>
 
       <div class="dk-fields">
-        <div class="dk-specbox" bind:this={specBox}>
-          <button type="button" class="dk-fld" class:is-set={!!spec} bind:this={specBtn} aria-expanded={specOpen} aria-controls="dk-specpanel" onclick={() => (specOpen ? closeSpec() : (specOpen = true))}>
+        <div class="dk-pick dk-pick--spec">
+          <button type="button" class="dk-fld" class:is-set={!!spec} aria-expanded={pop === 'spec'} aria-controls="dk-pop-spec" onclick={(e) => togglePop('spec', e.currentTarget)}>
             <span class="dk-fld__l">Специальность</span>
             <span class="dk-fld__v">{spec?.label ?? 'Любая'}</span>
             {@render chev()}
           </button>
-          {#if specOpen}
-            <div class="dk-specpanel" id="dk-specpanel" role="dialog" aria-label="Выбор специальности" tabindex="-1"
-              onkeydown={(e) => e.key === 'Escape' && closeSpec(true)}
-              in:fly={{ y: -6, duration: reduce ? 0 : 180, easing: cubicOut }}>
-              <!-- svelte-ignore a11y_autofocus -->
-              <input class="dk-specpanel__q" type="search" bind:value={specQ} placeholder="Найти специальность" aria-label="Найти специальность" autocomplete="off" autofocus />
-              <ul class="dk-specpanel__list">
-                <li><button type="button" class="dk-specopt" aria-pressed={!spec} onclick={() => chooseSpec('')}><span>Любая специальность</span><span class="dk-specopt__n">{railBase.length}</span></button></li>
+          {#if pop === 'spec'}
+            <div class="dk-pop dk-pop--wide" id="dk-pop-spec" role="dialog" aria-label="Выбор специальности" in:fly={{ y: -6, duration: reduce ? 0 : 180, easing: cubicOut }}>
+              <input class="dk-pop__q" type="search" bind:value={specQ} placeholder="Найти специальность" aria-label="Найти специальность" autocomplete="off" />
+              <ul class="dk-pop__grid">
+                <li class="dk-pop__any"><button type="button" class="dk-opt" aria-pressed={!spec} onclick={() => choose(() => setManual('spec', ''))}><span>Любая специальность</span><span class="dk-opt__n">{railBase.length}</span></button></li>
                 {#each specList as s (s.label)}
-                  <li><button type="button" class="dk-specopt" aria-pressed={spec?.label === s.label} onclick={() => chooseSpec(s.label)}><span>{s.label}</span><span class="dk-specopt__n">{s.n}</span></button></li>
+                  <li><button type="button" class="dk-opt" aria-pressed={spec?.label === s.label} onclick={() => choose(() => setManual('spec', s.label))}><span>{s.label}</span><span class="dk-opt__n">{s.n}</span></button></li>
                 {:else}
-                  <li class="dk-specpanel__none">Такой специальности нет. Опишите жалобу Лаби в углу экрана, она подскажет врача.</li>
+                  <li class="dk-pop__none">Такой специальности нет. Опишите жалобу Лаби в углу экрана, она подскажет врача.</li>
                 {/each}
               </ul>
             </div>
           {/if}
         </div>
 
-        <label class="dk-fld" class:is-set={!!address}>
-          <span class="dk-fld__l">Клиника</span>
-          <span class="dk-fld__v">{address ? addrTitle(address) : 'Любая'}</span>
-          <select class="dk-fld__sel" value={address} onchange={(e) => setManual('address', (e.currentTarget as HTMLSelectElement).value)}>
-            <option value="">Любая</option>
-            {#each addresses as a}<option value={a.id}>{a.title}</option>{/each}
-          </select>
-          {@render chev()}
-        </label>
+        {@render pickField('address', 'Клиника', address ? addrTitle(address) : 'Любая', !!address, addrOpts, (v) => setManual('address', v), false)}
+        {@render pickField('day', 'Дата приёма', day || 'Любая', !!day, dayOpts, (v) => setManual('day', v), true)}
 
-        <label class="dk-fld" class:is-set={!!day}>
-          <span class="dk-fld__l">Дата приёма</span>
-          <span class="dk-fld__v">{day || 'Любая'}</span>
-          <select class="dk-fld__sel" value={day} onchange={(e) => setManual('day', (e.currentTarget as HTMLSelectElement).value)}>
-            <option value="">Любая</option>
-            {#each days as d}<option value={d}>{d}</option>{/each}
-          </select>
-          {@render chev()}
-        </label>
-
-        <button type="button" class="dk-fld dk-fld--more" class:is-set={moreCount > 0} onclick={openFilters} aria-haspopup="dialog">
+        <button type="button" class="dk-fld dk-fld--more" class:is-set={moreCount > 0} aria-expanded={more} aria-controls="dk-more" onclick={() => { more = !more; pop = null; }}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2" /></svg>
           <span>Ещё фильтры</span>{#if moreCount}<span class="dk-count">{moreCount}</span>{/if}
+          {@render chev()}
         </button>
       </div>
+
+      <!-- «Ещё фильтры» open right here, inside the card, under the bar: no window on the side. -->
+      {#if more}
+        <div class="dk-xtra" id="dk-more" role="group" aria-label="Ещё фильтры" transition:slide={{ duration: reduce ? 0 : 280, easing: cubicOut }}>
+          <div class="dk-xtra__grid">
+            {@render seg('m', 'part', 'Удобное время', [['morning', 'Утром'], ['day', 'Днём'], ['evening', 'Вечером']], (v) => manual.part === v, (v) => toggle('part', v as Part))}
+            {@render seg('m', 'gender', 'Врач', [['f', 'Женщина'], ['m', 'Мужчина']], (v) => manual.gender === v, (v) => toggle('gender', v as 'f' | 'm'))}
+            {@render seg('m', 'exp', 'Опыт', [['5', 'от 5 лет'], ['10', 'от 10 лет'], ['20', 'от 20 лет']], (v) => manual.exp === Number(v), (v) => toggle('exp', Number(v)))}
+            {@render seg('m', 'price', 'Первичный приём', [['free', 'Бесплатно'], ['2000', 'до 2 000 ₽'], ['3000', 'до 3 000 ₽']], (v) => manual.price === v, (v) => toggle('price', v as PriceF))}
+            <div class="dk-xtra__wide">
+              {@render seg('m', 'group', 'Направление', groups.map((g) => [g.id, g.title] as [string, string]), (v) => group === v, (v) => setManual('group', group === v ? '' : v))}
+            </div>
+          </div>
+          <div class="dk-xtra__foot">
+            {#if moreCount}<button type="button" class="dk-reset" onclick={resetFilters}>Сбросить эти фильтры</button>{/if}
+            <button type="button" class="c-btn c-btn--primary dk-xtra__done" onclick={() => (more = false)}>{filtered.length ? `Показать ${filtered.length} ${plural(filtered.length, 'врача', 'врачей', 'врачей')}` : 'Никого не нашлось, свернуть'}</button>
+          </div>
+        </div>
+      {/if}
 
       <div class="dk-foot">
         <div class="dk-ticks">
@@ -374,12 +390,23 @@
           <label class="dk-tick"><input type="checkbox" checked={!!manual.rated} onchange={() => toggle('rated', true)} /><span>Рейтинг 4,5 и выше</span></label>
           <label class="dk-tick"><input type="checkbox" checked={!!manual.degree} onchange={() => toggle('degree', true)} /><span>Кандидат или доктор наук</span></label>
         </div>
-        <label class="dk-sort">
-          <span class="dk-sort__l">Сначала</span>
-          <select bind:value={sort} onchange={() => (shown = pageSize)}>
-            {#each Object.entries(SORTS) as [k, s]}<option value={k}>{s.label.toLowerCase()}</option>{/each}
-          </select>
-        </label>
+        <div class="dk-foot__end">
+          {#if chips.length}<button type="button" class="dk-reset" onclick={resetAll}>Сбросить всё</button>{/if}
+          <div class="dk-pick dk-pick--sort">
+            <button type="button" class="dk-sortbtn" aria-expanded={pop === 'sort'} aria-controls="dk-pop-sort" onclick={(e) => togglePop('sort', e.currentTarget)}>
+              <span>Сначала <b>{SORTS[sort].label.toLowerCase()}</b></span>{@render chev()}
+            </button>
+            {#if pop === 'sort'}
+              <div class="dk-pop dk-pop--end" id="dk-pop-sort" role="dialog" aria-label="Порядок врачей" in:fly={{ y: -6, duration: reduce ? 0 : 180, easing: cubicOut }}>
+                <ul class="dk-pop__list">
+                  {#each Object.entries(SORTS) as [k, s] (k)}
+                    <li><button type="button" class="dk-opt" aria-pressed={sort === k} onclick={() => choose(() => { sort = k as Sort; shown = pageSize; })}><span>{s.label}</span></button></li>
+                  {/each}
+                </ul>
+              </div>
+            {/if}
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -418,31 +445,6 @@
     {/if}
   </div>
 
-  <dialog class="dk-sheet" bind:this={dlg} aria-labelledby="dk-sheet-t" onclick={(e) => e.target === dlg && closeFilters()}>
-    <div class="dk-sheet__in">
-      <div class="dk-sheet__head">
-        <h2 id="dk-sheet-t" class="dk-sheet__t">Ещё фильтры</h2>
-        <button type="button" class="dk-clear dk-sheet__x" onclick={closeFilters} aria-label="Закрыть фильтры"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>
-      </div>
-      <div class="dk-panel dk-sheet__body">
-        {@render seg('m', 'part', 'Удобное время', [['morning', 'Утром'], ['day', 'Днём'], ['evening', 'Вечером']], (v) => manual.part === v, (v) => toggle('part', v as Part))}
-        <label class="dk-group">
-          <span class="dk-label">Направление</span>
-          <select value={group} onchange={(e) => setManual('group', (e.currentTarget as HTMLSelectElement).value)}>
-            <option value="">Любое</option>
-            {#each groups as g}<option value={g.id}>{g.title}</option>{/each}
-          </select>
-        </label>
-        {@render seg('m', 'gender', 'Врач', [['f', 'Женщина'], ['m', 'Мужчина']], (v) => manual.gender === v, (v) => toggle('gender', v as 'f' | 'm'))}
-        {@render seg('m', 'exp', 'Опыт', [['5', 'от 5 лет'], ['10', 'от 10 лет'], ['20', 'от 20 лет']], (v) => manual.exp === Number(v), (v) => toggle('exp', Number(v)))}
-        {@render seg('m', 'price', 'Первичный приём', [['free', 'Бесплатно'], ['2000', 'до 2 000 ₽'], ['3000', 'до 3 000 ₽']], (v) => manual.price === v, (v) => toggle('price', v as PriceF))}
-        {#if moreCount}<button type="button" class="dk-reset" onclick={resetFilters}>Сбросить эти фильтры</button>{/if}
-      </div>
-      <div class="dk-sheet__foot">
-        <button type="button" class="c-btn c-btn--primary" onclick={closeFilters}>{filtered.length ? `Показать ${filtered.length} ${plural(filtered.length, 'врача', 'врачей', 'врачей')}` : 'Никого не нашёл, вернуться'}</button>
-      </div>
-    </div>
-  </dialog>
 </div>
 
 <style>
@@ -459,13 +461,6 @@
   .dk-field input:focus-visible { outline: none; }
   .dk-clear { position: absolute; right: 10px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--c-surface); cursor: pointer; }
   .dk-clear svg { width: 18px; height: 18px; }
-  .dk-understood { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  .dk-understood__t { font-weight: 600; }
-  .dk-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-  .dk-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px 0 18px; border: 0; border-radius: 999px; background: var(--c-brand); color: #fff; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease; }
-  .dk-chip.is-manual { background: var(--c-ink); }
-  .dk-chip:hover { background: var(--c-brand-hover); }
-  .dk-chip svg { width: 18px; height: 18px; opacity: 0.85; }
   .dk-reset { justify-self: start; min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--c-brand); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
   .dk-count { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--c-brand); color: #fff; font-size: 0.8125rem; font-weight: 700; line-height: 1.4; text-align: center; }
 
@@ -490,30 +485,44 @@
   .dk-fld__v { grid-column: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1rem; font-weight: 600; line-height: 1.35; }
   .dk-fld__chev { grid-column: 2; grid-row: 1 / 3; align-self: center; width: 20px; height: 20px; color: var(--c-muted); transition: transform 0.25s var(--c-ease); }
   .dk-fld[aria-expanded='true'] .dk-fld__chev { transform: rotate(180deg); }
+  .dk-fld[aria-expanded='true'] { box-shadow: inset 0 0 0 2px var(--c-brand); }
   /* A chosen value turns the field into the brand's soft blue, so set filters are seen at a glance. */
   .dk-fld.is-set { background: var(--c-brand-soft); }
   .dk-fld.is-set .dk-fld__v { color: var(--c-brand); }
-  /* The real select covers the whole field, invisible, so a click anywhere opens the native list. */
-  .dk-fld__sel { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; opacity: 0; font-size: 1rem; cursor: pointer; }
   .dk-fld--more { display: flex; align-items: center; gap: 8px; padding: 8px 20px; font-weight: 600; white-space: nowrap; }
   .dk-fld--more svg { width: 20px; height: 20px; flex: none; }
+  .dk-fld--more .dk-fld__chev { grid-column: auto; grid-row: auto; margin-left: auto; }
 
-  .dk-specbox { position: relative; display: grid; min-width: 0; }
-  .dk-specpanel { position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; width: min(640px, calc(100vw - 2 * var(--c-gutter))); display: grid; gap: 10px; padding: 12px; border-radius: 24px; background: var(--c-surface); box-shadow: 0 24px 60px -20px rgba(16, 22, 63, 0.35), 0 0 0 1px var(--c-line); }
-  .dk-specpanel__q { min-height: 48px; padding: 0 18px; border: 0; border-radius: 16px; background: var(--c-bg); font: inherit; font-size: 1rem; }
-  .dk-specpanel__q:focus-visible { outline: 2px solid var(--c-brand); outline-offset: 0; }
-  .dk-specpanel__list { list-style: none; columns: 2; column-gap: 8px; max-height: min(52dvh, 440px); overflow-y: auto; overscroll-behavior: contain; }
-  .dk-specpanel__list > li { break-inside: avoid; padding-bottom: 2px; }
-  /* Alphabet runs down each column; «Любая» spans the top. */
-  .dk-specpanel__list > li:first-child { column-span: all; }
-  .dk-specpanel__none { column-span: all; padding: 12px; color: var(--c-muted); }
-  .dk-specopt { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; padding: 0 10px 0 14px; border: 0; border-radius: 14px; background: none; color: var(--c-ink); font: inherit; font-size: 0.9375rem; font-weight: 500; text-align: left; cursor: pointer; }
-  .dk-specopt:hover { background: var(--c-bg); }
-  .dk-specopt[aria-pressed='true'] { background: var(--c-brand); color: #fff; font-weight: 600; }
-  .dk-specopt__n { flex: none; min-width: 28px; color: var(--c-muted); font-size: 0.8125rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
-  .dk-specopt[aria-pressed='true'] .dk-specopt__n { color: rgba(255, 255, 255, 0.8); }
+  /* ---------- lists under the fields (our own, not the system select) ---------- */
+  .dk-pick { position: relative; display: grid; min-width: 0; }
+  .dk-pop { position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; display: grid; gap: 8px; min-width: max(100%, 250px); width: max-content; max-width: calc(100vw - 2 * var(--c-gutter)); padding: 8px; border-radius: 22px; background: var(--c-surface); box-shadow: 0 24px 60px -20px rgba(16, 22, 63, 0.35), 0 0 0 1px var(--c-line); }
+  .dk-pop--end { left: auto; right: 0; }
+  .dk-pop--wide { width: min(600px, calc(100vw - 2 * var(--c-gutter))); padding: 12px; }
+  .dk-pop__q { min-height: 48px; padding: 0 18px; border: 0; border-radius: 16px; background: var(--c-bg); font: inherit; font-size: 1rem; appearance: none; }
+  .dk-pop__q:focus-visible { outline: 2px solid var(--c-brand); outline-offset: 0; }
+  .dk-pop__list { list-style: none; display: grid; gap: 2px; }
+  /* Specialties: two columns that scroll down only, never sideways. */
+  .dk-pop__grid { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 8px; max-height: min(52dvh, 420px); overflow: hidden auto; overscroll-behavior: contain; }
+  .dk-pop__any, .dk-pop__none { grid-column: 1 / -1; }
+  .dk-pop__none { padding: 12px; color: var(--c-muted); }
+  .dk-opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 6px 12px 6px 14px; border: 0; border-radius: 14px; background: none; color: var(--c-ink); font: inherit; font-size: 0.9375rem; font-weight: 500; line-height: 1.25; text-align: left; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+  .dk-opt:hover:not(:disabled) { background: var(--c-bg); }
+  .dk-opt:focus-visible { outline: 2px solid var(--c-focus); outline-offset: -2px; }
+  .dk-opt[aria-pressed='true'] { background: var(--c-brand); color: #fff; font-weight: 600; }
+  .dk-opt:disabled { opacity: 0.4; cursor: default; }
+  .dk-opt__n { flex: none; min-width: 2ch; color: var(--c-muted); font-size: 0.8125rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .dk-opt[aria-pressed='true'] .dk-opt__n { color: rgba(255, 255, 255, 0.8); }
 
-  /* Ticks: the three filters people reach for most, one click each. */
+  /* Sort: a quiet pill at the end of the bottom row. */
+  .dk-foot__end { display: flex; align-items: center; gap: 8px 16px; margin-left: auto; }
+  .dk-sortbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 18px; border: 0; border-radius: 999px; background: var(--c-bg); color: var(--c-muted); font: inherit; font-size: 0.9375rem; white-space: nowrap; cursor: pointer; transition: box-shadow 0.15s ease; }
+  .dk-sortbtn b { color: var(--c-ink); font-weight: 600; }
+  .dk-sortbtn:hover { box-shadow: inset 0 0 0 1.5px var(--c-brand-soft-2); }
+  .dk-sortbtn:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+  .dk-sortbtn .dk-fld__chev { width: 18px; height: 18px; }
+  .dk-sortbtn[aria-expanded='true'] .dk-fld__chev, .dk-fld--more[aria-expanded='true'] .dk-fld__chev { transform: rotate(180deg); }
+
+
   /* Bottom row of the card: quick ticks on the left, sort order on the right. */
   .dk-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; }
   .dk-ticks { display: flex; min-width: 0; flex-wrap: wrap; gap: 4px 22px; }
@@ -539,9 +548,6 @@
   /* ---------- results ---------- */
   .dk-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; min-width: 0; }
   .dk-results > * { min-width: 0; }
-    .dk-sort { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 4px 0 16px; border-radius: 999px; background: var(--c-surface); box-shadow: inset 0 0 0 1px var(--c-line); font-size: 0.9375rem; color: var(--c-muted); }
-  .dk-sort select { min-height: 42px; padding: 0 34px 0 6px; border: 0; border-radius: 999px; background-color: transparent; appearance: none; font-size: 0.9375rem; font-weight: 600; color: var(--c-ink); cursor: pointer;
-    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
 
   .dk-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 24px 16px; }
   .dk-card { min-width: 0; }
@@ -550,35 +556,18 @@
   .dk-empty p { margin: 0; }
   .dk-empty ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
 
-  /* ---------- «Ещё фильтры»: a drawer on desktop, a bottom sheet on phones ---------- */
-  .dk-panel { display: grid; gap: 18px; }
-  .dk-group { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
-  .dk-label { padding: 0; font-size: 0.875rem; font-weight: 600; }
-  .dk-group select { width: 100%; min-height: 44px; padding: 0 40px 0 14px; border: 0; border-radius: var(--c-r-s); background-color: var(--c-bg); appearance: none; font-size: 1rem; text-overflow: ellipsis;
-    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
-  .dk-pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 6px; }
-  .dk-pills button { min-height: 44px; padding: 0 8px; border: 0; border-radius: 999px; background: var(--c-bg); font-weight: 500; font-size: 0.875rem; cursor: pointer; white-space: nowrap; transition: background-color 0.15s ease, color 0.15s ease; }
-  .dk-pills button:hover { background: var(--c-brand-soft); }
-  .dk-pills button[aria-pressed='true'] { background: var(--c-brand); color: #fff; }
-
-  .dk-sheet { width: min(560px, 100%); max-width: 100%; max-height: min(88dvh, 900px); margin: auto auto 0; padding: 0; border: 0; border-radius: 28px 28px 0 0; background: var(--c-surface); color: var(--c-ink); }
-  .dk-sheet::backdrop { background: rgba(16, 22, 63, 0.45); }
-  .dk-sheet__in { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: inherit; height: 100%; }
-  .dk-sheet__head { position: relative; display: flex; align-items: center; min-height: 64px; padding: 8px 20px; border-bottom: 1px solid var(--c-line); }
-  .dk-sheet__t { font-size: 1.25rem; }
-  .dk-sheet__x { top: 10px; background: var(--c-bg); }
-  .dk-sheet__body { overflow-y: auto; overscroll-behavior: contain; align-content: start; padding: 18px 20px 24px; }
-  .dk-sheet__foot { padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--c-line); }
-  .dk-sheet__foot .c-btn { width: 100%; }
-  @media (min-width: 1024px) {
-    .dk-sheet { width: 420px; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; border-radius: 28px 0 0 28px; }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .dk-sheet[open] { animation: dk-up 0.32s var(--c-ease); }
-    @media (min-width: 1024px) { .dk-sheet[open] { animation-name: dk-in; } }
-  }
-  @keyframes dk-up { from { transform: translateY(24px); opacity: 0; } }
-  @keyframes dk-in { from { transform: translateX(32px); opacity: 0; } }
+  /* ---------- «Ещё фильтры»: unfold inside the card, under the bar ---------- */
+  .dk-xtra { grid-column: 1 / -1; display: grid; gap: 18px; padding: 20px 22px; border-radius: 24px; background: var(--c-bg); }
+  .dk-xtra__grid { display: flex; flex-wrap: wrap; gap: 18px 40px; }
+  .dk-xtra__wide { flex-basis: 100%; }
+  .dk-xtra__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 16px; }
+  .dk-group { display: grid; gap: 8px; min-width: 0; }
+  .dk-label { font-size: 0.875rem; font-weight: 600; }
+  .dk-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dk-pills button { min-height: 42px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--c-surface); color: var(--c-ink); font: inherit; font-size: 0.875rem; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
+  .dk-pills button:hover { box-shadow: inset 0 0 0 1.5px var(--c-brand); }
+  .dk-pills button:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+  .dk-pills button[aria-pressed='true'] { background: var(--c-brand); color: #fff; box-shadow: none; }
   @media (prefers-reduced-motion: reduce) { .dk-who__thumb, .dk-fld__chev, .dk-tick input::after { transition: none; } }
 
   @media (max-width: 1180px) {
@@ -587,9 +576,10 @@
   }
   @media (max-width: 760px) {
     .dk-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .dk-specbox { grid-column: 1 / -1; }
-    .dk-specpanel { width: 100%; }
+    .dk-pick--spec { grid-column: 1 / -1; }
+    .dk-pop--wide { width: 100%; }
     .dk-fld--more { grid-column: 1 / -1; justify-content: center; min-height: 52px; }
+    .dk-fld--more .dk-fld__chev { margin-left: 0; }
   }
   @media (max-width: 640px) {
     .dk-ask { border-radius: 28px; padding: 16px; }
@@ -598,17 +588,21 @@
     .dk-who { min-width: 0; justify-self: stretch; min-height: 52px; }
     .dk-who__opt { padding: 0 6px; font-size: 0.875rem; }
     .dk-fld { min-height: 56px; padding: 8px 10px 8px 16px; border-radius: 18px; }
-    .dk-specpanel__list { columns: 1; max-height: 50dvh; }
     .dk-ticks { flex-wrap: nowrap; gap: 18px; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
     .dk-ticks::-webkit-scrollbar { display: none; }
     .dk-ticks { mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); padding-right: 40px; }
     .dk-tick { flex: none; }
     .dk-foot { display: grid; grid-template-columns: minmax(0, 1fr); }
-    .dk-sort { min-width: 0; background: var(--c-bg); box-shadow: none; }
-    .dk-sort select { flex: 1; min-width: 0; text-overflow: ellipsis; }
+    .dk-foot__end { margin-left: 0; }
+    .dk-pick--sort { flex: 1; min-width: 0; }
+    .dk-sortbtn { width: 100%; justify-content: space-between; }
+    .dk-xtra { padding: 16px; }
+    .dk-xtra__grid { gap: 16px; }
+    .dk-xtra__done { width: 100%; }
     .dk-grid { grid-template-columns: 1fr 1fr; gap: 14px 10px; }
     .dk-tile { grid-column: 1 / -1; padding: 20px 18px 56px; }
     .dk-tile__t { font-size: 1.25rem; }
   }
-  @media (max-width: 359px) { .dk-grid { grid-template-columns: 1fr; } .dk-fields { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 420px) { .dk-pop__grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 359px) { .dk-grid { grid-template-columns: 1fr; } .dk-fields { grid-template-columns: minmax(0, 1fr); } .dk-who__opt { padding: 0 2px; font-size: 0.8125rem; } }
 </style>
