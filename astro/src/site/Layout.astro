@@ -10,7 +10,8 @@ import { pageHref, assistantData, base, PHONE, PHONE_HREF } from './data';
 interface Props { title: string; description?: string; page: 'home' | 'doctors' | 'doctor' | 'reviews' | 'services' | 'prices' | 'labs' | 'scan' | 'contacts' }
 const { title, description = 'Медицинский центр ИмиджЛаб в Нижнем Новгороде. Помощник подскажет врача по жалобе и запишет на свободное время.', page } = Astro.props;
 const home = page === 'home';
-const dialogData = home ? null : await assistantData();
+// Labi's own small search: in the corner on desktop inner pages, under the top bar on phones (home included).
+const dialogData = await assistantData();
 const nav = [
   { href: pageHref('doctors'), label: 'Специалисты', key: 'doctors' },
   { href: pageHref('services'), label: 'Услуги и отделения', key: 'services' },
@@ -46,6 +47,11 @@ const orb = ORB_HTML;
           <a class="c-logo" href={pageHref('home')}>
             <img src={`${base}/brand/logo-imidzhlab.png`} width="180" height="40" alt="ИмиджЛаб, медицинский центр, на главную" />
           </a>
+          {dialogData && (
+            <button type="button" class="c-toplabi" aria-expanded="false" aria-controls="c-labi-panel" aria-label="Спросить Лаби, помощника клиники">
+              <span class="c-orb c-toplabi__orb" data-orb-sync data-state="idle" aria-hidden="true" set:html={orb} />
+            </button>
+          )}
           <nav class="c-nav" aria-label="Основные разделы">
             <span class="c-nav__pill" aria-hidden="true"></span>
             <ul>{nav.map((n) => <li><a href={n.href} aria-current={n.key === page ? 'page' : undefined}>{n.label}</a></li>)}</ul>
@@ -125,10 +131,9 @@ const orb = ORB_HTML;
       </div>
     </footer>
 
-    {home && <button type="button" class="c-fab" data-ask><span class="c-orb c-orb--s" aria-hidden="true" set:html={orb} />Спросить помощника</button>}
 
     {dialogData && (
-      <div class="c-labi" data-labi>
+      <div class:list={['c-labi', { 'c-labi--home': home }]} data-labi>
         <section class="c-labi__panel" id="c-labi-panel" aria-labelledby="c-labi-t">
           <div class="c-labi__head">
             <p class="c-labi__t" id="c-labi-t"><b>Лаби</b><span>помощник клиники</span></p>
@@ -136,6 +141,7 @@ const orb = ORB_HTML;
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </button>
           </div>
+          <p class="c-labi__sub">Напишите, что беспокоит, или скажите голосом</p>
           <Assistant client:idle data={dialogData} inputId="c-labi-input" compact mini hints={['Болит горло', 'Ребёнку к ЛОРу', 'МРТ колена', 'Сдать анализы', 'Жданов']} />
         </section>
         <p class="c-labi__hi" aria-hidden="true">Привет, я Лаби! <span>Подсказать врача?</span></p>
@@ -154,6 +160,7 @@ const orb = ORB_HTML;
   // Mobile menu: a card that drops from the capsule.
   const btn = document.querySelector<HTMLButtonElement>('.c-menu-toggle');
   const menu = document.getElementById('c-mobile-menu');
+  let closeMenu = () => {};
   if (btn && menu) {
     const set = (open: boolean) => {
       btn.setAttribute('aria-expanded', String(open));
@@ -161,7 +168,8 @@ const orb = ORB_HTML;
       menu.dataset.open = String(open);
       menu.inert = !open;
     };
-    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    closeMenu = () => set(false);
+    btn.addEventListener('click', () => { const open = btn.getAttribute('aria-expanded') !== 'true'; if (open) setLabi(false); set(open); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.dataset.open === 'true') { set(false); btn.focus(); } });
     document.addEventListener('pointerdown', (e) => { const t = e.target as Node; if (menu.dataset.open === 'true' && !menu.contains(t) && !btn.contains(t)) set(false); });
     // Close it when the burger goes away (the window got wide enough for the full nav).
@@ -180,7 +188,7 @@ const orb = ORB_HTML;
     const fits = () => {
       const cs = getComputedStyle(row);
       const inner = row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      const items = [...row.children].filter((el) => getComputedStyle(el).display !== 'none');
+      const items = [...row.children].filter((el) => { const s = getComputedStyle(el); return s.display !== 'none' && s.position !== 'absolute'; });
       const need = items.reduce((sum, el) => sum + el.getBoundingClientRect().width, 0) + (parseFloat(cs.columnGap) || 0) * (items.length - 1);
       return need <= inner + 0.5;
     };
@@ -245,34 +253,46 @@ const orb = ORB_HTML;
     return true;
   };
 
-  // Labi in the corner (inner pages): a small search that grows out of her.
+  // Labi: in the corner on desktop inner pages; on phones she sits in the middle of the top bar.
+  // A tap on either opens the same small search: on a phone she grows, drops into the card and the card opens out of her.
+  const isHome = document.body.dataset.page === 'home';
   const labi = document.querySelector<HTMLElement>('[data-labi]');
   const labiBtn = labi?.querySelector<HTMLButtonElement>('.c-labi__btn');
+  const topBtn = document.querySelector<HTMLButtonElement>('.c-toplabi');
   const labiPanel = labi?.querySelector<HTMLElement>('.c-labi__panel');
-  const labiOrb = labi?.querySelector<HTMLElement>('.c-labi__orb');
-  const setLabi = (open: boolean, focusBtn = false) => {
-    if (!labi || !labiBtn || !labiPanel) return;
+  const labiOrbs = document.querySelectorAll<HTMLElement>('.c-labi__orb, .c-toplabi__orb');
+  const shown = (el?: HTMLElement | null) => !!el && el.offsetParent !== null;
+  function setLabi(open: boolean, focusBtn = false) {
+    if (!labi || !labiPanel) return;
+    if (open) closeMenu();
     labi.classList.toggle('is-open', open);
     labi.classList.remove('is-hi');
-    labiBtn.setAttribute('aria-expanded', String(open));
-    labiBtn.setAttribute('aria-label', open ? 'Свернуть Лаби' : 'Спросить Лаби, помощника клиники');
+    for (const b of [labiBtn, topBtn]) {
+      b?.setAttribute('aria-expanded', String(open));
+      b?.setAttribute('aria-label', open ? 'Свернуть Лаби' : 'Спросить Лаби, помощника клиники');
+    }
     labiPanel.inert = !open;
     // She listens while the field is empty; the assistant takes over her face once you type.
     const field = document.getElementById('c-labi-input') as HTMLTextAreaElement | null;
-    if (labiOrb && !field?.value) labiOrb.dataset.state = open ? 'listening' : 'idle';
-    if (open) setTimeout(() => field?.focus({ preventScroll: true }), 80);
-    else if (focusBtn) labiBtn.focus();
-  };
-  if (labi && labiBtn && labiPanel) {
+    if (!field?.value) labiOrbs.forEach((o) => (o.dataset.state = open ? 'listening' : 'idle'));
+    if (open) setTimeout(() => field?.focus({ preventScroll: true }), shown(topBtn) ? 320 : 80);
+    else if (focusBtn) (shown(topBtn) ? topBtn : labiBtn)?.focus();
+  }
+  if (labi && labiPanel) {
     labiPanel.inert = true;
-    labiBtn.addEventListener('click', () => setLabi(!labi.classList.contains('is-open')));
+    const toggle = () => setLabi(!labi.classList.contains('is-open'));
+    labiBtn?.addEventListener('click', toggle);
+    topBtn?.addEventListener('click', () => { if (!labi.classList.contains('is-open')) navigator.vibrate?.(8); toggle(); });
     labi.querySelector('[data-labi-close]')?.addEventListener('click', () => setLabi(false, true));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && labi.classList.contains('is-open')) setLabi(false, true); });
-    document.addEventListener('pointerdown', (e) => { if (labi.classList.contains('is-open') && !labi.contains(e.target as Node)) setLabi(false); });
-    window.addEventListener('c-ask', () => setLabi(true));
-    // Once per visit she says hello, then goes quiet.
+    document.addEventListener('pointerdown', (e) => {
+      const t = e.target as Node;
+      if (labi.classList.contains('is-open') && !labiPanel.contains(t) && !labiBtn?.contains(t) && !topBtn?.contains(t)) setLabi(false);
+    });
+    if (!isHome) window.addEventListener('c-ask', () => setLabi(true));
+    // Once per visit she says hello (where she is visible), then goes quiet.
     try {
-      if (!sessionStorage.getItem('labi-hi')) {
+      if (!sessionStorage.getItem('labi-hi') && (shown(labiBtn) || shown(topBtn))) {
         sessionStorage.setItem('labi-hi', '1');
         setTimeout(() => {
           if (labi.classList.contains('is-open')) return;
@@ -284,13 +304,6 @@ const orb = ORB_HTML;
   }
 
   document.querySelectorAll<HTMLElement>('[data-ask]').forEach((el) =>
-    el.addEventListener('click', () => { if (labi) setLabi(true); else focusField('c-ask-input'); }),
+    el.addEventListener('click', () => { if (labi && !isHome) setLabi(true); else focusField('c-ask-input'); }),
   );
-
-  // Hide the floating button while the main field is on screen.
-  const fab = document.querySelector<HTMLElement>('.c-fab');
-  const hero = document.getElementById('c-ask-input');
-  if (fab && hero && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => fab.classList.toggle('is-hidden', e.isIntersecting)).observe(hero);
-  }
 </script>

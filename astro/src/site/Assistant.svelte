@@ -197,6 +197,8 @@
     reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     canListen = !!((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition);
     const ext = (e: Event) => { const t = (e as CustomEvent<string>).detail; if (t) ask(t); };
+    // The home hero's hint buttons speak to the big assistant only, not to Labi's small one.
+    if (mini) return;
     window.addEventListener('c-ask', ext);
     return () => window.removeEventListener('c-ask', ext);
   });
