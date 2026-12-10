@@ -105,7 +105,7 @@ const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>'
   <div class="c-wrap cdp">
     <header class="cdp-hero">
       <div class="cdp-photo">
-        {photo ? <Image src={photo} alt={`${doctor.name}, фото`} widths={[360, 540, 720]} sizes="(min-width: 1100px) 340px, (min-width: 641px) 40vw, 90vw" loading="eager" /> : <span class="c-initials">{initials(doctor.name)}</span>}
+        {photo ? <Image src={photo} alt={`${doctor.name}, фото`} quality={92} widths={[360, 540, 720]} sizes="(min-width: 1100px) 340px, (min-width: 641px) 40vw, 90vw" loading="eager" /> : <span class="c-initials">{initials(doctor.name)}</span>}
         {rating && <a class="cdp-photo__rating" href="#reviews"><span class="c-star" aria-hidden="true">★</span> <b>{ratingText(rating.avg)}</b><span class="c-sr"> из 5,</span> <span>{rating.count} {reviewsWord(rating.count)}</span></a>}
       </div>
       <div class="cdp-intro">

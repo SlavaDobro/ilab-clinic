@@ -79,7 +79,7 @@ export function compactDoctors(width = 360): Promise<CDoc[]> {
         .toSorted((a, b) => Number(!!b.photo) - Number(!!a.photo))
         .map(async (d) => {
           const img = doctorPhoto(d);
-          const photo = img ? (await getImage({ src: img, width, format: 'webp' })).src : null;
+          const photo = img ? (await getImage({ src: img, width, format: 'webp', quality: 92 })).src : null;
           const s = demoSlots(d.id);
           return {
             id: d.id, name: d.name, role: roleLine(d), href: doctorHref(d.id), photo, initials: initials(d.name),
