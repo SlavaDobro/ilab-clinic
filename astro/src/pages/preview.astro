@@ -45,6 +45,14 @@ const dirs = [
               <a class="btn btn--ghost" href={`${base}/preview/${d.id}-doctors.html`}>Врачи</a>
               <a class="btn btn--ghost" href={`${base}/preview/${d.id}-doctor.html`}>Страница врача</a>
               <a class="btn btn--ghost" href={`${base}/preview/${d.id}-reviews.html`}>Отзывы</a>
+              {d.id === 'c' && <>
+                <a class="btn btn--ghost" href={`${base}/preview/c-services.html`}>Услуги и отделения</a>
+                <a class="btn btn--ghost" href={`${base}/preview/c-dept/stomatologiya.html`}>Страница отделения</a>
+                <a class="btn btn--ghost" href={`${base}/preview/c-prices.html`}>Цены</a>
+                <a class="btn btn--ghost" href={`${base}/preview/c-labs.html`}>Анализы</a>
+                <a class="btn btn--ghost" href={`${base}/preview/c-scan.html`}>МРТ, КТ, УЗИ</a>
+                <a class="btn btn--ghost" href={`${base}/preview/c-contacts.html`}>Контакты</a>
+              </>}
             </div>
           </li>
         ))}

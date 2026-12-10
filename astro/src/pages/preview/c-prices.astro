@@ -1,0 +1,24 @@
+---
+// Direction C: «Цены». Every line of the clinic's price lists plus the analyses, searchable by the assistant.
+import Layout from '../../directions/c/Layout.astro';
+import PricesAsk from '../../directions/c/PricesAsk.svelte';
+import { cHref, PHONE, PHONE_HREF } from '../../directions/c/data';
+import { priceCatalog, LABS_ID } from '../../directions/c/prices-data';
+
+const { raw } = priceCatalog();
+---
+<Layout page="prices" title="Цены на услуги клиники ИмиджЛаб (превью C)" description="Цены на приёмы врачей, диагностику, анализы и процедуры клиники ИмиджЛаб в Нижнем Новгороде. Помощник найдёт услугу и назовёт цену.">
+  <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
+    <ol>
+      <li><a href={cHref('c')}>Главная</a></li>
+      <li><span aria-current="page">Цены</span></li>
+    </ol>
+  </nav>
+  <section class="c-wrap" aria-labelledby="cp-title">
+    <div class="c-pagehead">
+      <h1 id="cp-title" class="c-h1">Цены</h1>
+      <p class="c-lead">Все прайсы клиники на одной странице: приёмы врачей, диагностика, анализы и процедуры. Напишите услугу своими словами, помощник найдёт её и назовёт цену.</p>
+    </div>
+    <PricesAsk client:load raw={raw} deptHref={cHref('c-dept/__ID__')} labsHref={cHref('c-labs')} labsId={LABS_ID} phone={PHONE} phoneHref={PHONE_HREF} />
+  </section>
+</Layout>

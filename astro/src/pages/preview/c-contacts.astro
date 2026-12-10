@@ -1,0 +1,220 @@
+---
+// Direction C: contacts. The assistant asks where it's convenient; the answer is the four addresses with phones, hours and a route link.
+// No map embed and no external scripts: «Маршрут» opens Yandex Maps search in a new tab. The schematic map is decorative.
+import Layout from '../../directions/c/Layout.astro';
+import ContactsCallback from '../../directions/c/ContactsCallback.svelte';
+import { cHref, base, PHONE, PHONE_HREF } from '../../directions/c/data';
+import { addresses } from '../../lib/data';
+
+const telOf = (p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
+const routeOf = (full: string) => `https://yandex.ru/maps/?text=${encodeURIComponent(full)}`;
+const list = addresses.map((a, i) => ({ ...a, n: i + 1 }));
+// Pin positions on the abstract scheme (viewBox 600×440): the centre near the rivers' confluence, Казанское шоссе far to the east.
+// Rough on purpose; the picture is a scheme, not a map.
+const PINS: Record<string, [number, number]> = { kazanskoe: [500, 292], novaya: [268, 250], varvarskaya: [332, 236], piskunova: [300, 176] };
+const pins = list.map((a) => ({ n: a.n, xy: PINS[a.id] })).filter((p) => p.xy);
+const messengers = ['Telegram', 'MAX', 'ВКонтакте'];
+const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>';
+---
+<Layout page="contacts" title="Контакты клиники ИмиджЛаб: адреса, телефоны, маршрут (превью C)">
+  <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
+    <ol>
+      <li><a href={cHref('c')}>Главная</a></li>
+      <li><span aria-current="page">Контакты</span></li>
+    </ol>
+  </nav>
+
+  <section class="c-wrap cc-head" aria-labelledby="cc-title">
+    <div class="cc-head__text">
+      <div class="c-pagehead cc-pagehead">
+        <h1 id="cc-title" class="c-h1">Контакты</h1>
+      </div>
+      <div class="c-says cc-says">
+        <span class="c-orb c-orb--s" aria-hidden="true" set:html={orb} />
+        <div class="c-bubble cc-bubble">
+          <p class="cc-bubble__t">Куда вам удобнее? Подскажу адрес, телефон и как добраться.</p>
+          <ul class="cc-jumps">
+            {list.map((a) => <li><a class="c-chip" href={`#addr-${a.id}`}><span class="cc-num" aria-hidden="true">{a.n}</span>{a.title}</a></li>)}
+          </ul>
+        </div>
+      </div>
+      <p class="cc-main">
+        <span class="c-muted">Основной телефон</span>
+        <a class="cc-main__tel c-num" href={PHONE_HREF}>{PHONE}</a>
+      </p>
+    </div>
+
+    <figure class="cc-map" aria-hidden="true">
+      <svg viewBox="0 0 600 440" focusable="false">
+        <defs>
+          <pattern id="cc-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" /></pattern>
+          <linearGradient id="cc-water" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb0ff" /><stop offset="1" stop-color="#c3cdff" /></linearGradient>
+        </defs>
+        <rect class="cc-map__dots" width="600" height="440" fill="url(#cc-dots)" />
+        <!-- Streets: a loose grid, softened. -->
+        <g class="cc-map__roads">
+          <path d="M150 300 C230 270 300 262 380 268 S520 290 640 300" />
+          <path d="M240 140 C262 200 268 260 262 460" />
+          <path d="M320 150 C330 220 340 300 360 460" />
+          <path d="M210 210 C300 200 420 196 640 214" />
+          <path d="M380 268 C420 330 470 380 520 460" />
+        </g>
+        <g class="cc-map__roads cc-map__roads--thin">
+          <path d="M180 250 L400 236" /><path d="M200 360 C300 340 420 350 600 380" /><path d="M420 160 C430 240 440 320 470 440" />
+        </g>
+        <!-- Rivers: the Volga across the top, the Oka joining it from the south-west. -->
+        <path class="cc-map__river" d="M-20 118 C90 96 170 120 230 128 S380 120 470 140 S580 170 640 160" />
+        <path class="cc-map__river cc-map__river--oka" d="M-20 330 C40 300 90 250 130 210 S190 140 232 128" />
+        <text class="cc-map__label" x="470" y="118">Волга</text>
+        <text class="cc-map__label" x="34" y="262" transform="rotate(-38 34 262)">Ока</text>
+        {pins.map((p) => (
+          <g class="cc-pin" transform={`translate(${p.xy[0]} ${p.xy[1]})`}>
+            <path class="cc-pin__drop" d="M0 0 C-4 -9 -18 -16 -18 -30 A18 18 0 1 1 18 -30 C18 -16 4 -9 0 0 Z" />
+            <text class="cc-pin__n" x="0" y="-24">{p.n}</text>
+          </g>
+        ))}
+      </svg>
+      <figcaption class="cc-map__cap">Схема условная</figcaption>
+    </figure>
+  </section>
+
+  <section class="cc-sec" aria-labelledby="cc-addr-t">
+    <div class="c-wrap">
+      <h2 id="cc-addr-t" class="c-h2 cc-sec__t">Адреса</h2>
+      <ul class="cc-addrs">
+        {list.map((a) => (
+          <li class="cc-addr" id={`addr-${a.id}`}>
+            <div class="cc-addr__top">
+              <span class="cc-num cc-num--big" aria-hidden="true">{a.n}</span>
+              <div>
+                <h3 class="cc-addr__t">{a.title}</h3>
+                <p class="cc-addr__full">{a.full}</p>
+              </div>
+            </div>
+            {a.note && <p class="cc-addr__note">{a.note}</p>}
+            <dl class="cc-addr__facts">
+              {a.phone && <div><dt>Телефон</dt><dd><a class="cc-tel c-num" href={telOf(a.phone)}>{a.phone}</a></dd></div>}
+              {a.hours && <div><dt>Часы работы</dt><dd>{a.hours}</dd></div>}
+            </dl>
+            {(!a.phone || !a.hours) && (
+              <p class="cc-addr__ask c-small">{!a.phone ? 'Телефон и часы работы' : 'Часы работы'} уточните по основному номеру <a class="c-num" href={PHONE_HREF}>{PHONE}</a>.</p>
+            )}
+            <a class="c-btn c-btn--soft cc-route" href={routeOf(a.full)} target="_blank" rel="noopener noreferrer" aria-label={`Маршрут: ${a.title}. Откроется Яндекс Карты в новой вкладке`}>
+              Маршрут
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5" /></svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="cc-sec" aria-label="Связаться с клиникой и документы">
+    <div class="c-wrap cc-reach">
+      <div class="cc-side">
+      <div class="cc-card cc-write">
+        <h2 class="cc-card__t" id="cc-write-t">Позвонить или написать</h2>
+        <a class="cc-main__tel cc-main__tel--card c-num" href={PHONE_HREF}>{PHONE}</a>
+        <ul class="cc-msg" aria-labelledby="cc-write-t">
+          {messengers.map((m) => <li><a class="c-btn c-btn--line" href="#" data-todo="ссылка клиники">{m}</a></li>)}
+        </ul>
+        <p class="c-small c-muted">В макете ссылки на мессенджеры условные: клиника добавит свои.</p>
+      </div>
+      <section class="cc-card cc-legal" aria-labelledby="cc-legal-t">
+        <h2 id="cc-legal-t" class="cc-card__t">Документы клиники</h2>
+        <ul class="cc-legal__list">
+          <li><a href={`${base}/svedeniya.html`}><span>Сведения о медицинской организации</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></li>
+          <li><a href={`${base}/licenzii.html`}><span>Лицензии</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></li>
+        </ul>
+      </section>
+      </div>
+      <div class="cc-card cc-call">
+        <h2 class="cc-card__t" id="cb-title">Перезвоним вам</h2>
+        <p class="c-muted cc-card__s">Оставьте имя и телефон: администратор перезвонит, ответит на вопросы и запишет на приём.</p>
+        <ContactsCallback client:visible policyHref={`${base}/soglasie.html`} />
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .cc-head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .cc-head__text { display: grid; gap: 20px; min-width: 0; }
+  .cc-pagehead { padding-bottom: 0; }
+  .cc-bubble { display: grid; gap: 14px; }
+  .cc-bubble__t { margin: 0; font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem); font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; }
+  .cc-jumps { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .cc-jumps .c-chip { padding-left: 8px; }
+  .cc-num { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--c-brand); color: #fff; font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .cc-num--big { width: 40px; height: 40px; font-size: 1rem; }
+  .cc-main { display: grid; gap: 2px; margin: 0; padding-left: 50px; }
+  .cc-main__tel { justify-self: start; white-space: nowrap; font-size: clamp(1.25rem, 0.85rem + 2.5vw, 2.25rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; text-decoration: none; color: var(--c-ink) !important; }
+  .cc-main__tel:hover { color: var(--c-brand) !important; text-decoration: underline; }
+
+  .cc-map { position: relative; margin: 0; border-radius: 40px; overflow: hidden; background: radial-gradient(120% 90% at 30% 20%, #ffffff, #eceefb 80%); box-shadow: inset 0 0 0 1px var(--c-line); }
+  .cc-map svg { display: block; width: 100%; height: auto; }
+  .cc-map__dots { fill: color-mix(in srgb, var(--c-brand) 12%, transparent); }
+  .cc-map__roads path { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; filter: drop-shadow(0 1px 0 rgba(16, 22, 63, 0.06)); }
+  .cc-map__roads--thin path { stroke-width: 4; opacity: 0.9; }
+  .cc-map__river { fill: none; stroke: url(#cc-water); stroke-width: 30; stroke-linecap: round; }
+  .cc-map__river--oka { stroke-width: 22; }
+  .cc-map__label { fill: color-mix(in srgb, var(--c-brand) 55%, #fff); font: italic 500 15px var(--c-font); letter-spacing: 0.04em; }
+  .cc-pin__drop { fill: var(--c-brand); stroke: #fff; stroke-width: 3; filter: drop-shadow(0 6px 8px rgba(0, 26, 139, 0.35)); }
+  .cc-pin__n { fill: #fff; font: 700 16px var(--c-font); text-anchor: middle; dominant-baseline: central; }
+  .cc-map__cap { position: absolute; right: 16px; bottom: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.85); font-size: 0.8125rem; color: var(--c-muted); }
+
+  .cc-sec { padding-block: clamp(48px, 6vw, 88px) 0; }
+  .cc-sec__t { margin-bottom: clamp(18px, 2.5vw, 28px); }
+  .cc-addrs { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .cc-addr { display: grid; align-content: start; gap: 14px; padding: clamp(20px, 2.5vw, 28px); border-radius: var(--c-r-card); background: var(--c-surface); scroll-margin-top: calc(var(--c-header-h) + 20px); }
+  .cc-addr:target { box-shadow: inset 0 0 0 2px var(--c-brand); }
+  .cc-addr__top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; }
+  .cc-addr__t { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); }
+  .cc-addr__full { margin: 6px 0 0; color: var(--c-muted); }
+  .cc-addr__note { margin: 0; padding: 12px 16px; border-radius: var(--c-r-s); background: var(--c-bg); font-size: 0.9375rem; }
+  .cc-addr__facts { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 4px 32px; margin: 0; }
+  .cc-addr__facts:empty { display: none; }
+  .cc-addr__facts dt { font-size: 0.8125rem; color: var(--c-muted); }
+  .cc-addr__facts dd { margin: 0; font-weight: 600; }
+  .cc-tel { display: inline-flex; align-items: center; min-height: 44px; margin-block: -8px; }
+  .cc-addr__ask { margin: 0; color: var(--c-muted); }
+  .cc-addr__ask a, .cc-tel { white-space: nowrap; }
+  .cc-route { justify-self: start; margin-top: 4px; }
+  .cc-route svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .cc-reach { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; align-items: stretch; }
+  .cc-card { display: grid; align-content: start; gap: 16px; padding: clamp(22px, 3vw, 36px); border-radius: var(--c-r-card); background: var(--c-surface); }
+  .cc-card p { margin: 0; }
+  .cc-card__t { font-size: clamp(1.4rem, 1.15rem + 0.9vw, 1.875rem); }
+  .cc-card__s { margin-top: -6px !important; }
+  .cc-main__tel--card { margin-top: -4px; }
+  .cc-msg { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .cc-side { display: grid; gap: 16px; align-content: start; }
+  .cc-legal__list { list-style: none; display: grid; gap: 8px; }
+  .cc-legal__list a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 10px 16px 10px 20px; border-radius: 18px; background: var(--c-bg); color: var(--c-ink) !important; font-weight: 600; text-decoration: none !important; transition: background-color 0.15s ease; }
+  .cc-legal__list a:hover { background: var(--c-brand-soft); }
+  .cc-legal__list svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--c-brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--c-ease); }
+  .cc-legal__list a:hover svg { transform: translateX(3px); }
+
+  @media (prefers-reduced-motion: reduce) { .cc-legal__list svg { transition: none; } .cc-legal__list a:hover svg { transform: none; } }
+  @media (max-width: 1100px) {
+    .cc-head { grid-template-columns: minmax(0, 1fr); }
+    .cc-map { max-width: 720px; }
+    .cc-reach { grid-template-columns: minmax(0, 1fr); }
+    .cc-side { display: contents; }
+    .cc-legal { order: 3; }
+  }
+  @media (max-width: 800px) {
+    .cc-addrs { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .cc-says { grid-template-columns: minmax(0, 1fr); }
+    .cc-says > .c-orb { display: none; }
+    .cc-bubble { padding: 16px 18px; }
+    .cc-main { padding-left: 0; }
+    .cc-map { border-radius: 28px; }
+    .cc-addr__facts { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  }
+</style>

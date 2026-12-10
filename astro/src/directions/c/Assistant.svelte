@@ -137,7 +137,7 @@
 
   async function load() {
     if (items) return;
-    try { const r = await fetch(data.indexUrl); if (r.ok) items = await r.json(); } catch { /* the answer falls back to rules and the phone */ }
+    try { const r = await fetch(data.indexUrl); if (r.ok) items = (await r.json()).map((it: { h: string }) => ({ ...it, h: data.deptLinks[it.h] ?? it.h })); } catch { /* the answer falls back to rules and the phone */ }
   }
 
   function commit(text: string) {

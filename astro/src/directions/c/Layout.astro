@@ -6,17 +6,17 @@ import Assistant from './Assistant.svelte';
 import { addresses } from '../../lib/data';
 import { assistantData, base, cHref, PHONE, PHONE_HREF } from './data';
 
-interface Props { title: string; description?: string; page: 'home' | 'doctors' | 'doctor' | 'reviews' }
+interface Props { title: string; description?: string; page: 'home' | 'doctors' | 'doctor' | 'reviews' | 'services' | 'prices' | 'labs' | 'scan' | 'contacts' }
 const { title, description = 'Медицинский центр ИмиджЛаб в Нижнем Новгороде. Помощник подскажет врача по жалобе и запишет на свободное время.', page } = Astro.props;
 const home = page === 'home';
 const dialogData = home ? null : await assistantData();
 const nav = [
   { href: cHref('c-doctors'), label: 'Врачи', key: 'doctors' },
-  { href: `${base}/otdeleniya.html`, label: 'Услуги и отделения', key: '' },
-  { href: `${base}/ceny.html`, label: 'Цены', key: '' },
-  { href: `${base}/laboratornye-issledovaniya.html`, label: 'Анализы', key: '' },
+  { href: cHref('c-services'), label: 'Услуги и отделения', key: 'services' },
+  { href: cHref('c-prices'), label: 'Цены', key: 'prices' },
+  { href: cHref('c-labs'), label: 'Анализы', key: 'labs' },
   { href: cHref('c-reviews'), label: 'Отзывы', key: 'reviews' },
-  { href: `${base}/kontakty.html`, label: 'Контакты', key: '' },
+  { href: cHref('c-contacts'), label: 'Контакты', key: 'contacts' },
 ];
 const footAddrs = addresses.filter((a) => a.phone);
 const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>';
@@ -81,8 +81,9 @@ const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>'
           <nav aria-labelledby="cf-pat">
             <h2 id="cf-pat">Пациентам</h2>
             <ul>
-              <li><a href={`${base}/ceny.html`}>Цены</a></li>
-              <li><a href={`${base}/laboratornye-issledovaniya.html`}>Анализы</a></li>
+              <li><a href={cHref('c-prices')}>Цены</a></li>
+              <li><a href={cHref('c-labs')}>Анализы</a></li>
+              <li><a href={cHref('c-scan')}>МРТ и КТ</a></li>
               <li><a href="https://lk.ilab-clinic.ru/">Результаты анализов в личном кабинете</a></li>
               <li><a href={`${base}/online-consult.html`}>Онлайн-консультация</a></li>
               <li><a href={`${base}/patsientam.html`}>Как подготовиться к приёму</a></li>

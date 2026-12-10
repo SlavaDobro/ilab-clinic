@@ -126,8 +126,11 @@ export async function assistantData() {
     indexUrl: `${base}/search-index.json`,
     doctorsUrl: cHref('c-doctors'),
     previewDoctor: { id: PREVIEW_DOCTOR, href: cHref('c-doctor') },
-    scanUrl: `${cHref('c')}#scan`,
-    labsUrl: `${base}/laboratornye-issledovaniya.html`,
+    scanUrl: cHref('c-scan'),
+    labsUrl: cHref('c-labs'),
+    pricesUrl: cHref('c-prices'),
+    // The shared search index links to the old site; in the C preview those links open the new department pages.
+    deptLinks: Object.fromEntries(departments.flatMap((d) => [[`${base}${d.oldUrl}`, cHref(`c-dept/${d.id}`)], [`${base}${d.oldUrl}#prices`, `${cHref(`c-dept/${d.id}`)}#prices`]])),
   };
 }
 export type AssistantData = Awaited<ReturnType<typeof assistantData>>;

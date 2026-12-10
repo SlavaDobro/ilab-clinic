@@ -1,0 +1,131 @@
+// Direction C: data shaping for «Услуги и отделения» and the department pages (c-services, c-dept/[id]).
+// Reads src/lib/* only. Everything shown is taken from the clinic's data; nothing is invented.
+import { departments, services, groups, deptName, deptFromPrice, type Department, type PriceItem } from '../../lib/data';
+import { specs } from './data';
+
+export const plural = (n: number, one: string, few: string, many: string) => {
+  const m10 = n % 10, m100 = n % 100;
+  return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many;
+};
+export const servicesWord = (n: number) => plural(n, 'услуга', 'услуги', 'услуг');
+export const deptsWord = (n: number) => plural(n, 'отделение', 'отделения', 'отделений');
+
+export const deptServices = (id: string) => services.filter((s) => s.department === id);
+
+/** Top-level services of a department with their sub-services (children via `parent`). */
+export function serviceTree(id: string) {
+  const list = deptServices(id);
+  const ids = new Set(list.map((s) => s.id));
+  return list
+    .filter((s) => !s.parent || !ids.has(s.parent))
+    .map((s) => ({ id: s.id, title: s.title, children: list.filter((c) => c.parent === s.id).map((c) => c.title) }));
+}
+
+/** Old price-list headings are often in capitals ("УВЕЛИЧЕНИЕ ГРУДИ"); show them in sentence case, keep brand words. */
+const ACRONYMS = new Set(['УЗИ', 'МРТ', 'КТ', 'МСКТ', 'ЭКГ', 'ЛОР', 'ЧЛХ', 'ФГДС']);
+export function niceTitle(t: string) {
+  const s = t
+    .replace(/КОМПЬТЕРН/g, 'КОМПЬЮТЕРН')
+    .replace(/\(\s+/g, '(')
+    .replace(/[А-ЯЁа-яё]+/g, (w) => (w.length > 1 && w === w.toUpperCase() && !ACRONYMS.has(w) ? w.toLowerCase() : w))
+    .trim();
+  return s ? s[0].toUpperCase() + s.slice(1) : s;
+}
+
+export interface PriceSection { id: string; title: string; items: PriceItem[] }
+
+/** Price sections of a department: sections with the same heading are merged, duplicate rows dropped. */
+export function priceSections(d: Department): PriceSection[] {
+  const out: PriceSection[] = [];
+  for (const pl of d.prices) {
+    for (const s of pl.sections) {
+      let title = niceTitle(s.title);
+      if (!title) {
+        const consult = s.items.filter((i) => /при[её]м|консультац/i.test(i.name)).length;
+        title = consult >= s.items.length / 2 ? 'Приём и консультации' : niceTitle(pl.title) || 'Основное';
+      }
+      let sec = out.find((x) => x.title.toLowerCase() === title.toLowerCase());
+      if (!sec) { sec = { id: `p${out.length + 1}`, title, items: [] }; out.push(sec); }
+      for (const it of s.items) {
+        if (it.price == null && !it.priceText) continue;
+        if (!sec.items.some((x) => x.name === it.name && x.price === it.price)) sec.items.push(it);
+      }
+    }
+  }
+  return out.filter((s) => s.items.length);
+}
+
+/** First-visit prices in the department's price list: the lowest paid one and whether some first visits are free. */
+export function firstVisit(d: Department): { min: number | null; free: boolean } {
+  const items = d.prices.flatMap((pl) => pl.sections.flatMap((s) => s.items)).filter((i) => i.price != null && /первичн/i.test(i.name));
+  const paid = items.filter((i) => i.price! > 0).map((i) => i.price!);
+  return { min: paid.length ? Math.min(...paid) : null, free: items.some((i) => i.price === 0) };
+}
+
+/** Short extract of the old marketing text: the first paragraph(s) before the first sub-heading, sanitised. */
+export function aboutExtract(html: string, limit = 700): string {
+  const clean = html
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/&shy;|­/g, '')
+    .replace(/<(\/?)(p|ul|ol|li|b|strong|em|i|h[1-6])\b[^>]*>/gi, '<$1$2>')
+    .replace(/<(?!\/?(p|ul|ol|li|b|strong|em|i|h[1-6])>)[^>]+>/gi, '');
+  const blocks = clean.match(/<(p|ul|ol|h[1-6])>[\s\S]*?<\/\1>/gi) ?? [];
+  const out: string[] = [];
+  let len = 0;
+  for (const b of blocks) {
+    if (/^<h/i.test(b)) { if (out.length) break; continue; }
+    const text = b.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    if (!text) continue;
+    if (len && len + text.length > limit) break;
+    out.push(b.replace(/\s+/g, ' ').replace(/<p>\s+/g, '<p>'));
+    len += text.length;
+  }
+  return out.join('');
+}
+
+/** Where "Записаться" leads: the doctors catalogue with a phrase it understands (see DoctorsAsk). */
+const BOOK_QUERY: Record<string, string> = {
+  stomatologiya: 'Стоматолог',
+  'ortodonticheskaya-klinika': 'Ортодонт',
+  woman: 'Гинеколог',
+  urologiya: 'Уролог',
+  'tsentr-kardiologii': 'Кардиолог',
+  'lor-otdelenie': 'ЛОР',
+  xirurgiya: 'Хирург',
+  'tsentr-nejrohirurgii': 'Нейрохирург',
+  'flebologicheskoe-otdelenie': 'Флеболог',
+  'travmatologiya-i-ortopediya': 'Травматолог',
+  kosmetologiya: 'Косметолог',
+};
+export function bookingQuery(id: string, hasDoctors = true): string | null {
+  if (id === 'imagekroha') return '?kids=1';
+  if (BOOK_QUERY[id]) return '?q=' + encodeURIComponent(BOOK_QUERY[id]);
+  const d = departments.find((x) => x.id === id);
+  if (id === 'poliklinicheskoe-otdelenie' || id === 'diagnosticheskoe-otdelenie' || id === 'plasticheskaya-xirurgiya' || id === 'tsentr-onkologii') return `?group=${d?.group}`;
+  // No doctors in the catalogue and no specialty word: booking goes through the administrator.
+  return hasDoctors ? '?q=' + encodeURIComponent(deptName(id)) : null;
+}
+
+/** Everything the «Услуги и отделения» page lists, in the order of the clinic's groups. */
+export function catalogue(doctorCount: (id: string) => number) {
+  return groups.map((g) => {
+    const depts = departments.filter((d) => d.group === g.id).map((d) => ({
+      id: d.id,
+      name: deptName(d.id),
+      full: d.title !== deptName(d.id) ? d.title : '',
+      from: deptFromPrice(d),
+      doctors: doctorCount(d.id),
+      services: deptServices(d.id).length,
+    }));
+    return { id: g.id, title: g.title, depts, services: depts.reduce((s, d) => s + d.services, 0) };
+  }).filter((g) => g.depts.length);
+}
+
+// Complaint → department hint for the search assistant. The complaint rules are the shared ones from data.ts.
+const SPEC_DEPT: Record<string, string> = {
+  neuro: 'poliklinicheskoe-otdelenie', cardio: 'tsentr-kardiologii', ent: 'lor-otdelenie', therapist: 'poliklinicheskoe-otdelenie',
+  dent: 'stomatologiya', trauma: 'travmatologiya-i-ortopediya', gastro: 'poliklinicheskoe-otdelenie', gyn: 'woman', uro: 'urologiya',
+  derm: 'poliklinicheskoe-otdelenie', endo: 'poliklinicheskoe-otdelenie', phleb: 'flebologicheskoe-otdelenie', eye: 'poliklinicheskoe-otdelenie', kids: 'imagekroha',
+};
+export const complaintHints = () => specs().filter((s) => SPEC_DEPT[s.id]).map((s) => ({ re: s.re, nom: s.nom, dept: SPEC_DEPT[s.id] }));
