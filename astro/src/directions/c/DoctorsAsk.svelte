@@ -382,36 +382,27 @@
           {#each visible as d (d.id)}
             <li class="dk-card">
               <article class="dk-ticket" aria-labelledby={`dk-n-${d.id}`}>
-                <div class="dk-ticket__who">
-                  <a class="dk-photo" href={d.href} tabindex="-1" aria-hidden="true">
-                    {#if d.photo}<img src={d.photo} alt="" loading="lazy" width="360" height="450" />{:else}<span class="c-initials">{d.initials}</span>{/if}
-                  </a>
-                  <div class="dk-info">
-                    {#if d.rating}
-                      <a class="dk-rating" href={`${reviewsUrl}?doctor=${d.id}`}><span class="c-star" aria-hidden="true">★</span><b>{fmt(d.rating.avg)}</b><span class="c-sr"> из 5,</span><span class="dk-rating__c">{d.rating.count} {plural(d.rating.count, 'отзыв', 'отзыва', 'отзывов')}</span></a>
-                    {/if}
-                    <h3 class="dk-name" id={`dk-n-${d.id}`}><a href={d.href}>{d.name}</a></h3>
-                    <p class="dk-role">{d.role}</p>
-                    <ul class="dk-tags">
-                      {#if d.since}<li>Опыт {years(d)} {plural(years(d), 'год', 'года', 'лет')}</li>{/if}
-                      {#if d.degree}<li>{d.degree === 'dmn' ? 'Доктор наук' : 'Кандидат наук'}</li>{/if}
-                      {#if d.kids}<li class="dk-tag--kids">Детский врач</li>{/if}
-                      {#if d.addresses[0]}<li>{shortAddr(d.addresses[0])}{#if d.addresses.length > 1}{' '}+{d.addresses.length - 1}{/if}</li>{/if}
-                    </ul>
-                  </div>
+                <a class="dk-photo" href={d.href} tabindex="-1" aria-hidden="true">
+                  {#if d.photo}<img src={d.photo} alt="" loading="lazy" width="360" height="450" />{:else}<span class="c-initials">{d.initials}</span>{/if}
+                  {#if d.rating}<span class="dk-rating"><span class="c-star">★</span><b>{fmt(d.rating.avg)}</b></span>{/if}
+                </a>
+                <div class="dk-info">
+                  <h3 class="dk-name" id={`dk-n-${d.id}`}><a href={d.href}>{d.name}</a></h3>
+                  <p class="dk-role">{d.specs[0]}{#if d.specs.length > 1}{' '}<span class="dk-role__more">+{d.specs.length - 1} {plural(d.specs.length - 1, 'специальность', 'специальности', 'специальностей')}</span>{/if}</p>
+                  <ul class="dk-tags">
+                    {#if d.since}<li>Опыт {years(d)} {plural(years(d), 'год', 'года', 'лет')}</li>{/if}
+                    {#if d.degree}<li>{d.degree === 'dmn' ? 'Доктор наук' : 'Кандидат наук'}</li>{/if}
+                    {#if d.kids}<li class="dk-tag--kids">Детский врач</li>{/if}
+                  </ul>
+                  {#if d.rating}<a class="dk-reviews" href={`${reviewsUrl}?doctor=${d.id}`}><span class="c-sr">Рейтинг {fmt(d.rating.avg)} из 5, </span>{d.rating.count} {plural(d.rating.count, 'отзыв', 'отзыва', 'отзывов')}</a>{/if}
                 </div>
                 <div class="dk-ticket__cut" aria-hidden="true"></div>
                 <div class="dk-ticket__book">
-                  <div class="dk-book-head">
-                    <p class="dk-when">Ближайшее время: <b>{d.day.toLowerCase()}</b></p>
-                    {#if d.price != null}<p class="dk-price">{#if d.price === 0}Консультация <b>бесплатно</b>{:else}Приём <b>{rub(d.price)}</b>{/if}</p>{/if}
-                  </div>
-                  <div class="dk-book-row">
-                    <div class="dk-slots" role="group" aria-label={`Свободное время, ${d.day.toLowerCase()}`}>
-                      {#each d.times as t}<a class="dk-time" href={slot(d, t)} aria-label={`${d.day}, ${t}: записаться к врачу ${d.name}`}>{t}</a>{/each}
-                    </div>
-                    <a class="c-btn c-btn--primary dk-cta" href={`${d.href}#booking`}>Записаться<span class="c-sr"> к врачу {d.name}</span></a>
-                  </div>
+                  <p class="dk-meta">
+                    {#if d.addresses[0]}<span class="dk-addr">{shortAddr(d.addresses[0])}{#if d.addresses.length > 1}{' '}и ещё {d.addresses.length - 1}{/if}</span>{/if}
+                    {#if d.price != null}<span class="dk-price">{#if d.price === 0}Консультация <b>бесплатно</b>{:else}Приём <b>{rub(d.price)}</b>{/if}</span>{/if}
+                  </p>
+                  <a class="c-btn c-btn--primary dk-cta" href={`${d.href}#booking`}>Записаться<span class="c-sr"> к врачу {d.name}</span></a>
                 </div>
               </article>
             </li>
@@ -498,54 +489,43 @@
   .dk-sort select { min-height: 42px; padding: 0 34px 0 6px; border: 0; border-radius: 999px; background-color: transparent; appearance: none; font-size: 0.9375rem; font-weight: 600; color: var(--c-ink); cursor: pointer;
     background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
 
-  /* The doctor «талон»: who on top, a tear line, then time and «Записаться» on the stub. */
-  .dk-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 390px), 1fr)); gap: 16px; }
-  .dk-card { container-type: inline-size; min-width: 0; }
-  .dk-ticket { --cut: 24px; height: 100%; display: grid; grid-template-rows: 1fr auto auto; border-radius: 28px; background: var(--c-surface); overflow: hidden; box-shadow: 0 1px 0 var(--c-line), 0 24px 48px -40px rgba(16, 22, 63, 0.55); transition: box-shadow 0.2s ease, transform 0.2s var(--c-ease); }
+  /* The doctor card, a vertical «талон»: portrait and who the doctor is, a tear line, then where, how much and «Записаться». */
+  .dk-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 214px), 1fr)); gap: 20px 16px; }
+  .dk-card { min-width: 0; }
+  .dk-ticket { --cut: 22px; height: 100%; display: grid; grid-template-rows: auto 1fr auto auto; padding: 10px 10px 0; border-radius: 30px; background: var(--c-surface); overflow: hidden; box-shadow: 0 1px 0 var(--c-line), 0 24px 48px -40px rgba(16, 22, 63, 0.55); transition: box-shadow 0.2s ease, transform 0.25s var(--c-ease); }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .dk-ticket:hover { transform: translateY(-2px); box-shadow: 0 1px 0 var(--c-line), 0 30px 60px -36px rgba(0, 26, 139, 0.45); }
+    .dk-ticket:hover { transform: translateY(-3px); box-shadow: 0 1px 0 var(--c-line), 0 32px 60px -36px rgba(0, 26, 139, 0.45); }
+    .dk-ticket:hover .dk-photo img { transform: scale(1.03); }
   }
-  .dk-ticket__who { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 16px 18px 18px 16px; align-items: start; }
-  .dk-photo { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; border-radius: 56px 56px 18px 18px; overflow: hidden; background: var(--c-brand-soft); }
-  .dk-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
-  .dk-photo :global(.c-initials) { font-size: 1.5rem; }
-  .dk-info { display: grid; gap: 6px; align-content: start; min-width: 0; padding-top: 2px; }
-  .dk-rating { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; border-radius: 999px; background: #fff4e8; color: var(--c-ink); font-size: 0.875rem; text-decoration: none; }
+  .dk-photo { position: relative; display: grid; place-items: center; aspect-ratio: 5 / 5.4; border-radius: 120px 120px 20px 20px; overflow: hidden; background: linear-gradient(160deg, var(--c-brand-soft), #fff1e4); }
+  .dk-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; transition: transform 0.5s var(--c-ease); }
+  .dk-photo :global(.c-initials) { font-size: 2rem; }
+  .dk-rating { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 0.875rem; }
   .dk-rating .c-star { color: var(--c-accent); }
-  .dk-rating__c { color: var(--c-muted); text-decoration: underline; text-underline-offset: 0.2em; }
-  .dk-rating:hover .dk-rating__c { color: var(--c-ink); }
-  .dk-name { font-size: 1.1875rem; line-height: 1.2; letter-spacing: -0.015em; }
+  .dk-info { display: grid; gap: 6px; align-content: start; min-width: 0; padding: 14px 8px 16px; }
+  .dk-name { font-size: 1.125rem; line-height: 1.22; letter-spacing: -0.015em; }
   .dk-name a { color: var(--c-ink); text-decoration: none; }
   .dk-name a:hover { color: var(--c-brand); text-decoration: underline; text-underline-offset: 0.15em; }
+  .dk-role__more { display: inline-block; color: var(--c-brand); font-weight: 500; }
   .dk-role { margin: 0; font-size: 0.9375rem; color: var(--c-muted); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .dk-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-  .dk-tags li { padding: 4px 10px; border-radius: 999px; background: var(--c-bg); font-size: 0.8125rem; font-weight: 500; white-space: nowrap; }
+  .dk-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .dk-tags:empty { display: none; }
+  .dk-tags li { padding: 3px 10px; border-radius: 999px; background: var(--c-bg); font-size: 0.8125rem; font-weight: 500; white-space: nowrap; }
   .dk-tags .dk-tag--kids { background: #fff4e8; color: var(--c-accent-ink); }
+  .dk-reviews { justify-self: start; display: inline-flex; align-items: center; min-height: 32px; font-size: 0.875rem; color: var(--c-muted); text-decoration: underline; text-underline-offset: 0.2em; }
+  .dk-reviews:hover { color: var(--c-ink); }
 
-  .dk-ticket__cut { position: relative; height: 0; margin-inline: 22px; border-top: 2px dashed var(--c-line); }
+  .dk-ticket__cut { position: relative; height: 0; margin-inline: 8px; border-top: 2px dashed var(--c-line); }
   .dk-ticket__cut::before, .dk-ticket__cut::after { content: ''; position: absolute; top: calc(var(--cut) / -2 - 1px); width: var(--cut); height: var(--cut); border-radius: 50%; background: var(--c-bg); }
-  .dk-ticket__cut::before { left: calc(-22px - var(--cut) / 2); }
-  .dk-ticket__cut::after { right: calc(-22px - var(--cut) / 2); }
+  .dk-ticket__cut::before { left: calc(-18px - var(--cut) / 2); }
+  .dk-ticket__cut::after { right: calc(-18px - var(--cut) / 2); }
 
-  .dk-ticket__book { display: grid; gap: 10px; padding: 14px 16px 16px; background: linear-gradient(180deg, var(--c-surface), color-mix(in srgb, var(--c-brand-soft) 45%, var(--c-surface))); }
-  .dk-book-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; font-size: 0.875rem; }
-  .dk-book-head p { margin: 0; }
-  .dk-when { color: var(--c-muted); }
-  .dk-when b { color: var(--c-ink); }
+  .dk-ticket__book { display: grid; gap: 12px; margin-inline: -10px; padding: 14px 18px 18px; background: linear-gradient(180deg, var(--c-surface), color-mix(in srgb, var(--c-brand-soft) 50%, var(--c-surface))); }
+  .dk-meta { display: grid; gap: 2px; margin: 0; font-size: 0.875rem; }
+  .dk-addr { color: var(--c-muted); }
   .dk-price b { white-space: nowrap; }
-  .dk-book-row { display: flex; align-items: center; gap: 8px; }
-  .dk-slots { flex: 1; display: flex; gap: 6px; min-width: 0; }
-  .dk-time { flex: 1 1 0; display: inline-grid; place-items: center; min-height: 44px; min-width: 0; border-radius: 14px; background: var(--c-surface); box-shadow: inset 0 0 0 1.5px var(--c-brand-soft-2); color: var(--c-brand); font-weight: 600; font-variant-numeric: tabular-nums; text-decoration: none; transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
-  .dk-time:hover { background: var(--c-brand); color: #fff; box-shadow: none; }
-  .dk-time:focus-visible, .dk-cta:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
-  .dk-cta { flex: none; min-height: 44px; padding-inline: 20px; }
-  @container (max-width: 400px) {
-    .dk-ticket__who { grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 14px 14px 16px; }
-    .dk-photo { border-radius: 46px 46px 16px 16px; }
-    .dk-name { font-size: 1.0625rem; }
-    .dk-book-row { flex-wrap: wrap; }
-    .dk-cta { flex: 1 1 100%; }
-  }
+  .dk-cta { width: 100%; min-height: 48px; }
+  .dk-cta:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
 
   .dk-more { justify-self: center; }
   .dk-empty { display: grid; gap: 12px; padding: 24px; border-radius: var(--c-r-card); background: var(--c-surface); }
@@ -590,7 +570,17 @@
     .dk-rail > .is-extra { display: list-item !important; }
     .dk-rail__more { display: none; }
     .dk-rail > li { flex: none; }
+    .dk-grid { grid-template-columns: 1fr 1fr; gap: 14px 10px; }
+    .dk-ticket { padding: 6px 6px 0; border-radius: 24px; }
+    .dk-info { padding: 12px 6px 14px; }
+    .dk-name { font-size: 1rem; }
+    .dk-role { font-size: 0.875rem; }
+    .dk-ticket__book { margin-inline: -6px; padding: 12px 12px 14px; }
+    .dk-ticket__cut::before { left: calc(-12px - var(--cut) / 2); }
+    .dk-ticket__cut::after { right: calc(-12px - var(--cut) / 2); }
+    .dk-cta { min-height: 44px; padding-inline: 8px; }
   }
+  @media (max-width: 359px) { .dk-grid { grid-template-columns: 1fr; } }
   @media (max-width: 400px) {
     .dk-sort { padding-left: 4px; }
     .dk-sort__l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

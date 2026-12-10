@@ -9,7 +9,7 @@ import { ratingFor } from '../../lib/reviews';
 
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const cHref = (p: string) => `${base}/preview/${p}.html`;
-export const doctorHref = (id: string) => (id === PREVIEW_DOCTOR ? cHref('c-doctor') : `${base}/${id}.html`);
+export const doctorHref = (id: string) => cHref(`c-doctor/${id}`);
 export const DAYS = ['Сегодня', 'Завтра', 'Пт, 12 дек'];
 export const PHONE = '+7 (831) 420-55-55';
 export const PHONE_HREF = 'tel:+78314205555';
@@ -31,12 +31,28 @@ export function cVisitPrice(d: Doctor): number | null {
   return hit ? 0 : null;
 }
 
+/** A doctor's role line split into separate specialties: «Врач-хирург, проктолог, врач УЗИ» → ['Хирург', 'Проктолог', 'Врач УЗИ']. */
+export function specList(role: string): string[] {
+  const out: string[] = [];
+  for (let p of role.replace(/^\s*[СC]/, 'С').split(/[,;]|\.\s+(?=[А-ЯЁ])/)) {
+    p = p.replace(/(^|\s)(к|д)\.?\s?м\.?\s?н\.?/gi, ' ').replace(/\s+(высшей|первой|второй|1|2)\s+(квалификационной\s+)?категории.*$/i, '').replace(/[.\s]+$/, '').trim();
+    if (!p || /категори|квалификац|кандидат|доктор мед|доцент|профессор|заведующ|^зав\.|главный врач|^(образование|ординатор|взрослый|кдл|руководитель|внештатный|кабинета|по\s)/i.test(p)) continue;
+    p = p.replace(/^врач\s*[-–—]?\s*/i, '').replace(/^[-–]\s*/, '').replace(/^[СC](?=томатолог)/, 'С').trim();
+    if (/^(узи|узд|ультразвук|уз\s*диагност|уз-диагност)/i.test(p)) p = 'Врач УЗИ';
+    else if (/^(лфк|спортивн|функциональн)/i.test(p)) p = 'Врач ' + p;
+    p = p.replace(/\s+[–—]\s+/g, '-').replace(/\s*-\s*/g, '-').replace(/^(стоматолог|уролог|гинеколог)\s+(?=ортодонт|ортопед|терапевт|хирург|андролог|эндокринолог)/i, '$1-');
+    if (!p || /^(член|ординатор|зав|кабинет|по\s)|отделени/i.test(p) || !/(лог|евт|ург|ист|онт|атр|ортопед|диагност|УЗИ|ЛФК|медицин|массаж|специалист|семейный)/i.test(p)) continue;
+    p = (p[0].toUpperCase() + p.slice(1).toLowerCase()).replace(/(^|[\s-])(узи|узд|лфк|лор|чл[хx])(?=$|[\s-])/gi, (m) => m.toUpperCase());
+    if (!out.includes(p)) out.push(p);
+  }
+  return out.length ? out : role.trim() ? [role.trim()] : [];
+}
 /** Compact doctor record shared by the assistant, the catalogue and the home page. */
 export interface CDoc {
   id: string; name: string; role: string; href: string; photo: string | null; initials: string;
   groups: string[]; addresses: string[]; kids: boolean; price: number | null; since: number | null;
   day: string; times: string[]; rating: { avg: number; count: number } | null;
-  degree: 'kmn' | 'dmn' | null; gender: 'f' | 'm' | null;
+  degree: 'kmn' | 'dmn' | null; gender: 'f' | 'm' | null; specs: string[];
 }
 
 /** Gender for the «Врач: женщина / мужчина» filter, from the patronymic (the data has a few typos in it). */
@@ -56,7 +72,7 @@ export function compactDoctors(width = 360): Promise<CDoc[]> {
             id: d.id, name: d.name, role: roleLine(d), href: doctorHref(d.id), photo, initials: initials(d.name),
             groups: groupsOf(d), addresses: d.addresses, kids: isKidsDoctor(d), price: cVisitPrice(d), since: doctorSince(d),
             day: s.day, times: s.times, rating: ratingFor(d.id),
-            degree: /^доктор/i.test(d.degree) ? 'dmn' : /^кандидат/i.test(d.degree) ? 'kmn' : null, gender: genderOf(d.name),
+            degree: /^доктор/i.test(d.degree) ? 'dmn' : /^кандидат/i.test(d.degree) ? 'kmn' : null, gender: genderOf(d.name), specs: specList(roleLine(d)),
           };
         }),
     ));
@@ -130,7 +146,9 @@ export async function assistantData() {
     labs: popularLabs(),
     indexUrl: `${base}/search-index.json`,
     doctorsUrl: cHref('c-doctors'),
-    previewDoctor: { id: PREVIEW_DOCTOR, href: cHref('c-doctor') },
+    previewDoctor: { id: PREVIEW_DOCTOR, href: doctorHref(PREVIEW_DOCTOR) },
+    doctorPage: cHref('c-doctor/__ID__'),
+    doctorIds: doctors.map((d) => d.id),
     scanUrl: cHref('c-scan'),
     labsUrl: cHref('c-labs'),
     pricesUrl: cHref('c-prices'),

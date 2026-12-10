@@ -121,7 +121,8 @@
     const seen = new Set<string>();
     return scored.map((s) => s.item).filter((it) => { const key = it.k + norm(it.t); if (seen.has(key)) return false; seen.add(key); return true; });
   }
-  const docLink = (h: string) => (h.endsWith(`/${data.previewDoctor.id}.html`) ? data.previewDoctor.href : h);
+  // Doctor results in the shared index link to the old site; in the C preview every doctor has a page of its own.
+  const docLink = (h: string) => { const id = h.match(/\/([^/]+)\.html$/)?.[1]; return id && data.doctorIds.includes(id) ? data.doctorPage.replace('__ID__', id) : h; };
 
   let answer = $derived(resolve(asked, items));
   let zone = $derived(answer?.kind === 'scan' ? data.zones.find((z) => z.id === (zonePick || answer.zone)) ?? null : null);

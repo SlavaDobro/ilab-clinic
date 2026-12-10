@@ -89,8 +89,8 @@ const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>'
         <div class="ch-panel is-on" role="tabpanel" id="ch-panel-book" aria-labelledby="ch-tab-book" tabindex="0">
           <div class="ch-panel__grid">
             <div class="ch-panel__lead">
-              <h3 class="c-h2">Вот у кого есть время сегодня и завтра.</h3>
-              <p class="c-muted">Нажмите на время, и я открою запись. Время в макете условное.</p>
+              <h3 class="c-h2">Вот к кому можно попасть сегодня и завтра.</h3>
+              <p class="c-muted">Нажмите «Записаться», и я покажу свободное время. В макете оно условное.</p>
               <a class="c-btn c-btn--line" href={cHref('c-doctors')}>Все {doctors.length} {doctorsWord(doctors.length)}</a>
             </div>
             <div class="ch-portraits">{bookDocs.map((d, i) => <DocPortrait d={d} eager={i < 2} />)}</div>
@@ -124,7 +124,7 @@ const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>'
         <div class="ch-panel" role="tabpanel" id="ch-panel-kids" aria-labelledby="ch-tab-kids" tabindex="0">
           <div class="ch-panel__grid">
             <div class="ch-panel__lead">
-              <h3 class="c-h2">Детские врачи с ближайшим временем.</h3>
+              <h3 class="c-h2">Детские врачи клиники ИмиджКроха.</h3>
               <p class="c-muted">Принимают в детской клинике ИмиджКроха.</p>
               <ul class="ch-prices ch-prices--plain">{kidsPrices.map((p) => <li><span>{p.name}</span><b class="c-num">{rub(p.price)}</b></li>)}</ul>
               <a class="c-btn c-btn--line" href={`${cHref('c-doctors')}?kids=1`}>Все детские врачи</a>
@@ -202,7 +202,7 @@ const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>'
             return (
               <li>
                 <blockquote class="c-bubble c-bubble--you"><p>{r.text}</p></blockquote>
-                <p class="ch-quotes__by">{r.name}{d && <>, о враче <a href={d.id === PREVIEW_DOCTOR ? cHref('c-doctor') : `${base}/${d.id}.html`}>{d.name}</a></>}</p>
+                <p class="ch-quotes__by">{r.name}{d && <>, о враче <a href={cHref(`c-doctor/${d.id}`)}>{d.name}</a></>}</p>
               </li>
             );
           })}
