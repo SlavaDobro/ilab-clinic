@@ -19,7 +19,7 @@ const complaintSpecs = specs().map((s) => ({ re: s.re, stem: s.stem, nom: s.nom 
   <section class="c-wrap" aria-labelledby="cd-title">
     <div class="c-pagehead">
       <h1 id="cd-title" class="c-h1">Врачи клиники</h1>
-      <p class="c-lead">{doctors.length} {doctorsWord(doctors.length)}. Напишите, кого ищете, и помощник сам выставит фильтры.</p>
+      <p class="c-lead">{doctors.length} {doctorsWord(doctors.length)}. Напишите, кого ищете, или выберите специальность. Нажмите на время, чтобы сразу записаться.</p>
     </div>
     <DoctorsAsk client:load doctors={list} groups={groups} addresses={addrs} days={DAYS} reviewsUrl={cHref('c-reviews')} complaintSpecs={complaintSpecs} />
   </section>

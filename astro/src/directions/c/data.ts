@@ -36,7 +36,11 @@ export interface CDoc {
   id: string; name: string; role: string; href: string; photo: string | null; initials: string;
   groups: string[]; addresses: string[]; kids: boolean; price: number | null; since: number | null;
   day: string; times: string[]; rating: { avg: number; count: number } | null;
+  degree: 'kmn' | 'dmn' | null; gender: 'f' | 'm' | null;
 }
+
+/** Gender for the «Врач: женщина / мужчина» filter, from the patronymic (the data has a few typos in it). */
+const genderOf = (name: string): 'f' | 'm' | null => { const w = name.split(' '); return w.some((x) => /(вна|вана|вга|ична)$/.test(x)) ? 'f' : w.some((x) => /(вич|оглы)$/.test(x)) ? 'm' : null; };
 
 const cache = new Map<number, Promise<CDoc[]>>();
 export function compactDoctors(width = 360): Promise<CDoc[]> {
@@ -52,6 +56,7 @@ export function compactDoctors(width = 360): Promise<CDoc[]> {
             id: d.id, name: d.name, role: roleLine(d), href: doctorHref(d.id), photo, initials: initials(d.name),
             groups: groupsOf(d), addresses: d.addresses, kids: isKidsDoctor(d), price: cVisitPrice(d), since: doctorSince(d),
             day: s.day, times: s.times, rating: ratingFor(d.id),
+            degree: /^доктор/i.test(d.degree) ? 'dmn' : /^кандидат/i.test(d.degree) ? 'kmn' : null, gender: genderOf(d.name),
           };
         }),
     ));
