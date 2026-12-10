@@ -16,6 +16,9 @@
   const exp = $derived(d.since ? 2026 - d.since : 0);
   const spec = $derived(d.specs[0] ?? d.role);
   const more = $derived(d.specs.slice(1));
+  // Surname on its own line, given names under it: every card gets the same two-line name.
+  const surname = $derived(d.name.split(' ')[0]);
+  const given = $derived(d.name.split(' ').slice(1).join(' '));
 </script>
 
 <article class="dc" aria-labelledby={`dc-n-${d.id}`}>
@@ -38,17 +41,16 @@
   </div>
 
   <div class="dc-body">
-    <h3 class="dc-name" id={`dc-n-${d.id}`}><a href={d.href}>{d.name}</a></h3>
+    <h3 class="dc-name" id={`dc-n-${d.id}`}><a href={d.href} title={d.name}><span class="dc-name__s">{surname}</span> <span class="dc-name__g">{given}</span></a></h3>
     <p class="dc-spec" title={d.specs.length > 1 ? d.specs.join(', ') : undefined}>
       <span>{spec}</span>
       {#if more.length}<span class="dc-more" aria-hidden="true">+{more.length}</span><span class="c-sr">, а также {more.join(', ').toLowerCase()}</span>{/if}
     </p>
-    {#if exp || d.price != null}
-      <dl class="dc-facts">
-        {#if exp}<div><dt>Стаж</dt><dd>{exp} {plural(exp, 'год', 'года', 'лет')}</dd></div>{/if}
-        {#if d.price != null}<div><dt>Приём врача</dt><dd>{d.price === 0 ? 'бесплатно' : `от ${rub(d.price)}`}</dd></div>{/if}
-      </dl>
-    {/if}
+    <!-- Both figures are always there, so cards in a row line up; a missing one reads as a dash. -->
+    <dl class="dc-facts">
+      <div><dt>Стаж</dt><dd class:dc-none={!exp}>{exp ? `${exp} ${plural(exp, 'год', 'года', 'лет')}` : '—'}</dd></div>
+      <div><dt>Приём врача</dt><dd class:dc-none={d.price == null}>{d.price == null ? '—' : d.price === 0 ? 'бесплатно' : `от ${rub(d.price)}`}</dd></div>
+    </dl>
     {#if d.addresses[0]}
       <p class="dc-addr">
         <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><circle cx="8" cy="6.5" r="1.8" fill="currentColor" /></svg>
@@ -80,7 +82,7 @@
     background: linear-gradient(165deg, var(--c-brand-soft) 10%, #fff0e1 95%);
   }
   .dc-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 58%, rgba(0, 26, 139, 0.2)); pointer-events: none; }
-  .dc-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; transition: transform 0.6s var(--c-ease); }
+  .dc-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
   .dc-initials { font-size: clamp(2rem, 14cqw, 3rem); font-weight: 700; letter-spacing: -0.03em; color: var(--c-brand); opacity: 0.85; }
 
   /* Glass labels on the photo. */
@@ -105,19 +107,24 @@
   .dc-star { color: var(--c-accent); }
 
   .dc-body { display: grid; align-content: start; gap: 6px; min-width: 0; padding: 12px 8px 14px; }
-  .dc-name { font-size: 1.125rem; font-weight: 650; line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance; }
+  /* Name in two fixed lines: the surname set large, given names quieter beneath it. */
+  .dc-name { display: grid; line-height: 1.2; }
+  .dc-name__s, .dc-name__g { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dc-name__s { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+  .dc-name__g { margin-top: 2px; font-size: 0.9375rem; font-weight: 500; color: var(--c-ink-2, #3b4270); }
   .dc-name a { color: var(--c-ink); text-decoration: none; }
   .dc-name a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: 0; }
   .dc-name a:focus-visible { outline: none; }
   .dc-name a:focus-visible::after { outline: 3px solid var(--c-focus); outline-offset: 3px; }
-  .dc-spec { display: flex; align-items: baseline; gap: 6px; margin: 0; color: var(--c-muted); font-size: 0.9375rem; line-height: 1.35; }
-  .dc-spec > span:first-child { min-width: 0; overflow-wrap: anywhere; }
-  .dc-more { flex: none; padding: 1px 7px; border-radius: 999px; background: var(--c-brand-soft); color: var(--c-brand); font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .dc-spec { display: flex; align-items: center; gap: 6px; height: 1.5em; margin: 2px 0 0; color: var(--c-muted); font-size: 0.875rem; line-height: 1.35; }
+  .dc-spec > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dc-more { flex: none; padding: 0 7px; line-height: 1.5; border-radius: 999px; background: var(--c-brand-soft); color: var(--c-brand); font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 
   /* The two figures a patient compares between cards. */
   .dc-facts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; margin: 6px 0 0; }
   .dc-facts div { display: grid; gap: 1px; min-width: 0; }
   .dc-facts dt { color: var(--c-muted); font-size: 0.75rem; }
+  .dc-facts dd.dc-none { color: var(--c-muted); font-weight: 500; }
   .dc-facts dd { margin: 0; font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .dc-addr { display: flex; align-items: center; gap: 4px; margin: 4px 0 0; color: var(--c-muted); font-size: 0.8125rem; }
   .dc-addr svg { flex: none; color: var(--c-brand); }
@@ -129,7 +136,6 @@
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .dc:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgba(0, 26, 139, 0.08), 0 30px 56px -34px rgba(0, 26, 139, 0.5); }
-    .dc:hover .dc-photo img { transform: scale(1.04); }
     .dc-cta:hover .dc-cta__arrow { transform: translateX(3px); }
   }
   @media (hover: hover) { .dc:hover .dc-name a { color: var(--c-brand); } }
@@ -142,8 +148,9 @@
     .dc-rate__n { display: none; }
     .dc-rate--none { display: none; }
     .dc-body { padding: 10px 4px 12px; gap: 4px; }
-    .dc-name { font-size: 0.9375rem; font-weight: 600; }
-    .dc-spec { font-size: 0.8125rem; }
+    .dc-name__s { font-size: 1rem; }
+    .dc-name__g { font-size: 0.8125rem; }
+    .dc-spec { font-size: 0.75rem; }
     .dc-facts { gap: 6px; }
     .dc-facts dt { font-size: 0.6875rem; }
     .dc-facts dd { font-size: 0.875rem; }
@@ -154,5 +161,5 @@
   @media (max-width: 640px) { .dc { --pad: 6px; border-radius: 22px; } }
   /* One card per row on the narrowest phones: a lower photo so the list stays short. */
   @media (max-width: 359px) { @container (min-width: 240px) { .dc-photo { aspect-ratio: 4 / 3.3; } .dc-photo img { object-position: 50% 10%; } } }
-  @media (prefers-reduced-motion: reduce) { .dc, .dc-photo img, .dc-cta__arrow { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .dc, .dc-cta__arrow { transition: none; } }
 </style>
