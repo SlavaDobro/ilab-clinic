@@ -49,23 +49,71 @@ const scenarios = [
   { id: 'dental', label: 'Стоматология' },
 ];
 const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>';
+
+// First screen: a sample dialog that types itself next to the big orb, built from real data (doctors, prices).
+const pickDoc = (re: RegExp, kids: boolean) => all.find((d) => d.photo && d.kids === kids && d.specs.some((s) => re.test(s)));
+const when = (d: { day: string; times: string[] }) => `${d.day === 'Сегодня' || d.day === 'Завтра' ? d.day.toLowerCase() : d.day} в ${d.times[0]}`;
+const priceText = (p: number | null) => (p == null ? '' : p === 0 ? 'Консультация бесплатно' : `Приём ${rub(p)}`);
+const kneeDoc = pickDoc(/травматолог/i, false);
+const kidDoc = pickDoc(/^педиатр/i, true);
+const spineZone = zones.find((z) => z.id === 'spine');
+const spine = spineZone?.mri.find((x) => /поясн/i.test(x.name)) ?? spineZone?.mri[0];
+type Demo = { ask: string; say: string; doc?: (typeof all)[number]; scan?: { name: string; price: number } };
+const demo = [
+  kneeDoc && { ask: 'Болит колено после бега', say: `Начните с травматолога-ортопеда. Ближайшая запись ${when(kneeDoc)}.`, doc: kneeDoc },
+  spine && { ask: /поясн/i.test(spine.name) ? 'Сколько стоит МРТ поясницы?' : 'Сколько стоит МРТ спины?', say: 'Подскажу цену и как подготовиться. Обезболивание и диета не нужны.', scan: spine },
+  kidDoc && { ask: 'У ребёнка температура и кашель', say: `Начните с педиатра. Ближайшая запись ${when(kidDoc)}.`, doc: kidDoc },
+].filter(Boolean) as Demo[];
 ---
 <Layout page="home" title="ИмиджЛаб: помощник подберёт врача и время приёма">
   <section class="ch-hero" aria-labelledby="ch-hero-title">
     <div class="c-wrap ch-hero__in">
-      <div class="ch-hero__head">
-        <span class="c-orb ch-hero__orb" data-orb-sync data-state="idle" aria-hidden="true" set:html={orb} />
-        <div class="ch-hero__greet">
-          <p class="ch-hero__who">Помощник ИмиджЛаб</p>
-          <h1 id="ch-hero-title" class="c-display">Расскажите, что беспокоит. Подскажу врача и свободное время.</h1>
-        </div>
+      <div class="ch-hero__greet">
+        <p class="ch-hero__who">Клиника ИмиджЛаб в Нижнем Новгороде</p>
+        <h1 id="ch-hero-title" class="c-display">Расскажите, что беспокоит. Подскажу врача и свободное время.</h1>
       </div>
+
+      <div class="ch-stage">
+        <span class="ch-stage__rings" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="c-orb ch-stage__orb" data-orb-sync data-state="idle" aria-hidden="true" set:html={orb} />
+        {demo.length > 0 && (
+          <div class="ch-demo" data-demo>
+            {demo.map((x, i) => (
+              <button type="button" class:list={['ch-demo__item', i === 0 && 'is-on is-answered']} data-demo-item data-ask={x.ask} tabindex={i === 0 ? 0 : -1} aria-label={`Спросить помощника: ${x.ask}`}>
+                <span class="c-bubble c-bubble--you ch-demo__you" aria-hidden="true"><span data-type>{x.ask}</span><span class="ch-demo__caret"></span></span>
+                <span class="ch-demo__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="c-bubble ch-demo__say" aria-hidden="true">
+                  <span class="ch-demo__t">{x.say}</span>
+                  {x.doc && (
+                    <span class="ch-demo__res">
+                      <img src={x.doc.photo!} alt="" width="56" height="56" loading="eager" />
+                      <span class="ch-demo__res-t"><b>{x.doc.name}</b><span>{x.doc.specs[0]}</span></span>
+                      {x.doc.price != null && <span class="ch-demo__price">{priceText(x.doc.price)}</span>}
+                    </span>
+                  )}
+                  {x.scan && (
+                    <span class="ch-demo__res ch-demo__res--scan">
+                      <span class="ch-demo__ico"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="3.5" y="5" width="17" height="14" rx="7" fill="none" stroke="currentColor" stroke-width="1.8" /><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8" /></svg></span>
+                      <span class="ch-demo__res-t"><b>{x.scan.name}</b><span>МРТ, около 30 минут</span></span>
+                      <span class="ch-demo__price">{rub(x.scan.price)}</span>
+                    </span>
+                  )}
+                  <span class="ch-demo__try">Спросить так же</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
       <div class="ch-hero__ask">
         <Assistant client:load data={data} inputId="c-ask-input" />
       </div>
+
       <ul class="ch-trust" aria-label="Коротко о клинике">
-        <li><span class="c-star" aria-hidden="true">★</span> <b class="c-num">{ratingText(avg)}</b> из 5 по {reviews.length} {reviewsWord(reviews.length)}<span class="ch-trust__demo">в макете примеры</span></li>
-        <li><b class="c-num">{doctors.length}</b> {doctorsWord(doctors.length)} в одной клинике</li>
+        <li><span class="c-star" aria-hidden="true">★</span> <b class="c-num">{ratingText(avg)}</b> из 5, {reviews.length} {reviewsWord(reviews.length)}<span class="ch-trust__demo">в макете примеры</span></li>
+        <li><b class="c-num">{doctors.length}</b> {doctorsWord(doctors.length)}</li>
+        <li><b class="c-num">{addresses.length}</b> {addresses.length < 5 ? 'клиники' : 'клиник'} в городе</li>
         <li>Ежедневно 8:00–20:00, <a href={PHONE_HREF}>{PHONE}</a></li>
       </ul>
     </div>
@@ -231,22 +279,153 @@ const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>'
       </div>
     </div>
   </section>
+  <script>
+    // First screen: the sample dialog types a question, the orb "thinks", the answer appears; three examples in turn.
+    // It pauses off-screen, in a background tab and as soon as the visitor starts typing; with reduced motion the first example just stays.
+    // A click asks the assistant the same question.
+    const root = document.querySelector<HTMLElement>('[data-demo]');
+    const items = root ? [...root.querySelectorAll<HTMLButtonElement>('[data-demo-item]')] : [];
+    const orb = document.querySelector<HTMLElement>('.ch-stage__orb');
+    const input = document.getElementById('c-ask-input');
+    if (root && items.length) {
+      items.forEach((b) => b.addEventListener('click', () => window.dispatchEvent(new CustomEvent('c-ask', { detail: b.dataset.ask }))));
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce && items.length > 1) {
+        let i = 0, visible = true, engaged = false, timers: number[] = [];
+        const later = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms));
+        const stop = () => { timers.forEach(clearTimeout); timers = []; };
+        const setOrb = (s: string) => { if (orb && !engaged) orb.dataset.state = s; };
+        const play = (n: number) => {
+          stop();
+          const it = items[n];
+          items.forEach((b, k) => { b.classList.toggle('is-on', k === n); b.tabIndex = k === n ? 0 : -1; if (k !== n) b.classList.remove('is-typing', 'is-thinking', 'is-answered'); });
+          const t = it.querySelector<HTMLElement>('[data-type]')!;
+          const text = it.dataset.ask ?? '';
+          it.classList.remove('is-answered', 'is-thinking');
+          it.classList.add('is-typing');
+          t.textContent = '';
+          setOrb('typing');
+          [...text].forEach((_, k) => later(260 + k * 42, () => { t.textContent = text.slice(0, k + 1); }));
+          const typed = 260 + text.length * 42 + 250;
+          later(typed, () => { it.classList.remove('is-typing'); it.classList.add('is-thinking'); setOrb('thinking'); });
+          later(typed + 900, () => { it.classList.remove('is-thinking'); it.classList.add('is-answered'); setOrb('idle'); });
+          later(typed + 900 + 5200, () => { i = (n + 1) % items.length; if (visible && !engaged) play(i); });
+        };
+        // Pausing never leaves a half-typed question: the current example is shown whole.
+        const settle = () => {
+          stop();
+          const it = items[i];
+          const t = it.querySelector<HTMLElement>('[data-type]');
+          if (t) t.textContent = it.dataset.ask ?? '';
+          it.classList.remove('is-typing', 'is-thinking');
+          it.classList.add('is-answered');
+          setOrb('idle');
+        };
+        let hover = false;
+        const resume = () => { if (visible && !engaged && !hover && !document.hidden) play(i); else settle(); };
+        new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (was !== visible) resume(); }, { threshold: 0.3 }).observe(root);
+        document.addEventListener('visibilitychange', resume);
+        // The visitor's own question wins: cycling stops for good.
+        const engage = () => { if (engaged) return; settle(); engaged = true; };
+        input?.addEventListener('focus', engage);
+        window.addEventListener('c-ask', engage);
+        root.addEventListener('pointerenter', () => { hover = true; settle(); });
+        root.addEventListener('pointerleave', () => { hover = false; if (!engaged) later(2500, () => { i = (i + 1) % items.length; resume(); }); });
+        resume();
+      }
+    }
+  </script>
 </Layout>
 
 <style>
-  .ch-hero { position: relative; padding-block: clamp(28px, 5vw, 72px) clamp(40px, 5vw, 72px); overflow: clip; }
+  /* ---------- First screen: question on the left, the assistant's orb with a sample dialog on the right, the field below across both ---------- */
+  .ch-hero { position: relative; padding-block: clamp(20px, 4vw, 56px) clamp(32px, 4vw, 56px); overflow: clip; }
   .ch-hero::before {
     content: ''; position: absolute; inset: -20% -10% auto; height: 120%; z-index: -1; pointer-events: none;
-    background: radial-gradient(40% 50% at 18% 20%, rgba(120, 140, 255, 0.28), transparent 70%), radial-gradient(30% 40% at 85% 10%, rgba(255, 170, 100, 0.22), transparent 70%);
+    background: radial-gradient(38% 46% at 78% 26%, rgba(120, 140, 255, 0.30), transparent 70%), radial-gradient(26% 34% at 96% 62%, rgba(255, 170, 100, 0.22), transparent 70%), radial-gradient(30% 40% at 6% 8%, rgba(120, 140, 255, 0.14), transparent 70%);
   }
-  .ch-hero__in { max-width: calc(1000px + 2 * var(--c-gutter)); display: grid; gap: clamp(20px, 3vw, 36px); }
-  .ch-hero__head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 2.5vw, 32px); align-items: center; }
-  .ch-hero__orb { --orb: clamp(72px, 4rem + 4vw, 128px); }
-  .ch-hero__who { margin: 0 0 8px; font-weight: 600; color: var(--c-brand); }
-  .ch-hero__greet h1 { max-width: 21ch; }
-  .ch-trust { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 0.9375rem; color: var(--c-muted); }
+  .ch-hero__in { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); grid-template-areas: 'greet stage' 'ask ask' 'trust trust'; gap: clamp(20px, 2.6vw, 32px) clamp(24px, 4vw, 64px); }
+  .ch-hero__greet { grid-area: greet; align-self: end; padding-bottom: 6px; }
+  .ch-hero__who { margin: 0 0 14px; font-weight: 600; color: var(--c-brand); }
+  .ch-hero__greet h1 { max-width: 15ch; font-size: clamp(2.25rem, 1.1rem + 3.6vw, 4.25rem); line-height: 1.02; letter-spacing: -0.04em; }
+  .ch-hero__ask { grid-area: ask; min-width: 0; }
+  .ch-trust { grid-area: trust; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 0; margin-top: 4px; font-size: 0.9375rem; color: var(--c-muted); }
+  .ch-trust li { padding-right: 20px; margin-right: 20px; border-right: 1px solid var(--c-line); }
+  .ch-trust li:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
   .ch-trust b { color: var(--c-ink); }
+  .ch-trust .c-star { color: var(--c-accent); }
   .ch-trust__demo { margin-left: 8px; font-size: 0.8125rem; }
+
+  /* The stage: the big orb listens (it follows typing and voice input), rings around it, the sample dialog over it. */
+  .ch-stage { grid-area: stage; position: relative; display: grid; align-items: end; min-height: clamp(340px, 30vw, 420px); isolation: isolate; }
+  .ch-stage__orb { --orb: clamp(190px, 16vw, 250px); position: absolute; top: 0; right: clamp(0px, 3vw, 40px); z-index: -1; }
+  .ch-stage__rings { position: absolute; z-index: -2; top: calc(clamp(190px, 16vw, 250px) / 2); right: calc(clamp(0px, 3vw, 40px) + clamp(190px, 16vw, 250px) / 2); width: 0; height: 0; }
+  .ch-stage__rings i { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 1px solid rgba(0, 26, 139, 0.09); translate: -50% -50%; }
+  .ch-stage__rings i:nth-child(1) { width: calc(clamp(190px, 16vw, 250px) * 1.45); aspect-ratio: 1; }
+  .ch-stage__rings i:nth-child(2) { width: calc(clamp(190px, 16vw, 250px) * 1.95); aspect-ratio: 1; border-color: rgba(0, 26, 139, 0.06); }
+  .ch-stage__rings i:nth-child(3) { width: calc(clamp(190px, 16vw, 250px) * 2.5); aspect-ratio: 1; border-color: rgba(0, 26, 139, 0.035); }
+
+  .ch-demo { display: grid; }
+  .ch-demo__item {
+    grid-area: 1 / 1; display: grid; gap: 10px; align-content: end; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
+    visibility: hidden; opacity: 0; transition: opacity 0.45s var(--c-ease), visibility 0s linear 0.45s;
+  }
+  .ch-demo__item.is-on { visibility: visible; opacity: 1; transition: opacity 0.45s var(--c-ease), visibility 0s; }
+  .ch-demo__item:focus-visible { outline: none; }
+  .ch-demo__item:focus-visible .ch-demo__say { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+  .ch-demo__you { justify-self: start; max-width: min(78%, 360px); margin: 0 0 6px; padding: 12px 18px; font-size: 1.0625rem; font-weight: 500; line-height: 1.3; box-shadow: 0 14px 30px -24px rgba(161, 74, 0, 0.6); }
+  .ch-demo__caret { display: none; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; background: var(--c-accent-ink); }
+  .ch-demo__item.is-typing .ch-demo__caret { display: inline-block; }
+  .ch-demo__dots { justify-self: end; display: none; gap: 6px; width: min(100%, 420px); padding: 4px 0 0 20px; }
+  .ch-demo__dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--c-line-strong); }
+  .ch-demo__item.is-thinking .ch-demo__dots { display: inline-flex; }
+  .ch-demo__say { justify-self: end; display: grid; gap: 12px; width: min(100%, 420px); padding: 18px 20px; box-shadow: 0 1px 0 rgba(16, 22, 63, 0.04), 0 28px 60px -34px rgba(0, 26, 139, 0.45); opacity: 0; translate: 0 10px; transition: opacity 0.4s var(--c-ease), translate 0.5s var(--c-ease); }
+  .ch-demo__item.is-answered .ch-demo__say { opacity: 1; translate: 0 0; }
+  .ch-demo__t { font-size: 1.0625rem; font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; }
+  .ch-demo__res { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px; border-radius: 18px; background: var(--c-bg); }
+  .ch-demo__res img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; }
+  .ch-demo__ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--c-brand-soft); color: var(--c-brand); }
+  .ch-demo__res-t { display: grid; gap: 1px; min-width: 0; font-size: 0.875rem; line-height: 1.3; }
+  .ch-demo__res-t b { font-size: 0.9375rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ch-demo__res-t span { color: var(--c-muted); }
+  .ch-demo__price { font-size: 0.8125rem; font-weight: 600; text-align: right; max-width: 9em; }
+  .ch-demo__try { justify-self: start; font-size: 0.875rem; font-weight: 600; color: var(--c-brand); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.2em; }
+  .ch-demo__item:hover .ch-demo__try { text-decoration-color: currentColor; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .ch-demo__item:hover .ch-demo__say { translate: 0 -3px; }
+  }
+  /* Once a real question is asked, the sample steps aside; the orb stays and keeps reacting. */
+  :global(.ch-hero:has(.as-thread) .ch-demo) { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+  :global(.ch-hero:has(.as-thread) .ch-demo__item) { visibility: hidden; transition: visibility 0s linear 0.3s; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ch-demo__item.is-thinking .ch-demo__dots i { animation: ch-dot 0.9s ease-in-out infinite; }
+    .ch-demo__item.is-thinking .ch-demo__dots i:nth-child(2) { animation-delay: 0.12s; }
+    .ch-demo__item.is-thinking .ch-demo__dots i:nth-child(3) { animation-delay: 0.24s; }
+    .ch-demo__item.is-typing .ch-demo__caret { animation: ch-caret 1s steps(1) infinite; }
+  }
+  @keyframes ch-dot { 50% { transform: translateY(-4px); background: var(--c-brand); } }
+  @keyframes ch-caret { 50% { opacity: 0; } }
+
+  @media (max-width: 1023px) {
+    .ch-hero__in { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'greet' 'ask' 'stage' 'trust'; }
+    .ch-hero__greet h1 { max-width: 18ch; }
+    .ch-stage { min-height: 0; }
+    .ch-demo__item { align-content: start; }
+    .ch-stage__orb, .ch-stage__rings { display: none; }
+    .ch-demo__you { max-width: 85%; }
+    .ch-demo__say, .ch-demo__dots { width: min(100%, 520px); }
+  }
+  @media (max-width: 640px) {
+    .ch-hero__who { margin-bottom: 10px; font-size: 0.9375rem; }
+    .ch-hero__greet h1 { font-size: clamp(2rem, 1.2rem + 4vw, 2.5rem); }
+    .ch-demo__you { font-size: 1rem; }
+    .ch-demo__say { padding: 16px; }
+    .ch-demo__t { font-size: 1rem; }
+    .ch-demo__res { grid-template-columns: auto minmax(0, 1fr); }
+    .ch-demo__price { grid-column: 2; text-align: left; max-width: none; margin-top: -8px; }
+    .ch-trust { display: grid; gap: 6px; }
+    .ch-trust li { border-right: 0; margin-right: 0; padding-right: 0; }
+  }
 
   .ch-more { padding-block: clamp(24px, 4vw, 48px) 0; }
   .ch-more__bubble { display: grid; gap: 14px; padding: 20px 24px; }
@@ -317,8 +496,6 @@ const orb = '<span class="c-orb__glow"></span><span class="c-orb__core"></span>'
     .ch-portraits--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
-    .ch-hero__head { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-    .ch-hero__orb { --orb: 64px; }
     .ch-portraits, .ch-portraits--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
     .ch-portraits--3 > :global(:nth-child(3)) { display: none; }
     .ch-quotes, .ch-addrs { grid-template-columns: 1fr; }
