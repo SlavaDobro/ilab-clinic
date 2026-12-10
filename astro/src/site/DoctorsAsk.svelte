@@ -377,10 +377,7 @@
               {@render seg('m', 'group', 'Направление', groups.map((g) => [g.id, g.title] as [string, string]), (v) => group === v, (v) => setManual('group', group === v ? '' : v))}
             </div>
           </div>
-          <div class="dk-xtra__foot">
-            {#if moreCount}<button type="button" class="dk-reset" onclick={resetFilters}>Сбросить эти фильтры</button>{/if}
-            <button type="button" class="c-btn c-btn--primary dk-xtra__done" onclick={() => (more = false)}>{filtered.length ? `Показать ${filtered.length} ${plural(filtered.length, 'врача', 'врачей', 'врачей')}` : 'Никого не нашлось, свернуть'}</button>
-          </div>
+          {#if moreCount}<div class="dk-xtra__foot"><button type="button" class="dk-reset" onclick={resetFilters}>Сбросить эти фильтры</button></div>{/if}
         </div>
       {/if}
 
@@ -598,7 +595,6 @@
     .dk-sortbtn { width: 100%; justify-content: space-between; }
     .dk-xtra { padding: 16px; }
     .dk-xtra__grid { gap: 16px; }
-    .dk-xtra__done { width: 100%; }
     .dk-grid { grid-template-columns: 1fr 1fr; gap: 14px 10px; }
     .dk-tile { grid-column: 1 / -1; padding: 20px 18px 56px; }
     .dk-tile__t { font-size: 1.25rem; }
