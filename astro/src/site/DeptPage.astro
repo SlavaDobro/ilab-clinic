@@ -6,7 +6,7 @@
 import Layout from './Layout.astro';
 import DocPortrait from './DocPortrait.astro';
 import { base, pageHref, deptHref, compactDoctors, doctorsWord, PHONE, PHONE_HREF } from './data';
-import { serviceTree, deptServices, priceSections, firstVisit, aboutBlocks, bookingQuery, servicesWord, plural, clinicDeptName, CLINIC_DEPTS, deptOffers, BEFORE_AFTER } from './services-data';
+import { serviceTree, deptServices, priceSections, firstVisit, aboutBlocks, bookingQuery, servicesWord, plural, clinicDeptName, CLINIC_DEPTS, deptOffers, BEFORE_AFTER, DEPT_ICON_FILE, deptIconHref } from './services-data';
 import { doctors, deptFromPrice, rub, type Department } from '../lib/data';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,6 +31,8 @@ while (cut < blocks.length && (len < 600 || /^<h3/.test(blocks[cut]))) { len += 
 const aboutLead = blocks.slice(0, cut).filter((b) => !/^<h3/.test(b) || cut > 1).join('');
 const aboutRest = blocks.slice(cut).join('');
 const offers = deptOffers(d.id);
+const icon = fs.existsSync(path.join(process.cwd(), DEPT_ICON_FILE(d.id))) ? deptIconHref(d.id) : null;
+const lead = CLINIC_DEPTS.find((x) => x.id === d.id)?.lead;
 const ba = (BEFORE_AFTER[d.id] ?? []).filter((x) => fs.existsSync(path.join(process.cwd(), 'public', 'ba', x.file + '.webp')));
 const others = CLINIC_DEPTS.filter((x) => x.id !== d.id);
 const bookQ = bookingQuery(d.id, docIds.size > 0);
@@ -71,9 +73,12 @@ const SHOW_DOCS = 8;
   </nav>
 
   <header class="c-wrap cd-head">
+    <div class="cd-hero">
+    {icon && <div class="cd-hero__art" aria-hidden="true"><img src={icon} width="160" height="160" alt="" fetchpriority="high" /></div>}
     <div class="cd-head__text">
       <h1 class="c-h1">{name}</h1>
       {simple(d.title) !== simple(name) && <p class="cd-official c-muted">{d.title}</p>}
+      {lead && <p class="cd-lead">{lead}</p>}
     </div>
     <div class="c-says cd-say">
       <div class="c-bubble cd-say__b">
@@ -84,6 +89,7 @@ const SHOW_DOCS = 8;
           <a class={`c-btn ${bookHref || isLabs ? 'c-btn--line' : 'c-btn--primary'}`} href={PHONE_HREF}><svg class="cd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor" /></svg>{PHONE}</a>
         </div>
       </div>
+    </div>
     </div>
     {nav.length > 1 && (
       <nav class="cd-local" aria-label="На странице">
@@ -338,6 +344,23 @@ const SHOW_DOCS = 8;
 <style>
   .cd-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding-block: clamp(20px, 3vw, 36px) clamp(8px, 1.5vw, 16px); }
   .cd-head__text { display: grid; gap: 8px; }
+  /* Hero panel: the department's glossy icon on a glow taken from Лаби's orb, the name, one plain sentence, then the
+     assistant's summary with «Записаться». */
+  .cd-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'text art' 'say art';
+    column-gap: clamp(16px, 3vw, 48px); row-gap: 18px; padding: clamp(22px, 3.2vw, 44px); border-radius: 36px; overflow: hidden; isolation: isolate;
+    background: linear-gradient(135deg, #ffffff 0%, #eef0ff 55%, #fff1e3 100%); box-shadow: 0 0 0 1px var(--c-line); }
+  .cd-hero::before { content: ''; position: absolute; z-index: -1; right: -120px; top: 50%; width: 520px; height: 520px; translate: 0 -50%; border-radius: 50%;
+    background: radial-gradient(circle at 45% 45%, rgba(143, 160, 255, 0.55), rgba(255, 179, 107, 0.32) 42%, transparent 68%); }
+  .cd-hero .cd-head__text { grid-area: text; align-content: start; }
+  .cd-hero .cd-say { grid-area: say; }
+  .cd-hero__art { grid-area: art; align-self: center; width: clamp(150px, 18vw, 240px); aspect-ratio: 1; }
+  .cd-hero__art img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 22px 26px rgba(0, 26, 139, 0.25)); }
+  @media (prefers-reduced-motion: no-preference) {
+    .cd-hero__art img { animation: cd-float 6s ease-in-out infinite alternate; }
+    @keyframes cd-float { from { transform: translateY(-4px) rotate(-2deg); } to { transform: translateY(6px) rotate(2deg); } }
+  }
+  .cd-lead { margin: 4px 0 0; max-width: 52ch; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); line-height: 1.45; color: var(--c-ink); }
+  .cd-hero .cd-say__b { background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(8px); }
   .cd-eyebrow { justify-self: start; display: inline-flex; align-items: center; min-height: 32px; font-weight: 600; font-size: 0.9375rem; color: var(--c-accent-ink) !important; text-decoration: none !important; }
   .cd-eyebrow:hover { text-decoration: underline !important; }
   .cd-official { margin: 0; }
@@ -475,6 +498,11 @@ const SHOW_DOCS = 8;
   @media (max-width: 640px) {
     .cd-block { border-radius: 24px; padding: 18px 16px; }
     .cd-say { grid-template-columns: minmax(0, 1fr); }
+    /* Phone: the icon sits in the top-right corner next to the name, the text takes the full width. */
+    .cd-hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'text' 'say'; padding: 20px 16px 16px; border-radius: 28px; row-gap: 14px; }
+    .cd-hero::before { right: -160px; top: 0; width: 360px; height: 360px; translate: 0 -40%; }
+    .cd-hero__art { position: absolute; top: 12px; right: 10px; width: 80px; }
+    .cd-hero .cd-head__text :global(.c-h1) { padding-right: 84px; hyphens: auto; overflow-wrap: break-word; }
     .cd-say > :global(.c-orb) { display: none; }
     .cd-say__b { padding: 16px 18px; }
     .cd-actions .c-btn { flex: 1 1 auto; }
@@ -488,5 +516,9 @@ const SHOW_DOCS = 8;
     .cd-help > :global(.c-orb) { display: none; }
     .cd-local ul { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--c-gutter)); padding: 2px var(--c-gutter) 6px; scrollbar-width: none; }
     .cd-local li { flex: none; }
+  }
+  @media (max-width: 400px) {
+    .cd-hero__art { width: 64px; right: 8px; }
+    .cd-hero .cd-head__text :global(.c-h1) { padding-right: 64px; font-size: 1.875rem; }
   }
 </style>

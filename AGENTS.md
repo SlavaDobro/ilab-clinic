@@ -18,6 +18,7 @@
 - Отделения клиники: ровно 15, как в блоке «Выберите отделение клиники» на главной старого сайта (бэкап, wp_posts) — `CLINIC_DEPTS` в `src/site/services-data.ts`. Названия и состав сверять с бэкапом, не выдумывать группы.
 - «Отделения» = `/otdeleniya.html` (15 карточек), «Услуги и цены» = `/ceny.html` (поиск и прайс, `src/site/PricesAsk.svelte`, `?q=`, `?dept=`) — как адреса на старом сайте. Пересылки со старых адресов: `src/site/Forward.astro` (`ginekologiya.html`, `detskoe-otdelenie.html`).
 - Страница отделения (`src/site/DeptPage.astro`): описание из бэкапа, врачи, «До и после», «Предложения отделения» (`src/data/offers.json` — страница «Акции» старого сайта), виды услуг, цены со ссылкой в «Услуги и цены».
+- Иконки отделений: `public/dept/<id>.webp` (сгенерированы через ChatGPT в материале Лаби), исходники в `ilab-clinic.ru/assets/dept-icons/`, конвертация `node scripts/dept-icons.mjs ../../assets/dept-icons` (из `astro/`). Краткое описание отделения — `lead` в `CLINIC_DEPTS`, только по тексту из бэкапа.
 - «До и после» — только сгенерированные через ChatGPT иллюстрации с подписью, что это не фото пациентов клиники. Чужие фото из интернета не брать (авторские права и персональные данные). Исходники: `ilab-clinic.ru/assets/before-after/`, в сайт: `node scripts/ba-webp.mjs ../../assets/before-after` (из `astro/`) → `public/ba/*.webp`; список по отделениям — `BEFORE_AFTER` в `services-data.ts`.
 - Файлы в CRLF: при правке скриптами сохранять `\r\n`.
 

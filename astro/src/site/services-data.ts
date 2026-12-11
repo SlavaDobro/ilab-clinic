@@ -1,7 +1,7 @@
 // Data shaping for «Услуги и отделения» (otdeleniya.astro) and the department pages (DeptPage.astro).
 // Reads src/lib/* only. Everything shown is taken from the clinic's data; nothing is invented.
 import { departments, services, groups, deptName, deptFromPrice, type Department, type PriceItem } from '../lib/data';
-import { specs, pageHref } from './data';
+import { specs, pageHref, base } from './data';
 import offersData from '../data/offers.json';
 
 export const plural = (n: number, one: string, few: string, many: string) => {
@@ -96,12 +96,18 @@ export function aboutBlocks(html: string): string[] {
   const blocks = clean.match(/<(p|ul|ol|h[1-6])>[\s\S]*?<\/\1>/gi) ?? [];
   return blocks
     .map((b) => b.replace(/\s+/g, ' ').replace(/<p>\s+/g, '<p>').replace(/<(\/?)h[1-6]>/gi, '<$1h3>'))
-    .filter((b) => b.replace(/<[^>]+>/g, '').trim());
+    .filter((b) => b.replace(/<[^>]+>/g, '').trim())
+    .filter((b) => !/Телекабинет врача/.test(b)); // a video-widget label on the old site, not text
 }
 
 /** Special offers of a department: the «Акции» page of the old site (src/data/offers.json). */
 export const deptOffers = (id: string): { name: string; price: number | null; promo: boolean }[] =>
   (offersData.departments as Record<string, { name: string; price: number | null; promo: boolean }[]>)[id] ?? [];
+
+/** Department icon (generated through ChatGPT in the mascot's glossy material): public/dept/<id>.webp.
+ *  Pages check that the file exists (node:fs lives in .astro files, not here). */
+export const DEPT_ICON_FILE = (id: string) => `public/dept/${id}.webp`;
+export const deptIconHref = (id: string) => `${base}/dept/${id}.webp`;
 
 /** Before/after ILLUSTRATIONS (generated through ChatGPT, not photos of the clinic's patients), shown where the result
  *  is visible to the eye. Files: public/ba/<file>.webp. */
@@ -150,34 +156,35 @@ export function bookingQuery(id: string, hasDoctors = true): string | null {
 /** The clinic's own list of departments: the block «Выберите отделение клиники» on the old home page
  *  (backup, wp_posts), same order and names. «Услуги и цены» shows exactly these. The other department pages in the
  *  backup (cardiology, phlebology, physiotherapy, rehabilitation, sports medicine, orthodontics) are not in that block. */
-export const CLINIC_DEPTS: { id: string; name: string }[] = [
-  { id: 'stomatologiya', name: 'Стоматология и ЧЛХ' },
-  { id: 'woman', name: 'Женское здоровье' },
-  { id: 'urologiya', name: 'Мужское здоровье' },
-  { id: 'xirurgiya', name: 'Центр хирургии' },
-  { id: 'lor-otdelenie', name: 'ЛОР отделение' },
-  { id: 'poliklinicheskoe-otdelenie', name: 'Поликлиническое отделение' },
-  { id: 'imagekroha', name: 'Детская клиника «ИмиджКроха»' },
-  { id: 'plasticheskaya-xirurgiya', name: 'Пластическая хирургия' },
-  { id: 'kosmetologiya', name: 'Эстетическая косметология' },
-  { id: 'meditsinskie-spravki', name: 'Медицинские справки' },
-  { id: 'diagnosticheskoe-otdelenie', name: 'Отделение диагностики' },
-  { id: 'laboratornye-issledovaniya', name: 'Клинико-диагностическая лаборатория' },
-  { id: 'tsentr-onkologii', name: 'Центр онкологии' },
-  { id: 'travmatologiya-i-ortopediya', name: 'Центр травматологии' },
-  { id: 'tsentr-nejrohirurgii', name: 'Центр нейрохирургии' },
+/** lead: one plain sentence for the card, condensed from the department's own text on the old site (backup). */
+export const CLINIC_DEPTS: { id: string; name: string; lead: string }[] = [
+  { id: 'stomatologiya', name: 'Стоматология и ЧЛХ', lead: 'Все виды стоматологической помощи: лечение, протезирование, имплантация, на современном оборудовании.' },
+  { id: 'woman', name: 'Женское здоровье', lead: 'Гинекология: консультация, осмотр, диагностика и лечение, ЭКО.' },
+  { id: 'urologiya', name: 'Мужское здоровье', lead: 'Уролог: диагностика и лечение болезней мочеполовой системы, конфиденциально.' },
+  { id: 'xirurgiya', name: 'Центр хирургии', lead: 'Оперативное лечение: хирург подбирает метод под каждого пациента.' },
+  { id: 'lor-otdelenie', name: 'ЛОР отделение', lead: 'ЛОР-врач: болезни уха, горла и носа.' },
+  { id: 'poliklinicheskoe-otdelenie', name: 'Поликлиническое отделение', lead: 'Терапевт и узкие специалисты: осмотр, обследование и лечение.' },
+  { id: 'imagekroha', name: 'Детская клиника «ИмиджКроха»', lead: 'Детская стоматология: лечение зубов, брекеты, чистка, всё в одном месте.' },
+  { id: 'plasticheskaya-xirurgiya', name: 'Пластическая хирургия', lead: 'Коррекция внешности, возрастных изменений и последствий травм.' },
+  { id: 'kosmetologiya', name: 'Эстетическая косметология', lead: 'Врачебная косметология для лица и тела, для женщин и мужчин.' },
+  { id: 'meditsinskie-spravki', name: 'Медицинские справки', lead: 'Справки о состоянии здоровья для взрослых и детей, с обследованием в клинике.' },
+  { id: 'diagnosticheskoe-otdelenie', name: 'Отделение диагностики', lead: 'МРТ, КТ, УЗИ и другие обследования, чтобы точно поставить диагноз.' },
+  { id: 'laboratornye-issledovaniya', name: 'Клинико-диагностическая лаборатория', lead: 'Своя лаборатория, сдать анализы можно на Казанском шоссе и ул. Новой.' },
+  { id: 'tsentr-onkologii', name: 'Центр онкологии', lead: 'Диагностика и лечение доброкачественных и злокачественных новообразований.' },
+  { id: 'travmatologiya-i-ortopediya', name: 'Центр травматологии', lead: 'Травмы и болезни костей и суставов, плановые операции и эндопротезирование.' },
+  { id: 'tsentr-nejrohirurgii', name: 'Центр нейрохирургии', lead: 'Грыжи дисков, стеноз, остеохондроз и другие болезни позвоночника.' },
 ];
 export const clinicDeptName = (id: string) => CLINIC_DEPTS.find((d) => d.id === id)?.name ?? deptName(id);
 
 /** Cards for «Услуги и цены»: the clinic's 15 departments with what is done there, doctors, price «от» and booking. */
 export function clinicCards(doctorCount: (id: string) => number) {
-  return CLINIC_DEPTS.flatMap(({ id, name }) => {
+  return CLINIC_DEPTS.flatMap(({ id, name, lead }) => {
     const d = departments.find((x) => x.id === id);
     if (!d) return [];
     const docs = doctorCount(id);
     const top = serviceTree(id).map((t) => t.title);
     const q = bookingQuery(id, docs > 0);
-    return [{ id, name, from: deptFromPrice(d), doctors: docs, services: deptServices(id).length, top, book: q === null ? null : `${pageHref('doctors')}${q}` }];
+    return [{ id, name, lead, from: deptFromPrice(d), doctors: docs, services: deptServices(id).length, top, book: q === null ? null : `${pageHref('doctors')}${q}` }];
   });
 }
 

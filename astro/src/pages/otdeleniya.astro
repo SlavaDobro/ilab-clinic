@@ -1,20 +1,19 @@
 ---
 // «Отделения» (old address /otdeleniya.html): the clinic's 15 departments exactly as in «Выберите отделение клиники»
-// on the old site (CLINIC_DEPTS, same order and names): what is done there, doctors, price «от», «Цены» (opens
-// «Услуги и цены» with this department) and «Записаться». Everything comes from the backup; nothing is invented.
+// on the old site (CLINIC_DEPTS, same order and names). Each card is a door into the department: its glossy icon
+// (generated through ChatGPT in the mascot's material), one plain sentence from the department's own text, and facts:
+// doctors, services, price «от». Everything comes from the backup; nothing is invented.
 import Layout from '../site/Layout.astro';
-import { priceCatalog } from '../site/prices-data';
 import { pageHref, deptHref, doctorsWord, PHONE, PHONE_HREF } from '../site/data';
-import { clinicCards } from '../site/services-data';
+import { clinicCards, DEPT_ICON_FILE, deptIconHref, servicesWord } from '../site/services-data';
+import fs from 'node:fs';
+import path from 'node:path';
 import { doctors, rub } from '../lib/data';
 
-const { depts: priced } = priceCatalog();
-const hasPrices = new Set(priced.map((d) => d.id));
 const docCount = (id: string) => doctors.filter((d) => d.departments.includes(id)).length;
-const SHOW = 3;
-const cards = clinicCards(docCount).map((d) => ({ ...d, shown: d.top.slice(0, SHOW), more: Math.max(0, d.services - SHOW) }));
+const cards = clinicCards(docCount).map((d) => ({ ...d, icon: fs.existsSync(path.join(process.cwd(), DEPT_ICON_FILE(d.id))) ? deptIconHref(d.id) : null }));
 ---
-<Layout page="services" title="Отделения клиники ИмиджЛаб" description="Отделения клиники ИмиджЛаб в Нижнем Новгороде: что в них делают, врачи, цены и запись.">
+<Layout page="services" title="Отделения клиники ИмиджЛаб" description="Отделения клиники ИмиджЛаб в Нижнем Новгороде: чем занимается каждое, кто принимает, цены и запись.">
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
     <ol>
       <li><a href={pageHref('home')}>Главная</a></li>
@@ -22,73 +21,96 @@ const cards = clinicCards(docCount).map((d) => ({ ...d, shown: d.top.slice(0, SH
     </ol>
   </nav>
 
-  <section class="c-wrap cs-catalog" aria-labelledby="cs-title">
-    <h1 id="cs-title" class="c-h1 cs-h1">Отделения</h1>
-    <p class="c-muted cs-lead">Выберите отделение клиники: что там делают, кто принимает, цены и запись.</p>
-    <ul class="cs-cards">
-      {cards.map((d) => (
-        <li class="cs-card">
-          <h3 class="cs-card__name"><a href={deptHref(d.id)}>{d.name}</a></h3>
-          {d.shown.length > 0
-            ? <p class="cs-card__what">{d.shown.join(', ')}{d.more > 0 && <span> и ещё {d.more}</span>}</p>
-            : <p class="cs-card__what">Подробности у администратора</p>}
-          <div class="cs-card__foot">
-            <p class="cs-card__facts">
-              {d.doctors > 0 && <span><b class="c-num">{d.doctors}</b> {doctorsWord(d.doctors)}</span>}
-              {d.from && <span>от <b class="c-num">{rub(d.from)}</b></span>}
-            </p>
-            <span class="cs-card__acts">
-              {hasPrices.has(d.id) && <a class="c-btn c-btn--line cs-card__btn" href={`${pageHref('prices')}?dept=${d.id}`}>Цены<span class="c-sr">: {d.name}</span></a>}
-              {d.book
-                ? <a class="c-btn c-btn--soft cs-card__btn" href={d.book}>Записаться<span class="c-sr">: {d.name}</span></a>
-                : <a class="c-btn c-btn--soft cs-card__btn" href={PHONE_HREF}>Позвонить</a>}
-            </span>
+  <section class="c-wrap od" aria-labelledby="od-title">
+    <header class="od-head">
+      <h1 id="od-title" class="c-h1 od-h1">Отделения клиники</h1>
+      <p class="c-muted od-lead">{cards.length} отделений. В каждом: чем занимаются, кто принимает, цены и запись.</p>
+    </header>
+    <ul class="od-grid">
+      {cards.map((d, i) => (
+        <li class="od-card" style={`--i:${i}`}>
+          <div class="od-card__art" aria-hidden="true">
+            {d.icon ? <img src={d.icon} width="160" height="160" alt="" loading={i < 6 ? 'eager' : 'lazy'} decoding="async" /> : <span class="od-card__dot" />}
           </div>
+          <h2 class="od-card__name"><a href={deptHref(d.id)}>{d.name}</a></h2>
+          <p class="od-card__lead">{d.lead}</p>
+          <ul class="od-card__facts" aria-label="Коротко">
+            {d.doctors > 0 && <li><b class="c-num">{d.doctors}</b> {doctorsWord(d.doctors)}</li>}
+            {d.services > 0 && <li><b class="c-num">{d.services}</b> {servicesWord(d.services)}</li>}
+            {d.from && <li>от <b class="c-num">{rub(d.from)}</b></li>}
+          </ul>
+          <span class="od-card__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
         </li>
       ))}
     </ul>
-    <div class="cs-foot">
+    <div class="od-foot">
       <p class="c-warn">Имеются противопоказания, необходима консультация специалиста.</p>
-      <p class="c-small c-muted">Цены справочные, точную стоимость уточняйте у администратора: <a href={PHONE_HREF}>{PHONE}</a>.</p>
+      <p class="c-small c-muted">Не знаете, в какое отделение? Администратор подскажет: <a href={PHONE_HREF}>{PHONE}</a>. Все цены — в разделе <a href={pageHref('prices')}>«Услуги и цены»</a>.</p>
     </div>
   </section>
 </Layout>
 
 <style>
-  .cs-h1 { margin: clamp(8px, 1.6vw, 20px) 0 0; }
-  .cs-lead { margin: -6px 0 6px; font-size: 1.0625rem; }
-  .cs-catalog { display: grid; gap: 16px; }
+  .od { display: grid; gap: clamp(18px, 2.4vw, 28px); }
+  .od-head { display: grid; gap: 8px; margin-top: clamp(8px, 1.6vw, 20px); }
+  .od-h1 { margin: 0; }
+  .od-lead { margin: 0; max-width: 60ch; font-size: 1.0625rem; }
 
-  .cs-cards { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  /* The whole card opens the department (the name's link covers it); the buttons sit above that layer. */
-  .cs-card { position: relative; display: grid; grid-template-rows: auto 1fr auto; padding: 22px 22px 18px; border-radius: 24px; background: var(--c-surface);
-    box-shadow: 0 0 0 1px var(--c-line); transition: box-shadow 0.2s ease, transform 0.2s var(--c-ease); }
-  .cs-card:hover { box-shadow: 0 0 0 1.5px var(--c-brand-soft-2), 0 22px 40px -26px rgba(16, 22, 63, 0.45); transform: translateY(-2px); }
-  .cs-card:has(.cs-card__name a:focus-visible) { outline: 3px solid var(--c-focus); outline-offset: 3px; }
-  .cs-card__name { margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
-  .cs-card__name a { color: var(--c-ink); text-decoration: none; }
-  .cs-card__name a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
-  .cs-card__name a:focus-visible { outline: none; }
-  .cs-card:hover .cs-card__name a { color: var(--c-brand); }
-  .cs-card__what { margin: 10px 0 0; font-size: 0.9375rem; line-height: 1.45; color: var(--c-ink); }
-  .cs-card__what span { color: var(--c-muted); }
-  .cs-card__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--c-line); }
-  .cs-card__facts { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; font-size: 0.9375rem; color: var(--c-muted); }
-  .cs-card__facts b { color: var(--c-ink); font-weight: 600; }
-  .cs-card__acts { position: relative; z-index: 1; display: flex; gap: 8px; flex: none; }
-  .cs-card__btn { min-height: 44px; padding-inline: 16px; }
+  .od-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
-  .cs-foot { display: grid; gap: 8px; }
-  .cs-foot p { margin: 0; }
-  @media (prefers-reduced-motion: reduce) { .cs-card { transition: none; } .cs-card:hover { transform: none; } }
+  /* The card is one link (the name's ::after covers it). The icon sits in a soft glow taken from Лаби's orb. */
+  .od-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto;
+    column-gap: 12px; padding: 22px 22px 20px; border-radius: 28px; background: var(--c-surface); overflow: hidden; isolation: isolate;
+    box-shadow: 0 0 0 1px var(--c-line); transition: box-shadow 0.25s ease, transform 0.25s var(--c-ease); }
+  .od-card::before { content: ''; position: absolute; z-index: -1; top: -70px; right: -70px; width: 260px; height: 260px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(143, 160, 255, 0.42), rgba(255, 179, 107, 0.22) 55%, transparent);
+    transition: transform 0.4s var(--c-ease), opacity 0.3s ease; opacity: 0.75; }
+  .od-card__art { grid-column: 2; grid-row: 1 / 3; align-self: start; width: 112px; height: 112px; margin: -8px -6px 0 0; display: grid; place-items: center; }
+  .od-card__art img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 18px rgba(0, 26, 139, 0.22)); transition: transform 0.35s var(--c-ease); }
+  .od-card__dot { width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 8%, #8fa0ff 30%, #2f49e8 60%, #001a8b); }
+  .od-card__name { grid-column: 1; grid-row: 1; margin: 4px 0 0; font-size: 1.3125rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; text-wrap: balance; hyphens: auto; }
+  .od-card__name a { color: var(--c-ink); text-decoration: none; }
+  .od-card__name a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
+  .od-card__name a:focus-visible { outline: none; }
+  .od-card:has(.od-card__name a:focus-visible) { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+  .od-card__lead { grid-column: 1; grid-row: 2; margin: 10px 0 0; color: var(--c-muted); font-size: 0.9375rem; line-height: 1.5; max-width: 42ch; }
+  .od-card__facts { grid-column: 1 / -1; grid-row: 3; align-self: end; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 52px 0 0; }
+  .od-card__facts li { padding: 5px 11px; border-radius: 999px; background: var(--c-bg); font-size: 0.875rem; color: var(--c-muted); white-space: nowrap; }
+  .od-card__facts b { color: var(--c-ink); font-weight: 600; }
+  .od-card__go { position: absolute; right: 18px; bottom: 18px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--c-bg); color: var(--c-brand); transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s var(--c-ease); }
+  .od-card__go svg { width: 20px; height: 20px; }
 
-  @media (max-width: 1100px) { .cs-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (hover: hover) {
+    .od-card:hover { box-shadow: 0 0 0 1.5px var(--c-brand-soft-2), 0 26px 44px -28px rgba(16, 22, 63, 0.5); transform: translateY(-3px); }
+    .od-card:hover::before { transform: scale(1.15); opacity: 1; }
+    .od-card:hover .od-card__art img { transform: translateY(-4px) rotate(-4deg) scale(1.05); }
+    .od-card:hover .od-card__go { background: var(--c-brand); color: #fff; transform: rotate(45deg); }
+    .od-card:hover .od-card__name a { color: var(--c-brand); }
+  }
+
+  /* One moment on load: the icons settle in one after another. */
+  @media (prefers-reduced-motion: no-preference) {
+    .od-card__art img { animation: od-in 0.6s var(--c-ease) both; animation-delay: calc(var(--i) * 40ms); }
+    @keyframes od-in { from { opacity: 0; transform: translateY(10px) scale(0.92); } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .od-card, .od-card::before, .od-card__art img, .od-card__go { transition: none; }
+  }
+
+  .od-foot { display: grid; gap: 10px; margin-top: 8px; }
+
+  @media (max-width: 1100px) { .od-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* Phone: compact rows, icon on the left, so 15 departments fit without endless scrolling. */
   @media (max-width: 640px) {
-    .cs-cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-    .cs-card { padding: 18px 16px 14px; border-radius: 22px; }
-    .cs-card__name { font-size: 1.125rem; }
-    .cs-card__foot { margin-top: 14px; padding-top: 12px; }
-    .cs-card__acts { flex: 1 1 100%; }
-    .cs-card__btn { flex: 1; }
+    .od-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .od-card { grid-template-columns: 72px minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: 14px; padding: 16px 16px 16px 12px; border-radius: 24px; }
+    .od-card::before { top: -80px; left: -80px; right: auto; width: 200px; height: 200px; }
+    .od-card__art { grid-column: 1; grid-row: 1 / 4; align-self: start; width: 72px; height: 72px; margin: 0; }
+    .od-card__name { grid-column: 2; grid-row: 1; margin: 0; padding-right: 30px; font-size: 1.125rem; }
+    .od-card__lead { grid-column: 2; grid-row: 2; margin-top: 4px; font-size: 0.875rem; }
+    .od-card__facts { grid-column: 2; grid-row: 3; margin: 10px 0 0; }
+    .od-card__facts li { padding: 4px 9px; font-size: 0.8125rem; }
+    .od-card__go { top: 14px; right: 12px; bottom: auto; width: 32px; height: 32px; background: transparent; }
   }
 </style>
