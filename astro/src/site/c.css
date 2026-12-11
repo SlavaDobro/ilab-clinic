@@ -433,6 +433,11 @@ body.c-body {
   .c-labi__sub { display: block; margin: -8px 0 2px; color: var(--c-muted); font-size: 0.9375rem; }
   .c-labi__panel > * { opacity: 0; transform: translateY(10px); transition: opacity 0.2s ease, transform 0.3s var(--c-ease); }
   .c-labi.is-open .c-labi__panel > * { opacity: 1; transform: none; transition-delay: 0.16s; }
+  .c-labi__panel:focus { outline: none; }
+  /* Typing: the keyboard takes the bottom, the dock steps aside and the card sits right on top of the keyboard. */
+  .c-body.is-typing:has(.c-labi.is-open) .c-dock { opacity: 0; visibility: hidden; pointer-events: none; }
+  .c-body.is-typing .c-labi__sub { display: none; }
+  .c-body.is-typing .c-labi.is-open .c-labi__panel { bottom: calc(8px + var(--c-kb, 0px)); max-height: calc(var(--c-vvh, 100dvh) - var(--c-header-flow) - 16px); }
 
   /* Her hello floats above the notch, tail down to her. */
   .c-labi__hi { position: fixed; top: auto; bottom: calc(var(--c-dock-top) - 2px); left: 50%; right: auto; border-radius: 20px; text-align: center; transform-origin: 50% 100%; transform: translate(-50%, 6px) scale(0.9); }

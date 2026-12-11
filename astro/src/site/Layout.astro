@@ -28,7 +28,7 @@ const orb = ORB_HTML;
 <html lang="ru" data-dir="c">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="robots" content="noindex, nofollow" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -157,7 +157,7 @@ const orb = ORB_HTML;
 
     {dialogData && (
       <div class:list={['c-labi', { 'c-labi--home': home }]} data-labi>
-        <section class="c-labi__panel" id="c-labi-panel" aria-labelledby="c-labi-t">
+        <section class="c-labi__panel" id="c-labi-panel" aria-labelledby="c-labi-t" tabindex="-1">
           <div class="c-labi__head">
             <p class="c-labi__t" id="c-labi-t"><b>Лаби</b><span>помощник клиники</span></p>
             <button type="button" class="c-labi__x" data-labi-close aria-label="Свернуть Лаби">
@@ -300,6 +300,7 @@ const orb = ORB_HTML;
     if (!labi || !labiPanel) return;
     if (open) closeMenu();
     labi.classList.toggle('is-open', open);
+    if (!open) document.body.classList.remove('is-typing');
     labi.classList.remove('is-hi');
     for (const b of [labiBtn, topBtn]) {
       b?.setAttribute('aria-expanded', String(open));
@@ -309,7 +310,9 @@ const orb = ORB_HTML;
     // She listens while the field is empty; the assistant takes over her face once you type.
     const field = document.getElementById('c-labi-input') as HTMLTextAreaElement | null;
     if (!field?.value) labiOrbs.forEach((o) => (o.dataset.state = open ? 'listening' : 'idle'));
-    if (open) setTimeout(() => field?.focus({ preventScroll: true }), shown(topBtn) ? 260 : 80);
+    // On a phone the keyboard would cover everything, so the card opens without it: focus goes to the card,
+    // and the keyboard comes up only when you tap the field. Desktop goes straight to the field.
+    if (open) setTimeout(() => (shown(topBtn) ? labiPanel : field)?.focus({ preventScroll: true }), shown(topBtn) ? 260 : 80);
     else if (focusBtn) (shown(topBtn) ? topBtn : labiBtn)?.focus();
   }
   if (labi && labiPanel) {
@@ -324,6 +327,17 @@ const orb = ORB_HTML;
       if (labi.classList.contains('is-open') && !labiPanel.contains(t) && !labiBtn?.contains(t) && !topBtn?.contains(t)) setLabi(false);
     });
     if (!isHome) window.addEventListener('c-ask', () => setLabi(true));
+    // While typing, a tap on the mic, send or a hint must not drop the keyboard first:
+    // the card would jump down between press and release and the tap would be lost.
+    const keepTyping = (e: Event) => {
+      const f = document.activeElement;
+      if (f instanceof HTMLTextAreaElement && labiPanel.contains(f) && (e.target as Element).closest('button')) e.preventDefault();
+    };
+    labiPanel.addEventListener('pointerdown', keepTyping);
+    labiPanel.addEventListener('mousedown', keepTyping);
+    // Typing state for the layout (the dock steps aside, the card sits on the keyboard).
+    labiPanel.addEventListener('focusin', (e) => { if (e.target instanceof HTMLTextAreaElement) document.body.classList.add('is-typing'); });
+    labiPanel.addEventListener('focusout', (e) => { if (e.target instanceof HTMLTextAreaElement) document.body.classList.remove('is-typing'); });
     // Once per visit she says hello (where she is visible), then goes quiet.
     try {
       if (!sessionStorage.getItem('labi-hi') && (shown(labiBtn) || shown(topBtn))) {
@@ -335,6 +349,19 @@ const orb = ORB_HTML;
         }, 2200);
       }
     } catch {}
+  }
+
+  // Where the keyboard is (Safari keeps fixed things behind it): how much of the bottom it covers and how tall the visible part is.
+  const vv = window.visualViewport;
+  if (vv) {
+    const root = document.documentElement;
+    const kb = () => {
+      root.style.setProperty('--c-kb', `${Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop))}px`);
+      root.style.setProperty('--c-vvh', `${Math.round(vv.height)}px`);
+    };
+    vv.addEventListener('resize', kb);
+    vv.addEventListener('scroll', kb);
+    kb();
   }
 
   document.querySelectorAll<HTMLElement>('[data-ask]').forEach((el) =>
