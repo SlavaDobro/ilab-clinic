@@ -14,8 +14,7 @@ const home = page === 'home';
 const dialogData = await assistantData();
 const nav = [
   { href: pageHref('doctors'), label: 'Специалисты', key: 'doctors' },
-  { href: pageHref('services'), label: 'Услуги и отделения', key: 'services' },
-  { href: pageHref('prices'), label: 'Цены', key: 'prices' },
+  { href: pageHref('services'), label: 'Услуги и цены', key: 'services' },
   { href: pageHref('labs'), label: 'Анализы', key: 'labs' },
   { href: pageHref('reviews'), label: 'Отзывы', key: 'reviews' },
   { href: pageHref('contacts'), label: 'Контакты', key: 'contacts' },
@@ -92,7 +91,7 @@ const orb = ORB_HTML;
           <nav aria-labelledby="cf-pat">
             <h2 id="cf-pat">Пациентам</h2>
             <ul>
-              <li><a href={pageHref('prices')}>Цены</a></li>
+              <li><a href={pageHref('services')}>Услуги и цены</a></li>
               <li><a href={pageHref('labs')}>Анализы</a></li>
               <li><a href={pageHref('scan')}>МРТ и КТ</a></li>
               <li><a href="https://lk.ilab-clinic.ru/">Результаты анализов в личном кабинете</a></li>
@@ -134,7 +133,7 @@ const orb = ORB_HTML;
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6" /><path d="M5 20.5c.6-3.6 3.4-6 7-6s6.4 2.4 7 6" /></svg>
         <span>Специалисты</span>
       </a>
-      <a class="c-dock__it" href={pageHref('prices')} aria-current={page === 'prices' ? 'page' : undefined}>
+      <a class="c-dock__it" href={pageHref('services')} aria-current={page === 'services' || page === 'prices' ? 'page' : undefined}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 20.5v-17h5.2a4.3 4.3 0 0 1 0 8.6H6.5M6.5 16h8" /></svg>
         <span>Цены</span>
       </a>

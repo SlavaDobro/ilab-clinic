@@ -53,14 +53,14 @@ const SHOW_DOCS = 8;
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
     <ol>
       <li><a href={pageHref('home')}>Главная</a></li>
-      <li><a href={pageHref('services')}>Услуги и отделения</a></li>
+      <li><a href={pageHref('services')}>Услуги и цены</a></li>
       <li><span aria-current="page">{name}</span></li>
     </ol>
   </nav>
 
   <header class="c-wrap cd-head">
     <div class="cd-head__text">
-      {group && <a class="cd-eyebrow" href={`${pageHref('services')}#g-${group.id}`}>{group.title}</a>}
+      {group && <a class="cd-eyebrow" href={pageHref('services')}>{group.title}</a>}
       <h1 class="c-h1">{name}</h1>
       {simple(d.title) !== simple(name) && <p class="cd-official c-muted">{d.title}</p>}
     </div>

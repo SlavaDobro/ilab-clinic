@@ -1,169 +1,102 @@
 ---
-// «Услуги и отделения»: plain and literal. On top, the directions as tabs (tap one and only its departments stay);
-// below, one card per department: what it is, a few things done there, how many doctors, the price «от»,
-// and «Записаться». The whole card opens the department. Everything comes from the clinic's data; works without JS.
+// «Услуги и цены» (former «Услуги и отделения» + «Цены», merged at the client's request).
+// On top, the price search with popular prices (PricesAsk island). Below it, while nothing is searched, the clinic's
+// 15 departments exactly as in «Выберите отделение клиники» on the old site (CLINIC_DEPTS, same order and names):
+// what is done there, doctors, price «от», «Цены» and «Записаться». Searching or tapping «Цены» hides the cards and
+// shows the price lists (see PricesAsk). Everything comes from the backup; nothing is invented.
 import Layout from '../site/Layout.astro';
-import { pageHref, deptHref, doctorsWord, PHONE, PHONE_HREF } from '../site/data';
-import { catalogue, deptsWord, serviceTree, bookingQuery } from '../site/services-data';
+import PricesAsk from '../site/PricesAsk.svelte';
+import { priceCatalog, LABS_ID } from '../site/prices-data';
+import { pageHref, deptHref, doctorsWord, PHONE, PHONE_HREF, DEPT_HREF_TEMPLATE } from '../site/data';
+import { clinicCards } from '../site/services-data';
 import { doctors, rub } from '../lib/data';
 
+const { raw, depts: priced } = priceCatalog();
+const hasPrices = new Set(priced.map((d) => d.id));
 const docCount = (id: string) => doctors.filter((d) => d.departments.includes(id)).length;
-// One colour per direction: the tab dot and the strip on top of each card.
-const TONE: Record<string, string> = {
-  diagnostika: '#2f54eb',
-  stomatologiya: '#0a8f92',
-  vzroslym: '#e86c00',
-  detyam: '#dca000',
-  hirurgiya: '#c0326b',
-  krasota: '#9256d9',
-  vosstanovlenie: '#2a9257',
-};
 const SHOW = 3;
-const cat = catalogue(docCount).map((g) => ({
-  ...g,
-  tone: TONE[g.id] ?? '#001a8b',
-  depts: g.depts.map((d) => {
-    const top = serviceTree(d.id).map((t) => t.title);
-    const q = bookingQuery(d.id, d.doctors > 0);
-    return { ...d, top: top.slice(0, SHOW), more: Math.max(0, d.services - SHOW), book: q === null ? null : `${pageHref('doctors')}${q}` };
-  }),
-}));
+const cards = clinicCards(docCount).map((d) => ({ ...d, shown: d.top.slice(0, SHOW), more: Math.max(0, d.services - SHOW) }));
 ---
-<Layout page="services" title="Услуги и отделения клиники ИмиджЛаб" description="Все отделения клиники ИмиджЛаб в Нижнем Новгороде: что в них делают, сколько врачей, цены и запись.">
+<Layout page="services" title="Услуги и цены клиники ИмиджЛаб" description="Услуги и цены клиники ИмиджЛаб в Нижнем Новгороде: отделения клиники, что в них делают, врачи, прайс и запись.">
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
     <ol>
       <li><a href={pageHref('home')}>Главная</a></li>
-      <li><span aria-current="page">Услуги и отделения</span></li>
+      <li><span aria-current="page">Услуги и цены</span></li>
     </ol>
   </nav>
-  <h1 class="c-sr">Услуги и отделения</h1>
+  <section class="c-wrap" aria-labelledby="cs-title">
+    <h1 id="cs-title" class="c-h1 cs-h1">Услуги и цены</h1>
+    <PricesAsk client:load raw={raw} deptHref={DEPT_HREF_TEMPLATE} labsHref={pageHref('labs')} labsId={LABS_ID} phone={PHONE} phoneHref={PHONE_HREF} />
+  </section>
 
-  <!-- Directions as tabs: without JS they are plain links to the sections below. -->
-  <div class="cs-tabs-bar">
-    <nav class="c-wrap cs-tabs" aria-label="Направления" data-tabs>
-      <ul>
-        <li><a href="#all" data-f="all" aria-current="true">Все отделения</a></li>
-        {cat.map((g) => <li><a href={`#g-${g.id}`} data-f={g.id} style={`--tone:${g.tone}`}><i aria-hidden="true"></i>{g.title}</a></li>)}
-      </ul>
-    </nav>
-  </div>
-
-  <div class="c-wrap cs-list" id="all">
-    {cat.map((g) => (
-      <section class="cs-group" id={`g-${g.id}`} data-g={g.id} aria-labelledby={`g-${g.id}-t`} style={`--tone:${g.tone}`}>
-        <h2 id={`g-${g.id}-t`} class="cs-group__t">{g.title}<span>{g.depts.length} {deptsWord(g.depts.length)}</span></h2>
-        <ul class="cs-cards">
-          {g.depts.map((d) => (
-            <li class="cs-card">
-              <h3 class="cs-card__name"><a href={deptHref(d.id)}>{d.name}</a></h3>
-              {d.full && <p class="cs-card__full">{d.full}</p>}
-              {d.top.length > 0
-                ? <p class="cs-card__what">{d.top.join(', ')}{d.more > 0 && <span> и ещё {d.more}</span>}</p>
-                : <p class="cs-card__what">Подробности у администратора</p>}
-              <div class="cs-card__foot">
-                <p class="cs-card__facts">
-                  {d.doctors > 0 && <span><b class="c-num">{d.doctors}</b> {doctorsWord(d.doctors)}</span>}
-                  {d.from && <span>от <b class="c-num">{rub(d.from)}</b></span>}
-                </p>
-                {d.book
-                  ? <a class="c-btn c-btn--soft cs-card__book" href={d.book}>Записаться</a>
-                  : <a class="c-btn c-btn--soft cs-card__book" href={PHONE_HREF}>Позвонить</a>}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))}
+  <section class="c-wrap cs-catalog" aria-labelledby="cs-depts-t">
+    <h2 id="cs-depts-t" class="cs-catalog__t">Выберите отделение клиники</h2>
+    <ul class="cs-cards">
+      {cards.map((d) => (
+        <li class="cs-card">
+          <h3 class="cs-card__name"><a href={deptHref(d.id)}>{d.name}</a></h3>
+          {d.shown.length > 0
+            ? <p class="cs-card__what">{d.shown.join(', ')}{d.more > 0 && <span> и ещё {d.more}</span>}</p>
+            : <p class="cs-card__what">Подробности у администратора</p>}
+          <div class="cs-card__foot">
+            <p class="cs-card__facts">
+              {d.doctors > 0 && <span><b class="c-num">{d.doctors}</b> {doctorsWord(d.doctors)}</span>}
+              {d.from && <span>от <b class="c-num">{rub(d.from)}</b></span>}
+            </p>
+            <span class="cs-card__acts">
+              {hasPrices.has(d.id) && <a class="c-btn c-btn--line cs-card__btn" href={`${pageHref('services')}?dept=${d.id}`} data-prices-dept={d.id}>Цены<span class="c-sr">: {d.name}</span></a>}
+              {d.book
+                ? <a class="c-btn c-btn--soft cs-card__btn" href={d.book}>Записаться<span class="c-sr">: {d.name}</span></a>
+                : <a class="c-btn c-btn--soft cs-card__btn" href={PHONE_HREF}>Позвонить</a>}
+            </span>
+          </div>
+        </li>
+      ))}
+    </ul>
     <div class="cs-foot">
       <p class="c-warn">Имеются противопоказания, необходима консультация специалиста.</p>
       <p class="c-small c-muted">Цены справочные, точную стоимость уточняйте у администратора: <a href={PHONE_HREF}>{PHONE}</a>.</p>
     </div>
-  </div>
+  </section>
 </Layout>
 
-<script>
-  // Tabs: show one direction at a time (or all). The choice lives in the address (#g-…), so links to a direction work.
-  const nav = document.querySelector<HTMLElement>('[data-tabs]');
-  const tabs = [...(nav?.querySelectorAll<HTMLAnchorElement>('a[data-f]') ?? [])];
-  const groups = [...document.querySelectorAll<HTMLElement>('[data-g]')];
-  const list = document.getElementById('all');
-  const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') as ScrollBehavior;
-  const apply = (f: string, scroll: boolean) => {
-    if (!tabs.some((t) => t.dataset.f === f)) f = 'all';
-    tabs.forEach((t) => (t.dataset.f === f ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
-    groups.forEach((g) => (g.hidden = f !== 'all' && g.dataset.g !== f));
-    const on = tabs.find((t) => t.dataset.f === f);
-    const ul = on?.closest('ul');
-    if (on && ul) ul.scrollTo({ left: on.offsetLeft - (ul.clientWidth - on.offsetWidth) / 2, behavior: smooth() });
-    if (scroll) list?.scrollIntoView({ block: 'start', behavior: smooth() });
-  };
-  const fromHash = () => (location.hash.startsWith('#g-') ? location.hash.slice(3) : 'all');
-  tabs.forEach((t) => t.addEventListener('click', (e) => {
-    e.preventDefault();
-    const f = t.dataset.f!;
-    history.replaceState(null, '', f === 'all' ? location.pathname + location.search : `#g-${f}`);
-    apply(f, !!list && list.getBoundingClientRect().top < 0);
-  }));
-  apply(fromHash(), false);
-  addEventListener('hashchange', () => apply(fromHash(), false));
-</script>
-
 <style>
-  /* ---------- tabs ---------- */
-  .cs-tabs-bar { position: sticky; top: calc(var(--c-header-flow) + 2px); z-index: 20; margin-top: clamp(8px, 1.4vw, 16px); padding-block: 8px; background: linear-gradient(var(--c-bg) 75%, transparent); }
-  .cs-tabs ul { list-style: none; display: flex; gap: 6px; overflow-x: auto; margin-inline: calc(-1 * var(--c-gutter)); padding: 2px var(--c-gutter) 4px; scrollbar-width: none; }
-  .cs-tabs ul::-webkit-scrollbar { display: none; }
-  .cs-tabs li { flex: none; }
-  .cs-tabs a { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 13px; border-radius: 999px; background: var(--c-surface); color: var(--c-ink) !important; font-weight: 600; font-size: 0.9375rem; text-decoration: none !important; white-space: nowrap;
-    box-shadow: 0 0 0 1px var(--c-line); transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
-  .cs-tabs a:hover { box-shadow: 0 0 0 1.5px var(--c-brand); }
-  .cs-tabs i { width: 10px; height: 10px; border-radius: 50%; background: var(--tone); }
-  .cs-tabs a span { color: var(--c-muted); font-weight: 500; }
-  .cs-tabs a[aria-current] { background: var(--c-brand); color: #fff !important; box-shadow: none; }
-  .cs-tabs a[aria-current] span { color: rgba(255, 255, 255, 0.78); }
-  .cs-tabs a[aria-current] i { box-shadow: 0 0 0 2px #fff; }
-
-  /* ---------- groups and cards ---------- */
-  .cs-list { display: grid; gap: clamp(28px, 3.5vw, 44px); margin-top: clamp(22px, 3vw, 36px); scroll-margin-top: calc(var(--c-header-flow) + 80px); }
-  .cs-group { display: grid; gap: 14px; scroll-margin-top: calc(var(--c-header-flow) + 80px); }
-  .cs-group[hidden] { display: none; }
-  .cs-group__t { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 0; font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem); letter-spacing: -0.025em; line-height: 1.15; }
-  .cs-group__t::before { content: ''; align-self: center; width: 14px; height: 14px; border-radius: 50%; background: var(--tone); }
-  .cs-group__t span { font-size: 0.9375rem; font-weight: 500; letter-spacing: 0; color: var(--c-muted); }
+  .cs-h1 { margin: clamp(8px, 1.6vw, 20px) 0 clamp(14px, 2vw, 22px); }
+  /* The price search took over: the cards step aside (PricesAsk sets html[data-prices]). */
+  :global(html[data-prices]) .cs-catalog { display: none; }
+  .cs-catalog { display: grid; gap: 16px; margin-top: clamp(28px, 3.5vw, 44px); }
+  .cs-catalog__t { margin: 0; font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem); letter-spacing: -0.025em; line-height: 1.15; }
 
   .cs-cards { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  /* The whole card opens the department (the name's link covers it); «Записаться» sits above that layer. */
-  .cs-card { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; padding: 22px 22px 18px; border-radius: 24px; background: var(--c-surface);
-    box-shadow: inset 0 4px 0 var(--tone), 0 0 0 1px var(--c-line); transition: box-shadow 0.2s ease, transform 0.2s var(--c-ease); }
-  .cs-card:hover { box-shadow: inset 0 4px 0 var(--tone), 0 0 0 1px var(--c-line), 0 22px 40px -26px rgba(16, 22, 63, 0.45); transform: translateY(-2px); }
+  /* The whole card opens the department (the name's link covers it); the buttons sit above that layer. */
+  .cs-card { position: relative; display: grid; grid-template-rows: auto 1fr auto; padding: 22px 22px 18px; border-radius: 24px; background: var(--c-surface);
+    box-shadow: 0 0 0 1px var(--c-line); transition: box-shadow 0.2s ease, transform 0.2s var(--c-ease); }
+  .cs-card:hover { box-shadow: 0 0 0 1.5px var(--c-brand-soft-2), 0 22px 40px -26px rgba(16, 22, 63, 0.45); transform: translateY(-2px); }
   .cs-card:has(.cs-card__name a:focus-visible) { outline: 3px solid var(--c-focus); outline-offset: 3px; }
   .cs-card__name { margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
   .cs-card__name a { color: var(--c-ink); text-decoration: none; }
   .cs-card__name a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
   .cs-card__name a:focus-visible { outline: none; }
   .cs-card:hover .cs-card__name a { color: var(--c-brand); }
-  .cs-card__full { margin: 2px 0 0; font-size: 0.875rem; color: var(--c-muted); }
-  .cs-card__what { margin: 12px 0 0; font-size: 0.9375rem; line-height: 1.45; color: var(--c-ink); }
+  .cs-card__what { margin: 10px 0 0; font-size: 0.9375rem; line-height: 1.45; color: var(--c-ink); }
   .cs-card__what span { color: var(--c-muted); }
-  .cs-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--c-line); }
+  .cs-card__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--c-line); }
   .cs-card__facts { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; font-size: 0.9375rem; color: var(--c-muted); }
   .cs-card__facts b { color: var(--c-ink); font-weight: 600; }
-  .cs-card__book { position: relative; z-index: 1; flex: none; min-height: 44px; padding-inline: 18px; }
+  .cs-card__acts { position: relative; z-index: 1; display: flex; gap: 8px; flex: none; }
+  .cs-card__btn { min-height: 44px; padding-inline: 16px; }
 
   .cs-foot { display: grid; gap: 8px; }
   .cs-foot p { margin: 0; }
-  @media (prefers-reduced-motion: reduce) { .cs-card, .cs-tabs a { transition: none; } .cs-card:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .cs-card { transition: none; } .cs-card:hover { transform: none; } }
 
   @media (max-width: 1100px) { .cs-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 760px) {
-    /* Phones: the tabs scroll sideways in one row and stay under the logo tab. */
-    .cs-tabs-bar { top: calc(var(--c-header-flow) - 4px); padding-block: 6px; }
-    .cs-tabs a { min-height: 44px; padding: 0 14px; font-size: 0.9375rem; }
-  }
   @media (max-width: 640px) {
     .cs-cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .cs-card { padding: 18px 16px 14px; border-radius: 22px; }
     .cs-card__name { font-size: 1.125rem; }
     .cs-card__foot { margin-top: 14px; padding-top: 12px; }
+    .cs-card__acts { flex: 1 1 100%; }
+    .cs-card__btn { flex: 1; }
   }
 </style>

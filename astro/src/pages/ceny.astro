@@ -1,25 +1,6 @@
 ---
-// «Цены». Every line of the clinic's price lists plus the analyses, searchable by the assistant.
-import Layout from '../site/Layout.astro';
-import PricesAsk from '../site/PricesAsk.svelte';
-import { pageHref, DEPT_HREF_TEMPLATE, PHONE, PHONE_HREF } from '../site/data';
-import { priceCatalog, LABS_ID } from '../site/prices-data';
-
-const { raw } = priceCatalog();
+// «Цены» moved into «Услуги и цены»; the old address forwards there (ceny.html?q=МРТ keeps the query).
+import Forward from '../site/Forward.astro';
+import { pageHref } from '../site/data';
 ---
-<Layout page="prices" title="Цены на услуги клиники ИмиджЛаб" description="Цены на приёмы врачей, диагностику, анализы и процедуры клиники ИмиджЛаб в Нижнем Новгороде. Помощник найдёт услугу и назовёт цену.">
-  <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
-    <ol>
-      <li><a href={pageHref('home')}>Главная</a></li>
-      <li><span aria-current="page">Цены</span></li>
-    </ol>
-  </nav>
-  <section class="c-wrap" aria-labelledby="cp-title">
-    <h1 id="cp-title" class="c-h1 cp-h1">Цены</h1>
-    <PricesAsk client:load raw={raw} deptHref={DEPT_HREF_TEMPLATE} labsHref={pageHref('labs')} labsId={LABS_ID} phone={PHONE} phoneHref={PHONE_HREF} />
-  </section>
-</Layout>
-
-<style>
-  .cp-h1 { margin: clamp(8px, 1.6vw, 20px) 0 clamp(14px, 2vw, 22px); }
-</style>
+<Forward to={pageHref('services')} title="Услуги и цены" />

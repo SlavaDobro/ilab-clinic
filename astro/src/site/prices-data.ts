@@ -1,7 +1,8 @@
 // «Цены»: all price lists of the clinic packed into one compact string for the island.
 // Format, one record per line: "#id\tname" starts a department, "§title" a section, "name\tprice\tflags[\tpriceText]" an item.
 // flags: 1 = «от», 2 = акция. Price is empty when the list gives only text.
-import { departments, analyses, groups, deptName } from '../lib/data';
+import { departments, analyses } from '../lib/data';
+import { CLINIC_DEPTS, clinicDeptName } from './services-data';
 
 const KEEP = new Set(['УЗИ', 'МРТ', 'КТ', 'МСКТ', 'ЭКГ', 'ЛОР', 'ЧЛХ', 'АРТ', 'ЭКО', 'ИКСИ', 'ВРТ']);
 /** "ОПЕРАЦИИ на ОРГАНАХ МОШОНКИ" → "Операции на органах мошонки"; brand names in Latin stay as they are. */
@@ -15,11 +16,14 @@ const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
 export const LABS_ID = 'laboratornye-issledovaniya';
 
 export function priceCatalog() {
-  const order = new Map(groups.map((g, i) => [g.id, i]));
+  // Only the clinic's own 15 departments (CLINIC_DEPTS), in their order. Price lists of the other department pages
+  // in the backup (cardiology, physiotherapy, phlebology) are left out, as they are not in the clinic's list.
+  const order = new Map(CLINIC_DEPTS.map((d, i) => [d.id, i]));
   const depts = departments
+    .filter((d) => order.has(d.id))
     .filter((d) => d.id === LABS_ID || d.prices.some((pl) => pl.sections.some((s) => s.items.length)))
     .map((d, i) => ({ d, i }))
-    .sort((a, b) => (order.get(a.d.group) ?? 99) - (order.get(b.d.group) ?? 99) || a.i - b.i)
+    .sort((a, b) => (order.get(a.d.id) ?? 99) - (order.get(b.d.id) ?? 99) || a.i - b.i)
     .map(({ d }) => d);
 
   const lines: string[] = [];
@@ -47,8 +51,8 @@ export function priceCatalog() {
     }
     const count = [...sections.values()].reduce((n, l) => n + l.length, 0);
     if (!count) continue;
-    summary.push({ id: d.id, name: deptName(d.id), count });
-    lines.push(`#${d.id}\t${deptName(d.id)}`);
+    summary.push({ id: d.id, name: clinicDeptName(d.id), count });
+    lines.push(`#${d.id}\t${clinicDeptName(d.id)}`);
     const named = [...sections.keys()].some((k) => k);
     for (const [title, items] of sections) {
       lines.push('§' + (title || (named ? 'Основные услуги' : '')));

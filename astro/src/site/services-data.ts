@@ -1,7 +1,7 @@
 // Data shaping for «Услуги и отделения» (otdeleniya.astro) and the department pages (DeptPage.astro).
 // Reads src/lib/* only. Everything shown is taken from the clinic's data; nothing is invented.
 import { departments, services, groups, deptName, deptFromPrice, type Department, type PriceItem } from '../lib/data';
-import { specs } from './data';
+import { specs, pageHref } from './data';
 
 export const plural = (n: number, one: string, few: string, many: string) => {
   const m10 = n % 10, m100 = n % 100;
@@ -105,6 +105,40 @@ export function bookingQuery(id: string, hasDoctors = true): string | null {
   if (id === 'poliklinicheskoe-otdelenie' || id === 'diagnosticheskoe-otdelenie' || id === 'plasticheskaya-xirurgiya' || id === 'tsentr-onkologii') return `?group=${d?.group}`;
   // No doctors in the catalogue and no specialty word: booking goes through the administrator.
   return hasDoctors ? '?q=' + encodeURIComponent(deptName(id)) : null;
+}
+
+/** The clinic's own list of departments: the block «Выберите отделение клиники» on the old home page
+ *  (backup, wp_posts), same order and names. «Услуги и цены» shows exactly these. The other department pages in the
+ *  backup (cardiology, phlebology, physiotherapy, rehabilitation, sports medicine, orthodontics) are not in that block. */
+export const CLINIC_DEPTS: { id: string; name: string }[] = [
+  { id: 'stomatologiya', name: 'Стоматология и ЧЛХ' },
+  { id: 'woman', name: 'Женское здоровье' },
+  { id: 'urologiya', name: 'Мужское здоровье' },
+  { id: 'xirurgiya', name: 'Центр хирургии' },
+  { id: 'lor-otdelenie', name: 'ЛОР отделение' },
+  { id: 'poliklinicheskoe-otdelenie', name: 'Поликлиническое отделение' },
+  { id: 'imagekroha', name: 'Детская клиника «ИмиджКроха»' },
+  { id: 'plasticheskaya-xirurgiya', name: 'Пластическая хирургия' },
+  { id: 'kosmetologiya', name: 'Эстетическая косметология' },
+  { id: 'meditsinskie-spravki', name: 'Медицинские справки' },
+  { id: 'diagnosticheskoe-otdelenie', name: 'Отделение диагностики' },
+  { id: 'laboratornye-issledovaniya', name: 'Клинико-диагностическая лаборатория' },
+  { id: 'tsentr-onkologii', name: 'Центр онкологии' },
+  { id: 'travmatologiya-i-ortopediya', name: 'Центр травматологии' },
+  { id: 'tsentr-nejrohirurgii', name: 'Центр нейрохирургии' },
+];
+export const clinicDeptName = (id: string) => CLINIC_DEPTS.find((d) => d.id === id)?.name ?? deptName(id);
+
+/** Cards for «Услуги и цены»: the clinic's 15 departments with what is done there, doctors, price «от» and booking. */
+export function clinicCards(doctorCount: (id: string) => number) {
+  return CLINIC_DEPTS.flatMap(({ id, name }) => {
+    const d = departments.find((x) => x.id === id);
+    if (!d) return [];
+    const docs = doctorCount(id);
+    const top = serviceTree(id).map((t) => t.title);
+    const q = bookingQuery(id, docs > 0);
+    return [{ id, name, from: deptFromPrice(d), doctors: docs, services: deptServices(id).length, top, book: q === null ? null : `${pageHref('doctors')}${q}` }];
+  });
 }
 
 /** Everything the «Услуги и отделения» page lists, in the order of the clinic's groups. */

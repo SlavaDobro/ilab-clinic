@@ -1,0 +1,6 @@
+---
+// The old home page linked «Женское здоровье» as /ginekologiya.html (WordPress redirected it); the page lives at /woman.html.
+import Forward from '../site/Forward.astro';
+import { deptHref } from '../site/data';
+---
+<Forward to={deptHref('woman')} title="Женское здоровье" />

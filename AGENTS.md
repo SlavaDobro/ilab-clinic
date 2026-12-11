@@ -15,6 +15,8 @@
 - Оболочка (хедер, нижний док, Лаби): `src/site/Layout.astro`, стили `src/site/c.css`.
 - Помощник: `src/site/Assistant.svelte`; маскот Лаби (SVG, эмоции): `src/site/mascot.ts`.
 - Каталог врачей и фильтры: `src/site/DoctorsAsk.svelte`.
+- Отделения клиники: ровно 15, как в блоке «Выберите отделение клиники» на главной старого сайта (бэкап, wp_posts) — `CLINIC_DEPTS` в `src/site/services-data.ts`. Названия и состав сверять с бэкапом, не выдумывать группы.
+- «Услуги и цены» (`/otdeleniya.html`): отделения + прайс (`src/site/PricesAsk.svelte`). Старые адреса пересылаются через `src/site/Forward.astro` (`ceny.html`, `ginekologiya.html`, `detskoe-otdelenie.html`).
 - Файлы в CRLF: при правке скриптами сохранять `\r\n`.
 
 ## Без разрешения пользователя нельзя
