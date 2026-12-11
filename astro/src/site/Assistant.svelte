@@ -171,8 +171,20 @@
     clearTimeout(timer);
     timer = setTimeout(() => commit(q), 450);
   }
-  function onSubmit(e: SubmitEvent) { e.preventDefault(); load(); commit(q); }
-  function ask(text: string) { q = text; load(); commit(text); input?.focus({ preventScroll: true }); }
+  // Labi's small search on a phone: once a question is sent (typed, spoken or a hint), the keyboard goes away
+  // and the card scrolls to the answer, so it is not hidden behind the keyboard.
+  let thread = $state<HTMLElement>();
+  const phoneMini = () => mini && matchMedia('(max-width: 760px)').matches;
+  function settle() {
+    if (!phoneMini()) { input?.focus({ preventScroll: true }); return; }
+    input?.blur();
+    setTimeout(() => {
+      const box = thread?.closest<HTMLElement>('.c-labi__panel');
+      if (box && thread) box.scrollTo({ top: Math.max(0, box.scrollTop + thread.getBoundingClientRect().top - box.getBoundingClientRect().top - 12), behavior: reduce ? 'auto' : 'smooth' });
+    }, 680);
+  }
+  function onSubmit(e: SubmitEvent) { e.preventDefault(); load(); commit(q); if (phoneMini()) settle(); }
+  function ask(text: string) { q = text; load(); commit(text); settle(); }
 
   let recog: any = null;
   function listen() {
@@ -183,7 +195,7 @@
     recog.lang = 'ru-RU';
     recog.interimResults = true;
     recog.onresult = (e: any) => { q = Array.from(e.results).map((r: any) => r[0].transcript).join(' '); onInput(); };
-    recog.onend = () => { listening = false; commit(q); input.focus(); };
+    recog.onend = () => { listening = false; commit(q); settle(); };
     recog.onerror = () => { listening = false; };
     load();
     listening = true;
@@ -221,7 +233,7 @@
         bind:value={q}
         oninput={onInput}
         onfocus={load}
-        onkeydown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); load(); commit(q); } }}
+        onkeydown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); load(); commit(q); if (phoneMini()) settle(); } }}
       ></textarea>
       {#if canListen}
         <button type="button" class="as-mic" class:is-on={listening} aria-pressed={listening} aria-label={listening ? 'Остановить голосовой ввод' : 'Сказать голосом'} onclick={listen}>
@@ -243,7 +255,7 @@
   <p class="c-sr" role="status" aria-live="polite">{status}</p>
 
   {#if asked.trim().length >= 2}
-    <div class="as-thread">
+    <div class="as-thread" bind:this={thread}>
       {#key asked}
         <p class="as-you c-bubble c-bubble--you" in:fly={tIn()}>{asked}</p>
       {/key}

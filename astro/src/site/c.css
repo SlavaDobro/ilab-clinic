@@ -434,6 +434,10 @@ body.c-body {
   .c-labi__panel > * { opacity: 0; transform: translateY(10px); transition: opacity 0.2s ease, transform 0.3s var(--c-ease); }
   .c-labi.is-open .c-labi__panel > * { opacity: 1; transform: none; transition-delay: 0.16s; }
   .c-labi__panel:focus { outline: none; }
+  /* Only up and down inside the card: no sideways drift, no scrollbar. */
+  .c-labi__panel { overflow-x: hidden; scrollbar-width: none; }
+  .c-labi__panel::-webkit-scrollbar { display: none; }
+  .c-body .c-labi__panel .as--mini .as-hints { margin-inline: -14px; padding-inline: 14px; }
   /* Typing: the keyboard takes the bottom, the dock steps aside and the card sits right on top of the keyboard. */
   .c-body.is-typing:has(.c-labi.is-open) .c-dock { opacity: 0; visibility: hidden; pointer-events: none; }
   .c-body.is-typing .c-labi__sub { display: none; }
