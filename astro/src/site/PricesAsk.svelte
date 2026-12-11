@@ -129,22 +129,56 @@
     if (d && depts.some((x) => x.id === d)) dept = d;
   });
 
-  const EXAMPLES = ['МРТ колена', 'УЗИ брюшной полости', 'Приём гинеколога', 'Профгигиена', 'ЭКГ', 'Анализ крови'];
+  // Price tags for what people ask most. A tag is a search plus, where needed, a department (so «УЗИ» does not pick up
+  // ultrasonic tooth cleaning). Its price is the lowest among the lines that very search finds, so the tag and the
+  // answer after a tap always agree and nothing on a tag is typed by hand; a tag with no matches is skipped.
+  const POPULAR: { label: string; dept?: string }[] = [
+    { label: 'Приём терапевта', dept: 'poliklinicheskoe-otdelenie' },
+    { label: 'МРТ', dept: 'diagnosticheskoe-otdelenie' },
+    { label: 'УЗИ', dept: 'diagnosticheskoe-otdelenie' },
+    { label: 'ЭКГ' },
+    { label: 'Анализ крови', dept: labsId },
+    { label: 'Приём гинеколога', dept: 'woman' },
+  ];
+  const tags = POPULAR.filter((t) => !t.dept || depts.some((d) => d.id === t.dept)).map((t) => {
+    const tok = tokenize(t.label);
+    const found = flat.filter((it) => (!t.dept || deptOf.get(it.i)?.id === t.dept) && score(rows[it.i], tok) > 0);
+    const paid = found.filter((it) => it.p != null && it.p > 0).map((it) => it.p!);
+    return { ...t, dept: t.dept ?? '', n: found.length, min: paid.length ? Math.min(...paid) : null };
+  }).filter((t) => t.n && t.min != null);
+  function pick(t: (typeof tags)[number], on: boolean) {
+    if (on) { q = ''; dept = ''; } else { q = t.label; dept = t.dept; }
+    sync();
+  }
   const priceText = (it: Item) => (it.p == null ? it.t : it.p === 0 ? 'Бесплатно' : rub(it.p));
 </script>
 
 <div class="pa">
   <form class="pa-ask" role="search" aria-label="Поиск по ценам" onsubmit={(e) => { e.preventDefault(); input?.blur(); }}>
-    <label class="pa-question" for="pa-q">Найти услугу и цену</label>
+    <label class="c-sr" for="pa-q">Найти услугу и цену</label>
     <div class="pa-field">
       <svg class="pa-field__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
       <input id="pa-q" type="search" bind:this={input} value={q} oninput={(e) => setQuery((e.currentTarget as HTMLInputElement).value)}
-        placeholder="Например, ЭКГ" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="pa-answer" />
+        placeholder="Найти услугу" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="pa-answer" />
       {#if q}<button type="button" class="pa-clear" onclick={clear} aria-label="Очистить поиск"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>{/if}
     </div>
-    {#if !q}
-      <div class="pa-examples"><span class="c-muted" id="pa-ex-t">Часто спрашивают:</span><ul class="pa-examples__list" aria-labelledby="pa-ex-t">{#each EXAMPLES as e}<li><button type="button" class="c-chip" onclick={() => setQuery(e)}>{e}</button></li>{/each}</ul></div>
-    {/if}
+    <div class="pa-tags">
+      <p class="pa-tags__t" id="pa-tags-t">Чаще всего ищут</p>
+      <ul class="pa-tags__list" aria-labelledby="pa-tags-t">
+        {#each tags as t, k}
+          {@const on = norm(q.trim()) === norm(t.label) && dept === t.dept}
+          <li style={`--tilt:${k % 2 ? 1.6 : -1.6}deg`}>
+            <button type="button" class="pt" aria-pressed={on} onclick={() => pick(t, on)}>
+              <span class="pt__tag">
+                <span class="pt__n">{t.label}</span>
+                <span class="pt__p c-num"><span class="pt__from">от</span> {rub(t.min!)}</span>
+                <span class="pt__c">{t.n} {plural(t.n, 'позиция', 'позиции', 'позиций')}</span>
+              </span>
+            </button>
+          </li>
+        {/each}
+      </ul>
+    </div>
     <div class="pa-answer">
       <p class="pa-answer__b" id="pa-answer" role="status" aria-live="polite">
         {answer.text}{#if answer.range}<b>{answer.range}</b>{/if}{answer.after ?? ''}
@@ -169,7 +203,6 @@
     </nav>
 
     <div class="pa-results">
-      <p class="c-honest pa-note">Цены справочные, точную стоимость уточняйте у администратора.</p>
       {#each view as g (g.d.id)}
         <section class="pa-group" aria-labelledby={`pa-g-${g.d.id}`}>
           <header class="pa-group__head">
@@ -187,6 +220,7 @@
                 {#each b.items as it (it.i)}
                   <li class="pa-row">
                     <span class="pa-name">{#each marks(it.n, re) as part}{#if part.m}<mark>{part.t}</mark>{:else}{part.t}{/if}{/each}{#if it.f & 2}<span class="pa-tag">акция</span>{/if}</span>
+                    <span class="pa-dots" aria-hidden="true"></span>
                     <span class="pa-price c-num" class:is-free={it.p === 0}>{#if it.f & 1 && it.p}<span class="pa-from">от </span>{/if}{priceText(it)}</span>
                   </li>
                 {/each}
@@ -219,7 +253,6 @@
     display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 14px; align-items: start;
     padding: clamp(20px, 3vw, 36px); border-radius: 36px; background: var(--c-surface); box-shadow: 0 40px 80px -60px rgba(0, 26, 139, 0.6);
   }
-  .pa-question { justify-self: start; margin: 0; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
   .pa-field { position: relative; display: flex; align-items: center; border-radius: var(--c-r-field); background: var(--c-bg); box-shadow: inset 0 0 0 2px transparent; transition: box-shadow 0.2s ease; }
   .pa-field:focus-within { box-shadow: inset 0 0 0 2px var(--c-brand), 0 0 0 6px rgba(0, 26, 139, 0.1); }
   .pa-field__icon { position: absolute; left: 22px; width: 24px; height: 24px; color: var(--c-muted); pointer-events: none; }
@@ -229,9 +262,25 @@
   .pa-field input:focus-visible { outline: none; }
   .pa-clear { position: absolute; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--c-surface); cursor: pointer; }
   .pa-clear svg { width: 18px; height: 18px; }
-  .pa-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .pa-examples > span { margin-right: 4px; }
-  .pa-examples__list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* ---- price tags: a card shaped like a paper tag with a punched hole, hung slightly askew ---- */
+  .pa-tags { display: grid; gap: 10px; }
+  .pa-tags__t { margin: 0; font-size: 0.9375rem; font-weight: 600; color: var(--c-muted); }
+  .pa-tags__list { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; padding: 6px 2px 4px; }
+  .pt { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 16px; text-align: left; cursor: pointer;
+    transform: rotate(var(--tilt)); transition: transform 0.25s var(--c-ease); }
+  .pt:hover, .pt[aria-pressed='true'] { transform: rotate(0deg) translateY(-2px); }
+  .pt__tag { position: relative; display: grid; gap: 2px; padding: 14px 14px 13px 34px; border-radius: 6px 16px 16px 6px; background: var(--c-user); color: var(--c-ink);
+    clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%); transition: background-color 0.15s ease, color 0.15s ease; }
+  .pt__tag::before { content: ''; position: absolute; left: 13px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--c-surface); box-shadow: inset 0 1px 2px rgba(16, 22, 63, 0.25); }
+  .pt:hover .pt__tag { background: #ffdcbc; }
+  .pt[aria-pressed='true'] .pt__tag { background: var(--c-brand); color: #fff; }
+  .pt__n { font-weight: 600; font-size: 0.9375rem; line-height: 1.25; }
+  .pt__p { font-size: clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap; }
+  .pt__from { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0; }
+  .pt__c { font-size: 0.8125rem; color: var(--c-accent-ink); }
+  .pt[aria-pressed='true'] .pt__c { color: rgba(255, 255, 255, 0.8); }
+  @media (prefers-reduced-motion: reduce) { .pt, .pt__tag { transition: none; } }
   .pa-answer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 44px; }
   .pa-answer__b { margin: 0; padding: 14px 20px; border-radius: var(--c-r-bot); background: var(--c-brand-soft); font-size: 1.125rem; font-weight: 500; line-height: 1.4; }
   .pa-answer__b b { color: var(--c-brand); font-weight: 700; white-space: nowrap; }
@@ -250,7 +299,6 @@
 
   /* ---- price tables ---- */
   .pa-results { display: grid; gap: 20px; min-width: 0; }
-  .pa-note { margin: 0; }
   .pa-group { padding: clamp(18px, 2.4vw, 28px) clamp(18px, 2.6vw, 32px) clamp(10px, 1.4vw, 16px); border-radius: var(--c-r-card); background: var(--c-surface); }
   .pa-group__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding-bottom: 6px; }
   .pa-group__t { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); letter-spacing: -0.02em; }
@@ -259,7 +307,9 @@
   .pa-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 0.9375rem; }
   .pa-sec { margin: 14px 0 2px; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.01em; color: var(--c-muted); }
   .pa-rows { list-style: none; }
-  .pa-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--c-line); }
+  /* A classic price list: name, a dotted leader, the price. The leader sits on the last line of a long name. */
+  .pa-row { display: grid; grid-template-columns: minmax(0, max-content) minmax(18px, 1fr) auto; gap: 10px; align-items: end; padding: 12px 0; border-top: 1px solid var(--c-line); }
+  .pa-dots { height: 3px; margin-bottom: 0.42em; background: radial-gradient(circle, #a9aecb 1.1px, transparent 1.4px) 0 0 / 7px 3px repeat-x; }
   .pa-sec + .pa-rows > .pa-row:first-child { border-top-color: transparent; }
   .pa-name { font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; }
   .pa-name mark { background: linear-gradient(transparent 58%, #ffd6ad 58%); color: inherit; }
@@ -280,6 +330,7 @@
   .pa-foot p { margin: 0; }
 
   @media (max-width: 1023px) {
+    .pa-tags__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .pa-body { grid-template-columns: minmax(0, 1fr); }
     .pa-depts { position: static; max-height: none; overflow: visible; padding: 0; background: none; border-radius: 0; }
     .pa-depts__t { padding: 0; }
@@ -291,21 +342,20 @@
     .pa-dept[aria-pressed='true'] { box-shadow: none; }
   }
   @media (max-width: 640px) {
+    .pa-tags__list { display: flex; overflow-x: auto; margin-inline: -16px; padding: 8px 16px 8px; scrollbar-width: none; }
+    .pa-tags__list li { flex: none; width: 176px; }
     .pa-ask { padding: 16px; border-radius: 28px; row-gap: 12px; column-gap: 12px; align-items: center; }
-    .pa-question { font-size: 1.0625rem; }
     .pa-field input { min-height: 56px; padding: 0 52px 0 46px; }
     .pa-field__icon { left: 16px; width: 20px; height: 20px; }
     .pa-clear { right: 6px; }
-    .pa-examples > span { width: 100%; }
-    .pa-examples { gap: 6px; }
-    .pa-examples__list { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 32px); margin-inline: -16px; padding: 2px 16px 6px; scrollbar-width: none; }
-    .pa-examples__list::-webkit-scrollbar { display: none; }
-    .pa-examples__list li { flex: none; }
+    .pa-tags__list::-webkit-scrollbar { display: none; }
     .pa-answer__b { font-size: 1.0625rem; }
     .pa-group { border-radius: 20px; padding: 16px 16px 8px; }
     .pa-group__links { margin-left: 0; width: 100%; }
-    .pa-row { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 10px 0; }
-    .pa-price { text-align: left; }
+    /* Phones: the name gets the full width, the leader runs to the price on the line below. */
+    .pa-row { grid-template-columns: minmax(18px, 1fr) auto; gap: 4px 8px; padding: 10px 0; }
+    .pa-name { grid-column: 1 / -1; }
     .pa-name { font-size: 0.9375rem; }
+    .pa-price { font-size: 0.9375rem; }
   }
 </style>
