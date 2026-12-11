@@ -1,16 +1,15 @@
 ---
-// «Услуги и отделения» as a clinic wayfinding map: each of the 7 directions is a coloured line,
-// each department a station on it. On top: the whole scheme at a glance (desktop), then every line with its stations: what is done there,
-// counts, prices and where to book. Everything comes from the clinic's data; works without JS.
+// «Услуги и отделения»: plain and literal. On top, the directions as tabs (tap one and only its departments stay);
+// below, one card per department: what it is, a few things done there, how many doctors, the price «от»,
+// and «Записаться». The whole card opens the department. Everything comes from the clinic's data; works without JS.
 import Layout from '../site/Layout.astro';
 import { pageHref, deptHref, doctorsWord, PHONE, PHONE_HREF } from '../site/data';
-import { catalogue, servicesWord, deptsWord, serviceTree, bookingQuery } from '../site/services-data';
+import { catalogue, deptsWord, serviceTree, bookingQuery } from '../site/services-data';
 import { doctors, rub } from '../lib/data';
 
 const docCount = (id: string) => doctors.filter((d) => d.departments.includes(id)).length;
-
-// One colour per direction: the line on the scheme and down the side of its section.
-const LINE: Record<string, string> = {
+// One colour per direction: the tab dot and the strip on top of each card.
+const TONE: Record<string, string> = {
   diagnostika: '#2f54eb',
   stomatologiya: '#0a8f92',
   vzroslym: '#e86c00',
@@ -19,93 +18,60 @@ const LINE: Record<string, string> = {
   krasota: '#9256d9',
   vosstanovlenie: '#2a9257',
 };
-const PREVIEW = 8;
+const SHOW = 3;
 const cat = catalogue(docCount).map((g) => ({
   ...g,
-  color: LINE[g.id] ?? '#001a8b',
+  tone: TONE[g.id] ?? '#001a8b',
   depts: g.depts.map((d) => {
-    const tree = serviceTree(d.id);
+    const top = serviceTree(d.id).map((t) => t.title);
     const q = bookingQuery(d.id, d.doctors > 0);
-    return { ...d, top: tree.map((t) => t.title), book: q === null ? null : `${pageHref('doctors')}${q}` };
+    return { ...d, top: top.slice(0, SHOW), more: Math.max(0, d.services - SHOW), book: q === null ? null : `${pageHref('doctors')}${q}` };
   }),
 }));
 ---
-<Layout page="services" title="Услуги и отделения клиники ИмиджЛаб" description="Все отделения и услуги клиники ИмиджЛаб в Нижнем Новгороде на одной схеме. Напишите услугу или жалобу, и помощник покажет, где это делают.">
+<Layout page="services" title="Услуги и отделения клиники ИмиджЛаб" description="Все отделения клиники ИмиджЛаб в Нижнем Новгороде: что в них делают, сколько врачей, цены и запись.">
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
     <ol>
       <li><a href={pageHref('home')}>Главная</a></li>
       <li><span aria-current="page">Услуги и отделения</span></li>
     </ol>
   </nav>
-
-  <!-- The heading stays for screen readers and search engines; on screen the scheme speaks for itself. -->
   <h1 class="c-sr">Услуги и отделения</h1>
 
-  <!-- The scheme: every direction is a line, every department a station. Desktop only; phones get the line chips below. -->
-  <section class="c-wrap cs-map-wrap" aria-labelledby="cs-map-t">
-    <div class="cs-map">
-      <h2 id="cs-map-t" class="cs-map__t">Схема клиники</h2>
-      <ol class="cs-map__lines">
-        {cat.map((g, i) => (
-          <li class="cs-map__line" style={`--line:${g.color};--i:${i}`}>
-            <a class="cs-map__name" href={`#g-${g.id}`}><i aria-hidden="true"></i>{g.title}</a>
-            <ol class="cs-map__track" style={`--n:${g.depts.length}`}>
-              {g.depts.map((d) => <li><a class="cs-map__st" href={`#d-${d.id}`}><span class="cs-map__dot" aria-hidden="true"></span><span class="cs-map__lbl">{d.name}</span></a></li>)}
-            </ol>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
+  <!-- Directions as tabs: without JS they are plain links to the sections below. -->
+  <div class="cs-tabs-bar">
+    <nav class="c-wrap cs-tabs" aria-label="Направления" data-tabs>
+      <ul>
+        <li><a href="#all" data-f="all" aria-current="true">Все отделения</a></li>
+        {cat.map((g) => <li><a href={`#g-${g.id}`} data-f={g.id} style={`--tone:${g.tone}`}><i aria-hidden="true"></i>{g.title}</a></li>)}
+      </ul>
+    </nav>
+  </div>
 
-  <nav class="c-wrap cs-jump" aria-label="Направления">
-    <ul>
-      {cat.map((g) => <li><a href={`#g-${g.id}`} style={`--line:${g.color}`}><i aria-hidden="true"></i>{g.title}<span class="c-num">{g.depts.length}</span></a></li>)}
-    </ul>
-  </nav>
-
-  <div class="c-wrap cs-list">
+  <div class="c-wrap cs-list" id="all">
     {cat.map((g) => (
-      <section class="cs-group" id={`g-${g.id}`} aria-labelledby={`g-${g.id}-t`} style={`--line:${g.color}`}>
-        <header class="cs-group__head">
-          <span class="cs-group__badge" aria-hidden="true"></span>
-          <h2 id={`g-${g.id}-t`} class="cs-group__t">{g.title}</h2>
-          <p class="cs-group__n">{`${g.depts.length} ${deptsWord(g.depts.length)}${g.services ? `, ${g.services} ${servicesWord(g.services)}` : ''}`}</p>
-        </header>
-        <ol class="cs-stations">
+      <section class="cs-group" id={`g-${g.id}`} data-g={g.id} aria-labelledby={`g-${g.id}-t`} style={`--tone:${g.tone}`}>
+        <h2 id={`g-${g.id}-t`} class="cs-group__t">{g.title}<span>{g.depts.length} {deptsWord(g.depts.length)}</span></h2>
+        <ul class="cs-cards">
           {g.depts.map((d) => (
-            <li class="cs-st" id={`d-${d.id}`}>
-              <span class="cs-st__dot" aria-hidden="true"></span>
-              <div class="cs-st__main">
-                <h3 class="cs-st__name"><a href={deptHref(d.id)}>{d.name}</a></h3>
-                {d.full && <p class="cs-st__full">{d.full}</p>}
-                <p class="cs-st__facts">
+            <li class="cs-card">
+              <h3 class="cs-card__name"><a href={deptHref(d.id)}>{d.name}</a></h3>
+              {d.full && <p class="cs-card__full">{d.full}</p>}
+              {d.top.length > 0
+                ? <p class="cs-card__what">{d.top.join(', ')}{d.more > 0 && <span> и ещё {d.more}</span>}</p>
+                : <p class="cs-card__what">Подробности у администратора</p>}
+              <div class="cs-card__foot">
+                <p class="cs-card__facts">
                   {d.doctors > 0 && <span><b class="c-num">{d.doctors}</b> {doctorsWord(d.doctors)}</span>}
-                  {d.services > 0 && <span><b class="c-num">{d.services}</b> {servicesWord(d.services)}</span>}
                   {d.from && <span>от <b class="c-num">{rub(d.from)}</b></span>}
-                  {!d.doctors && !d.services && !d.from && <span>Подробности у администратора</span>}
                 </p>
-              </div>
-              <div class="cs-st__acts">
                 {d.book
-                  ? <a class="c-btn c-btn--soft cs-st__book" href={d.book}>Записаться</a>
-                  : <a class="c-btn c-btn--soft cs-st__book" href={PHONE_HREF}>Позвонить</a>}
-                <a class="cs-st__go" href={deptHref(d.id)} aria-label={`Отделение «${d.name}»`}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                </a>
+                  ? <a class="c-btn c-btn--soft cs-card__book" href={d.book}>Записаться</a>
+                  : <a class="c-btn c-btn--soft cs-card__book" href={PHONE_HREF}>Позвонить</a>}
               </div>
-              {d.top.length > 0 && (
-                <details class="cs-st__svc">
-                  <summary>Что здесь делают<span class="c-num">{d.top.length}</span></summary>
-                  <ul>
-                    {d.top.slice(0, PREVIEW).map((t) => <li><a href={`${deptHref(d.id)}#services`}>{t}</a></li>)}
-                  </ul>
-                  <a class="cs-st__all" href={`${deptHref(d.id)}#services`}>{d.services > PREVIEW ? `Все ${d.services} ${servicesWord(d.services)} отделения` : 'Подробнее об отделении'}</a>
-                </details>
-              )}
             </li>
           ))}
-        </ol>
+        </ul>
       </section>
     ))}
     <div class="cs-foot">
@@ -115,117 +81,89 @@ const cat = catalogue(docCount).map((g) => ({
   </div>
 </Layout>
 
+<script>
+  // Tabs: show one direction at a time (or all). The choice lives in the address (#g-…), so links to a direction work.
+  const nav = document.querySelector<HTMLElement>('[data-tabs]');
+  const tabs = [...(nav?.querySelectorAll<HTMLAnchorElement>('a[data-f]') ?? [])];
+  const groups = [...document.querySelectorAll<HTMLElement>('[data-g]')];
+  const list = document.getElementById('all');
+  const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') as ScrollBehavior;
+  const apply = (f: string, scroll: boolean) => {
+    if (!tabs.some((t) => t.dataset.f === f)) f = 'all';
+    tabs.forEach((t) => (t.dataset.f === f ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
+    groups.forEach((g) => (g.hidden = f !== 'all' && g.dataset.g !== f));
+    const on = tabs.find((t) => t.dataset.f === f);
+    const ul = on?.closest('ul');
+    if (on && ul) ul.scrollTo({ left: on.offsetLeft - (ul.clientWidth - on.offsetWidth) / 2, behavior: smooth() });
+    if (scroll) list?.scrollIntoView({ block: 'start', behavior: smooth() });
+  };
+  const fromHash = () => (location.hash.startsWith('#g-') ? location.hash.slice(3) : 'all');
+  tabs.forEach((t) => t.addEventListener('click', (e) => {
+    e.preventDefault();
+    const f = t.dataset.f!;
+    history.replaceState(null, '', f === 'all' ? location.pathname + location.search : `#g-${f}`);
+    apply(f, !!list && list.getBoundingClientRect().top < 0);
+  }));
+  apply(fromHash(), false);
+  addEventListener('hashchange', () => apply(fromHash(), false));
+</script>
+
 <style>
-  /* ---------- the scheme ---------- */
-  .cs-map-wrap { margin-top: clamp(16px, 2vw, 24px); }
-  .cs-map { padding: clamp(24px, 3vw, 40px) clamp(24px, 3vw, 44px) clamp(20px, 2.4vw, 32px); border-radius: 36px; background: var(--c-surface); }
-  .cs-map__t { margin: 0 0 18px; font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem); letter-spacing: -0.02em; }
-  .cs-map__lines { list-style: none; display: grid; }
-  .cs-map__line { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; gap: 24px; padding-block: 10px; }
-  .cs-map__line + .cs-map__line { border-top: 1px dashed var(--c-line); }
-  .cs-map__name { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--c-ink) !important; font-weight: 600; text-decoration: none !important; }
-  .cs-map__name i { flex: none; width: 26px; height: 8px; border-radius: 4px; background: var(--line); }
-  .cs-map__name:hover { text-decoration: underline !important; text-underline-offset: 0.2em; text-decoration-color: var(--line) !important; text-decoration-thickness: 2px; }
-  /* The track: a thick line with stations spaced along it; labels sit under the dots. */
-  .cs-map__track { position: relative; list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding-top: 12px; }
-  .cs-map__track::before { content: ''; position: absolute; top: 18px; left: 10px; width: calc((100% / 6) * (var(--n) - 1)); height: 8px; border-radius: 4px; background: var(--line); transform-origin: 0 50%; }
-  .cs-map__track:has(> li:only-child)::before { width: 40px; }
-  .cs-map__st { position: relative; display: grid; justify-items: start; gap: 8px; padding-right: 10px; color: var(--c-ink) !important; text-decoration: none !important; }
-  .cs-map__dot { width: 20px; height: 20px; border: 5px solid var(--line); border-radius: 50%; background: var(--c-surface); transition: transform 0.25s var(--c-ease), background-color 0.2s ease; }
-  .cs-map__lbl { font-size: 0.9375rem; font-weight: 500; line-height: 1.25; }
-  .cs-map__st:hover .cs-map__dot, .cs-map__st:focus-visible .cs-map__dot { transform: scale(1.3); background: var(--line); }
-  .cs-map__st:hover .cs-map__lbl { text-decoration: underline; text-underline-offset: 0.2em; }
-  .cs-map__st:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 4px; border-radius: 8px; }
-  @media (prefers-reduced-motion: no-preference) {
-    /* One moment on arrival: the lines draw in, one after another, and the stations light up behind them. */
-    .cs-map__track::before { animation: cs-draw 0.7s var(--c-ease) both; animation-delay: calc(var(--i) * 70ms + 150ms); }
-    .cs-map__dot { animation: cs-pop 0.35s var(--c-ease) both; animation-delay: calc(var(--i) * 70ms + 450ms); }
-  }
-  @keyframes cs-draw { from { transform: scaleX(0); } }
-  @keyframes cs-pop { from { transform: scale(0); } }
+  /* ---------- tabs ---------- */
+  .cs-tabs-bar { position: sticky; top: calc(var(--c-header-flow) + 2px); z-index: 20; margin-top: clamp(8px, 1.4vw, 16px); padding-block: 8px; background: linear-gradient(var(--c-bg) 75%, transparent); }
+  .cs-tabs ul { list-style: none; display: flex; gap: 6px; overflow-x: auto; margin-inline: calc(-1 * var(--c-gutter)); padding: 2px var(--c-gutter) 4px; scrollbar-width: none; }
+  .cs-tabs ul::-webkit-scrollbar { display: none; }
+  .cs-tabs li { flex: none; }
+  .cs-tabs a { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 13px; border-radius: 999px; background: var(--c-surface); color: var(--c-ink) !important; font-weight: 600; font-size: 0.9375rem; text-decoration: none !important; white-space: nowrap;
+    box-shadow: 0 0 0 1px var(--c-line); transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
+  .cs-tabs a:hover { box-shadow: 0 0 0 1.5px var(--c-brand); }
+  .cs-tabs i { width: 10px; height: 10px; border-radius: 50%; background: var(--tone); }
+  .cs-tabs a span { color: var(--c-muted); font-weight: 500; }
+  .cs-tabs a[aria-current] { background: var(--c-brand); color: #fff !important; box-shadow: none; }
+  .cs-tabs a[aria-current] span { color: rgba(255, 255, 255, 0.78); }
+  .cs-tabs a[aria-current] i { box-shadow: 0 0 0 2px #fff; }
 
-  /* ---------- line chips (phones and tablets) ---------- */
-  .cs-jump { display: none; }
-  .cs-jump ul { list-style: none; display: flex; gap: 8px; }
-  .cs-jump a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 12px; border-radius: 999px; background: var(--c-surface); color: var(--c-ink) !important; font-weight: 600; font-size: 0.9375rem; text-decoration: none !important; white-space: nowrap; }
-  .cs-jump i { width: 14px; height: 14px; border: 4px solid var(--line); border-radius: 50%; }
-  .cs-jump span { color: var(--c-muted); font-weight: 500; }
+  /* ---------- groups and cards ---------- */
+  .cs-list { display: grid; gap: clamp(28px, 3.5vw, 44px); margin-top: clamp(22px, 3vw, 36px); scroll-margin-top: calc(var(--c-header-flow) + 80px); }
+  .cs-group { display: grid; gap: 14px; scroll-margin-top: calc(var(--c-header-flow) + 80px); }
+  .cs-group[hidden] { display: none; }
+  .cs-group__t { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 0; font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem); letter-spacing: -0.025em; line-height: 1.15; }
+  .cs-group__t::before { content: ''; align-self: center; width: 14px; height: 14px; border-radius: 50%; background: var(--tone); }
+  .cs-group__t span { font-size: 0.9375rem; font-weight: 500; letter-spacing: 0; color: var(--c-muted); }
 
-  /* ---------- lines with stations ---------- */
-  .cs-list { display: grid; gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(20px, 3vw, 32px); }
-  .cs-group { display: grid; grid-template-columns: minmax(200px, 0.3fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 48px); padding: clamp(22px, 2.6vw, 36px); border-radius: 32px; background: var(--c-surface); scroll-margin-top: calc(var(--c-header-h) + 16px); }
-  .cs-group__head { align-self: start; position: sticky; top: calc(var(--c-header-h) + 24px); display: grid; gap: 8px; }
-  .cs-group__badge { width: 44px; height: 10px; border-radius: 5px; background: var(--line); }
-  .cs-group__t { margin: 0; font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); letter-spacing: -0.03em; line-height: 1.1; }
-  .cs-group__n { margin: 0; font-size: 0.9375rem; color: var(--c-muted); }
+  .cs-cards { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  /* The whole card opens the department (the name's link covers it); «Записаться» sits above that layer. */
+  .cs-card { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; padding: 22px 22px 18px; border-radius: 24px; background: var(--c-surface);
+    box-shadow: inset 0 4px 0 var(--tone), 0 0 0 1px var(--c-line); transition: box-shadow 0.2s ease, transform 0.2s var(--c-ease); }
+  .cs-card:hover { box-shadow: inset 0 4px 0 var(--tone), 0 0 0 1px var(--c-line), 0 22px 40px -26px rgba(16, 22, 63, 0.45); transform: translateY(-2px); }
+  .cs-card:has(.cs-card__name a:focus-visible) { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+  .cs-card__name { margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
+  .cs-card__name a { color: var(--c-ink); text-decoration: none; }
+  .cs-card__name a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .cs-card__name a:focus-visible { outline: none; }
+  .cs-card:hover .cs-card__name a { color: var(--c-brand); }
+  .cs-card__full { margin: 2px 0 0; font-size: 0.875rem; color: var(--c-muted); }
+  .cs-card__what { margin: 12px 0 0; font-size: 0.9375rem; line-height: 1.45; color: var(--c-ink); }
+  .cs-card__what span { color: var(--c-muted); }
+  .cs-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--c-line); }
+  .cs-card__facts { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; font-size: 0.9375rem; color: var(--c-muted); }
+  .cs-card__facts b { color: var(--c-ink); font-weight: 600; }
+  .cs-card__book { position: relative; z-index: 1; flex: none; min-height: 44px; padding-inline: 18px; }
 
-  /* The line runs down the left; each department is a station on it. */
-  .cs-stations { position: relative; list-style: none; display: grid; }
-  .cs-stations::before { content: ''; position: absolute; left: 11px; top: 30px; bottom: 30px; width: 6px; border-radius: 3px; background: var(--line); }
-  .cs-stations:has(> li:only-child)::before { display: none; }
-  .cs-st { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; grid-template-areas: 'dot main acts' '. svc svc'; column-gap: 18px; padding-block: 16px; scroll-margin-top: calc(var(--c-header-h) + 24px); }
-  .cs-st + .cs-st::after { content: ''; position: absolute; top: 0; left: 46px; right: 0; border-top: 1px solid var(--c-line); }
-  .cs-st__dot { grid-area: dot; position: relative; z-index: 1; width: 28px; height: 28px; margin-top: 2px; border: 7px solid var(--line); border-radius: 50%; background: var(--c-surface); }
-  .cs-st:target .cs-st__dot { background: var(--line); }
-  .cs-st__main { grid-area: main; min-width: 0; }
-  .cs-st__name { margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
-  .cs-st__name a { color: var(--c-ink); text-decoration: none; }
-  .cs-st__name a:hover { color: var(--c-brand); text-decoration: underline; text-underline-offset: 0.18em; }
-  .cs-st__full { margin: 2px 0 0; font-size: 0.875rem; color: var(--c-muted); }
-  .cs-st__facts { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; font-size: 0.9375rem; color: var(--c-muted); }
-  .cs-st__facts b { color: var(--c-ink); font-weight: 600; }
-  .cs-st__acts { grid-area: acts; display: flex; align-items: center; gap: 8px; align-self: start; }
-  .cs-st__book { min-height: 44px; padding-inline: 18px; }
-  .cs-st__go { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--c-brand); transition: background-color 0.15s ease; }
-  .cs-st__go:hover { background: var(--c-brand-soft); }
-  .cs-st__go svg { width: 22px; height: 22px; }
-
-  /* What is done here: opens in place, so you can look before you go. */
-  .cs-st__svc { grid-area: svc; margin-top: 8px; }
-  .cs-st__svc summary { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 12px; border-radius: 999px; color: var(--c-brand); font-size: 0.9375rem; font-weight: 600; list-style: none; cursor: pointer; transition: background-color 0.15s ease; }
-  .cs-st__svc summary::-webkit-details-marker { display: none; }
-  .cs-st__svc summary::before { content: ''; width: 8px; height: 8px; margin-right: 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.25s var(--c-ease); }
-  .cs-st__svc[open] summary::before { transform: translateY(2px) rotate(-135deg); }
-  .cs-st__svc summary:hover { background: var(--c-brand-soft); }
-  .cs-st__svc summary:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
-  .cs-st__svc summary span { min-width: 24px; padding: 0 7px; border-radius: 999px; background: var(--c-brand-soft); font-size: 0.8125rem; text-align: center; line-height: 1.6; }
-  .cs-st__svc ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
-  .cs-st__svc li a { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 14px; background: var(--c-bg); color: var(--c-ink); font-size: 0.9375rem; line-height: 1.3; text-decoration: none; }
-  .cs-st__svc li a:hover { box-shadow: inset 0 0 0 1.5px var(--line); }
-  .cs-st__all { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-weight: 600; font-size: 0.9375rem; }
-  @media (prefers-reduced-motion: no-preference) {
-    .cs-st__svc { interpolate-size: allow-keywords; }
-    .cs-st__svc::details-content { height: 0; overflow: clip; transition: height 0.3s var(--c-ease), content-visibility 0.3s allow-discrete; }
-    .cs-st__svc[open]::details-content { height: auto; }
-  }
-
-  .cs-foot { display: grid; gap: 8px; margin-top: 8px; }
+  .cs-foot { display: grid; gap: 8px; }
   .cs-foot p { margin: 0; }
-  @media (prefers-reduced-motion: reduce) { .cs-map__dot, .cs-st__svc summary::before { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .cs-card, .cs-tabs a { transition: none; } .cs-card:hover { transform: none; } }
 
-  /* ---------- tablet ---------- */
-  @media (max-width: 1023px) {
-    .cs-map-wrap { display: none; }
-    .cs-jump { display: block; margin-top: 16px; }
-    .cs-jump ul { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--c-gutter)); padding: 2px var(--c-gutter) 6px; scrollbar-width: none; }
-    .cs-jump ul::-webkit-scrollbar { display: none; }
-    .cs-jump li { flex: none; }
-    .cs-group { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .cs-group__head { position: static; }
+  @media (max-width: 1100px) { .cs-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    /* Phones: the tabs scroll sideways in one row and stay under the logo tab. */
+    .cs-tabs-bar { top: calc(var(--c-header-flow) - 4px); padding-block: 6px; }
+    .cs-tabs a { min-height: 44px; padding: 0 14px; font-size: 0.9375rem; }
   }
-  /* ---------- phone ---------- */
   @media (max-width: 640px) {
-    .cs-group { border-radius: 26px; padding: 20px 16px 10px; }
-    .cs-group__t { font-size: 1.5rem; }
-    .cs-stations::before { left: 9px; }
-    .cs-st { grid-template-columns: 24px minmax(0, 1fr); grid-template-areas: 'dot main' '. acts' '. svc'; column-gap: 14px; padding-block: 14px; }
-    .cs-st + .cs-st::after { left: 38px; }
-    .cs-st__dot { width: 24px; height: 24px; border-width: 6px; }
-    .cs-st__name { font-size: 1.125rem; }
-    .cs-st__facts { gap: 2px 14px; margin-top: 6px; }
-    .cs-st__acts { margin-top: 12px; }
-    .cs-st__book { flex: 1; }
-    .cs-st__svc { margin-top: 4px; }
-    .cs-st__svc summary { margin-left: -12px; }
+    .cs-cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .cs-card { padding: 18px 16px 14px; border-radius: 22px; }
+    .cs-card__name { font-size: 1.125rem; }
+    .cs-card__foot { margin-top: 14px; padding-top: 12px; }
   }
 </style>
