@@ -230,7 +230,14 @@ const orb = ORB_HTML;
     document.fonts?.addEventListener('loadingdone', fit);
   }
   if (header) {
-    const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 8);
+    // Phones: the logo tab tucks to just the flower while you scroll down and comes back when you scroll up.
+    let lastY = scrollY;
+    const onScroll = () => {
+      const y = scrollY;
+      header.classList.toggle('is-scrolled', y > 8);
+      if (Math.abs(y - lastY) > 6) { header.classList.toggle('is-tucked', y > 140 && y > lastY); lastY = y; }
+      if (y < 140) header.classList.remove('is-tucked');
+    };
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }

@@ -371,7 +371,20 @@ body.c-body {
 @media (max-width: 760px) {
   :root { --c-dock-h: 64px; --c-dock-gap: calc(10px + env(safe-area-inset-bottom)); --c-dock-top: calc(var(--c-dock-gap) + var(--c-dock-h) + 44px); }
   body.c-body { padding-bottom: calc(var(--c-dock-h) + var(--c-dock-gap) + 40px); }
-  .c-header__row { width: fit-content; min-height: 52px; margin-inline: auto; padding: 8px 22px; }
+  /* The logo hangs from the top edge on a tab, the mirror of the dock's notch below: rounded at the bottom,
+     flowing into the screen edge with two concave corners. Scroll down and it tucks away to just the flower;
+     scroll up and the name slides back out. */
+  :root { --c-header-flow: 58px; }
+  .c-header { padding-top: 0; }
+  .c-header .c-header__row, .c-header.is-scrolled .c-header__row { position: relative; width: fit-content; min-height: 0; margin-inline: auto; padding: 12px 24px 13px; border-radius: 0 0 24px 24px;
+    background: var(--c-surface); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; filter: drop-shadow(0 6px 14px rgba(16, 22, 63, 0.1)); transition: padding 0.45s var(--c-ease); }
+  .c-header__row::before, .c-header__row::after { content: ''; position: absolute; top: 0; width: 20px; height: 20px; pointer-events: none; }
+  .c-header__row::before { right: 100%; background: radial-gradient(circle 20px at 0 100%, transparent 96%, var(--c-surface) 100%); }
+  .c-header__row::after { left: 100%; background: radial-gradient(circle 20px at 100% 100%, transparent 96%, var(--c-surface) 100%); }
+  .c-logo { overflow: hidden; width: 128px; transition: width 0.45s var(--c-ease); }
+  .c-logo img { width: 128px; max-width: none; }
+  .c-header.is-tucked .c-header__row { padding: 8px 14px 10px; }
+  .c-header.is-tucked .c-logo { width: 19px; }
   .c-header__actions { display: none; }
 
   .c-dock { position: fixed; z-index: 46; left: 10px; right: 10px; bottom: var(--c-dock-gap); display: grid; grid-template-columns: 1.3fr 0.9fr 78px 1.1fr 1.1fr; height: var(--c-dock-h); padding-inline: 4px; }
@@ -431,6 +444,7 @@ body.c-body {
   .c-body .c-dock__it { font-size: 0.625rem; letter-spacing: -0.02em; }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .c-header .c-header__row, .c-logo,
   .c-dock__orb, .c-dock__halo, .c-dock__burger i, .c-labi__panel, .c-labi.is-open .c-labi__panel, .c-labi__panel > *, .c-labi::before { transition: none; }
 }
 
