@@ -1,9 +1,9 @@
 <script lang="ts">
-  // «Услуги и цены», the price half: the search asks what service you need and answers with a price range.
-  // Idle (no query, no department) the page shows the department catalogue that sits after this island;
-  // as soon as you search, tap a popular price or a card's «Цены», the catalogue hides (html[data-prices]) and the
-  // matching lines of the price lists show here, grouped by department → section. «Все услуги» goes back.
-  import { onMount, tick } from 'svelte';
+  // «Услуги и цены»: the search asks what service you need and answers with a price range, then shows the matching
+  // lines of the clinic's price lists grouped by department → section. ?q= and ?dept= in the address open a search or a
+  // department (department cards on «Отделения» link here with ?dept=). Without JS the server-rendered default shows
+  // the start of every department; the rest sits in <details>.
+  import { onMount } from 'svelte';
   import { tokenize, prepare, score, markRe, marks, rub, plural, norm } from './prices-search';
 
   let {
@@ -46,16 +46,7 @@
   let input: HTMLInputElement | undefined = $state();
 
   let tokens = $derived(tokenize(q));
-  let priceMode = $derived(!!q.trim() || !!dept);
-  $effect(() => { document.documentElement.toggleAttribute('data-prices', priceMode); });
-  let ask: HTMLFormElement | undefined = $state();
-  /** After switching views, bring the top of the search card into view (only if it is scrolled away). */
-  async function toTop() {
-    await tick();
-    if (ask && ask.getBoundingClientRect().top < 0)
-      ask.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  }
-  function back() { q = ''; dept = ''; sync(); toTop(); }
+
   let re = $derived(markRe(tokens));
   /** item index → score; null when there is no query. */
   let hits = $derived.by(() => {
@@ -99,7 +90,7 @@
   type Answer = { text: string; range?: string; after?: string; widen?: boolean; call?: boolean };
   let answer = $derived.by((): Answer => {
     const dName = dept ? (depts.find((d) => d.id === dept)?.name ?? '') : '';
-    if (!hits && !dept) return { text: `В прайсе ${flat.length} ${plural(flat.length, 'позиция', 'позиции', 'позиций')} в ${depts.length} отделениях. Напишите, что ищете, или выберите направление ниже.` };
+    if (!hits && !dept) return { text: `В прайсе ${flat.length} ${plural(flat.length, 'позиция', 'позиции', 'позиций')} в ${depts.length} отделениях. Напишите, что ищете, или выберите отделение.` };
     const scope = view.flatMap((g) => (hits ? g.d.items.filter((it) => hits!.has(it.i)) : g.d.items));
     const n = scope.length;
     if (!n) {
@@ -142,21 +133,11 @@
       input?.focus();
     };
     addEventListener('keydown', onKey);
-    // A department card's «Цены» link (outside this island) opens that department's price list here.
-    const onClick = (e: MouseEvent) => {
-      const a = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[data-prices-dept]');
-      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
-      const id = a.dataset.pricesDept!;
-      if (!depts.some((d) => d.id === id)) return;
-      e.preventDefault();
-      q = ''; dept = id; sync(); toTop();
-    };
-    document.addEventListener('click', onClick);
     const p = new URLSearchParams(location.search);
     q = p.get('q') ?? '';
     const d = p.get('dept');
     if (d && depts.some((x) => x.id === d)) dept = d;
-    return () => { removeEventListener('keydown', onKey); document.removeEventListener('click', onClick); };
+    return () => removeEventListener('keydown', onKey);
   });
 
   // Price tags for what people ask most. A tag is a search plus, where needed, a department (so «УЗИ» does not pick up
@@ -188,7 +169,7 @@
 </script>
 
 <div class="pa">
-  <form class="pa-ask" bind:this={ask} role="search" aria-label="Поиск по ценам" onsubmit={(e) => { e.preventDefault(); input?.blur(); }}>
+  <form class="pa-ask" role="search" aria-label="Поиск по ценам" onsubmit={(e) => { e.preventDefault(); input?.blur(); }}>
     <label class="c-sr" for="pa-q">Найти услугу и цену</label>
     <div class="pa-field">
       <svg class="pa-field__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
@@ -222,8 +203,6 @@
     </div>
   </form>
 
-  {#if priceMode}
-  <div class="pa-back"><button type="button" class="c-btn c-btn--line pa-back__btn" onclick={back}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>Все услуги</button></div>
   <div class="pa-body">
     <nav class="pa-depts" aria-label="Отделения">
       <p class="pa-depts__t" id="pa-depts-t">Отделения</p>
@@ -278,7 +257,6 @@
       </div>
     </div>
   </div>
-  {/if}
 </div>
 
 <style>
@@ -336,9 +314,6 @@
     @keyframes pt-grow { from { transform: scaleX(0); } }
   }
   @media (prefers-reduced-motion: reduce) { .pt { transition: none; } .pt:hover { transform: none; } }
-  .pa-back { margin-bottom: calc(-1 * clamp(8px, 1.5vw, 20px)); }
-  .pa-back__btn { min-height: 44px; padding-inline: 12px 18px; gap: 4px; }
-  .pa-back__btn svg { width: 20px; height: 20px; }
   .pa-answer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 44px; }
   .pa-answer__b { margin: 0; padding: 14px 20px; border-radius: var(--c-r-bot); background: var(--c-brand-soft); font-size: 1.125rem; font-weight: 500; line-height: 1.4; }
   .pa-answer__b b { color: var(--c-brand); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }

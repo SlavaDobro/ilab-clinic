@@ -1,18 +1,21 @@
 ---
-// Department page (rendered by src/pages/[slug].astro at the department's old address, /<id>.html). The assistant sums the department up in one line from the data,
-// then services, the price list (filter + sections), doctors and a short extract of the old text.
+// Department page (rendered by src/pages/[slug].astro at the department's old address, /<id>.html).
+// Order, as the client asked: the assistant's one-line summary with «Записаться», then the description (old text),
+// doctors (with booking), before/after illustrations (where the result is visible), the department's special offers
+// (old «Акции» page), kinds of services and the price list (same data as «Услуги и цены», with a link there).
 import Layout from './Layout.astro';
 import DocPortrait from './DocPortrait.astro';
-import { pageHref, deptHref, compactDoctors, doctorsWord, PHONE, PHONE_HREF } from './data';
-import { serviceTree, deptServices, priceSections, firstVisit, aboutExtract, bookingQuery, servicesWord, plural } from './services-data';
-import { departments, doctors, groups, deptName, deptFromPrice, rub, type Department } from '../lib/data';
+import { base, pageHref, deptHref, compactDoctors, doctorsWord, PHONE, PHONE_HREF } from './data';
+import { serviceTree, deptServices, priceSections, firstVisit, aboutBlocks, bookingQuery, servicesWord, plural, clinicDeptName, CLINIC_DEPTS, deptOffers, BEFORE_AFTER } from './services-data';
+import { doctors, deptFromPrice, rub, type Department } from '../lib/data';
+import fs from 'node:fs';
+import path from 'node:path';
 
 interface Props { d: Department }
 const { d } = Astro.props;
 
-const name = deptName(d.id);
+const name = clinicDeptName(d.id);
 const simple = (t: string) => t.toLowerCase().replace(/[^а-яёa-z0-9]+/g, '');
-const group = groups.find((g) => g.id === d.group);
 const tree = serviceTree(d.id);
 const svcCount = deptServices(d.id).length;
 const secs = priceSections(d);
@@ -21,8 +24,15 @@ const first = firstVisit(d);
 const from = deptFromPrice(d);
 const docIds = new Set(doctors.filter((x) => x.departments.includes(d.id)).map((x) => x.id));
 const docs = (await compactDoctors(360)).filter((x) => docIds.has(x.id));
-const about = aboutExtract(d.html);
-const siblings = departments.filter((x) => x.group === d.group && x.id !== d.id);
+// Description: the first ~600 characters are shown, the rest of the old text opens below.
+const blocks = aboutBlocks(d.html);
+let cut = 0, len = 0;
+while (cut < blocks.length && (len < 600 || /^<h3/.test(blocks[cut]))) { len += blocks[cut].replace(/<[^>]+>/g, '').length; cut++; }
+const aboutLead = blocks.slice(0, cut).filter((b) => !/^<h3/.test(b) || cut > 1).join('');
+const aboutRest = blocks.slice(cut).join('');
+const offers = deptOffers(d.id);
+const ba = (BEFORE_AFTER[d.id] ?? []).filter((x) => fs.existsSync(path.join(process.cwd(), 'public', 'ba', x.file + '.webp')));
+const others = CLINIC_DEPTS.filter((x) => x.id !== d.id);
 const bookQ = bookingQuery(d.id, docIds.size > 0);
 const bookHref = bookQ ? pageHref('doctors') + bookQ : null;
 const isLabs = d.id === 'laboratornye-issledovaniya';
@@ -42,10 +52,12 @@ const empty = !docs.length && !secs.length;
 const summary = facts.length ? facts.join(' ') : 'Подробности об этом отделении уточняйте у администратора: позвоните, и вам подскажут, с чего начать.';
 
 const nav = [
+  aboutLead && { href: '#about', label: 'Об отделении' },
+  docs.length && { href: '#doctors', label: 'Врачи' },
+  ba.length && { href: '#before-after', label: 'До и после' },
+  offers.length && { href: '#offers', label: 'Предложения' },
   tree.length && { href: '#services', label: 'Услуги' },
   secs.length && { href: '#prices', label: 'Цены' },
-  docs.length && { href: '#doctors', label: 'Врачи' },
-  about && { href: '#about', label: 'Об отделении' },
 ].filter(Boolean) as { href: string; label: string }[];
 const SHOW_DOCS = 8;
 ---
@@ -53,14 +65,13 @@ const SHOW_DOCS = 8;
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
     <ol>
       <li><a href={pageHref('home')}>Главная</a></li>
-      <li><a href={pageHref('services')}>Услуги и цены</a></li>
+      <li><a href={pageHref('services')}>Отделения</a></li>
       <li><span aria-current="page">{name}</span></li>
     </ol>
   </nav>
 
   <header class="c-wrap cd-head">
     <div class="cd-head__text">
-      {group && <a class="cd-eyebrow" href={pageHref('services')}>{group.title}</a>}
       <h1 class="c-h1">{name}</h1>
       {simple(d.title) !== simple(name) && <p class="cd-official c-muted">{d.title}</p>}
     </div>
@@ -82,10 +93,77 @@ const SHOW_DOCS = 8;
   </header>
 
   <div class="c-wrap cd-body">
+    {aboutLead && (
+      <section class="cd-block cd-block--about" id="about" aria-labelledby="cd-about-t">
+        <div class="cd-block__head">
+          <h2 id="cd-about-t" class="cd-block__t">Об отделении</h2>
+        </div>
+        <div class="cd-block__main cd-about__text">
+          <div set:html={aboutLead} />
+          {aboutRest && (
+            <details class="cd-more">
+              <summary><span class="cd-more__o">Читать полностью</span><span class="cd-more__c">Свернуть</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></summary>
+              <div set:html={aboutRest} />
+            </details>
+          )}
+        </div>
+      </section>
+    )}
+
+    {docs.length > 0 && (
+      <section class="cd-block cd-block--docs" id="doctors" aria-labelledby="cd-doc-t">
+        <div class="cd-block__head">
+          <h2 id="cd-doc-t" class="cd-block__t">Врачи отделения</h2>
+          <p class="c-muted cd-block__n">{docs.length} {doctorsWord(docs.length)}. Время в макете условное.</p>
+          {bookHref && <a class="c-btn c-btn--primary cd-alldocs" href={bookHref}>Записаться к врачу отделения</a>}
+        </div>
+        <div class="cd-docs">{docs.slice(0, SHOW_DOCS).map((x) => <DocPortrait d={x} />)}</div>
+      </section>
+    )}
+
+    {ba.length > 0 && (
+      <section class="cd-block cd-block--ba" id="before-after" aria-labelledby="cd-ba-t">
+        <div class="cd-block__head">
+          <h2 id="cd-ba-t" class="cd-block__t">До и после</h2>
+          <p class="c-muted cd-block__n">Примерно так выглядит результат. Это иллюстрации, а не фотографии пациентов клиники: итог у каждого свой, его обсуждают на консультации.</p>
+        </div>
+        <ul class="cd-ba">
+          {ba.map((x) => (
+            <li class="cd-ba__it">
+              <figure>
+                <div class="cd-ba__img">
+                  <img src={`${base}/ba/${x.file}.webp`} width="1200" height="750" loading="lazy" decoding="async" alt={`${x.title}: слева до, справа после. Иллюстрация`} />
+                  <span class="cd-ba__l" aria-hidden="true">до</span><span class="cd-ba__r" aria-hidden="true">после</span>
+                </div>
+                <figcaption>{x.title}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {offers.length > 0 && (
+      <section class="cd-block" id="offers" aria-labelledby="cd-off-t">
+        <div class="cd-block__head">
+          <h2 id="cd-off-t" class="cd-block__t">Предложения отделения</h2>
+          <p class="c-muted cd-block__n">Специальные цены клиники. Условия уточняйте у администратора.</p>
+        </div>
+        <ul class="cd-offers">
+          {offers.map((o) => (
+            <li class="cd-offer">
+              <span class="cd-offer__n">{o.name}{o.promo && <span class="cd-tag">акция</span>}</span>
+              <span class={`cd-offer__p c-num${o.price === 0 ? ' is-free' : ''}`}>{o.price === 0 ? 'Бесплатно' : o.price ? rub(o.price) : ''}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     {tree.length > 0 && (
       <section class="cd-block" id="services" aria-labelledby="cd-svc-t">
         <div class="cd-block__head">
-          <h2 id="cd-svc-t" class="cd-block__t">Что здесь делают</h2>
+          <h2 id="cd-svc-t" class="cd-block__t">Виды услуг</h2>
           <p class="c-muted cd-block__n">{svcCount} {servicesWord(svcCount)}</p>
         </div>
         <div class="cd-block__main">
@@ -146,6 +224,7 @@ const SHOW_DOCS = 8;
           )}
           <p class="cd-pnone" hidden data-pnone>В прайсе такого нет. Уточните у администратора: <a href={PHONE_HREF}>{PHONE}</a></p>
           <p class="c-small c-muted cd-note">Цены справочные, точную стоимость уточняйте у администратора. «От» — начальная цена, итог зависит от объёма работы.</p>
+          <a class="c-btn c-btn--line cd-allprices" href={`${pageHref('prices')}?dept=${d.id}`}>Открыть в «Услуги и цены»</a>
         </div>
       </section>
     )}
@@ -162,32 +241,10 @@ const SHOW_DOCS = 8;
       </aside>
     )}
 
-    {docs.length > 0 && (
-      <section class="cd-block cd-block--docs" id="doctors" aria-labelledby="cd-doc-t">
-        <div class="cd-block__head">
-          <h2 id="cd-doc-t" class="cd-block__t">Кто принимает</h2>
-          <p class="c-muted cd-block__n">{docs.length} {doctorsWord(docs.length)}. Время в макете условное.</p>
-          {group && <a class="c-btn c-btn--line cd-alldocs" href={`${pageHref('doctors')}?group=${group.id}`}>Все врачи направления «{group.title}»</a>}
-        </div>
-        <div class="cd-docs">{docs.slice(0, SHOW_DOCS).map((x) => <DocPortrait d={x} />)}</div>
-      </section>
-    )}
-
-    {about && (
-      <section class="cd-about" id="about" aria-label="Об отделении">
-        <details>
-          <summary><span>Подробнее об отделении</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></summary>
-          <div class="cd-about__text" set:html={about} />
-        </details>
-      </section>
-    )}
-
-    {siblings.length > 0 && group && (
-      <nav class="cd-sib" aria-labelledby="cd-sib-t">
-        <h2 id="cd-sib-t" class="cd-sib__t">Ещё в направлении «{group.title}»</h2>
-        <ul>{siblings.map((x) => <li><a class="c-chip" href={deptHref(x.id)}>{deptName(x.id)}</a></li>)}</ul>
-      </nav>
-    )}
+    <nav class="cd-sib" aria-labelledby="cd-sib-t">
+      <h2 id="cd-sib-t" class="cd-sib__t">Другие отделения клиники</h2>
+      <ul>{others.map((x) => <li><a class="c-chip" href={deptHref(x.id)}>{x.name}</a></li>)}</ul>
+    </nav>
   </div>
 </Layout>
 
@@ -367,18 +424,51 @@ const SHOW_DOCS = 8;
   .cd-about__text :global(ul), .cd-about__text :global(ol) { padding-left: 1.3em; margin: 0 0 1em; display: grid; gap: 4px; }
   .cd-about__text :global(p:last-child) { margin-bottom: 0; }
 
+  .cd-block--about .cd-about__text { max-width: 72ch; color: var(--c-ink); }
+  .cd-about__text :global(h3) { margin: 1.2em 0 0.4em; font-size: 1.125rem; letter-spacing: -0.01em; }
+  .cd-about__text :global(p) { margin: 0 0 0.8em; }
+  .cd-more { display: grid; }
+  .cd-more > summary { display: inline-flex; align-items: center; gap: 6px; justify-self: start; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--c-brand-soft); color: var(--c-brand); font-weight: 600; font-size: 0.9375rem; cursor: pointer; list-style: none; }
+  .cd-more > summary::-webkit-details-marker { display: none; }
+  .cd-more > summary svg { width: 18px; height: 18px; transition: transform 0.2s var(--c-ease); }
+  .cd-more[open] > summary svg { transform: rotate(180deg); }
+  .cd-more__c, .cd-more[open] .cd-more__o { display: none; }
+  .cd-more[open] .cd-more__c { display: inline; }
+  .cd-more[open] > summary { order: 2; margin-top: 8px; }
+  .cd-allprices { justify-self: start; min-height: 44px; }
+
+  .cd-block--ba { grid-template-columns: minmax(0, 1fr); }
+  .cd-block--ba .cd-block__n { max-width: 62ch; }
+  .cd-ba { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+  .cd-ba figure { margin: 0; display: grid; gap: 8px; }
+  .cd-ba__img { position: relative; overflow: hidden; border-radius: 20px; background: var(--c-bg); aspect-ratio: 8 / 5; }
+  .cd-ba__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .cd-ba__l, .cd-ba__r { position: absolute; bottom: 10px; padding: 3px 10px; border-radius: 999px; background: rgba(16, 22, 63, 0.72); color: #fff; font-size: 0.8125rem; font-weight: 600; }
+  .cd-ba__l { left: 10px; }
+  .cd-ba__r { right: 10px; }
+  .cd-ba figcaption { font-weight: 600; }
+
+  .cd-offers { list-style: none; display: grid; }
+  .cd-offer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--c-line); }
+  .cd-offer:first-child { border-top: 0; padding-top: 0; }
+  .cd-offer__p { font-weight: 700; white-space: nowrap; }
+  .cd-offer__p.is-free { color: var(--c-ok-ink); }
+
   .cd-sib { display: grid; gap: 12px; margin-top: 8px; }
   .cd-sib__t { font-size: 1.125rem; letter-spacing: -0.01em; }
   .cd-sib ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
 
-  @media (prefers-reduced-motion: reduce) { .cd-sub summary::after, .cd-psec summary::after, .cd-about summary svg { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .cd-sub summary::after, .cd-psec summary::after, .cd-about summary svg, .cd-more > summary svg { transition: none; } }
   @media (max-width: 1100px) { .cd-docs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 1023px) {
     .cd-block { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   }
   @media (max-width: 760px) {
     .cd-svcs { grid-template-columns: minmax(0, 1fr); }
-    .cd-docs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+    /* Phone: a swipe row, the next card peeks in so it is clear there are more. */
+    .cd-docs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(80%, 300px); gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; margin-inline: -16px; padding: 0 16px 8px; scrollbar-width: none; }
+    .cd-docs::-webkit-scrollbar { display: none; }
+    .cd-docs > :global(*) { scroll-snap-align: start; }
     .cd-block--docs .cd-block__head { grid-template-columns: minmax(0, 1fr); }
     .cd-alldocs { grid-column: 1; grid-row: auto; margin-top: 6px; }
   }

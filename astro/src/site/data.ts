@@ -8,12 +8,11 @@ import { scanZones, shortPriceName } from '../lib/featured';
 import { ratingFor } from '../lib/reviews';
 
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-/** «Цены» is merged into «Услуги и цены», so prices points at /otdeleniya.html and /ceny.html forwards there.
- *  Page addresses repeat the old WordPress ones (/kontakty.html, /urologiya.html, /<doctor>.html),
+/** Page addresses repeat the old WordPress ones (/kontakty.html, /urologiya.html, /<doctor>.html),
  *  so search engine positions, bookmarks and links from other sites keep working after the move. */
 const PAGES = {
   home: '/', doctors: '/specialisty.html', reviews: '/reviews.html', services: '/otdeleniya.html',
-  prices: '/otdeleniya.html', labs: '/laboratornye-issledovaniya.html', scan: '/diagnostika.html', contacts: '/kontakty.html',
+  prices: '/ceny.html', labs: '/laboratornye-issledovaniya.html', scan: '/diagnostika.html', contacts: '/kontakty.html',
 } as const;
 export type PageKey = keyof typeof PAGES;
 export const pageHref = (p: PageKey) => `${base}${PAGES[p]}`;

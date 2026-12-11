@@ -5,7 +5,7 @@
 ## Команды
 - Установка: `npm ci`
 - Дев-сервер: `npm run dev` (http://localhost:4321)
-- Сборка: `npm run build` → `astro/dist` (сейчас 197 страниц; страницы вида `/slug.html`, как на старом сайте)
+- Сборка: `npm run build` → `astro/dist` (сейчас 199 страниц; страницы вида `/slug.html`, как на старом сайте)
 - Проверка типов: `npx svelte-check --threshold error` (должно быть 0 ошибок); `npm run check` (astro check)
 - Тестов нет. Проверка = сборка + svelte-check + скриншоты на ~1440 и 390/375/320 px.
 - Сборка под подпапку GitHub Pages: переменная `BASE_PATH=/ilab-clinic` (в Git Bash путь портится, запускать из PowerShell). Все ссылки строятся через `base` из `src/site/data.ts`.
@@ -16,7 +16,9 @@
 - Помощник: `src/site/Assistant.svelte`; маскот Лаби (SVG, эмоции): `src/site/mascot.ts`.
 - Каталог врачей и фильтры: `src/site/DoctorsAsk.svelte`.
 - Отделения клиники: ровно 15, как в блоке «Выберите отделение клиники» на главной старого сайта (бэкап, wp_posts) — `CLINIC_DEPTS` в `src/site/services-data.ts`. Названия и состав сверять с бэкапом, не выдумывать группы.
-- «Услуги и цены» (`/otdeleniya.html`): отделения + прайс (`src/site/PricesAsk.svelte`). Старые адреса пересылаются через `src/site/Forward.astro` (`ceny.html`, `ginekologiya.html`, `detskoe-otdelenie.html`).
+- «Отделения» = `/otdeleniya.html` (15 карточек), «Услуги и цены» = `/ceny.html` (поиск и прайс, `src/site/PricesAsk.svelte`, `?q=`, `?dept=`) — как адреса на старом сайте. Пересылки со старых адресов: `src/site/Forward.astro` (`ginekologiya.html`, `detskoe-otdelenie.html`).
+- Страница отделения (`src/site/DeptPage.astro`): описание из бэкапа, врачи, «До и после», «Предложения отделения» (`src/data/offers.json` — страница «Акции» старого сайта), виды услуг, цены со ссылкой в «Услуги и цены».
+- «До и после» — только сгенерированные через ChatGPT иллюстрации с подписью, что это не фото пациентов клиники. Чужие фото из интернета не брать (авторские права и персональные данные). Исходники: `ilab-clinic.ru/assets/before-after/`, в сайт: `node scripts/ba-webp.mjs ../../assets/before-after` (из `astro/`) → `public/ba/*.webp`; список по отделениям — `BEFORE_AFTER` в `services-data.ts`.
 - Файлы в CRLF: при правке скриптами сохранять `\r\n`.
 
 ## Без разрешения пользователя нельзя

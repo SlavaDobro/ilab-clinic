@@ -2,6 +2,7 @@
 // Reads src/lib/* only. Everything shown is taken from the clinic's data; nothing is invented.
 import { departments, services, groups, deptName, deptFromPrice, type Department, type PriceItem } from '../lib/data';
 import { specs, pageHref } from './data';
+import offersData from '../data/offers.json';
 
 export const plural = (n: number, one: string, few: string, many: string) => {
   const m10 = n % 10, m100 = n % 100;
@@ -83,6 +84,45 @@ export function aboutExtract(html: string, limit = 700): string {
   }
   return out.join('');
 }
+
+/** The whole old text as clean blocks (p, ul, ol; headings become h3) for «Об отделении». */
+export function aboutBlocks(html: string): string[] {
+  const clean = html
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/&shy;|­/g, '')
+    .replace(/<(\/?)(p|ul|ol|li|b|strong|em|i|h[1-6])\b[^>]*>/gi, '<$1$2>')
+    .replace(/<(?!\/?(p|ul|ol|li|b|strong|em|i|h[1-6])>)[^>]+>/gi, '');
+  const blocks = clean.match(/<(p|ul|ol|h[1-6])>[\s\S]*?<\/\1>/gi) ?? [];
+  return blocks
+    .map((b) => b.replace(/\s+/g, ' ').replace(/<p>\s+/g, '<p>').replace(/<(\/?)h[1-6]>/gi, '<$1h3>'))
+    .filter((b) => b.replace(/<[^>]+>/g, '').trim());
+}
+
+/** Special offers of a department: the «Акции» page of the old site (src/data/offers.json). */
+export const deptOffers = (id: string): { name: string; price: number | null; promo: boolean }[] =>
+  (offersData.departments as Record<string, { name: string; price: number | null; promo: boolean }[]>)[id] ?? [];
+
+/** Before/after ILLUSTRATIONS (generated through ChatGPT, not photos of the clinic's patients), shown where the result
+ *  is visible to the eye. Files: public/ba/<file>.webp. */
+export const BEFORE_AFTER: Record<string, { file: string; title: string }[]> = {
+  'plasticheskaya-xirurgiya': [
+    { file: 'rinoplastika', title: 'Ринопластика' },
+    { file: 'blefaroplastika', title: 'Блефаропластика' },
+    { file: 'otoplastika', title: 'Отопластика' },
+  ],
+  kosmetologiya: [
+    { file: 'fotoomolozhenie', title: 'Фотоомоложение' },
+    { file: 'chistka-lica', title: 'Чистка лица' },
+  ],
+  stomatologiya: [
+    { file: 'brekety', title: 'Исправление прикуса брекетами' },
+    { file: 'otbelivanie', title: 'Отбеливание зубов' },
+  ],
+  'travmatologiya-i-ortopediya': [
+    { file: 'halljuks', title: 'Лечение вальгусной деформации стопы' },
+  ],
+};
 
 /** Where "Записаться" leads: the doctors catalogue with a phrase it understands (see DoctorsAsk). */
 const BOOK_QUERY: Record<string, string> = {

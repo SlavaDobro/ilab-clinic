@@ -1,36 +1,30 @@
 ---
-// «Услуги и цены» (former «Услуги и отделения» + «Цены», merged at the client's request).
-// On top, the price search with popular prices (PricesAsk island). Below it, while nothing is searched, the clinic's
-// 15 departments exactly as in «Выберите отделение клиники» on the old site (CLINIC_DEPTS, same order and names):
-// what is done there, doctors, price «от», «Цены» and «Записаться». Searching or tapping «Цены» hides the cards and
-// shows the price lists (see PricesAsk). Everything comes from the backup; nothing is invented.
+// «Отделения» (old address /otdeleniya.html): the clinic's 15 departments exactly as in «Выберите отделение клиники»
+// on the old site (CLINIC_DEPTS, same order and names): what is done there, doctors, price «от», «Цены» (opens
+// «Услуги и цены» with this department) and «Записаться». Everything comes from the backup; nothing is invented.
 import Layout from '../site/Layout.astro';
-import PricesAsk from '../site/PricesAsk.svelte';
-import { priceCatalog, LABS_ID } from '../site/prices-data';
-import { pageHref, deptHref, doctorsWord, PHONE, PHONE_HREF, DEPT_HREF_TEMPLATE } from '../site/data';
+import { priceCatalog } from '../site/prices-data';
+import { pageHref, deptHref, doctorsWord, PHONE, PHONE_HREF } from '../site/data';
 import { clinicCards } from '../site/services-data';
 import { doctors, rub } from '../lib/data';
 
-const { raw, depts: priced } = priceCatalog();
+const { depts: priced } = priceCatalog();
 const hasPrices = new Set(priced.map((d) => d.id));
 const docCount = (id: string) => doctors.filter((d) => d.departments.includes(id)).length;
 const SHOW = 3;
 const cards = clinicCards(docCount).map((d) => ({ ...d, shown: d.top.slice(0, SHOW), more: Math.max(0, d.services - SHOW) }));
 ---
-<Layout page="services" title="Услуги и цены клиники ИмиджЛаб" description="Услуги и цены клиники ИмиджЛаб в Нижнем Новгороде: отделения клиники, что в них делают, врачи, прайс и запись.">
+<Layout page="services" title="Отделения клиники ИмиджЛаб" description="Отделения клиники ИмиджЛаб в Нижнем Новгороде: что в них делают, врачи, цены и запись.">
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
     <ol>
       <li><a href={pageHref('home')}>Главная</a></li>
-      <li><span aria-current="page">Услуги и цены</span></li>
+      <li><span aria-current="page">Отделения</span></li>
     </ol>
   </nav>
-  <section class="c-wrap" aria-labelledby="cs-title">
-    <h1 id="cs-title" class="c-h1 cs-h1">Услуги и цены</h1>
-    <PricesAsk client:load raw={raw} deptHref={DEPT_HREF_TEMPLATE} labsHref={pageHref('labs')} labsId={LABS_ID} phone={PHONE} phoneHref={PHONE_HREF} />
-  </section>
 
-  <section class="c-wrap cs-catalog" aria-labelledby="cs-depts-t">
-    <h2 id="cs-depts-t" class="cs-catalog__t">Выберите отделение клиники</h2>
+  <section class="c-wrap cs-catalog" aria-labelledby="cs-title">
+    <h1 id="cs-title" class="c-h1 cs-h1">Отделения</h1>
+    <p class="c-muted cs-lead">Выберите отделение клиники: что там делают, кто принимает, цены и запись.</p>
     <ul class="cs-cards">
       {cards.map((d) => (
         <li class="cs-card">
@@ -44,7 +38,7 @@ const cards = clinicCards(docCount).map((d) => ({ ...d, shown: d.top.slice(0, SH
               {d.from && <span>от <b class="c-num">{rub(d.from)}</b></span>}
             </p>
             <span class="cs-card__acts">
-              {hasPrices.has(d.id) && <a class="c-btn c-btn--line cs-card__btn" href={`${pageHref('services')}?dept=${d.id}`} data-prices-dept={d.id}>Цены<span class="c-sr">: {d.name}</span></a>}
+              {hasPrices.has(d.id) && <a class="c-btn c-btn--line cs-card__btn" href={`${pageHref('prices')}?dept=${d.id}`}>Цены<span class="c-sr">: {d.name}</span></a>}
               {d.book
                 ? <a class="c-btn c-btn--soft cs-card__btn" href={d.book}>Записаться<span class="c-sr">: {d.name}</span></a>
                 : <a class="c-btn c-btn--soft cs-card__btn" href={PHONE_HREF}>Позвонить</a>}
@@ -61,11 +55,9 @@ const cards = clinicCards(docCount).map((d) => ({ ...d, shown: d.top.slice(0, SH
 </Layout>
 
 <style>
-  .cs-h1 { margin: clamp(8px, 1.6vw, 20px) 0 clamp(14px, 2vw, 22px); }
-  /* The price search took over: the cards step aside (PricesAsk sets html[data-prices]). */
-  :global(html[data-prices]) .cs-catalog { display: none; }
-  .cs-catalog { display: grid; gap: 16px; margin-top: clamp(28px, 3.5vw, 44px); }
-  .cs-catalog__t { margin: 0; font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem); letter-spacing: -0.025em; line-height: 1.15; }
+  .cs-h1 { margin: clamp(8px, 1.6vw, 20px) 0 0; }
+  .cs-lead { margin: -6px 0 6px; font-size: 1.0625rem; }
+  .cs-catalog { display: grid; gap: 16px; }
 
   .cs-cards { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   /* The whole card opens the department (the name's link covers it); the buttons sit above that layer. */
