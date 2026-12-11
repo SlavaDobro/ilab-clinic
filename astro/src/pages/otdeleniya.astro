@@ -1,17 +1,13 @@
 ---
 // «Услуги и отделения» as a clinic wayfinding map: each of the 7 directions is a coloured line,
-// each department a station on it. On top: the search (the assistant finds a service or a complaint),
-// then the whole scheme at a glance (desktop), then every line with its stations: what is done there,
+// each department a station on it. On top: the whole scheme at a glance (desktop), then every line with its stations: what is done there,
 // counts, prices and where to book. Everything comes from the clinic's data; works without JS.
 import Layout from '../site/Layout.astro';
-import ServicesAsk from '../site/ServicesAsk.svelte';
 import { pageHref, deptHref, doctorsWord, PHONE, PHONE_HREF } from '../site/data';
-import { catalogue, complaintHints, servicesWord, deptsWord, serviceTree, bookingQuery } from '../site/services-data';
-import { departments, doctors, services, deptName, rub } from '../lib/data';
+import { catalogue, servicesWord, deptsWord, serviceTree, bookingQuery } from '../site/services-data';
+import { doctors, rub } from '../lib/data';
 
 const docCount = (id: string) => doctors.filter((d) => d.departments.includes(id)).length;
-const rows = services.filter((s) => s.department).map((s) => ({ t: s.title, d: s.department! }));
-const depts = departments.map((d) => ({ id: d.id, name: deptName(d.id), full: d.title, href: deptHref(d.id) }));
 
 // One colour per direction: the line on the scheme and down the side of its section.
 const LINE: Record<string, string> = {
@@ -42,13 +38,8 @@ const cat = catalogue(docCount).map((g) => ({
     </ol>
   </nav>
 
-  <section class="c-wrap" aria-labelledby="cs-title">
-    <div class="c-pagehead">
-      <h1 id="cs-title" class="c-h1">Услуги и отделения</h1>
-      <p class="c-lead">{departments.length} {deptsWord(departments.length)} на {cat.length} направлениях и {rows.length} {servicesWord(rows.length)}. Найдите услугу или выберите направление.</p>
-    </div>
-    <ServicesAsk client:load rows={rows} depts={depts} hints={complaintHints()} total={rows.length} />
-  </section>
+  <!-- The heading stays for screen readers and search engines; on screen the scheme speaks for itself. -->
+  <h1 class="c-sr">Услуги и отделения</h1>
 
   <!-- The scheme: every direction is a line, every department a station. Desktop only; phones get the line chips below. -->
   <section class="c-wrap cs-map-wrap" aria-labelledby="cs-map-t">
@@ -126,7 +117,7 @@ const cat = catalogue(docCount).map((g) => ({
 
 <style>
   /* ---------- the scheme ---------- */
-  .cs-map-wrap { margin-top: clamp(20px, 3vw, 32px); }
+  .cs-map-wrap { margin-top: clamp(16px, 2vw, 24px); }
   .cs-map { padding: clamp(24px, 3vw, 40px) clamp(24px, 3vw, 44px) clamp(20px, 2.4vw, 32px); border-radius: 36px; background: var(--c-surface); }
   .cs-map__t { margin: 0 0 18px; font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem); letter-spacing: -0.02em; }
   .cs-map__lines { list-style: none; display: grid; }
