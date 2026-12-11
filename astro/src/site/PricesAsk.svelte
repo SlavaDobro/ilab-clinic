@@ -123,10 +123,19 @@
   }
 
   onMount(() => {
+    // «/» jumps to the search, as on many modern sites; ignored while typing anywhere else.
+    const onKey = (e: KeyboardEvent) => {
+      const el = document.activeElement as HTMLElement | null;
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || el?.closest('input, textarea, select, [contenteditable]')) return;
+      e.preventDefault();
+      input?.focus();
+    };
+    addEventListener('keydown', onKey);
     const p = new URLSearchParams(location.search);
     q = p.get('q') ?? '';
     const d = p.get('dept');
     if (d && depts.some((x) => x.id === d)) dept = d;
+    return () => removeEventListener('keydown', onKey);
   });
 
   // Price tags for what people ask most. A tag is a search plus, where needed, a department (so «УЗИ» does not pick up
@@ -144,8 +153,12 @@
     const tok = tokenize(t.label);
     const found = flat.filter((it) => (!t.dept || deptOf.get(it.i)?.id === t.dept) && score(rows[it.i], tok) > 0);
     const paid = found.filter((it) => it.p != null && it.p > 0).map((it) => it.p!);
-    return { ...t, dept: t.dept ?? '', n: found.length, min: paid.length ? Math.min(...paid) : null };
+    return { ...t, dept: t.dept ?? '', n: found.length, min: paid.length ? Math.min(...paid) : null, max: paid.length ? Math.max(...paid) : null };
   }).filter((t) => t.n && t.min != null);
+  // One logarithmic scale for all cards, so the bars compare: ЭКГ sits on the left, МРТ on the right.
+  const lo = Math.log(Math.min(...tags.map((t) => t.min!)));
+  const hi = Math.log(Math.max(...tags.map((t) => t.max!)));
+  const pos = (v: number) => (hi > lo ? (Math.log(v) - lo) / (hi - lo) : 0) * 100;
   function pick(t: (typeof tags)[number], on: boolean) {
     if (on) { q = ''; dept = ''; } else { q = t.label; dept = t.dept; }
     sync();
@@ -160,6 +173,7 @@
       <svg class="pa-field__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
       <input id="pa-q" type="search" bind:this={input} value={q} oninput={(e) => setQuery((e.currentTarget as HTMLInputElement).value)}
         placeholder="Найти услугу" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="pa-answer" />
+      {#if !q}<kbd class="pa-kbd" aria-hidden="true" title="Нажмите / чтобы начать поиск">/</kbd>{/if}
       {#if q}<button type="button" class="pa-clear" onclick={clear} aria-label="Очистить поиск"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>{/if}
     </div>
     <div class="pa-tags">
@@ -167,13 +181,12 @@
       <ul class="pa-tags__list" aria-labelledby="pa-tags-t">
         {#each tags as t, k}
           {@const on = norm(q.trim()) === norm(t.label) && dept === t.dept}
-          <li style={`--tilt:${k % 2 ? 1.6 : -1.6}deg`}>
+          <li style={`--k:${k}`}>
             <button type="button" class="pt" aria-pressed={on} onclick={() => pick(t, on)}>
-              <span class="pt__tag">
-                <span class="pt__n">{t.label}</span>
-                <span class="pt__p c-num"><span class="pt__from">от</span> {rub(t.min!)}</span>
-                <span class="pt__c">{t.n} {plural(t.n, 'позиция', 'позиции', 'позиций')}</span>
-              </span>
+              <span class="pt__top"><span class="pt__n">{t.label}</span><span class="pt__c c-num">{t.n}<span class="c-sr"> {plural(t.n, 'позиция', 'позиции', 'позиций')}</span></span></span>
+              <span class="pt__p c-num"><span class="pt__from">от</span> {rub(t.min!)}</span>
+              <span class="pt__bar" aria-hidden="true"><i style={`--a:${pos(t.min!)}%;--b:${pos(t.max!)}%`}></i></span>
+              <span class="pt__to c-num">{t.max! > t.min! ? `до ${rub(t.max!)}` : 'одна цена'}</span>
             </button>
           </li>
         {/each}
@@ -220,7 +233,6 @@
                 {#each b.items as it (it.i)}
                   <li class="pa-row">
                     <span class="pa-name">{#each marks(it.n, re) as part}{#if part.m}<mark>{part.t}</mark>{:else}{part.t}{/if}{/each}{#if it.f & 2}<span class="pa-tag">акция</span>{/if}</span>
-                    <span class="pa-dots" aria-hidden="true"></span>
                     <span class="pa-price c-num" class:is-free={it.p === 0}>{#if it.f & 1 && it.p}<span class="pa-from">от </span>{/if}{priceText(it)}</span>
                   </li>
                 {/each}
@@ -250,9 +262,16 @@
 
   /* ---- the assistant: question, field, answer ---- */
   .pa-ask {
+    position: relative; isolation: isolate; overflow: hidden;
     display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 14px; align-items: start;
     padding: clamp(20px, 3vw, 36px); border-radius: 36px; background: var(--c-surface); box-shadow: 0 40px 80px -60px rgba(0, 26, 139, 0.6);
   }
+  /* A faint dot grid in the corner of the search card. */
+  .pa-ask::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto auto; width: 46%; height: 100%; pointer-events: none;
+    background: radial-gradient(circle at 1px 1px, rgba(0, 26, 139, 0.16) 1px, transparent 1.5px) 0 0 / 14px 14px;
+    -webkit-mask: radial-gradient(120% 90% at 100% 0, #000, transparent 70%); mask: radial-gradient(120% 90% at 100% 0, #000, transparent 70%); }
+  .pa-kbd { position: absolute; right: 18px; display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 8px; border-radius: 8px; background: var(--c-surface); box-shadow: inset 0 0 0 1px var(--c-line-strong), 0 2px 0 var(--c-line); color: var(--c-muted); font: 600 0.875rem/1 var(--c-font); pointer-events: none; }
+  @media (hover: none), (max-width: 1023px) { .pa-kbd { display: none; } }
   .pa-field { position: relative; display: flex; align-items: center; border-radius: var(--c-r-field); background: var(--c-bg); box-shadow: inset 0 0 0 2px transparent; transition: box-shadow 0.2s ease; }
   .pa-field:focus-within { box-shadow: inset 0 0 0 2px var(--c-brand), 0 0 0 6px rgba(0, 26, 139, 0.1); }
   .pa-field__icon { position: absolute; left: 22px; width: 24px; height: 24px; color: var(--c-muted); pointer-events: none; }
@@ -263,27 +282,40 @@
   .pa-clear { position: absolute; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--c-surface); cursor: pointer; }
   .pa-clear svg { width: 18px; height: 18px; }
 
-  /* ---- price tags: a card shaped like a paper tag with a punched hole, hung slightly askew ---- */
+  /* ---- popular prices: cards with a price range on one shared scale ---- */
   .pa-tags { display: grid; gap: 10px; }
   .pa-tags__t { margin: 0; font-size: 0.9375rem; font-weight: 600; color: var(--c-muted); }
-  .pa-tags__list { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; padding: 6px 2px 4px; }
-  .pt { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 16px; text-align: left; cursor: pointer;
-    transform: rotate(var(--tilt)); transition: transform 0.25s var(--c-ease); }
-  .pt:hover, .pt[aria-pressed='true'] { transform: rotate(0deg) translateY(-2px); }
-  .pt__tag { position: relative; display: grid; gap: 2px; padding: 14px 14px 13px 34px; border-radius: 6px 16px 16px 6px; background: var(--c-user); color: var(--c-ink);
-    clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%); transition: background-color 0.15s ease, color 0.15s ease; }
-  .pt__tag::before { content: ''; position: absolute; left: 13px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--c-surface); box-shadow: inset 0 1px 2px rgba(16, 22, 63, 0.25); }
-  .pt:hover .pt__tag { background: #ffdcbc; }
-  .pt[aria-pressed='true'] .pt__tag { background: var(--c-brand); color: #fff; }
+  .pa-tags__list { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .pt { position: relative; display: grid; gap: 4px; width: 100%; height: 100%; padding: 14px 14px 12px; border: 1.5px solid transparent; border-radius: 18px; text-align: left; cursor: pointer; color: var(--c-ink);
+    background: linear-gradient(var(--c-surface), var(--c-surface)) padding-box, linear-gradient(135deg, var(--c-line), var(--c-line)) border-box;
+    transition: transform 0.2s var(--c-ease), box-shadow 0.2s ease; }
+  .pt:hover { transform: translateY(-2px); box-shadow: 0 18px 32px -24px rgba(0, 26, 139, 0.55);
+    background: linear-gradient(var(--c-surface), var(--c-surface)) padding-box, linear-gradient(135deg, #2f54eb, #e86c00) border-box; }
+  .pt[aria-pressed='true'] { color: #fff; box-shadow: 0 18px 36px -22px rgba(0, 26, 139, 0.8);
+    background: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.12) 1px, transparent 1.5px) 0 0 / 10px 10px padding-box, linear-gradient(160deg, #001a8b, #10163f) padding-box, linear-gradient(135deg, #5b7cff, #e86c00) border-box; }
+  .pt__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .pt__n { font-weight: 600; font-size: 0.9375rem; line-height: 1.25; }
-  .pt__p { font-size: clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap; }
-  .pt__from { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0; }
-  .pt__c { font-size: 0.8125rem; color: var(--c-accent-ink); }
-  .pt[aria-pressed='true'] .pt__c { color: rgba(255, 255, 255, 0.8); }
-  @media (prefers-reduced-motion: reduce) { .pt, .pt__tag { transition: none; } }
+  .pt__c { flex: none; min-width: 26px; padding: 1px 7px; border-radius: 999px; background: var(--c-brand-soft); color: var(--c-brand); font-size: 0.75rem; font-weight: 700; text-align: center; line-height: 1.6; }
+  .pt[aria-pressed='true'] .pt__c { background: rgba(255, 255, 255, 0.16); color: #fff; }
+  .pt__p { margin-top: 4px; font-size: clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap; }
+  .pt__from { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0; color: var(--c-muted); }
+  .pt[aria-pressed='true'] .pt__from { color: rgba(255, 255, 255, 0.75); }
+  /* The bar is the price range: from the cheapest to the dearest line, on one scale for all cards. */
+  .pt__bar { position: relative; height: 4px; margin-top: 6px; border-radius: 4px; background: var(--c-line); }
+  .pt__bar i { position: absolute; top: 0; bottom: 0; left: var(--a); right: calc(100% - var(--b)); min-width: 4px; border-radius: inherit; background: linear-gradient(90deg, #2f54eb, #e86c00); }
+  .pt[aria-pressed='true'] .pt__bar { background: rgba(255, 255, 255, 0.18); }
+  .pt[aria-pressed='true'] .pt__bar i { box-shadow: 0 0 10px rgba(232, 108, 0, 0.7); }
+  .pt__to { font-size: 0.8125rem; color: var(--c-muted); }
+  .pt[aria-pressed='true'] .pt__to { color: rgba(255, 255, 255, 0.75); }
+  @media (prefers-reduced-motion: no-preference) {
+    .pt__bar i { animation: pt-grow 0.7s var(--c-ease) both; animation-delay: calc(var(--k, 0) * 60ms + 150ms); transform-origin: left; }
+    @keyframes pt-grow { from { transform: scaleX(0); } }
+  }
+  @media (prefers-reduced-motion: reduce) { .pt { transition: none; } .pt:hover { transform: none; } }
   .pa-answer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 44px; }
   .pa-answer__b { margin: 0; padding: 14px 20px; border-radius: var(--c-r-bot); background: var(--c-brand-soft); font-size: 1.125rem; font-weight: 500; line-height: 1.4; }
-  .pa-answer__b b { color: var(--c-brand); font-weight: 700; white-space: nowrap; }
+  .pa-answer__b b { color: var(--c-brand); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pa-answer__b::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: #2a9257; box-shadow: 0 0 0 4px rgba(42, 146, 87, 0.18); vertical-align: 2px; }
   .pa-answer__btn { min-height: 44px; }
 
   /* ---- departments: sticky list on desktop, a swipe row on phones ---- */
@@ -294,7 +326,7 @@
   .pa-dept { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 14px; background: transparent; text-align: left; font-size: 0.9375rem; font-weight: 500; line-height: 1.25; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
   .pa-dept:hover { background: var(--c-brand-soft); }
   .pa-dept[aria-pressed='true'] { background: var(--c-brand); color: #fff; }
-  .pa-dept__n { flex: none; font-size: 0.8125rem; color: var(--c-muted); }
+  .pa-dept__n { flex: none; font-size: 0.8125rem; color: var(--c-muted); font-variant-numeric: tabular-nums; }
   .pa-dept[aria-pressed='true'] .pa-dept__n { color: #dfe3ff; }
 
   /* ---- price tables ---- */
@@ -307,14 +339,14 @@
   .pa-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 0.9375rem; }
   .pa-sec { margin: 14px 0 2px; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.01em; color: var(--c-muted); }
   .pa-rows { list-style: none; }
-  /* A classic price list: name, a dotted leader, the price. The leader sits on the last line of a long name. */
-  .pa-row { display: grid; grid-template-columns: minmax(0, max-content) minmax(18px, 1fr) auto; gap: 10px; align-items: end; padding: 12px 0; border-top: 1px solid var(--c-line); }
-  .pa-dots { height: 3px; margin-bottom: 0.42em; background: radial-gradient(circle, #a9aecb 1.1px, transparent 1.4px) 0 0 / 7px 3px repeat-x; }
+  .pa-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline; margin-inline: -12px; padding: 12px; border-top: 1px solid var(--c-line); border-radius: 12px; transition: background-color 0.15s ease; }
+  .pa-row:hover { background: #f4f5fd; }
+  .pa-row:hover, .pa-row:hover + .pa-row { border-top-color: transparent; }
   .pa-sec + .pa-rows > .pa-row:first-child { border-top-color: transparent; }
   .pa-name { font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; }
   .pa-name mark { background: linear-gradient(transparent 58%, #ffd6ad 58%); color: inherit; }
   .pa-tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--c-user); color: var(--c-accent-ink); font-size: 0.75rem; font-weight: 600; vertical-align: 2px; line-height: 1.5; }
-  .pa-price { font-weight: 600; white-space: nowrap; text-align: right; }
+  .pa-price { font-weight: 700; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
   .pa-price.is-free { color: var(--c-ok-ink); }
   .pa-from { font-weight: 400; color: var(--c-muted); }
   .pa-more { border-top: 1px solid var(--c-line); }
@@ -343,7 +375,7 @@
   }
   @media (max-width: 640px) {
     .pa-tags__list { display: flex; overflow-x: auto; margin-inline: -16px; padding: 8px 16px 8px; scrollbar-width: none; }
-    .pa-tags__list li { flex: none; width: 176px; }
+    .pa-tags__list li { flex: none; width: 168px; }
     .pa-ask { padding: 16px; border-radius: 28px; row-gap: 12px; column-gap: 12px; align-items: center; }
     .pa-field input { min-height: 56px; padding: 0 52px 0 46px; }
     .pa-field__icon { left: 16px; width: 20px; height: 20px; }
@@ -352,9 +384,9 @@
     .pa-answer__b { font-size: 1.0625rem; }
     .pa-group { border-radius: 20px; padding: 16px 16px 8px; }
     .pa-group__links { margin-left: 0; width: 100%; }
-    /* Phones: the name gets the full width, the leader runs to the price on the line below. */
-    .pa-row { grid-template-columns: minmax(18px, 1fr) auto; gap: 4px 8px; padding: 10px 0; }
-    .pa-name { grid-column: 1 / -1; }
+    /* Phones: the name gets the full width, the price sits under it on the right. */
+    .pa-row { grid-template-columns: minmax(0, 1fr); gap: 2px; margin-inline: 0; padding: 10px 0; border-radius: 0; }
+    .pa-price { text-align: right; }
     .pa-name { font-size: 0.9375rem; }
     .pa-price { font-size: 0.9375rem; }
   }
