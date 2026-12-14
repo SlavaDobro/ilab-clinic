@@ -1,7 +1,7 @@
 // Data shaping for «Услуги и отделения» (otdeleniya.astro) and the department pages (DeptPage.astro).
 // Reads src/lib/* only. Everything shown is taken from the clinic's data; nothing is invented.
-import { departments, services, groups, deptName, deptFromPrice, type Department, type PriceItem } from '../lib/data';
-import { specs, pageHref, base } from './data';
+import { departments, services, deptName, deptFromPrice, type Department, type PriceItem } from '../lib/data';
+import { pageHref, base } from './data';
 import offersData from '../data/offers.json';
 
 export const plural = (n: number, one: string, few: string, many: string) => {
@@ -104,7 +104,7 @@ export function aboutBlocks(html: string): string[] {
 export const deptOffers = (id: string): { name: string; price: number | null; promo: boolean }[] =>
   (offersData.departments as Record<string, { name: string; price: number | null; promo: boolean }[]>)[id] ?? [];
 
-/** Department icon (generated through ChatGPT in the mascot's glossy material): public/dept/<id>.webp.
+/** Department icon (generated through ChatGPT): public/dept/<id>.webp.
  *  Pages check that the file exists (node:fs lives in .astro files, not here). */
 export const DEPT_ICON_FILE = (id: string) => `public/dept/${id}.webp`;
 export const deptIconHref = (id: string) => `${base}/dept/${id}.webp`;
@@ -187,26 +187,3 @@ export function clinicCards(doctorCount: (id: string) => number) {
     return [{ id, name, lead, from: deptFromPrice(d), doctors: docs, services: deptServices(id).length, top, book: q === null ? null : `${pageHref('doctors')}${q}` }];
   });
 }
-
-/** Everything the «Услуги и отделения» page lists, in the order of the clinic's groups. */
-export function catalogue(doctorCount: (id: string) => number) {
-  return groups.map((g) => {
-    const depts = departments.filter((d) => d.group === g.id).map((d) => ({
-      id: d.id,
-      name: deptName(d.id),
-      full: d.title !== deptName(d.id) ? d.title : '',
-      from: deptFromPrice(d),
-      doctors: doctorCount(d.id),
-      services: deptServices(d.id).length,
-    }));
-    return { id: g.id, title: g.title, depts, services: depts.reduce((s, d) => s + d.services, 0) };
-  }).filter((g) => g.depts.length);
-}
-
-// Complaint → department hint for the search assistant. The complaint rules are the shared ones from data.ts.
-const SPEC_DEPT: Record<string, string> = {
-  neuro: 'poliklinicheskoe-otdelenie', cardio: 'tsentr-kardiologii', ent: 'lor-otdelenie', therapist: 'poliklinicheskoe-otdelenie',
-  dent: 'stomatologiya', trauma: 'travmatologiya-i-ortopediya', gastro: 'poliklinicheskoe-otdelenie', gyn: 'woman', uro: 'urologiya',
-  derm: 'poliklinicheskoe-otdelenie', endo: 'poliklinicheskoe-otdelenie', phleb: 'flebologicheskoe-otdelenie', eye: 'poliklinicheskoe-otdelenie', kids: 'imagekroha',
-};
-export const complaintHints = () => specs().filter((s) => SPEC_DEPT[s.id]).map((s) => ({ re: s.re, nom: s.nom, dept: SPEC_DEPT[s.id] }));

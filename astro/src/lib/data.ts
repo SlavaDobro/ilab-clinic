@@ -129,7 +129,7 @@ export function firstVisitPrice(d: Doctor): number | null {
 export function demoSlots(seed: string, count = 3) {
   let h = 0;
   for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  const days = ['Сегодня', 'Завтра', 'Пт, 12 дек', 'Сб, 13 дек'];
+  const days = ['Сегодня', 'Завтра', 'Послезавтра', 'Через 3 дня'];
   const day = days[h % 3];
   const out: string[] = [];
   let t = 9 * 60 + (h % 18) * 30;

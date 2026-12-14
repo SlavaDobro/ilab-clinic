@@ -1,13 +1,12 @@
 ---
 // Doctor page, one template for every doctor (rendered by src/pages/[slug].astro at /<doctor-id>.html).
-// Big portrait and name, every specialty as a tag, "Помощник коротко о враче" assembled from the page data,
-// a sticky booking card, reviews, bio, schedule, and «Похожие врачи» of the same specialty.
+// Portrait, name and the facts a patient compares, a sticky booking card, reviews, bio, schedule, and «Похожие врачи».
 import { Image } from 'astro:assets';
 import Layout from './Layout.astro';
 import CBooking from './CBooking.svelte';
 import DocPortrait from './DocPortrait.astro';
 import { pageHref, deptHref, yearsWord, topicCounts, initials, cVisitPrice, specList, compactDoctors, PHONE, PHONE_HREF } from './data';
-import { doctorById, doctorPhoto, roleLine, deptName, addressById, demoSlots, doctorSince, nameParts, rub } from '../lib/data';
+import { doctorById, doctorPhoto, roleLine, deptName, addressById, demoSlots, doctorSince, rub } from '../lib/data';
 import { reviewsFor, ratingFor, reviewsWord, ratingText, formatDate } from '../lib/reviews';
 
 interface Props { id: string }
@@ -29,52 +28,10 @@ const dept = doctor.departments[0];
 
 // Booking days: the day shown in the catalogue keeps the same times.
 const first = demoSlots(doctor.id);
-const dayLabels = ['Сегодня', 'Завтра', 'Пт, 12 дек', 'Сб, 13 дек'];
+const dayLabels = ['Сегодня', 'Завтра', 'Послезавтра', 'Через 3 дня'];
 const days = dayLabels.map((label, i) => ({ id: `d${i}`, label, times: label === first.day ? demoSlots(doctor.id, 6).times : demoSlots(doctor.id + i, 6).times }));
 
-// "С чем приходят": general reasons people see such a specialist. A hint for the patient, not a list of the doctor's services.
-const TYPICAL: [RegExp, string][] = [
-  [/ортодонт/i, 'неправильный прикус, брекеты и элайнеры'],
-  [/стоматолог-ортопед|^ортопед$/i, 'коронки и мосты, протезы, протезирование на имплантатах'],
-  [/стоматолог-хирург|имплантолог/i, 'удаление зубов, имплантация'],
-  [/пародонтолог/i, 'кровоточивость и воспаление дёсен'],
-  [/детский стоматолог/i, 'лечение и профилактика зубов у детей'],
-  [/стоматолог/i, 'кариес, пломбы, лечение каналов, профгигиена'],
-  [/нейрохирург|вертебролог/i, 'грыжи и протрузии дисков, боли в спине, которые не проходят'],
-  [/невролог/i, 'головные боли, боли в спине и шее, онемение, нарушения сна'],
-  [/аритмолог/i, 'перебои в работе сердца, учащённое сердцебиение'],
-  [/кардиолог/i, 'давление, боли в груди, одышка, перебои в работе сердца'],
-  [/гинеколог|акушер/i, 'плановые осмотры, нарушения цикла, планирование и ведение беременности'],
-  [/репродуктолог|эмбриолог/i, 'планирование беременности, обследование пары, ЭКО'],
-  [/педиатр/i, 'осмотры детей, простуды, прививки, справки'],
-  [/уролог|андролог/i, 'частое или болезненное мочеиспускание, мужское здоровье'],
-  [/травматолог|ортопед|артроскопист/i, 'боли в суставах и спине, травмы, растяжения'],
-  [/(^|\s)хирург|флеболог|проктолог/i, 'образования на коже, грыжи, варикоз, плановые операции'],
-  [/эндокринолог/i, 'щитовидная железа, сахар крови, вес и гормоны'],
-  [/гастроэнтеролог|эндоскопист/i, 'боли в животе, изжога, проблемы с пищеварением'],
-  [/оларинголог|^лор/i, 'боль в горле и ушах, насморк, гайморит'],
-  [/офтальмолог/i, 'проверка зрения, покраснение и сухость глаз'],
-  [/дерматовенеролог|дерматолог/i, 'сыпь, высыпания, родинки, проблемы с кожей'],
-  [/косметолог/i, 'уход за кожей лица, инъекционные процедуры'],
-  [/онколог|маммолог/i, 'обследование при подозрении на новообразование, наблюдение после лечения'],
-  [/ревматолог/i, 'боли и отёки в суставах, утренняя скованность'],
-  [/терапевт/i, 'простуды, давление, плановые осмотры, справки'],
-  [/рентгенолог/i, 'МРТ, КТ и рентген: проводит исследования и пишет заключения'],
-  [/УЗИ|функциональн/i, 'УЗИ, ЭКГ и другие исследования по направлению врача'],
-  [/психотерапевт|психолог/i, 'тревога, стресс, нарушения сна'],
-];
-const typical = [...new Set(specs.map((s) => TYPICAL.find(([re]) => re.test(s))?.[1]).filter(Boolean))].slice(0, 2).join('; ');
-const { given } = nameParts(doctor.name);
 const schedule = doctor.schedule.map((s) => s.replace(/(\d{2})-(\d{2})/g, (_, h, m) => `${+h}:${m}`).replace(/\bc\b/g, 'с'));
-const specsText = specs.map((s) => s[0].toLowerCase() + s.slice(1)).join(', ');
-const facts = [
-  { l: 'Кто', t: `${given}, ${specsText || role.toLowerCase()}${doctor.degree ? `, ${doctor.degree.toLowerCase()}` : ''}.` },
-  exp && since ? { l: 'Опыт', t: `Работает врачом с ${since} года, это ${exp} ${yearsWord(exp)}.` } : null,
-  addrs.length ? { l: 'Где', t: `${addrs.map((a) => a.title).join(' и ')}${schedule.length ? `, ${schedule.join('; ')}` : ''}.` } : null,
-  typical ? { l: 'С чем приходят', t: `Обычно с такими задачами: ${typical}.` } : null,
-  topics.length ? { l: 'Пациенты', t: `Чаще всего отмечают: ${topics.map((t) => t.title.toLowerCase()).join(', ')}.` } : null,
-].filter(Boolean) as { l: string; t: string }[];
-
 // «Похожие врачи»: same first specialty word, then same department; doctors with photos first.
 const pool = await compactDoctors(360);
 const key = (specs[0] ?? '').toLowerCase().split(/[-\s]/).find((w) => w.length > 4) ?? '';
@@ -126,14 +83,6 @@ const sections = [
       </div>
     </header>
 
-    <section class="cdp-summary c-says" aria-labelledby="cdp-sum-t">
-      <div class="c-bubble cdp-summary__b">
-        <h2 id="cdp-sum-t" class="cdp-summary__t">Коротко о враче</h2>
-        <dl class="cdp-facts">{facts.map((f) => <div><dt>{f.l}</dt><dd>{f.t}</dd></div>)}</dl>
-        <p class="c-honest">Сводка собрана из данных на этой странице. На сайте её напишет ИИ-помощник клиники.</p>
-      </div>
-    </section>
-
     <aside class="cdp-book" id="booking" aria-labelledby="cdp-book-t">
       <h2 id="cdp-book-t" class="cdp-book__t">Запись на приём</h2>
       <p class="cdp-book__lead">Выберите день и время. Администратор перезвонит и подтвердит запись.</p>
@@ -157,12 +106,10 @@ const sections = [
           {topics.length > 0 && <ul class="cdp-topics" aria-label="Что отмечают пациенты">{topics.map((t) => <li><a class="c-chip" href={`${reviewsHref}&topic=${t.id}`}>{t.title}<span class="cdp-topics__n c-num">{t.count}</span></a></li>)}</ul>}
           <ul class="cdp-reviews">
             {shownReviews.map((r) => (
-              <li>
+              <li class="cdp-review">
                 <p class="cdp-review__by"><b>{r.name}</b> <time datetime={r.date}>{formatDate(r.date)}</time>, {r.source}</p>
-                <div class="c-bubble c-bubble--you cdp-review">
                   <p class="cdp-review__stars"><span class="c-stars" style={`--v:${r.rating / 5}`} aria-hidden="true" /><span class="c-sr">Оценка {r.rating} из 5</span></p>
                   <p>{r.text}</p>
-                </div>
               </li>
             ))}
           </ul>
@@ -206,26 +153,26 @@ const sections = [
   {similar.length > 0 && (
     <section class="c-wrap cdp-similar" aria-labelledby="similar">
       <h2 id="similar" class="c-h2">Похожие врачи</h2>
-      <ul class="cdp-similar__grid">{similar.map((d) => <li><DocPortrait d={d} /></li>)}</ul>
+      <ul class="cdp-similar__grid c-rail">{similar.map((d) => <li><DocPortrait d={d} /></li>)}</ul>
       <a class="c-btn c-btn--line" href={pageHref('doctors')}>Все врачи клиники</a>
     </section>
   )}
 </Layout>
 
 <style>
-  .cdp { display: grid; grid-template-columns: minmax(0, 1fr) 400px; grid-template-areas: 'hero book' 'sum book' 'body book'; gap: 28px clamp(28px, 4vw, 56px); align-items: start; padding-top: clamp(16px, 2vw, 28px); }
-  .cdp-hero { grid-area: hero; display: grid; grid-template-columns: minmax(220px, 320px) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: end; }
-  .cdp-photo { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; border-radius: 160px 160px 36px 36px; overflow: hidden; background: linear-gradient(160deg, var(--c-brand-soft), #fff1e4); }
+  .cdp { display: grid; grid-template-columns: minmax(0, 1fr) 400px; grid-template-areas: 'hero book' 'body book'; grid-template-rows: auto 1fr; gap: 28px clamp(28px, 4vw, 56px); align-items: start; padding-top: clamp(16px, 2vw, 28px); }
+  .cdp-hero { grid-area: hero; display: grid; grid-template-columns: minmax(200px, 270px) minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: start; padding: 16px; border-radius: var(--c-r-card); background: var(--c-surface); }
+  .cdp-photo { position: relative; display: grid; place-items: center; aspect-ratio: 5 / 6; border-radius: 12px; overflow: hidden; background: linear-gradient(170deg, #e3e9fb, #f3f5fc); }
   .cdp-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
   .cdp-photo :global(.c-initials) { font-size: 3.5rem; }
-  .cdp-photo__rating { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--c-ink); text-decoration: none; font-size: 0.9375rem; }
+  .cdp-photo__rating { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: var(--c-r-chip); background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--c-ink); text-decoration: none; font-size: 0.9375rem; }
   .cdp-photo__rating .c-star { color: var(--c-accent); }
   .cdp-photo__rating span:last-child { color: var(--c-muted); text-decoration: underline; text-underline-offset: 0.2em; }
   .cdp-intro { display: grid; gap: 18px; padding-bottom: 8px; min-width: 0; }
-  .cdp-name { font-size: clamp(2.25rem, 1.4rem + 3vw, 4rem); line-height: 1.02; letter-spacing: -0.04em; }
+  .cdp-name { font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.375rem); line-height: 1.12; letter-spacing: -0.028em; padding-top: 8px; }
   .cdp-specs { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
-  .cdp-specs li { padding: 7px 14px; border-radius: 999px; background: var(--c-surface); box-shadow: inset 0 0 0 1px var(--c-line); font-size: 0.9375rem; font-weight: 500; }
-  .cdp-specs li.is-main { background: var(--c-brand); color: #fff; box-shadow: none; font-weight: 600; }
+  .cdp-specs li { padding: 7px 14px; border-radius: var(--c-r-chip); background: var(--c-surface); box-shadow: inset 0 0 0 1px var(--c-line); font-size: 0.9375rem; font-weight: 500; }
+  .cdp-specs li.is-main { background: var(--c-brand-soft); color: var(--c-deep); box-shadow: none; font-weight: 600; }
   .cdp-keys { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 0; }
   .cdp-keys dt { font-size: 0.875rem; color: var(--c-muted); }
   .cdp-keys dd { margin: 0; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.01em; }
@@ -233,16 +180,7 @@ const sections = [
   .cdp-where { margin: 0; color: var(--c-muted); font-size: 0.9375rem; }
   .cdp-where a { color: var(--c-ink); }
 
-  .cdp-summary { grid-area: sum; }
-  .cdp-summary > :global(.c-orb) { --orb: 48px; margin-top: 4px; }
-  .cdp-summary__b { display: grid; gap: 14px; padding: 24px 28px; }
-  .cdp-summary__t { font-size: 1.375rem; }
-  .cdp-facts { display: grid; gap: 10px; margin: 0; }
-  .cdp-facts div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding-top: 10px; border-top: 1px dashed var(--c-line); }
-  .cdp-facts dt { color: var(--c-muted); font-size: 0.9375rem; }
-  .cdp-facts dd { margin: 0; font-size: 1.0625rem; line-height: 1.45; }
-
-  .cdp-book { grid-area: book; position: sticky; top: calc(var(--c-header-h) + 20px); display: grid; gap: 14px; padding: 28px; border-radius: 32px; background: var(--c-surface); box-shadow: 0 40px 80px -50px rgba(0, 26, 139, 0.55); scroll-margin-top: calc(var(--c-header-h) + 16px); }
+  .cdp-book { grid-area: book; position: sticky; top: calc(var(--c-header-h) + 20px); display: grid; gap: 14px; padding: 28px; border-radius: var(--c-r-card); background: var(--c-surface); scroll-margin-top: calc(var(--c-header-h) + 16px); }
   .cdp-book__t { font-size: 1.625rem; }
   .cdp-book__lead { margin: -4px 0 0; color: var(--c-muted); font-size: 0.9375rem; }
   .cdp-book__alt { margin: 0; font-size: 0.9375rem; }
@@ -255,11 +193,11 @@ const sections = [
   .cdp-sec__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; }
   .cdp-score b { font-size: 1.5rem; }
   .cdp-topics { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-  .cdp-topics__n { padding: 2px 8px; border-radius: 999px; background: var(--c-brand-soft); color: var(--c-brand); font-size: 0.8125rem; font-weight: 700; }
+  .cdp-topics__n { padding: 2px 8px; border-radius: var(--c-r-chip); background: var(--c-brand-soft); color: var(--c-brand); font-size: 0.8125rem; font-weight: 700; }
   .cdp-reviews { list-style: none; display: grid; gap: 18px; width: 100%; }
-  .cdp-review { display: grid; gap: 8px; max-width: 720px; }
+  .cdp-review { display: grid; gap: 8px; padding: 18px 20px; border-radius: 16px; background: var(--c-surface); }
   .cdp-review__stars { line-height: 0; }
-  .cdp-review__by { margin: 0 0 8px 4px !important; font-size: 0.875rem; color: var(--c-muted); }
+  .cdp-review__by { font-size: 0.875rem; color: var(--c-muted); }
   .cdp-review__by b { color: var(--c-ink); margin-right: 6px; }
   .cdp-quote { margin: 0; padding-left: 20px; border-left: 3px solid var(--c-accent); font-size: 1.25rem; font-weight: 500; line-height: 1.4; max-width: 60ch; }
   .cdp-prose { display: grid; gap: 12px; max-width: 68ch; }
@@ -275,20 +213,16 @@ const sections = [
   .cdp-similar__grid { list-style: none; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 
   @media (max-width: 1100px) {
-    .cdp { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'hero' 'sum' 'book' 'body'; }
+    .cdp { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'hero' 'book' 'body'; grid-template-rows: none; }
     .cdp-book { position: static; }
     .cdp-jump { display: inline-flex; }
     .cdp-similar__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
     .cdp-hero { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-    .cdp-photo { width: min(100%, 300px); border-radius: 140px 140px 28px 28px; }
+    .cdp-photo { aspect-ratio: 5 / 4; }
     .cdp-jump { justify-self: stretch; }
-    .cdp-summary { grid-template-columns: minmax(0, 1fr); }
-    .cdp-summary > :global(.c-orb) { display: none; }
-    .cdp-summary__b { padding: 20px; }
-    .cdp-facts div { grid-template-columns: 1fr; gap: 2px; }
-    .cdp-book { padding: 20px; border-radius: 28px; }
+    .cdp-book { padding: 20px; border-radius: var(--c-r-card); }
     .cdp-details { padding: 4px 16px; }
     .cdp-similar__grid { gap: 12px 10px; }
   }

@@ -1,5 +1,5 @@
 ---
-// Reviews with "Сводка помощника". Reviews are DEMO placeholders (src/lib/reviews.ts) until the clinic provides real ones.
+// Reviews with topics, filters and cards. Reviews are DEMO placeholders (src/lib/reviews.ts) until the clinic provides real ones.
 import { getImage } from 'astro:assets';
 import Layout from '../site/Layout.astro';
 import ReviewsAsk from '../site/ReviewsAsk.svelte';
@@ -31,7 +31,7 @@ const list = reviews.map((r) => {
   <section class="c-wrap" aria-labelledby="cr-title">
     <div class="c-pagehead">
       <h1 id="cr-title" class="c-h1">Отзывы пациентов</h1>
-      <p class="c-lead">Нажмите на тему, чтобы прочитать только такие отзывы. У каждого отзыва есть врач и запись к нему.</p>
+      <p class="c-lead">Выберите тему, направление или врача. К каждому врачу можно сразу записаться.</p>
     </div>
     <ReviewsAsk client:load reviews={list} groups={groups} topics={TOPICS} />
   </section>

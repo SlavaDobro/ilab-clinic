@@ -1,6 +1,6 @@
 <script lang="ts">
-  // Catalogue: one assistant line understands a phrase ("детский ЛОР рядом с Горьковской, завтра")
-  // and turns it into filters shown as removable chips. The filter bar (who, specialty, clinic, day, ticks), «Ещё фильтры» and the sort share the same state.
+  // Catalogue: search by name or specialty plus filters. The search line also knows clinics, days and «детский»,
+  // and turns them into the same filters. The filter bar (who, specialty, clinic, day, ticks), «Ещё фильтры» and the sort share the same state.
   // Each doctor is a vertical card (DocCard.svelte) with «Записаться»; time is chosen on the doctor page.
   // Free days and times are DEMO data; the clinic's backend replaces them with the Infoclinica schedule.
   import { onMount, tick } from 'svelte';
@@ -10,10 +10,9 @@
   import DocCard from './DocCard.svelte';
 
   let {
-    doctors, groups, addresses, days, reviewsUrl, complaintSpecs, pageSize = 12,
+    doctors, groups, addresses, days, reviewsUrl, pageSize = 12,
   }: {
-    doctors: CDoc[]; groups: { id: string; title: string }[]; addresses: { id: string; title: string }[]; days: string[]; reviewsUrl: string;
-    complaintSpecs: { re: string; stem: string; nom: string }[]; pageSize?: number;
+    doctors: CDoc[]; groups: { id: string; title: string }[]; addresses: { id: string; title: string }[]; days: string[]; reviewsUrl: string; pageSize?: number;
   } = $props();
 
   type Who = 'all' | 'adults' | 'kids';
@@ -69,16 +68,6 @@
     if (take(WHO_KIDS, 'who')) out.who = 'kids';
     else if (take(WHO_ADULT, 'who')) out.who = 'adults';
     for (const s of SPECS) if (take(s.re, 'spec')) { out.spec = { stems: s.stems, label: s.label }; break; }
-    if (!out.spec) {
-      // A complaint instead of a specialty: "болит колено" → травматолог-ортопед (same rules as the assistant on the home page).
-      const c = complaintSpecs.find((s) => new RegExp(s.re).test(t));
-      if (c && c.stem !== 'педиатр') {
-        out.spec = { stems: [c.stem], label: c.nom };
-        const words = t.split(' ').filter((w) => w && (new RegExp(c.re).test(w) || /бол|ноет|беспоко/.test(w)));
-        out.frags.spec = new RegExp(words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') || '$^', 'gi');
-        for (const w of words) t = t.replace(' ' + w + ' ', ' ');
-      } else if (c && c.stem === 'педиатр' && !out.who) { out.who = 'kids'; }
-    }
     if (!out.spec) for (const [re, id] of GROUP_RE) if (take(re, 'group')) { out.group = id; break; }
     const rest = t.split(' ').filter((w) => w.length >= 3 && !STOP.has(w));
     if (rest.length) out.text = rest.join(' ');
@@ -152,12 +141,6 @@
   let rail = $derived(SPECS.map((s) => ({ label: s.label, n: railBase.filter((d) => s.stems.some((x) => norm(d.role).includes(x))).length })).filter((s) => s.n > 0 || s.label === spec?.label).sort((a, b) => b.n - a.n));
   // The specialty picker lists them alphabetically, so the eye can find one; the counts still follow the other filters.
   let specList = $derived(rail.filter((s) => norm(s.label).includes(norm(specQ.trim()))).toSorted((a, b) => a.label.localeCompare(b.label, 'ru')));
-  // «Не знаете, к кому?» sits in the grid after the second row and wakes Labi in the corner.
-  const TILE_AT = 7;
-  function askLabi() {
-    const btn = document.querySelector<HTMLButtonElement>('.c-labi__btn');
-    if (btn && btn.getAttribute('aria-expanded') !== 'true') btn.click();
-  }
   async function togglePop(k: Pop, from: HTMLElement) {
     if (pop === k) { closePop(); return; }
     pop = k; popFrom = from; specQ = '';
@@ -201,7 +184,7 @@
   // Filters that live behind «Ещё фильтры» (the rest have their own field on the bar).
   let moreCount = $derived([manual.part, group, manual.gender, manual.exp, manual.price && manual.price !== 'free' ? manual.price : ''].filter(Boolean).length);
 
-  // If nothing is found, the assistant suggests which condition (or pair of conditions) to drop.
+  // If nothing is found, suggest which condition (or pair of conditions) to drop.
   function without(f: F, ch: Chip): F {
     const g = { ...f };
     if (ch.key === 'who') g.who = 'all';
@@ -276,6 +259,11 @@
     const q = p.get('q');
     if (q) { phrase = q; prevParsed = parse(q); }
     if (p.get('kids') === '1') manual = { ...manual, who: 'kids' };
+    // The booking form on the home page: ?who=&spec=&address=
+    const w = p.get('who'), sp = p.get('spec'), ad = p.get('address');
+    if (w === 'kids' || w === 'adults') manual = { ...manual, who: w };
+    if (sp && specByLabel(sp)) manual = { ...manual, spec: sp };
+    if (ad && addresses.some((a) => a.id === ad)) manual = { ...manual, address: ad };
     if (p.get('group')) manual = { ...manual, group: p.get('group')! };
     const away = (e: PointerEvent) => { if (pop && !popFrom?.parentElement?.contains(e.target as Node)) closePop(); };
     document.addEventListener('pointerdown', away);
@@ -321,7 +309,7 @@
     <div class="dk-field">
       <svg class="dk-field__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
       <label class="c-sr" for="dk-phrase">Имя врача или специальность</label>
-      <input id="dk-phrase" type="search" bind:value={phrase} oninput={onPhrase} onkeydown={(e) => e.key === 'Enter' && e.preventDefault()} placeholder="Имя врача или специальность" autocomplete="off" enterkeyhint="search" />
+      <input id="dk-phrase" type="search" bind:value={phrase} oninput={onPhrase} onkeydown={(e) => e.key === 'Enter' && e.preventDefault()} placeholder="Врач или специальность" autocomplete="off" enterkeyhint="search" />
       {#if phrase}<button type="button" class="dk-clear" onclick={() => { phrase = ''; onPhrase(); }} aria-label="Очистить поиск"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>{/if}
     </div>
     <!-- The filter bar: who, then three fields that read like a sentence — specialty, clinic, day. Every list opens right under its field. -->
@@ -348,7 +336,7 @@
                 {#each specList as s (s.label)}
                   <li><button type="button" class="dk-opt" aria-pressed={spec?.label === s.label} onclick={() => choose(() => setManual('spec', s.label))}><span>{s.label}</span><span class="dk-opt__n">{s.n}</span></button></li>
                 {:else}
-                  <li class="dk-pop__none">Такой специальности нет. Опишите жалобу Лаби в углу экрана, она подскажет врача.</li>
+                  <li class="dk-pop__none">Такой специальности нет. Администратор подскажет врача: +7 (831) 420-55-55.</li>
                 {/each}
               </ul>
             </div>
@@ -422,17 +410,7 @@
       </div>
     {:else}
       <ul class="dk-grid">
-        {#each visible as d, i (d.id)}
-          {#if i === Math.min(TILE_AT, visible.length - 1) && !spec}
-            <li class="dk-card dk-tile">
-              <p class="dk-tile__t">Не знаете, к какому врачу?</p>
-              <p class="dk-tile__s">Опишите, что беспокоит. Лаби подскажет специалиста и ближайшее время.</p>
-              <button type="button" class="dk-tile__btn" onclick={askLabi}>Спросить Лаби</button>
-              <span class="dk-tile__hint" aria-hidden="true">она живёт в углу экрана
-                <svg viewBox="0 0 60 40"><path d="M4 6c14 0 28 6 38 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 6" /><path d="M34 28l9 2 2-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              </span>
-            </li>
-          {/if}
+        {#each visible as d (d.id)}
           <li class="dk-card"><DocCard {d} {reviewsUrl} slots={{ day: d.day, times: d.times.slice(0, 3).map((t) => ({ t, href: slot(d, t) })) }} /></li>
         {/each}
       </ul>
@@ -447,10 +425,10 @@
 <style>
   .dk { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 2.5vw, 32px); }
   .dk > * { min-width: 0; }
-  .dk-ask { display: grid; gap: 14px; padding: clamp(16px, 2vw, 24px); border-radius: 32px; background: var(--c-surface); box-shadow: 0 40px 80px -60px rgba(0, 26, 139, 0.6); }
+  .dk-ask { display: grid; gap: 14px; padding: clamp(16px, 2vw, 24px); border-radius: var(--c-r-card); background: var(--c-surface); }
   .dk-ask > * { min-width: 0; }
-  .dk-field { position: relative; display: flex; align-items: center; border-radius: var(--c-r-field); background: var(--c-bg); box-shadow: inset 0 0 0 2px transparent; transition: box-shadow 0.2s ease; }
-  .dk-field:focus-within { box-shadow: inset 0 0 0 2px var(--c-brand), 0 0 0 6px rgba(0, 26, 139, 0.1); }
+  .dk-field { position: relative; display: flex; align-items: center; border-radius: var(--c-r-field); background: var(--c-surface); box-shadow: inset 0 0 0 1.5px var(--c-line-strong); transition: box-shadow 0.15s ease; }
+  .dk-field:focus-within { box-shadow: inset 0 0 0 2px var(--c-brand), 0 0 0 4px var(--c-brand-soft); }
   .dk-field__icon { position: absolute; left: 20px; width: 22px; height: 22px; color: var(--c-muted); pointer-events: none; }
   .dk-field input { flex: 1; min-width: 0; min-height: 60px; padding: 0 60px 0 54px; border: 0; background: transparent; font: inherit; font-size: 1.0625rem; font-weight: 500; appearance: none; }
   .dk-field input::-webkit-search-cancel-button { display: none; }
@@ -459,23 +437,23 @@
   .dk-clear { position: absolute; right: 10px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--c-surface); cursor: pointer; }
   .dk-clear svg { width: 18px; height: 18px; }
   .dk-reset { justify-self: start; min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--c-brand); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
-  .dk-count { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--c-brand); color: #fff; font-size: 0.8125rem; font-weight: 700; line-height: 1.4; text-align: center; }
+  .dk-count { min-width: 22px; padding: 1px 7px; border-radius: var(--c-r-chip); background: var(--c-brand); color: #fff; font-size: 0.8125rem; font-weight: 700; line-height: 1.4; text-align: center; }
 
   /* ---------- filter bar ---------- */
   .dk-bar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; }
   .dk-bar > * { min-width: 0; }
 
   /* Who: a segmented switch whose thumb slides to the choice. */
-  .dk-who { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); align-self: stretch; min-height: 60px; padding: 4px; border-radius: 999px; background: var(--c-bg); }
-  .dk-who__thumb { position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) / 3); border-radius: 999px; background: var(--c-brand); box-shadow: 0 8px 18px -10px rgba(0, 26, 139, 0.9); transform: translateX(calc(var(--i, 0) * 100%)); transition: transform 0.38s var(--c-ease); }
-  .dk-who__opt { position: relative; display: grid; place-items: center; padding: 0 16px; border-radius: 999px; font-weight: 600; font-size: 0.9375rem; white-space: nowrap; cursor: pointer; transition: color 0.2s ease; }
+  .dk-who { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); align-self: stretch; min-height: 60px; padding: 4px; border-radius: 14px; background: var(--c-bg); }
+  .dk-who__thumb { position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) / 3); border-radius: 10px; background: var(--c-surface); box-shadow: 0 1px 3px rgba(13, 19, 51, 0.16); transform: translateX(calc(var(--i, 0) * 100%)); transition: transform 0.25s var(--c-ease); }
+  .dk-who__opt { position: relative; display: grid; place-items: center; padding: 0 16px; border-radius: 10px; font-weight: 600; font-size: 0.9375rem; white-space: nowrap; cursor: pointer; transition: color 0.2s ease; }
   .dk-who__opt input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-  .dk-who__opt:has(input:checked) { color: #fff; }
+  .dk-who__opt:has(input:checked) { color: var(--c-brand); }
   .dk-who__opt:has(input:focus-visible) { outline: 2px solid var(--c-focus); outline-offset: 2px; }
 
   /* Fields: a small label over the value, like a form you are filling in. */
   .dk-fields { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 0.9fr) auto; gap: 8px; }
-  .dk-fld { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-content: center; column-gap: 8px; min-height: 60px; padding: 8px 14px 8px 20px; border: 0; border-radius: 22px; background: var(--c-bg); color: var(--c-ink); font: inherit; text-align: left; cursor: pointer; transition: background-color 0.15s ease, box-shadow 0.15s ease; }
+  .dk-fld { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-content: center; column-gap: 8px; min-height: 60px; padding: 8px 14px 8px 20px; border: 0; border-radius: 14px; background: var(--c-bg); color: var(--c-ink); font: inherit; text-align: left; cursor: pointer; transition: background-color 0.15s ease, box-shadow 0.15s ease; }
   .dk-fld:hover { box-shadow: inset 0 0 0 1.5px var(--c-brand-soft-2); }
   .dk-fld:focus-within, .dk-fld:focus-visible { box-shadow: inset 0 0 0 2px var(--c-brand); outline: none; }
   .dk-fld__l { grid-column: 1; font-size: 0.75rem; font-weight: 500; color: var(--c-muted); line-height: 1.2; }
@@ -492,17 +470,17 @@
 
   /* ---------- lists under the fields (our own, not the system select) ---------- */
   .dk-pick { position: relative; display: grid; min-width: 0; }
-  .dk-pop { position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; display: grid; gap: 8px; min-width: max(100%, 250px); width: max-content; max-width: calc(100vw - 2 * var(--c-gutter)); padding: 8px; border-radius: 22px; background: var(--c-surface); box-shadow: 0 24px 60px -20px rgba(16, 22, 63, 0.35), 0 0 0 1px var(--c-line); }
+  .dk-pop { position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; display: grid; gap: 8px; min-width: max(100%, 250px); width: max-content; max-width: calc(100vw - 2 * var(--c-gutter)); padding: 8px; border-radius: 16px; background: var(--c-surface); box-shadow: var(--c-shadow-pop); }
   .dk-pop--end { left: auto; right: 0; }
   .dk-pop--wide { width: min(600px, calc(100vw - 2 * var(--c-gutter))); padding: 12px; }
-  .dk-pop__q { min-height: 48px; padding: 0 18px; border: 0; border-radius: 16px; background: var(--c-bg); font: inherit; font-size: 1rem; appearance: none; }
+  .dk-pop__q { min-height: 48px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--c-bg); font: inherit; font-size: 1rem; appearance: none; }
   .dk-pop__q:focus-visible { outline: 2px solid var(--c-brand); outline-offset: 0; }
   .dk-pop__list { list-style: none; display: grid; gap: 2px; }
   /* Specialties: two columns that scroll down only, never sideways. */
   .dk-pop__grid { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 8px; max-height: min(52dvh, 420px); overflow: hidden auto; overscroll-behavior: contain; }
   .dk-pop__any, .dk-pop__none { grid-column: 1 / -1; }
   .dk-pop__none { padding: 12px; color: var(--c-muted); }
-  .dk-opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 6px 12px 6px 14px; border: 0; border-radius: 14px; background: none; color: var(--c-ink); font: inherit; font-size: 0.9375rem; font-weight: 500; line-height: 1.25; text-align: left; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+  .dk-opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 6px 12px 6px 14px; border: 0; border-radius: 10px; background: none; color: var(--c-ink); font: inherit; font-size: 0.9375rem; font-weight: 500; line-height: 1.25; text-align: left; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
   .dk-opt:hover:not(:disabled) { background: var(--c-bg); }
   .dk-opt:focus-visible { outline: 2px solid var(--c-focus); outline-offset: -2px; }
   .dk-opt[aria-pressed='true'] { background: var(--c-brand); color: #fff; font-weight: 600; }
@@ -512,7 +490,7 @@
 
   /* Sort: a quiet pill at the end of the bottom row. */
   .dk-foot__end { display: flex; align-items: center; gap: 8px 16px; margin-left: auto; }
-  .dk-sortbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 18px; border: 0; border-radius: 999px; background: var(--c-bg); color: var(--c-muted); font: inherit; font-size: 0.9375rem; white-space: nowrap; cursor: pointer; transition: box-shadow 0.15s ease; }
+  .dk-sortbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 18px; border: 0; border-radius: var(--c-r-chip); background: var(--c-bg); color: var(--c-muted); font: inherit; font-size: 0.9375rem; white-space: nowrap; cursor: pointer; transition: box-shadow 0.15s ease; }
   .dk-sortbtn b { color: var(--c-ink); font-weight: 600; }
   .dk-sortbtn:hover { box-shadow: inset 0 0 0 1.5px var(--c-brand-soft-2); }
   .dk-sortbtn:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
@@ -526,21 +504,10 @@
   .dk-tick { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; font-size: 0.9375rem; cursor: pointer; }
   .dk-tick input { appearance: none; flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin: 0; border-radius: 7px; box-shadow: inset 0 0 0 1.5px var(--c-line-strong); background: var(--c-surface); cursor: pointer; transition: background-color 0.15s ease, box-shadow 0.15s ease; }
   .dk-tick input::after { content: ''; width: 11px; height: 6px; border: solid #fff; border-width: 0 0 2.2px 2.2px; transform: translateY(-1px) rotate(-45deg) scale(0); transition: transform 0.2s var(--c-ease); }
-  .dk-tick input:checked { background: var(--c-accent); box-shadow: none; }
+  .dk-tick input:checked { background: var(--c-brand); box-shadow: none; }
   .dk-tick input:checked::after { transform: translateY(-1px) rotate(-45deg) scale(1); }
   .dk-tick input:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
   .dk-tick:hover input:not(:checked) { box-shadow: inset 0 0 0 1.5px var(--c-brand); }
-
-  /* ---------- «Не знаете, к кому?»: a tile that hands the visitor over to Labi ---------- */
-  .dk-tile { position: relative; display: grid; align-content: start; gap: 12px; padding: 24px 22px; border-radius: 26px; overflow: hidden; color: #fff;
-    background: radial-gradient(120% 70% at 100% 100%, rgba(232, 108, 0, 0.95), rgba(232, 108, 0, 0) 60%), linear-gradient(160deg, #001a8b 10%, #2a3fc4 70%); }
-  .dk-tile__t { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
-  .dk-tile__s { margin: 0; font-size: 0.9375rem; line-height: 1.45; color: rgba(255, 255, 255, 0.86); }
-  .dk-tile__btn { justify-self: start; min-height: 48px; margin-top: 4px; padding: 0 22px; border: 0; border-radius: 16px; background: #fff; color: var(--c-brand); font: inherit; font-weight: 700; cursor: pointer; transition: transform 0.25s var(--c-ease); }
-  .dk-tile__btn:hover { transform: translateY(-2px); }
-  .dk-tile__btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-  .dk-tile__hint { position: absolute; right: 18px; bottom: 16px; display: flex; align-items: flex-end; gap: 4px; font-size: 0.8125rem; font-weight: 600; color: rgba(255, 255, 255, 0.92); }
-  .dk-tile__hint svg { width: 46px; height: 32px; }
 
   /* ---------- results ---------- */
   .dk-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; min-width: 0; }
@@ -554,14 +521,14 @@
   .dk-empty ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
 
   /* ---------- «Ещё фильтры»: unfold inside the card, under the bar ---------- */
-  .dk-xtra { grid-column: 1 / -1; display: grid; gap: 18px; padding: 20px 22px; border-radius: 24px; background: var(--c-bg); }
+  .dk-xtra { grid-column: 1 / -1; display: grid; gap: 18px; padding: 20px 22px; border-radius: 14px; background: var(--c-bg); }
   .dk-xtra__grid { display: flex; flex-wrap: wrap; gap: 18px 40px; }
   .dk-xtra__wide { flex-basis: 100%; }
   .dk-xtra__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 16px; }
   .dk-group { display: grid; gap: 8px; min-width: 0; }
   .dk-label { font-size: 0.875rem; font-weight: 600; }
   .dk-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-  .dk-pills button { min-height: 42px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--c-surface); color: var(--c-ink); font: inherit; font-size: 0.875rem; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
+  .dk-pills button { min-height: 42px; padding: 0 16px; border: 0; border-radius: var(--c-r-chip); background: var(--c-surface); color: var(--c-ink); font: inherit; font-size: 0.875rem; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
   .dk-pills button:hover { box-shadow: inset 0 0 0 1.5px var(--c-brand); }
   .dk-pills button:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
   .dk-pills button[aria-pressed='true'] { background: var(--c-brand); color: #fff; box-shadow: none; }
@@ -579,12 +546,12 @@
     .dk-fld--more .dk-fld__chev { margin-left: 0; }
   }
   @media (max-width: 640px) {
-    .dk-ask { border-radius: 28px; padding: 16px; }
+    .dk-ask { padding: 16px; }
     .dk-field input { min-height: 54px; padding: 0 52px 0 48px; }
     .dk-field__icon { left: 16px; }
     .dk-who { min-width: 0; justify-self: stretch; min-height: 52px; }
     .dk-who__opt { padding: 0 6px; font-size: 0.875rem; }
-    .dk-fld { min-height: 56px; padding: 8px 10px 8px 16px; border-radius: 18px; }
+    .dk-fld { min-height: 56px; padding: 8px 10px 8px 16px; }
     .dk-ticks { flex-wrap: nowrap; gap: 18px; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
     .dk-ticks::-webkit-scrollbar { display: none; }
     .dk-ticks { mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); padding-right: 40px; }
@@ -596,8 +563,6 @@
     .dk-xtra { padding: 16px; }
     .dk-xtra__grid { gap: 16px; }
     .dk-grid { grid-template-columns: 1fr 1fr; gap: 14px 10px; }
-    .dk-tile { grid-column: 1 / -1; padding: 20px 18px 56px; }
-    .dk-tile__t { font-size: 1.25rem; }
   }
   @media (max-width: 420px) { .dk-pop__grid { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 359px) { .dk-grid { grid-template-columns: 1fr; } .dk-fields { grid-template-columns: minmax(0, 1fr); } .dk-who__opt { padding: 0 2px; font-size: 0.8125rem; } }

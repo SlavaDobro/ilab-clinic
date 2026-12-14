@@ -1,26 +1,18 @@
 ---
-// «МРТ, КТ и УЗИ». The assistant asks what to examine (ScanAsk), then the page answers with ultrasound,
+// «МРТ, КТ и УЗИ». The body model with MRI and CT lists (BodyScan), the comparison, ultrasound,
 // full price tables, preparation, doctors and addresses. All prices come from the diagnostics price lists.
 import Layout from '../site/Layout.astro';
-import ScanAsk from '../site/ScanAsk.svelte';
+import BodyScan from '../site/BodyScan.svelte';
+import Compare from '../site/Compare.astro';
 import ScanUzi from '../site/ScanUzi.svelte';
 import DocPortrait from '../site/DocPortrait.astro';
-import { pageHref, compactDoctors, PHONE, PHONE_HREF } from '../site/data';
+import { base, pageHref, compactDoctors, PHONE, PHONE_HREF } from '../site/data';
 import { scanTables, uziGroups, scanDoctors, minPrice } from '../site/scan-data';
 import { addresses, rub } from '../lib/data';
 import { scanZones } from '../lib/featured';
 
 const zones = scanZones();
 const min = (k: 'mri' | 'ct') => Math.min(...zones.flatMap((z) => z[k].map((s) => s.price)));
-const compare: [string, string, string][] = [
-  ['Как работает', 'Магнитное поле и радиоволны', 'Рентгеновское излучение'],
-  ['Облучение', 'Нет', 'Есть, небольшая доза'],
-  ['Лучше видно', 'Мозг, связки, хрящи, диски, органы', 'Кости, лёгкие, камни, свежие травмы'],
-  ['Длительность', '20–40 минут', '5–15 минут'],
-  ['Ограничения', 'Кардиостимулятор и металл в теле', 'Беременность'],
-  ['Стоимость', `от ${rub(min('mri'))}`, `от ${rub(min('ct'))}`],
-];
-
 const { mri, ct, xray } = scanTables();
 const uzi = uziGroups();
 const uziAll = uzi.flatMap((g) => g.items);
@@ -87,24 +79,18 @@ const NOTE_CONTRA = 'Имеются противопоказания, необх
   <section class="c-wrap cs-head" aria-labelledby="cs-title">
     <div class="c-pagehead">
       <h1 id="cs-title" class="c-h1">МРТ, КТ и УЗИ</h1>
+      <p class="c-lead">МРТ от <b class="c-num">{rub(min('mri'))}</b>, КТ от <b class="c-num">{rub(min('ct'))}</b>. Какое исследование подойдёт, решает врач.</p>
     </div>
-    <div class="c-says cs-says">
-      <div class="c-bubble cs-bubble">
-        <p class="cs-bubble__t">Выберите, что обследовать: здесь цена, длительность и подготовка.</p>
-        <nav aria-label="На этой странице">
-          <ul class="cs-jumps">{jumps.map((j) => <li><a class="c-chip" href={j.href}>{j.label}</a></li>)}</ul>
-        </nav>
-      </div>
-    </div>
+    <nav aria-label="На этой странице">
+      <ul class="cs-jumps">{jumps.map((j) => <li><a class="c-chip" href={j.href}>{j.label}</a></li>)}</ul>
+    </nav>
   </section>
 
   <section class="cs-sec" id="mri-ct" aria-labelledby="cs-mri-t">
     <div class="c-wrap">
-      <div class="cs-sec__head">
-        <h2 id="cs-mri-t" class="c-h2">МРТ или КТ: что хотите обследовать?</h2>
-        <p class="c-muted">МРТ от <b class="c-num">{rub(min('mri'))}</b>, КТ от <b class="c-num">{rub(min('ct'))}</b>. Какое исследование подойдёт, решает врач.</p>
-      </div>
-      <ScanAsk client:load zones={zones} compare={compare} pricesHref="#prices" />
+      <h2 id="cs-mri-t" class="c-h2 cs-scan__t">Выберите, что обследовать</h2>
+      <BodyScan client:load eager zones={zones} moreHref="#prep" bookHref={pageHref('contacts')} imgBase={`${base}/img`} />
+      <div class="cs-cmp"><h2 class="c-h2">Чем отличаются МРТ и КТ</h2><Compare /></div>
     </div>
   </section>
 
@@ -117,7 +103,7 @@ const NOTE_CONTRA = 'Имеются противопоказания, необх
         <a class="c-btn c-btn--primary" href={PHONE_HREF}>Записаться на УЗИ</a>
       </div>
       <div class="cs-split__answer">
-        <ScanUzi client:visible groups={uzi} phone={PHONE} phoneHref={PHONE_HREF} />
+        <ScanUzi client:visible={{ rootMargin: '500px' }} groups={uzi} phone={PHONE} phoneHref={PHONE_HREF} />
       </div>
     </div>
   </section>
@@ -163,9 +149,7 @@ const NOTE_CONTRA = 'Имеются противопоказания, необх
           </li>
         ))}
       </ul>
-      <div class="c-says cs-prep__say">
-        <p class="c-bubble">{always} Точные правила подскажет администратор: <a href={PHONE_HREF} class="c-num">{PHONE}</a>.</p>
-      </div>
+      <p class="cs-prep__say">{always} Точные правила подскажет администратор: <a href={PHONE_HREF} class="c-num">{PHONE}</a>.</p>
     </div>
   </section>
 
@@ -175,11 +159,11 @@ const NOTE_CONTRA = 'Имеются противопоказания, необх
         <div class="cs-sec__head cs-sec__head--row">
           <div>
             <h2 id="cs-doc-t" class="c-h2">Врачи диагностики</h2>
-            <p class="c-muted">Рентгенологи расшифровывают МРТ и КТ, врачи УЗИ проводят исследование сами. Время в макете условное.</p>
+            <p class="c-muted">Рентгенологи расшифровывают МРТ и КТ, врачи УЗИ проводят исследование сами.</p>
           </div>
           <a class="c-btn c-btn--line" href={`${pageHref('doctors')}?group=diagnostika`}>Все врачи диагностики</a>
         </div>
-        <div class="cs-docs">{docs.map((d) => <DocPortrait d={d} />)}</div>
+        <div class="cs-docs c-rail">{docs.map((d) => <DocPortrait d={d} />)}</div>
       </div>
     </section>
   )}
@@ -211,14 +195,13 @@ const NOTE_CONTRA = 'Имеются противопоказания, необх
 <style>
   .cs-head { display: grid; gap: 0; }
   .cs-head .c-pagehead { padding-bottom: 16px; }
-  .cs-says { max-width: 900px; }
-  .cs-bubble { display: grid; gap: 14px; }
-  .cs-bubble__t { margin: 0; font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem); font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; }
+  .cs-head > * { min-width: 0; }
   .cs-jumps { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-  .cs-jumps .c-chip { background: var(--c-brand-soft); box-shadow: none; color: var(--c-brand); font-weight: 600; }
-  .cs-jumps .c-chip:hover { background: var(--c-brand-soft-2); }
 
   .cs-sec { padding-block: clamp(48px, 6vw, 96px) 0; }
+  #mri-ct { padding-top: clamp(28px, 3vw, 44px); }
+  .cs-scan__t { margin-bottom: 20px; }
+  .cs-cmp { display: grid; gap: 20px; margin-top: clamp(40px, 5vw, 72px); }
   .cs-sec__head { display: grid; gap: 10px; max-width: 760px; margin-bottom: clamp(20px, 3vw, 32px); }
   .cs-sec__head p { margin: 0; }
   .cs-sec__head--row { max-width: none; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 16px 32px; }
@@ -251,13 +234,12 @@ const NOTE_CONTRA = 'Имеются противопоказания, необх
   .cs-prep { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .cs-prep__card { display: grid; align-content: start; gap: 16px; padding: clamp(20px, 2.5vw, 28px); border-radius: var(--c-r-card); background: var(--c-surface); }
   .cs-prep__t { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 1rem; letter-spacing: 0; }
-  .cs-prep__tag { display: inline-grid; place-items: center; min-width: 64px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--c-brand); color: #fff; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; }
+  .cs-prep__tag { display: inline-grid; place-items: center; min-width: 64px; min-height: 40px; padding: 0 14px; border-radius: var(--c-r-chip); background: var(--c-brand); color: #fff; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; }
   .cs-prep__time { font-size: 0.9375rem; font-weight: 500; color: var(--c-muted); }
   .cs-prep__list { display: grid; gap: 10px; padding-left: 1.15em; }
   .cs-prep__list li { padding-left: 4px; }
   .cs-prep__list li::marker { color: var(--c-accent); }
-  .cs-prep__say { margin-top: 20px; max-width: 900px; }
-  .cs-prep__say p { margin: 0; }
+  .cs-prep__say { margin: 20px 0 0; max-width: 75ch; }
 
   .cs-docs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; }
 
@@ -275,9 +257,8 @@ const NOTE_CONTRA = 'Имеются противопоказания, необх
     .cs-docs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
-    .cs-says { grid-template-columns: minmax(0, 1fr); }
-    .cs-says > .c-orb { display: none; }
-    .cs-bubble { padding: 16px 18px; }
+    .cs-jumps { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
+    .cs-jumps .c-chip { white-space: nowrap; }
     .cs-sec__head--row { grid-template-columns: minmax(0, 1fr); }
     .cs-sec__head--row .c-btn { justify-self: start; }
     .cs-docs { gap: 20px 12px; }
@@ -285,7 +266,5 @@ const NOTE_CONTRA = 'Имеются противопоказания, необх
     .cs-table summary { padding: 12px 10px 12px 18px; }
     .cs-table table { width: calc(100% - 36px); margin: 0 18px 12px; }
     .cs-table td { font-size: 0.9375rem; }
-    .cs-prep__say { grid-template-columns: minmax(0, 1fr); }
-    .cs-prep__say > .c-orb { display: none; }
   }
 </style>

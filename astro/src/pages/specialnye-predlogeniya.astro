@@ -1,0 +1,31 @@
+---
+// «Акции» (old address /specialnye-predlogeniya.html): the clinic's own special prices by department (src/data/offers.json).
+import Layout from '../site/Layout.astro';
+import { pageHref, deptHref, PHONE, PHONE_HREF } from '../site/data';
+import { CLINIC_DEPTS, deptOffers, bookingQuery } from '../site/services-data';
+import { rub } from '../lib/data';
+const list = CLINIC_DEPTS.map((d) => ({ ...d, offers: deptOffers(d.id) })).filter((d) => d.offers.length);
+---
+<Layout page="info" title="Акции и специальные цены клиники ИмиджЛаб" description="Специальные цены клиники ИмиджЛаб в Нижнем Новгороде: стоматология, диагностика, косметология, приёмы врачей.">
+  <nav class="c-crumbs c-wrap" aria-label="Вы здесь"><ol><li><a href={pageHref('home')}>Главная</a></li><li><span aria-current="page">Акции</span></li></ol></nav>
+  <section class="c-wrap" aria-labelledby="sp-t">
+    <div class="c-pagehead"><h1 id="sp-t" class="c-h1">Акции</h1><p class="c-lead">Специальные цены клиники. Сроки и условия уточняйте у администратора: <a class="c-num" href={PHONE_HREF}>{PHONE}</a>.</p></div>
+    <div class="sp">
+      {list.map((d) => (
+        <section class="sp-d c-card">
+          <h2 class="c-h3"><a href={deptHref(d.id)}>{d.name}</a></h2>
+          <ul>{d.offers.map((o) => <li><span>{o.name}</span><b class="c-num">{o.price === 0 ? 'Бесплатно' : rub(o.price)}</b></li>)}</ul>
+          <a class="c-btn c-btn--soft" href={pageHref('doctors') + (bookingQuery(d.id) ?? '')}>Выбрать врача<span class="c-sr">: {d.name}</span></a>
+        </section>
+      ))}
+    </div>
+  </section>
+</Layout>
+<style>
+  .sp { columns: 2; column-gap: 16px; }
+  .sp-d { break-inside: avoid; display: grid; gap: 14px; margin-bottom: 16px; padding: 24px; box-shadow: none; }
+  .sp-d h2 { font-size: 1.375rem; } .sp-d h2 a { color: var(--c-ink); text-decoration: none; }
+  .sp-d ul { list-style: none; } .sp-d li { display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; border-top: 1px solid var(--c-line); line-height: 1.4; }
+  .sp-d b { white-space: nowrap; font-weight: 600; color: var(--c-accent-ink); } .sp-d .c-btn { justify-self: start; }
+  @media (max-width: 800px) { .sp { columns: 1; } .sp-d { padding: 20px; } }
+</style>

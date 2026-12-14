@@ -1,5 +1,5 @@
 ---
-// «Анализы». The assistant collects a list of analyses and adds up the sum; below, how to prepare, where to go, where results come.
+// «Анализы». A checklist of analyses that adds up the sum; below, how to prepare, where to go, where results come.
 import Layout from '../site/Layout.astro';
 import LabsAsk from '../site/LabsAsk.svelte';
 import { pageHref, PHONE, PHONE_HREF } from '../site/data';
@@ -10,7 +10,7 @@ const { items, cats, sets } = labsCatalog();
 const labAddrs = addresses.filter((a) => a.hours);
 const tel = (p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
 ---
-<Layout page="labs" title="Анализы в клинике ИмиджЛаб: список и цены" description="Анализы в клинике ИмиджЛаб в Нижнем Новгороде: отметьте нужные, помощник посчитает сумму. Подготовка, адреса и результаты в личном кабинете.">
+<Layout page="labs" title="Анализы в клинике ИмиджЛаб: список и цены" description="Анализы в клинике ИмиджЛаб в Нижнем Новгороде: отметьте нужные и узнайте сумму. Подготовка, адреса и результаты в личном кабинете.">
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
     <ol>
       <li><a href={pageHref('home')}>Главная</a></li>

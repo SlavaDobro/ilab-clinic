@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Reviews: "Сводка помощника" counts what patients mention (keyword rules over the texts),
+  // Reviews: the summary counts what patients mention (keyword rules over the texts),
   // a click on a topic filters the reviews and highlights the words. Plus total, distribution, filters and sorting.
   // Reviews are DEMO data for now; the real site feeds genuine reviews with links to their source.
   import { onMount } from 'svelte';
@@ -51,7 +51,6 @@
     });
   });
   let counts = $derived(topics.map((t) => { const re = new RegExp(t.re, 'i'); return { ...t, count: base.filter((r) => re.test(r.text)).length }; }).sort((a, b) => b.count - a.count));
-  let maxCount = $derived(Math.max(1, ...counts.map((c) => c.count)));
   let filtered = $derived.by(() => {
     const re = topic ? reOf(topic) : null;
     const list = re ? base.filter((r) => re.test(r.text)) : base;
@@ -83,23 +82,18 @@
 
 <div class="rv">
   <section class="rv-summary" aria-labelledby="rv-sum-t">
-    <div class="c-says rv-summary__talk">
-      <div class="c-bubble rv-summary__b">
-        <h2 id="rv-sum-t" class="rv-summary__t">Коротко об отзывах</h2>
-        <p class="rv-summary__lead">
-          Всего {base.length} {word(base.length)}{#if doctorName}{' '}о враче {doctorName}{/if}. Чаще всего пациенты отмечают:
-        </p>
+    <div class="rv-summary__b">
+        <h2 id="rv-sum-t" class="rv-summary__t">Что отмечают пациенты</h2>
         <ul class="rv-topics" aria-label="Темы отзывов: нажмите, чтобы показать только их">
           {#each counts as t (t.id)}
             <li>
-              <button type="button" class="rv-topic" aria-pressed={topic === t.id} disabled={!t.count && topic !== t.id} style={`--w:${0.4 + 0.6 * (t.count / maxCount)}`} onclick={() => toggleTopic(t.id)}>
+              <button type="button" class="rv-topic" aria-pressed={topic === t.id} disabled={!t.count && topic !== t.id} onclick={() => toggleTopic(t.id)}>
                 {t.title}<span class="rv-topic__n">{t.count}</span>
               </button>
             </li>
           {/each}
         </ul>
-        <p class="c-honest">В макете темы посчитаны по ключевым словам в отзывах-примерах. На сайте сводку соберёт ИИ-помощник по настоящим отзывам.</p>
-      </div>
+        <p class="c-note">В макете отзывы условные, темы посчитаны по их тексту.{#if doctorName}{' '}Показаны отзывы о враче: {doctorName}.{/if}</p>
     </div>
     <div class="rv-score" aria-label="Итог по отзывам">
       <p class="rv-score__n"><b>{filtered.length ? fmt(avg) : '—'}</b><span>из 5</span></p>
@@ -209,22 +203,18 @@
 
 <style>
   .rv { display: grid; gap: clamp(28px, 4vw, 48px); }
-  .rv-summary { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(20px, 3vw, 40px); align-items: start; }
-  .rv-summary__talk { align-items: start; }
-  .rv-summary__talk > :global(.c-orb) { --orb: 48px; }
-  .rv-summary__b { display: grid; gap: 14px; padding: clamp(20px, 2.5vw, 32px); }
+  .rv-summary { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(20px, 3vw, 40px); align-items: stretch; }
+  .rv-summary__b { display: grid; align-content: start; gap: 16px; padding: clamp(20px, 2.5vw, 32px); border-radius: var(--c-r-card); background: var(--c-surface); }
   .rv-summary__t { font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.875rem); }
-  .rv-summary__lead { margin: 0; font-size: 1.125rem; }
   .rv-topics { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .rv-topic {
-    display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 10px 0 18px; border: 0; border-radius: 999px; cursor: pointer;
-    font-size: calc(0.9375rem + 0.5rem * var(--w)); font-weight: 600; background: color-mix(in srgb, var(--c-brand) calc(var(--w) * 14%), var(--c-surface)); color: var(--c-brand);
-    box-shadow: inset 0 0 0 1.5px var(--c-brand-soft-2); transition: background-color 0.15s ease, color 0.15s ease;
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 10px 0 18px; border: 0; border-radius: var(--c-r-chip); cursor: pointer;
+    font-size: 1rem; font-weight: 600; background: var(--c-brand-soft); color: var(--c-deep); transition: background-color 0.15s ease, color 0.15s ease;
   }
   .rv-topic:hover:not(:disabled) { box-shadow: inset 0 0 0 1.5px var(--c-brand); }
   .rv-topic[aria-pressed='true'] { background: var(--c-brand); color: #fff; box-shadow: none; }
   .rv-topic:disabled { opacity: 0.55; cursor: default; }
-  .rv-topic__n { min-width: 32px; padding: 2px 8px; border-radius: 999px; background: var(--c-surface); color: var(--c-brand); font-size: 0.875rem; font-weight: 700; text-align: center; }
+  .rv-topic__n { min-width: 32px; padding: 2px 8px; border-radius: var(--c-r-chip); background: var(--c-surface); color: var(--c-brand); font-size: 0.875rem; font-weight: 700; text-align: center; }
 
   .rv-score { display: grid; gap: 8px; padding: 24px; border-radius: var(--c-r-card); background: var(--c-surface); }
   .rv-score p { margin: 0; }
@@ -244,14 +234,14 @@
   .rv-filters { position: sticky; top: calc(var(--c-header-h) + 20px); padding: 8px 22px; border-radius: var(--c-r-card); background: var(--c-surface); }
   .rv-filters[open] { padding-bottom: 22px; }
   .rv-filters__t { display: flex; align-items: center; gap: 10px; min-height: 48px; font-size: 1.125rem; font-weight: 600; cursor: pointer; }
-  .rv-filters__n { min-width: 26px; padding: 1px 8px; border-radius: 999px; background: var(--c-brand); color: #fff; font-size: 0.875rem; text-align: center; }
+  .rv-filters__n { min-width: 26px; padding: 1px 8px; border-radius: var(--c-r-chip); background: var(--c-brand); color: #fff; font-size: 0.875rem; text-align: center; }
   .rv-filters__in { display: grid; gap: 16px; padding-top: 8px; }
   .rv-field { display: grid; gap: 8px; min-width: 0; }
   .rv-field > span:first-child { font-size: 0.875rem; font-weight: 600; }
-  .rv-field input, .rv-field select { width: 100%; min-width: 0; min-height: 48px; padding: 0 14px; border: 0; border-radius: var(--c-r-s); background: var(--c-bg); font-size: 1rem; text-overflow: ellipsis; }
+  .rv-field input, .rv-field select { width: 100%; min-width: 0; min-height: 48px; padding: 0 14px; border: 0; border-radius: var(--c-r-s); background-color: var(--c-bg); font-size: 1rem; text-overflow: ellipsis; }
   .rv-field select { appearance: none; padding-right: 40px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
   .rv-seg { display: flex; flex-wrap: wrap; gap: 6px; }
-  .rv-seg button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--c-bg); font-weight: 500; cursor: pointer; white-space: nowrap; }
+  .rv-seg button { min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--c-r-chip); background: var(--c-bg); font-weight: 500; cursor: pointer; white-space: nowrap; }
   .rv-seg button span[aria-hidden] { color: var(--c-accent); }
   .rv-seg button[aria-checked='true'] { background: var(--c-brand); color: #fff; }
   .rv-seg button[aria-checked='true'] span[aria-hidden] { color: inherit; }
@@ -260,28 +250,27 @@
   .rv-status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 44px; }
   .rv-status p { margin: 0; font-weight: 600; }
   .rv-reset { min-height: 44px; border: 0; background: none; padding: 0 4px; color: var(--c-brand); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
-  .rv-list { list-style: none; display: grid; gap: 28px; }
-  .rv-item { display: grid; gap: 8px; max-width: 760px; }
-  /* One card: the patient's words on top, the doctor they are about attached underneath. */
-  .rv-card { border-radius: var(--c-r-you); background: var(--c-surface); overflow: hidden; box-shadow: 0 1px 0 var(--c-line); }
-  .rv-bubble { display: grid; gap: 8px; padding: 18px 22px 16px; background: var(--c-user); }
+  .rv-list { list-style: none; columns: 2; column-gap: 16px; }
+  .rv-item { display: grid; gap: 12px; break-inside: avoid; margin-bottom: 16px; padding: 20px; border-radius: var(--c-r-card); background: var(--c-surface); }
+  .rv-card { display: grid; gap: 14px; }
+  .rv-bubble { display: grid; gap: 8px; }
   .rv-bubble p { margin: 0; }
   .rv-stars { line-height: 0; }
   .rv-text { line-height: 1.55; }
   .rv-text mark { background: #ffd2a8; color: inherit; border-radius: 4px; padding: 0 2px; }
-  .rv-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; padding-left: 4px; font-size: 0.875rem; color: var(--c-muted); }
-  .rv-meta b { color: var(--c-ink); }
-  .rv-visited { padding: 2px 10px; border-radius: 999px; background: var(--c-ok-bg); color: var(--c-ok-ink); font-weight: 600; font-size: 0.8125rem; }
-  .rv-doc { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 14px 10px 16px; margin: 0; }
+  .rv-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; font-size: 0.875rem; color: var(--c-muted); }
+  .rv-meta b { flex-basis: 100%; color: var(--c-ink); font-size: 1rem; font-weight: 600; }
+  .rv-visited { padding: 2px 10px; border-radius: var(--c-r-chip); background: var(--c-ok-bg); color: var(--c-ok-ink); font-weight: 600; font-size: 0.8125rem; }
+  .rv-doc { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--c-line); margin: 0; }
   .rv-doc--clinic { display: block; font-size: 0.875rem; color: var(--c-muted); }
   .rv-doc__photo { display: block; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: var(--c-brand-soft); }
   .rv-doc__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
   .rv-doc__photo :global(.c-initials) { font-size: 0.875rem; }
   .rv-doc__who { display: grid; margin: 0; min-width: 0; line-height: 1.3; }
   .rv-doc__who span { font-size: 0.8125rem; color: var(--c-muted); }
-  .rv-doc__who a { font-weight: 600; color: var(--c-ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rv-doc__who a { font-weight: 600; color: var(--c-ink); text-decoration: none; line-height: 1.25; }
   .rv-doc__who a:hover { color: var(--c-brand); text-decoration: underline; }
-  .rv-doc__book { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--c-brand-soft); color: var(--c-brand); font-weight: 600; font-size: 0.9375rem; text-decoration: none; transition: background-color 0.15s ease; }
+  .rv-doc__book { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--c-r-chip); background: var(--c-brand-soft); color: var(--c-brand); font-weight: 600; font-size: 0.9375rem; text-decoration: none; transition: background-color 0.15s ease; }
   .rv-doc__book:hover { background: var(--c-brand-soft-2); }
   .rv-doc__book:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }  .rv-more { justify-self: center; }
   .rv-empty { display: grid; gap: 14px; justify-items: start; padding: 24px; border-radius: var(--c-r-card); background: var(--c-surface); }
@@ -298,9 +287,6 @@
     .rv-filters__in > :first-child { grid-column: 1 / -1; }
   }
   @media (max-width: 640px) {
-    .rv-summary__talk { grid-template-columns: minmax(0, 1fr); }
-    .rv-summary__talk > :global(.c-orb) { display: none; }
-    .rv-topic { font-size: calc(0.875rem + 0.25rem * var(--w)); padding-left: 14px; }
     .rv-score { padding: 18px; }
     .rv-score__n b { font-size: 2.75rem; }
     .rv-score__stars { --size: 18px; }
@@ -308,8 +294,7 @@
     .rv-filters[open] { padding-bottom: 16px; }
     .rv-filters__in { grid-template-columns: 1fr; }
     .rv-doc__who a { white-space: normal; }
-    .rv-bubble { padding: 16px 18px 14px; }
-    .rv-doc { gap: 10px; padding: 8px 8px 8px 12px; }
+    .rv-list { columns: 1; }
     .rv-doc__book { padding: 0 14px; }
   }
 </style>

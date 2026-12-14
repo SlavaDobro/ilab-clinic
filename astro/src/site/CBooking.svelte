@@ -1,6 +1,6 @@
 <script lang="ts">
   // Booking on the doctor page: "Когда вам удобно?" → address, day, time.
-  // A time picked in the assistant or the catalogue arrives as ?day=…&time=… and is preselected.
+  // A time picked in the catalogue arrives as ?day=…&time=… and is preselected.
   // DEMO data: the clinic's backend will provide real Infoclinica slots in the same shape.
   import { onMount } from 'svelte';
   type Day = { id: string; label: string; times: string[] };
@@ -72,7 +72,7 @@
   .bk-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .bk-times { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr)); gap: 6px; }
   .bk-chip, .bk-time {
-    position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 999px;
+    position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: var(--c-r-chip);
     background: var(--c-bg); cursor: pointer; font-weight: 500; transition: background-color 0.15s ease, color 0.15s ease;
   }
   .bk-time { border-radius: 14px; padding: 0 8px; font-weight: 600; color: var(--c-brand); background: var(--c-brand-soft); }

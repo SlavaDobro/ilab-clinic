@@ -1,13 +1,12 @@
 ---
-// Doctors catalogue with the assistant line on top.
+// Doctors catalogue: search, filters, cards. Takes ?q=, ?who=, ?spec=, ?address=, ?group=, ?kids=1.
 import Layout from '../site/Layout.astro';
 import DoctorsAsk from '../site/DoctorsAsk.svelte';
-import { pageHref, compactDoctors, specs, DAYS } from '../site/data';
+import { pageHref, compactDoctors, doctorsWord, DAYS } from '../site/data';
 import { groups, addresses } from '../lib/data';
 
 const list = await compactDoctors(360);
 const addrs = addresses.filter((a) => a.hours || a.id === 'varvarskaya').map((a) => ({ id: a.id, title: a.title }));
-const complaintSpecs = specs().map((s) => ({ re: s.re, stem: s.stem, nom: s.nom }));
 ---
 <Layout page="doctors" title="Специалисты клиники ИмиджЛаб: подбор и запись на приём">
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
@@ -16,9 +15,11 @@ const complaintSpecs = specs().map((s) => ({ re: s.re, stem: s.stem, nom: s.nom 
       <li><span aria-current="page">Специалисты</span></li>
     </ol>
   </nav>
-  <section class="c-wrap cd-page" aria-labelledby="cd-title" style="padding-top: clamp(16px, 2vw, 28px)">
-    <!-- The heading stays for search engines and screen readers; on screen the page opens straight with the search. -->
-    <h1 id="cd-title" class="c-sr">Специалисты клиники ИмиджЛаб</h1>
-    <DoctorsAsk client:load doctors={list} groups={groups} addresses={addrs} days={DAYS} reviewsUrl={pageHref('reviews')} complaintSpecs={complaintSpecs} />
+  <section class="c-wrap" aria-labelledby="cd-title">
+    <div class="c-pagehead">
+      <h1 id="cd-title" class="c-h1">Специалисты клиники</h1>
+      <p class="c-muted">{list.length} {doctorsWord(list.length)} для взрослых и детей. Свободное время в макете условное, настоящее появится после подключения расписания.</p>
+    </div>
+    <DoctorsAsk client:load doctors={list} groups={groups} addresses={addrs} days={DAYS} reviewsUrl={pageHref('reviews')} />
   </section>
 </Layout>

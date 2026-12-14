@@ -1,6 +1,6 @@
 <script lang="ts">
-  // «Анализы»: the assistant collects a list of analyses and adds up the sum.
-  // Desktop: the list on the left, a sticky receipt on the right. Phones: a compact bar that sticks above the floating assistant button.
+  // «Анализы»: a checklist of analyses that adds up the sum.
+  // Desktop: the list on the left, a sticky receipt on the right. Phones: a compact bar that sticks above the bottom menu.
   // The selection is kept in localStorage, so the list survives a reload.
   import { onMount } from 'svelte';
   import type { LabItem } from './labs-data';
@@ -57,12 +57,11 @@
 <div class="lb" class:has-items={n > 0}>
   <div class="lb-main">
     <div class="lb-ask">
-      <p class="lb-ask__b">Отмечайте нужные анализы, сумма посчитается в списке.</p>
       <div class="lb-tools">
         <label class="lb-search">
           <span class="c-sr">Найти анализ</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
-          <input type="search" bind:value={q} placeholder="Найти анализ, например глюкоза" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="lb-list" />
+          <input type="search" bind:value={q} placeholder="Найти анализ" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="lb-list" />
         </label>
         <div class="lb-sets">
           <span class="lb-sets__t" id="lb-sets-t">Быстрые наборы</span>
@@ -149,12 +148,11 @@
   .lb { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: clamp(20px, 3vw, 40px); align-items: start; }
   .lb-main { display: grid; gap: 20px; min-width: 0; }
 
-  /* ---- the assistant line + tools ---- */
+  /* ---- search and ready sets ---- */
   .lb-ask { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; }
-  .lb-ask__b { margin: 0; justify-self: start; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
   .lb-tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 18px; border-radius: var(--c-r-card); background: var(--c-surface); }
-  .lb-search { position: relative; display: flex; align-items: center; border-radius: 999px; background: var(--c-bg); transition: box-shadow 0.2s ease; }
-  .lb-search:focus-within { box-shadow: inset 0 0 0 2px var(--c-brand), 0 0 0 5px rgba(0, 26, 139, 0.1); }
+  .lb-search { position: relative; display: flex; align-items: center; border-radius: var(--c-r-field); background: var(--c-surface); box-shadow: inset 0 0 0 1.5px var(--c-line-strong); transition: box-shadow 0.15s ease-out; }
+  .lb-search:focus-within { box-shadow: inset 0 0 0 2px var(--c-brand); }
   .lb-search svg { position: absolute; left: 18px; width: 20px; height: 20px; color: var(--c-muted); pointer-events: none; }
   .lb-search input { flex: 1; min-width: 0; min-height: 52px; padding: 0 20px 0 48px; border: 0; background: transparent; font-size: 1.0625rem; -webkit-appearance: none; appearance: none; }
   .lb-search input::placeholder { color: var(--c-muted); opacity: 1; }
@@ -193,12 +191,11 @@
 
   /* ---- the receipt ---- */
   .lb-sum {
-    position: sticky; top: calc(var(--c-header-h) + 20px); display: grid; gap: 14px; padding: 22px; border-radius: 28px; background: var(--c-surface);
-    box-shadow: 0 1px 0 rgba(16, 22, 63, 0.04), 0 30px 60px -40px rgba(0, 26, 139, 0.55);
+    position: sticky; top: calc(var(--c-header-h) + 20px); display: grid; gap: 14px; padding: 22px; border-radius: var(--c-r-card); background: var(--c-surface);
   }
   .lb-sum__head { display: flex; align-items: center; gap: 10px; }
   .lb-sum__t { font-size: 1.25rem; }
-  .lb-sum__say { margin: 0; padding: 12px 16px; border-radius: var(--c-r-bot); background: var(--c-bg); font-weight: 500; line-height: 1.4; }
+  .lb-sum__say { margin: 0; padding: 12px 16px; border-radius: var(--c-r-card); background: var(--c-bg); font-weight: 500; line-height: 1.4; }
   .lb-sum__list { list-style: none; display: grid; max-height: min(40vh, 360px); overflow: auto; overscroll-behavior: contain; margin-inline: -6px; padding-inline: 6px; }
   .lb-sum__list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; min-height: 44px; border-bottom: 1px solid var(--c-line); }
   .lb-sum__name { font-size: 0.9375rem; line-height: 1.3; }
@@ -219,7 +216,7 @@
     .lb { display: block; }
     .lb-main { margin-bottom: 16px; }
     .lb-sum {
-      position: sticky; top: auto; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 5; gap: 10px; padding: 12px 14px; border-radius: 24px;
+      position: sticky; top: auto; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 5; gap: 10px; padding: 12px 14px; border-radius: var(--c-r-card);
       box-shadow: 0 0 0 1px var(--c-line), 0 20px 44px -18px rgba(16, 22, 63, 0.45);
     }
     .lb:not(.has-items) .lb-sum { display: none; }
@@ -230,17 +227,16 @@
     .lb-sum__actions { grid-template-columns: minmax(0, 1fr) auto; }
   }
   @media (min-width: 641px) and (max-width: 1023px) {
-    .lb-sum { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 10px 10px 10px 20px; border-radius: 999px; }
+    .lb-sum { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 10px 10px 10px 20px; border-radius: var(--c-r-chip); }
     .lb-sum__actions { grid-template-columns: auto auto; }
   }
-  /* Phones: the floating «Спросить помощника» button lives at the bottom right, so the bar rides just above it. */
+  /* Phones: the bar rides just above the bottom menu. */
   @media (max-width: 760px) {
     .lb-sum { bottom: calc(84px + env(safe-area-inset-bottom)); }
   }
   @media (max-width: 640px) {
     .lb-sum__actions .c-btn { padding-inline: 16px; font-size: 0.9375rem; }
-    .lb-ask__b { font-size: 1.0625rem; }
-    .lb-tools { padding: 14px; border-radius: 20px; }
+      .lb-tools { padding: 14px; border-radius: 20px; }
     .lb-sets__list { flex-wrap: nowrap; overflow-x: auto; margin-inline: -14px; padding: 2px 14px 6px; scrollbar-width: none; }
     .lb-sets__list::-webkit-scrollbar { display: none; }
     .lb-sets__list li { flex: none; }

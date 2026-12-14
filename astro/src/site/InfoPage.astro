@@ -1,0 +1,38 @@
+---
+// Plain text page of the old site (src/data/pages.json): «Пациентам», «Онлайн-консультация», policy.
+// Only text and links are kept from the old markup.
+import Layout from './Layout.astro';
+import { pageHref, base } from './data';
+import { departments, doctors } from '../lib/data';
+import pages from '../data/pages.json';
+interface Props { id: string; title?: string; description?: string; lead?: string }
+const { id, description, lead } = Astro.props;
+const page = (pages as { id: string; title: string; html: string }[]).find((p) => p.id === id)!;
+const title = Astro.props.title ?? page.title;
+const known = new Set([...departments, ...doctors].map((x) => x.id).concat('patsientam', 'policy', 'licenzii', 'online-consult', 'specialnye-predlogeniya', 'kontakty', 'ceny', 'specialisty', 'reviews', 'vakansii', 'laboratornye-issledovaniya'));
+const html = page.html
+  .replace(/<\/?(table|tbody|thead|tr|td|th|div|span|em|script|style)[^>]*>/gi, ' ')
+  .replace(/<h[1-6][^>]*>/gi, '<h2>').replace(/<\/h[1-6]>/gi, '</h2>')
+  // Files lived on the old server; their links would be dead here.
+  .replace(/<a [^>]*href="(\/docs\/|#)[^"]*"[^>]*>(.*?)<\/a>/gis, '$2')
+  .replace(/<p>\s*Скачать[\s\S]*?<\/p>(\s*<p>\s*и реализации[\s\S]*?<\/p>)?/i, '')
+  // Old-site links: keep the ones to pages that exist here, unwrap the rest.
+  .replace(/<a [^>]*href="(\/[^"]*)"[^>]*>(.*?)<\/a>/gis, (_, href, text) => (known.has(href.replace(/^\/|(\.html|\/)$/g, '')) ? `<a href="${base}/${href.replace(/^\/|(\.html|\/)$/g, '')}.html">${text}</a>` : text))
+  .replace(/<p>\s*(&nbsp;)?\s*<\/p>/gi, '');
+---
+<Layout page="info" title={`${title}: клиника ИмиджЛаб`} description={description}>
+  <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
+    <ol><li><a href={pageHref('home')}>Главная</a></li><li><span aria-current="page">{title}</span></li></ol>
+  </nav>
+  <section class="c-wrap" aria-labelledby="ip-t">
+    <div class="c-pagehead"><h1 id="ip-t" class="c-h1">{title}</h1>{lead && <p class="c-lead">{lead}</p>}</div>
+    <div class="ip c-card"><slot><div set:html={html} /></slot></div>
+  </section>
+</Layout>
+<style is:global>
+  .ip { padding: clamp(20px, 3vw, 40px); box-shadow: none; overflow-wrap: break-word; }
+  .ip > div > * { max-width: 72ch; }
+  .ip h2 { margin: 1.6em 0 0.4em; font-size: 1.25rem; }
+  .ip > div > h2:first-child { margin-top: 0; }
+  .ip ul, .ip ol { padding-left: 1.3em; } .ip li { margin: 0.35em 0; }
+</style>

@@ -5,20 +5,23 @@
 ## Команды
 - Установка: `npm ci`
 - Дев-сервер: `npm run dev` (http://localhost:4321)
-- Сборка: `npm run build` → `astro/dist` (сейчас 199 страниц; страницы вида `/slug.html`, как на старом сайте)
+- Сборка: `npm run build` → `astro/dist` (сейчас 205 страниц; страницы вида `/slug.html`, как на старом сайте)
 - Проверка типов: `npx svelte-check --threshold error` (должно быть 0 ошибок); `npm run check` (astro check)
 - Тестов нет. Проверка = сборка + svelte-check + скриншоты на ~1440 и 390/375/320 px.
 - Сборка под подпапку GitHub Pages: переменная `BASE_PATH=/ilab-clinic` (в Git Bash путь портится, запускать из PowerShell). Все ссылки строятся через `base` из `src/site/data.ts`.
 - `npm run extract` — перенос контента из бэкапа старого WordPress (`../../backup09122026`) в JSON. Нужен только при обновлении контента.
 
 ## Где что
-- Оболочка (хедер, нижний док, Лаби): `src/site/Layout.astro`, стили `src/site/c.css`.
-- Помощник: `src/site/Assistant.svelte`; маскот Лаби (SVG, эмоции): `src/site/mascot.ts`.
+- Оболочка (шапка, меню, нижняя панель на телефоне, подвал): `src/site/Layout.astro`, общие стили и токены: `src/site/c.css`. Маскота и умного помощника на сайте нет и возвращать их нельзя (решение заказчика, 2026-12-14).
+- Главная: `src/pages/index.astro` + `Stories.svelte` (истории), `HeroSlides.svelte`, `BodyScan.svelte` (модель тела МРТ/КТ), `Compare.astro`, `BeforeAfter.svelte`.
+- Картинки `public/img/`: `node scripts/site-images.mjs ../../assets/redesign` (из `astro/`).
+- Запись: `specialisty.html?who=adult|kids&spec=…&address=…` (фильтры каталога), `kontakty.html?service=…#callback` (тема звонка).
+- Текстовые страницы старого сайта (пациентам, политика, лицензии, онлайн-консультация): `src/site/InfoPage.astro` + `src/data/pages.json`.
 - Каталог врачей и фильтры: `src/site/DoctorsAsk.svelte`.
 - Отделения клиники: ровно 15, как в блоке «Выберите отделение клиники» на главной старого сайта (бэкап, wp_posts) — `CLINIC_DEPTS` в `src/site/services-data.ts`. Названия и состав сверять с бэкапом, не выдумывать группы.
 - «Отделения» = `/otdeleniya.html` (15 карточек), «Услуги и цены» = `/ceny.html` (поиск и прайс, `src/site/PricesAsk.svelte`, `?q=`, `?dept=`) — как адреса на старом сайте. Пересылки со старых адресов: `src/site/Forward.astro` (`ginekologiya.html`, `detskoe-otdelenie.html`).
 - Страница отделения (`src/site/DeptPage.astro`): описание из бэкапа, врачи, «До и после», «Предложения отделения» (`src/data/offers.json` — страница «Акции» старого сайта), виды услуг, цены со ссылкой в «Услуги и цены».
-- Иконки отделений: `public/dept/<id>.webp` (сгенерированы через ChatGPT в материале Лаби), исходники в `ilab-clinic.ru/assets/dept-icons/`, конвертация `node scripts/dept-icons.mjs ../../assets/dept-icons` (из `astro/`). Краткое описание отделения — `lead` в `CLINIC_DEPTS`, только по тексту из бэкапа.
+- Иконки отделений: `public/dept/<id>.webp` (сгенерированы через ChatGPT), исходники в `ilab-clinic.ru/assets/dept-icons/`, конвертация `node scripts/dept-icons.mjs ../../assets/dept-icons` (из `astro/`). Краткое описание отделения — `lead` в `CLINIC_DEPTS`, только по тексту из бэкапа.
 - «До и после» — только сгенерированные через ChatGPT иллюстрации с подписью, что это не фото пациентов клиники. Чужие фото из интернета не брать (авторские права и персональные данные). Исходники: `ilab-clinic.ru/assets/before-after/`, в сайт: `node scripts/ba-webp.mjs ../../assets/before-after` (из `astro/`) → `public/ba/*.webp`; список по отделениям — `BEFORE_AFTER` в `services-data.ts`.
 - Файлы в CRLF: при правке скриптами сохранять `\r\n`.
 

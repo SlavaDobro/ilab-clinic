@@ -1,0 +1,24 @@
+---
+// «Онлайн-консультация» (old address): doctors who take patients by video, with the clinic's own booking links.
+import InfoPage from '../site/InfoPage.astro';
+import { doctors } from '../lib/data';
+import { doctorHref } from '../site/data';
+import pages from '../data/pages.json';
+const html = (pages as { id: string; html: string }[]).find((p) => p.id === 'online-consult')!.html;
+const norm = (s: string) => s.toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+const list = [...html.matchAll(/<h3>(.*?)<\/h3>\s*<p>\s*<em>(.*?)<\/em>.*?href="([^"]+)"/gis)].map((m) => {
+  const name = m[1].trim(); const d = doctors.find((x) => norm(x.name) === norm(name));
+  return { name, role: m[2].trim(), href: m[3].replace(/&amp;/g, '&'), page: d ? doctorHref(d.id) : null };
+});
+---
+<InfoPage id="online-consult" title="Онлайн-консультация" lead="Врач консультирует по видеосвязи. Запись открывается на сайте сервиса телемедицины.">
+  <ul class="oc">
+    {list.map((d) => <li><div><b>{d.page ? <a href={d.page}>{d.name}</a> : d.name}</b><span>{d.role}</span></div><a class="c-btn c-btn--soft" href={d.href} target="_blank" rel="noopener">Записаться<span class="c-sr"> на онлайн-консультацию: {d.name}, откроется в новой вкладке</span></a></li>)}
+  </ul>
+</InfoPage>
+<style>
+  .oc { list-style: none; padding: 0 !important; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+  .oc li { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0; padding: 14px 0; border-bottom: 1px solid var(--c-line); }
+  .oc div { display: grid; min-width: 0; } .oc b { font-weight: 600; } .oc b a { color: var(--c-ink); } .oc span { color: var(--c-muted); font-size: 0.9375rem; }
+  @media (max-width: 900px) { .oc { grid-template-columns: minmax(0, 1fr); } }
+</style>
