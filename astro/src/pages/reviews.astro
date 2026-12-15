@@ -25,12 +25,14 @@ const bars = (id: string) => {
     return Math.round((0.22 + (h % 1000) / 1000 * 0.78) * edge * 100) / 100;
   });
 };
+// The first sentence of a text review is set bolder, so the card reads like a short headline and its story.
+const split = (t: string) => { const m = t.match(/^(.{12,140}?[.!?…])\s+(\S[\s\S]*)$/); return m ? { lead: m[1], rest: m[2] } : { lead: t, rest: '' }; };
 const clock = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 const list = reviews.map((r) => {
   const d = r.doctorId ? byId.get(r.doctorId) : null;
   return {
     id: r.id, name: r.name, date: r.date, dateText: formatDate(r.date), rating: r.rating, text: r.text, source: r.source,
-    kind: r.kind, duration: r.duration ? clock(r.duration) : null, bars: r.kind === 'audio' ? bars(r.id) : [],
+    ...split(r.text), kind: r.kind, duration: r.duration ? clock(r.duration) : null, bars: r.kind === 'audio' ? bars(r.id) : [],
     video: r.video ? { title: r.video.title, cover: `${base}/reviews/${r.video.cover}.webp` } : null,
     doctor: d ? { id: d.id, name: d.name, href: doctorHref(d.id), photo: photos.get(d.id) ?? null, initials: initials(d.name), groups: groupsOf(d) } : null,
   };
@@ -51,39 +53,28 @@ const known = PLATFORMS.filter((p) => p.rating != null).map((p) => p.name).join(
       <p class="rv-demo">Ниже демонстрационные отзывы. Настоящие, с видео и аудио, клиника добавит позже.</p>
     </div>
 
-    <div class="rv-sum">
-      <div class="rv-card rv-avg">
-        <span class="rv-avg__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" /></svg></span>
-        <div>
-          <p class="rv-avg__label">Средняя оценка</p>
-          <p class="rv-avg__num"><b>{ratingText(overall.rating)}</b> из 5</p>
-          <span class="c-stars" style={`--v:${overall.rating / 5}`} aria-hidden="true"></span>
-          <p class="rv-avg__src">{known}, {RATINGS_CHECKED}</p>
-        </div>
+    <div class="rv-board">
+      <div class="rv-score">
+        <p class="rv-score__num"><b>{ratingText(overall.rating)}</b><span>из 5</span></p>
+        <span class="c-stars" style={`--v:${overall.rating / 5}`} aria-hidden="true"></span>
+        <p class="rv-score__cap">Средняя оценка по {overall.count.toLocaleString('ru-RU')} {plural(overall.count, ['оценке', 'оценкам', 'оценкам'])} на площадках {known}, {RATINGS_CHECKED}</p>
+        <p class="rv-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 4.5 5.6v6.1c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V5.6z" /><path class="tick" d="m8.6 12.2 2.4 2.4 4.6-4.8" /></svg><span><b>Отзывы проверены.</b> Публикуем только отзывы пациентов, которые были на приёме.</span></p>
       </div>
-      <ul class="rv-plats c-rail" aria-label="Рейтинг на площадках">
+      <ul class="rv-rows" aria-label="Рейтинг на площадках">
         {PLATFORMS.map((p) => (
           <li>
-            <a class="rv-card rv-plat" href={p.href} target="_blank" rel="noopener">
-              <span class="rv-plat__top">
-                {p.rating != null ? (
-                  <span class="rv-plat__rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" /></svg>{ratingText(p.rating)}</span>
-                ) : <span class="rv-plat__rate rv-plat__rate--none">Отзывы</span>}
-                {p.count != null && <span class="rv-plat__count">{p.count.toLocaleString('ru-RU')} {plural(p.count, p.countWord)}</span>}
-              </span>
-              <span class="rv-plat__bottom">
-                <span class={`rv-logo rv-logo--${p.id}`}>{p.id === 'prodoctorov' ? <><span>про</span>докторов</> : p.name}</span>
-                <span class="rv-plat__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6h9v9M18 6 6 18" /></svg></span>
-              </span>
-              <span class="c-sr">{p.rating != null ? `${p.detail}. ` : ''}Откроется на сайте {p.name}</span>
+            <a class="rv-row" href={p.href} target="_blank" rel="noopener">
+              <span class={`rv-logo rv-logo--${p.id}`}>{p.id === 'prodoctorov' ? <><span>про</span>докторов</> : p.name}</span>
+              {p.rating != null ? (
+                <span class="rv-row__rate"><b>{ratingText(p.rating)}</b><span class="c-stars" style={`--v:${p.rating / 5}`} aria-hidden="true"></span></span>
+              ) : <span class="rv-row__rate rv-row__rate--none">Рейтинг появится позже</span>}
+              <span class="rv-row__count">{p.count != null ? `${p.count.toLocaleString('ru-RU')} ${plural(p.count, p.countWord)}` : 'Смотреть отзывы'}</span>
+              <span class="rv-row__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6h9v9M18 6 6 18" /></svg></span>
+              <span class="c-sr">{p.rating != null ? `. ${p.detail}` : ''}. Откроется на сайте {p.name}</span>
             </a>
           </li>
         ))}
       </ul>
-      <div class="rv-card rv-ok">
-        <p class="rv-ok__t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 4.5 5.6v6.1c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V5.6z" /><path class="tick" d="m8.6 12.2 2.4 2.4 4.6-4.8" /></svg>Отзывы проверены</p>
-        <p>Публикуем только отзывы пациентов, которые были на приёме.</p>
-      </div>
     </div>
 
     <ReviewsBoard client:load reviews={list} groups={groups} platforms={PLATFORMS.map((p) => ({ name: p.name, href: p.href }))} />
@@ -95,50 +86,53 @@ const known = PLATFORMS.filter((p) => p.rating != null).map((p) => p.name).join(
   .rv .c-pagehead { padding-bottom: 4px; }
   .rv-demo { color: var(--c-muted); font-size: 0.9375rem; }
 
-  .rv-sum { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr 1.35fr; gap: 12px; }
-  .rv-plats { display: contents; list-style: none; margin: 0; padding: 0; }
-  .rv-card { border-radius: var(--c-r-card); background: var(--c-surface); box-shadow: var(--c-shadow); }
+  /* Rating board: one big average on a blue panel, the platforms as rows next to it. */
+  .rv-board { display: grid; grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.6fr); border-radius: var(--c-r-card); background: var(--c-surface); box-shadow: var(--c-shadow); overflow: hidden; }
+  .rv-score { display: grid; align-content: start; justify-items: start; gap: 8px; padding: clamp(20px, 2.4vw, 32px); background: var(--c-brand-soft); color: var(--c-deep); }
+  .rv-score p { margin: 0; }
+  .rv-score__num { display: flex; align-items: baseline; gap: 10px; line-height: 1; }
+  .rv-score__num b { font-size: clamp(3.5rem, 2.6rem + 3vw, 5.25rem); font-weight: 700; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+  .rv-score__num span { font-size: 1.125rem; font-weight: 600; }
+  .rv-score .c-stars { --size: 20px; }
+  .rv-score__cap { max-width: 34ch; font-size: 0.875rem; line-height: 1.45; color: var(--c-ink); }
+  .rv-ok { display: grid !important; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: start; margin-top: 10px !important; padding: 12px 14px; border-radius: var(--c-r-s); background: var(--c-surface); color: var(--c-ink); font-size: 0.875rem; line-height: 1.45; }
+  .rv-ok b { color: var(--c-ok-ink); }
+  .rv-ok svg { width: 22px; height: 22px; fill: var(--c-ok-ink); }
+  .rv-ok svg .tick { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-  .rv-avg { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 16px 12px 12px; }
-  .rv-avg__ico { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 14px; background: var(--c-brand-soft); color: var(--c-brand); }
-  .rv-avg__ico svg { width: 30px; height: 30px; fill: currentColor; }
-  .rv-avg p { margin: 0; }
-  .rv-avg__label { font-size: 0.875rem; color: var(--c-muted); }
-  .rv-avg__num { font-size: 0.9375rem; color: var(--c-muted); }
-  .rv-avg__num b { font-size: 1.625rem; font-weight: 700; color: var(--c-ink); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  .rv-avg .c-stars { --size: 15px; }
-  .rv-avg__src { margin-top: 4px !important; font-size: 0.75rem; color: var(--c-muted); line-height: 1.3; }
-
-  .rv-plats > li { display: grid; }
-  .rv-plat { position: relative; display: grid; align-content: space-between; gap: 14px; min-height: 100px; padding: 16px 18px; color: var(--c-ink); text-decoration: none; transition: box-shadow 0.15s ease-out; }
-  @media (hover: hover) and (pointer: fine) { .rv-plat:hover { box-shadow: var(--c-shadow), inset 0 0 0 1.5px var(--c-brand-soft-2); } .rv-plat:hover .rv-plat__go { background: var(--c-brand); border-color: var(--c-brand); color: #fff; } }
-  .rv-plat__top, .rv-plat__bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .rv-plat__rate { display: inline-flex; align-items: center; gap: 6px; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .rv-plat__rate svg { width: 18px; height: 18px; fill: var(--c-accent); }
-  .rv-plat__rate--none { font-size: 1rem; font-weight: 600; color: var(--c-muted); }
-  .rv-plat__count { color: var(--c-muted); font-size: 0.875rem; white-space: nowrap; }
-  .rv-logo { font-size: 1.125rem; font-weight: 700; letter-spacing: -0.02em; }
+  .rv-rows { list-style: none; margin: 0; padding: 8px clamp(12px, 1.6vw, 20px); display: grid; align-content: center; }
+  .rv-rows li + li { border-top: 1px solid var(--c-line); }
+  .rv-row { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 1.3fr) minmax(0, 1fr) 36px; align-items: center; gap: 16px; min-height: 76px; padding: 10px 12px; border-radius: var(--c-r-s); color: var(--c-ink); text-decoration: none; transition: background-color 0.15s ease-out; }
+  @media (hover: hover) and (pointer: fine) { .rv-row:hover { background: var(--c-bg); } .rv-row:hover .rv-row__go { background: var(--c-brand); border-color: var(--c-brand); color: #fff; } }
+  .rv-logo { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
   .rv-logo--yandex { color: #d41200; }
   .rv-logo--prodoctorov { color: #1a5dd0; }
   .rv-logo--prodoctorov span { color: #d41200; }
   .rv-logo--2gis { color: #0f7a14; }
-  .rv-plat__go { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border: 1.5px solid var(--c-line); border-radius: 50%; color: var(--c-muted); transition: background-color 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out; }
-  .rv-plat__go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .rv-row__rate { display: flex; align-items: center; gap: 12px; }
+  .rv-row__rate b { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; min-width: 2.2ch; }
+  .rv-row__rate .c-stars { --size: 16px; }
+  .rv-row__rate--none { color: var(--c-muted); font-size: 0.9375rem; }
+  .rv-row__count { color: var(--c-muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+  .rv-row__go { display: grid; place-items: center; width: 36px; height: 36px; border: 1.5px solid var(--c-line); border-radius: 50%; color: var(--c-muted); transition: background-color 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out; }
+  .rv-row__go svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-  .rv-ok { display: grid; align-content: center; gap: 6px; padding: 16px 18px; background: var(--c-ok-bg); box-shadow: none; }
-  .rv-ok p { margin: 0; font-size: 0.875rem; color: var(--c-ink); line-height: 1.4; }
-  .rv-ok .rv-ok__t { display: flex; align-items: center; gap: 8px; color: var(--c-ok-ink); font-size: 1rem; font-weight: 600; }
-  .rv-ok svg { flex: none; width: 22px; height: 22px; fill: var(--c-ok-ink); }
-  .rv-ok svg .tick { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-  @media (max-width: 1100px) {
-    .rv-sum { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .rv-ok { grid-column: span 2; }
+  @media (max-width: 1023px) {
+    .rv-board { grid-template-columns: minmax(0, 1fr); }
+    .rv-score { grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; align-items: center; }
+    .rv-score__num { grid-row: span 2; }
+    .rv-ok { grid-column: 1 / -1; }
   }
-  @media (max-width: 760px) {
-    .rv-sum { grid-template-columns: minmax(0, 1fr); }
-    .rv-ok { grid-column: auto; }
-    .rv-plats { grid-auto-columns: min(62vw, 240px) !important; }
+  @media (max-width: 640px) {
+    .rv-score { grid-template-columns: minmax(0, 1fr); }
+    .rv-score__num { grid-row: auto; }
+    .rv-rows { padding: 4px 8px; }
+    .rv-row { grid-template-columns: minmax(0, 1fr) 36px; grid-template-areas: 'logo go' 'rate go' 'count go'; gap: 4px 12px; padding: 14px 8px; }
+    .rv-logo { grid-area: logo; font-size: 1.125rem; }
+    .rv-row__rate { grid-area: rate; }
+    .rv-row__rate b { font-size: 1.5rem; }
+    .rv-row__count { grid-area: count; font-size: 0.875rem; }
+    .rv-row__go { grid-area: go; }
   }
-  @media (prefers-reduced-motion: reduce) { .rv-plat, .rv-plat__go { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .rv-row, .rv-row__go { transition: none; } }
 </style>

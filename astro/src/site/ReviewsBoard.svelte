@@ -3,7 +3,7 @@
   // Reviews are DEMO data for now (src/lib/reviews.ts); audio and video have no files yet, so playing shows a note.
   import { onMount } from 'svelte';
   export interface BReview {
-    id: string; name: string; date: string; dateText: string; rating: number; text: string; source: string;
+    id: string; name: string; date: string; dateText: string; rating: number; text: string; lead: string; rest: string; source: string;
     kind: 'text' | 'audio' | 'video'; duration: string | null; bars: number[]; video: { title: string; cover: string } | null;
     doctor: { id: string; name: string; href: string; photo: string | null; initials: string; groups: string[] } | null;
   }
@@ -87,8 +87,10 @@
           {#if r.kind === 'video' && r.video}
             <h3 class="rb-vtitle">{r.video.title}</h3>
             <button type="button" class="rb-vid" aria-label={`Смотреть: ${r.video.title.toLowerCase()}, ${r.duration}`} onclick={() => (notice = notice === r.id ? '' : r.id)}>
+              <svg class="rb-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" /></svg>
               <img src={r.video.cover} width="160" height="160" alt="" loading="lazy" decoding="async" />
               <span class="rb-play rb-play--big" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg></span>
+              <span class="rb-dur" aria-hidden="true">{r.duration}</span>
             </button>
           {:else}
             <div class="rb-head">
@@ -110,7 +112,7 @@
               </div>
             {:else}
               <div class="rb-who"><p class="rb-name">{r.name}</p><time datetime={r.date}>{r.dateText}</time></div>
-              <p class="rb-text" class:rb-text--clip={r.text.length > 200 && !open[r.id]} id={`rb-t-${r.id}`}>{r.text}</p>
+              <p class="rb-text" class:rb-text--clip={r.text.length > 200 && !open[r.id]} id={`rb-t-${r.id}`}><b>{r.lead}</b>{#if r.rest}{' '}{r.rest}{/if}</p>
               {#if r.text.length > 200}
                 <button type="button" class="rb-more" aria-expanded={!!open[r.id]} aria-controls={`rb-t-${r.id}`} onclick={() => (open[r.id] = !open[r.id])}>{open[r.id] ? 'Свернуть' : 'Читать подробнее'}</button>
               {/if}
@@ -176,6 +178,7 @@
   .rb-src--gis { color: #0f7a14; }
   .rb-src--site { color: var(--c-muted); font-weight: 600; font-size: 0.875rem; }
   .rb-text { margin: 0; line-height: 1.55; color: var(--c-ink); }
+  .rb-text b { font-weight: 600; }
   .rb-text--clip { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; line-clamp: 7; overflow: hidden; }
   .rb-more { justify-self: start; margin-top: -4px; padding: 4px 0; border: 0; background: none; color: var(--c-brand); font-size: 0.9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
@@ -189,10 +192,14 @@
   .rb-time { color: var(--c-muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 
   .rb-vtitle { margin: 0; font-size: 1.1875rem; line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; }
-  .rb-vid { position: relative; justify-self: center; width: 160px; height: 160px; margin: 6px 0; padding: 0; border: 0; border-radius: 50%; background: var(--c-bg); cursor: pointer; }
+  /* Video covers wear the same blue ring as the stories on the home page: a video review reads as a story to watch. */
+  .rb-vid { position: relative; justify-self: center; width: 172px; height: 172px; margin: 6px 0 10px; padding: 8px; border: 0; border-radius: 50%; background: none; cursor: pointer; transition: transform 0.15s ease-out; }
+  .rb-vid:active { transform: scale(0.98); }
+  .rb-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-86deg); }
+  .rb-ring circle { fill: none; stroke: var(--c-brand); stroke-width: 3; stroke-linecap: round; }
+  .rb-dur { position: absolute; left: 50%; bottom: -8px; translate: -50% 0; padding: 3px 10px; border-radius: 999px; background: var(--c-brand); color: #fff; font-size: 0.8125rem; font-weight: 600; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 3px var(--c-surface); }
   .rb-vid img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; outline: 1px solid rgba(0, 0, 0, 0.1); outline-offset: -1px; }
   .rb-play--big { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; translate: -50% -50%; background: rgba(255, 255, 255, 0.92); box-shadow: 0 6px 20px -6px rgba(13, 19, 51, 0.45); transition: transform 0.15s ease-out; }
-  .rb-vid:active .rb-play--big { transform: scale(0.96); }
   @media (hover: hover) and (pointer: fine) { .rb-vid:hover .rb-play--big { background: #fff; } }
 
   .rb-note { margin: 0; padding: 10px 12px; border-radius: var(--c-r-s); background: var(--c-accent-soft); color: var(--c-accent-ink); font-size: 0.875rem; line-height: 1.4; }
@@ -227,5 +234,5 @@
     .rb-next { width: 100%; }
   }
   @media (max-width: 400px) { .rb-bar { grid-template-columns: minmax(0, 1fr); } }
-  @media (prefers-reduced-motion: reduce) { .rb-seg button, .rb-play, .rb-play--big { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .rb-seg button, .rb-play, .rb-play--big, .rb-vid { transition: none; } }
 </style>
