@@ -1,7 +1,8 @@
 ---
-// Contacts: an OpenStreetMap embed (iframe, no key, no ads; the free Yandex widget showed ads of other clinics)
-// next to the address list, then the callback form (?service= fills its subject).
-// The embed holds one marker: it starts on address 1, «На карте» moves it to another address. «Маршрут» opens Yandex Maps.
+// Contacts: a Yandex Maps widget (iframe, no key) next to the address list, then the callback form (?service= fills its subject).
+// Addresses with a known Yandex organisation show its card («Как добраться», rating, hours); the rest show a pin.
+// The free widget carries Yandex ads at the bottom: the client chose it anyway (2026-12-15). A JS API key or a Constructor map removes them.
+// The widget starts on address 1, «На карте» switches it. «Маршрут» opens a Yandex route to the address in a new tab.
 import Layout from '../site/Layout.astro';
 import { doctors, groups, deptById } from '../lib/data';
 import ContactsCallback from '../site/ContactsCallback.svelte';
@@ -13,15 +14,19 @@ const routeOf = (full: string) => `https://yandex.ru/maps/?text=${encodeURICompo
 const list = addresses;
 const messengers = ['Telegram', 'MAX', 'ВКонтакте'];
 
-// Pin coordinates [lat, lon] from OpenStreetMap geocoding, December 2026. Numbers on the pins match the cards.
+// Pin coordinates [lat, lon] from OpenStreetMap geocoding, December 2026.
 const PINS: Record<string, [number, number]> = {
   kazanskoe: [56.29279, 44.0735], novaya: [56.31234, 43.99356], varvarskaya: [56.32176, 44.01148], piskunova: [56.32409, 44.00769],
 };
-const mapSrc = (id: string, near = false) => {
+// Yandex Maps organisation ids (checked against the clinic's cards: name, address, phone). Варварская and Пискунова have none yet.
+const ORG: Record<string, string> = { kazanskoe: '1652043740', novaya: '1014608644' };
+const mapSrc = (id: string) => {
   const [lat, lon] = PINS[id];
-  const box = near ? [lon - 0.009, lat - 0.004, lon + 0.009, lat + 0.004] : [43.965, 56.283, 44.095, 56.333];
-  return `https://www.openstreetmap.org/export/embed.html?bbox=${box.map((n) => n.toFixed(4)).join('%2C')}&layer=mapnik&marker=${lat}%2C${lon}`;
+  return ORG[id]
+    ? `https://yandex.ru/map-widget/v1/?oid=${ORG[id]}&ol=biz&z=16`
+    : `https://yandex.ru/map-widget/v1/?ll=${lon}%2C${lat}&z=16&pt=${lon}%2C${lat}%2Cpm2rdl`;
 };
+const routeTo = (id: string, full: string) => (PINS[id] ? `https://yandex.ru/maps/?rtext=~${PINS[id][0]}%2C${PINS[id][1]}&rtt=auto` : routeOf(full));
 
 // Who works at each address, from the doctors' data.
 const groupTitle = new Map(groups.map((g) => [g.id, g.title]));
@@ -52,7 +57,7 @@ const hoursOf = (h: string) => { const m = h.match(/(\d{1,2}):(\d{2})\s*[–-]\s
     </div>
     <div class="cc-loc">
       <figure class="cc-map">
-        <iframe id="cc-map" class="cc-map__frame" src={mapSrc(list[0].id)} title="Карта OpenStreetMap с адресом клиники" loading="lazy"></iframe>
+        <iframe id="cc-map" class="cc-map__frame" src={mapSrc(list[0].id)} title="Яндекс Карты: адрес клиники ИмиджЛаб" loading="lazy"></iframe>
         <figcaption class="cc-map__cap" role="status">На карте: <b id="cc-map-now">{list[0].title}</b>. Чтобы показать другой адрес, нажмите «На карте» в его карточке.</figcaption>
       </figure>
 
@@ -75,8 +80,8 @@ const hoursOf = (h: string) => { const m = h.match(/(\d{1,2}):(\d{2})\s*[–-]\s
               )}
               <div class="cc-addr__acts">
                 {a.phone ? <a class="cc-tel c-num" href={telOf(a.phone)}>{a.phone}</a> : <p class="cc-addr__ask c-small">Телефон уточните по номеру <a class="c-num" href={PHONE_HREF}>{PHONE}</a></p>}
-                {PINS[a.id] && <button type="button" class="c-btn c-btn--line cc-onmap" data-src={mapSrc(a.id, true)} data-title={a.title} aria-controls="cc-map">На карте</button>}
-                <a class="c-btn c-btn--soft cc-route" href={routeOf(a.full)} target="_blank" rel="noopener noreferrer" aria-label={`Маршрут: ${a.title}. Откроется Яндекс Карты в новой вкладке`}>Маршрут</a>
+                {PINS[a.id] && <button type="button" class="c-btn c-btn--line cc-onmap" data-src={mapSrc(a.id)} data-title={a.title} aria-controls="cc-map">На карте</button>}
+                <a class="c-btn c-btn--soft cc-route" href={routeTo(a.id, a.full)} target="_blank" rel="noopener noreferrer" aria-label={`Маршрут: ${a.title}. Откроется Яндекс Карты в новой вкладке`}>Маршрут</a>
               </div>
               {a.phone && !a.hours && <p class="cc-addr__ask c-small">Часы работы уточните по основному номеру <a class="c-num" href={PHONE_HREF}>{PHONE}</a>.</p>}
             </li>
@@ -210,8 +215,8 @@ const hoursOf = (h: string) => { const m = h.match(/(\d{1,2}):(\d{2})\s*[–-]\s
     .cc-loc { grid-template-columns: minmax(0, 1fr); }
     .cc-map { position: static; }
   }
-  @media (max-width: 900px) { .cc-map__frame { height: 380px; min-height: 0; } }
-  @media (max-width: 560px) { .cc-map__frame { height: 320px; } }
+  @media (max-width: 900px) { .cc-map__frame { height: 480px; min-height: 0; } }
+  @media (max-width: 560px) { .cc-map__frame { height: 460px; } }
   @media (max-width: 640px) {
     .cc-head { grid-template-columns: minmax(0, 1fr); }
   }
