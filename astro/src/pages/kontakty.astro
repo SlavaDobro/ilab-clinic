@@ -1,7 +1,9 @@
 ---
-// Contacts: the main phone, four addresses with phones, hours and a route link, callback form (?service= fills its subject).
-// No map embed and no external scripts: «Маршрут» opens Yandex Maps search in a new tab.
+// Contacts: an OpenStreetMap embed (iframe, no key, no ads; the free Yandex widget showed ads of other clinics)
+// next to the address list, then the callback form (?service= fills its subject).
+// The embed holds one marker: it starts on address 1, «На карте» moves it to another address. «Маршрут» opens Yandex Maps.
 import Layout from '../site/Layout.astro';
+import { doctors, groups, deptById } from '../lib/data';
 import ContactsCallback from '../site/ContactsCallback.svelte';
 import { pageHref, base, PHONE, PHONE_HREF } from '../site/data';
 import { addresses } from '../lib/data';
@@ -10,6 +12,27 @@ const telOf = (p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
 const routeOf = (full: string) => `https://yandex.ru/maps/?text=${encodeURIComponent(full)}`;
 const list = addresses;
 const messengers = ['Telegram', 'MAX', 'ВКонтакте'];
+
+// Pin coordinates [lat, lon] from OpenStreetMap geocoding, December 2026. Numbers on the pins match the cards.
+const PINS: Record<string, [number, number]> = {
+  kazanskoe: [56.29279, 44.0735], novaya: [56.31234, 43.99356], varvarskaya: [56.32176, 44.01148], piskunova: [56.32409, 44.00769],
+};
+const mapSrc = (id: string, near = false) => {
+  const [lat, lon] = PINS[id];
+  const box = near ? [lon - 0.009, lat - 0.004, lon + 0.009, lat + 0.004] : [43.965, 56.283, 44.095, 56.333];
+  return `https://www.openstreetmap.org/export/embed.html?bbox=${box.map((n) => n.toFixed(4)).join('%2C')}&layer=mapnik&marker=${lat}%2C${lon}`;
+};
+
+// Who works at each address, from the doctors' data.
+const groupTitle = new Map(groups.map((g) => [g.id, g.title]));
+const atAddress = (id: string) => {
+  const docs = doctors.filter((d) => d.addresses.includes(id));
+  const count = new Map<string, number>();
+  for (const d of docs) for (const g of new Set(d.departments.map((x) => deptById.get(x)?.group).filter(Boolean) as string[])) count.set(g, (count.get(g) ?? 0) + 1);
+  return { docs: docs.length, groups: [...count].sort((a, b) => b[1] - a[1]).map(([g]) => groupTitle.get(g) ?? g) };
+};
+const doctorsWord = (n: number) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? 'врач' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'врача' : 'врачей'; };
+const hoursOf = (h: string) => { const m = h.match(/(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/); return m ? `${m[1]}:${m[2]}-${m[3]}:${m[4]}` : ''; };
 ---
 <Layout page="contacts" title="Контакты клиники ИмиджЛаб: адреса, телефоны, маршрут">
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
@@ -27,25 +50,40 @@ const messengers = ['Telegram', 'MAX', 'ВКонтакте'];
       </div>
       <p class="cc-main"><span class="c-muted">Основной телефон</span><a class="cc-main__tel c-num" href={PHONE_HREF}>{PHONE}</a></p>
     </div>
-    <ul class="cc-addrs">
-      {list.map((a) => (
-        <li class="cc-addr" id={`addr-${a.id}`}>
-          <div>
-            <h2 class="cc-addr__t">{a.title}</h2>
-            <p class="cc-addr__full">{a.full}</p>
-          </div>
-          {a.note && <p class="cc-addr__note">{a.note}</p>}
-          <dl class="cc-addr__facts">
-            {a.phone && <div><dt>Телефон</dt><dd><a class="cc-tel c-num" href={telOf(a.phone)}>{a.phone}</a></dd></div>}
-            {a.hours && <div><dt>Часы работы</dt><dd>{a.hours}</dd></div>}
-          </dl>
-          {(!a.phone || !a.hours) && (
-            <p class="cc-addr__ask c-small">{!a.phone ? 'Телефон и часы работы' : 'Часы работы'} уточните по основному номеру <a class="c-num" href={PHONE_HREF}>{PHONE}</a>.</p>
-          )}
-          <a class="c-btn c-btn--soft cc-route" href={routeOf(a.full)} target="_blank" rel="noopener noreferrer" aria-label={`Маршрут: ${a.title}. Откроется Яндекс Карты в новой вкладке`}>Маршрут</a>
-        </li>
-      ))}
-    </ul>
+    <div class="cc-loc">
+      <figure class="cc-map">
+        <iframe id="cc-map" class="cc-map__frame" src={mapSrc(list[0].id)} title="Карта OpenStreetMap с адресом клиники" loading="lazy"></iframe>
+        <figcaption class="cc-map__cap" role="status">На карте: <b id="cc-map-now">{list[0].title}</b>. Чтобы показать другой адрес, нажмите «На карте» в его карточке.</figcaption>
+      </figure>
+
+      <ol class="cc-addrs">
+        {list.map((a, i) => {
+          const at = atAddress(a.id);
+          return (
+            <li class="cc-addr" id={`addr-${a.id}`} data-addr={a.id}>
+              <div class="cc-addr__head">
+                <span class="cc-addr__n" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h2 class="cc-addr__t">{a.title}</h2>
+                  <p class="cc-addr__full">{a.full}</p>
+                </div>
+              </div>
+              {a.hours && <p class="cc-now" data-hours={hoursOf(a.hours)}><span class="cc-now__dot" aria-hidden="true"></span><span class="cc-now__t">{a.hours}</span></p>}
+              {a.note && <p class="cc-addr__note">{a.note}</p>}
+              {at.docs > 0 && (
+                <p class="cc-addr__who"><a href={`${pageHref('doctors')}?address=${a.id}`}>{at.docs} {doctorsWord(at.docs)}</a>: {at.groups.slice(0, 4).join(', ').toLowerCase()}</p>
+              )}
+              <div class="cc-addr__acts">
+                {a.phone ? <a class="cc-tel c-num" href={telOf(a.phone)}>{a.phone}</a> : <p class="cc-addr__ask c-small">Телефон уточните по номеру <a class="c-num" href={PHONE_HREF}>{PHONE}</a></p>}
+                {PINS[a.id] && <button type="button" class="c-btn c-btn--line cc-onmap" data-src={mapSrc(a.id, true)} data-title={a.title} aria-controls="cc-map">На карте</button>}
+                <a class="c-btn c-btn--soft cc-route" href={routeOf(a.full)} target="_blank" rel="noopener noreferrer" aria-label={`Маршрут: ${a.title}. Откроется Яндекс Карты в новой вкладке`}>Маршрут</a>
+              </div>
+              {a.phone && !a.hours && <p class="cc-addr__ask c-small">Часы работы уточните по основному номеру <a class="c-num" href={PHONE_HREF}>{PHONE}</a>.</p>}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   </section>
 
   <section class="cc-sec" aria-label="Связаться с клиникой и документы">
@@ -77,6 +115,38 @@ const messengers = ['Telegram', 'MAX', 'ВКонтакте'];
 
 </Layout>
 
+<script>
+  // «Открыто до 20:00» / «Закрыто, откроемся в 8:00» by Moscow time. Without JS the card shows the plain hours.
+  const msk = () => { const d = new Date(Date.now() + (d0.getTimezoneOffset() + 180) * 60000); return d.getHours() * 60 + d.getMinutes(); };
+  const d0 = new Date();
+  const toMin = (s: string) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+  function paint() {
+    const now = msk();
+    for (const el of document.querySelectorAll<HTMLElement>('[data-hours]')) {
+      const [from, to] = (el.dataset.hours || '').split('-');
+      if (!from || !to) continue;
+      const open = now >= toMin(from) && now < toMin(to);
+      el.classList.toggle('is-open', open);
+      el.querySelector('.cc-now__t')!.textContent = open ? `Открыто до ${to}` : `Закрыто, откроемся в ${from}`;
+    }
+  }
+  paint();
+  setInterval(paint, 60000);
+
+  // «На карте»: re-centre the map on that address and bring it into view on phones.
+  const frame = document.getElementById('cc-map') as HTMLIFrameElement | null;
+  for (const b of document.querySelectorAll<HTMLButtonElement>('.cc-onmap')) {
+    b.addEventListener('click', () => {
+      if (!frame) return;
+      frame.src = b.dataset.src!;
+      const now = document.getElementById('cc-map-now');
+      if (now) now.textContent = b.dataset.title || '';
+      document.querySelectorAll('[data-addr]').forEach((c) => c.classList.toggle('is-on', c.contains(b)));
+      if (frame.getBoundingClientRect().top < 0 || frame.getBoundingClientRect().bottom > innerHeight) frame.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  }
+</script>
+
 <style>
   .cc-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 16px 32px; }
   .cc-head > div { display: grid; gap: 8px; }
@@ -85,20 +155,34 @@ const messengers = ['Telegram', 'MAX', 'ВКонтакте'];
   .cc-main__tel:hover { color: var(--c-brand) !important; text-decoration: underline; }
 
   .cc-sec { padding-block: clamp(48px, 6vw, 88px) 0; }
-  .cc-addrs { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .cc-addr { display: grid; align-content: start; gap: 14px; padding: clamp(20px, 2.5vw, 28px); border-radius: var(--c-r-card); background: var(--c-surface); scroll-margin-top: calc(var(--c-header-h) + 20px); }
-  .cc-addr:target { box-shadow: inset 0 0 0 2px var(--c-brand); }
-  .cc-addr__t { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); }
-  .cc-addr__full { margin: 6px 0 0; color: var(--c-muted); }
-  .cc-addr__note { margin: 0; padding: 12px 16px; border-radius: var(--c-r-s); background: var(--c-bg); font-size: 0.9375rem; }
-  .cc-addr__facts { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 4px 32px; margin: 0; }
-  .cc-addr__facts:empty { display: none; }
-  .cc-addr__facts dt { font-size: 0.8125rem; color: var(--c-muted); }
-  .cc-addr__facts dd { margin: 0; font-weight: 600; }
-  .cc-tel { display: inline-flex; align-items: center; min-height: 44px; margin-block: -8px; }
+  /* Map and addresses side by side; the map stays in view while the list scrolls. */
+  .cc-loc { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .cc-map { position: sticky; top: calc(var(--c-header-h) + 16px); margin: 0; display: grid; gap: 10px; }
+  .cc-map__cap { font-size: 0.875rem; color: var(--c-muted); line-height: 1.45; }
+  .cc-map__cap b { color: var(--c-ink); font-weight: 600; }
+  .cc-map__frame { display: block; width: 100%; height: min(640px, calc(100vh - var(--c-header-h) - 80px)); min-height: 420px; border: 0; border-radius: var(--c-r-card); background: var(--c-bg); box-shadow: var(--c-shadow); }
+
+  .cc-addrs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .cc-addr { display: grid; align-content: start; gap: 12px; padding: clamp(18px, 2vw, 24px); border-radius: var(--c-r-card); background: var(--c-surface); box-shadow: var(--c-shadow); scroll-margin-top: calc(var(--c-header-h) + 20px); transition: box-shadow 0.15s ease-out; }
+  .cc-addr.is-on, .cc-addr:target { box-shadow: var(--c-shadow), inset 0 0 0 2px var(--c-brand); }
+  .cc-addr__head { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .cc-addr__n { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c-brand); color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .cc-addr__t { font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem); line-height: 1.25; }
+  .cc-addr__full { margin: 4px 0 0; color: var(--c-muted); font-size: 0.9375rem; }
+  .cc-now { display: inline-flex; align-items: center; gap: 8px; justify-self: start; margin: 0; padding: 6px 12px; border-radius: 999px; background: var(--c-bg); font-size: 0.875rem; font-weight: 600; }
+  .cc-now__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-line-strong); }
+  .cc-now.is-open { background: var(--c-ok-bg); color: var(--c-ok-ink); }
+  .cc-now.is-open .cc-now__dot { background: #22a058; box-shadow: 0 0 0 3px rgba(34, 160, 88, 0.2); }
+  .cc-addr__note { margin: 0; padding: 12px 14px; border-radius: var(--c-r-s); background: var(--c-bg); font-size: 0.9375rem; line-height: 1.45; }
+  .cc-addr__who { margin: 0; font-size: 0.9375rem; color: var(--c-muted); line-height: 1.45; }
+  .cc-addr__who a { font-weight: 600; }
+  .cc-addr__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cc-tel { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.125rem; font-weight: 600; color: var(--c-ink) !important; text-decoration: none; white-space: nowrap; }
+  @media (hover: hover) and (pointer: fine) { .cc-tel:hover { color: var(--c-brand) !important; text-decoration: underline; } }
   .cc-addr__ask { margin: 0; color: var(--c-muted); }
-  .cc-addr__ask a, .cc-tel { white-space: nowrap; }
-  .cc-route { justify-self: start; align-self: end; margin-top: 4px; }
+  .cc-addr__ask a { white-space: nowrap; }
+  .cc-route, .cc-onmap { min-height: 44px; }
+  .cc-addr__acts > a.cc-tel, .cc-addr__acts > .cc-addr__ask { margin-right: auto; }
   .cc-call { scroll-margin-top: calc(var(--c-header-h) + 16px); }
 
   .cc-reach { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; align-items: stretch; }
@@ -116,17 +200,19 @@ const messengers = ['Telegram', 'MAX', 'ВКонтакте'];
   .cc-legal__list svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--c-brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--c-ease); }
   .cc-legal__list a:hover svg { transform: translateX(3px); }
 
-  @media (prefers-reduced-motion: reduce) { .cc-legal__list svg { transition: none; } .cc-legal__list a:hover svg { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .cc-legal__list svg, .cc-addr { transition: none; } .cc-legal__list a:hover svg { transform: none; } }
   @media (max-width: 1100px) {
     .cc-reach { grid-template-columns: minmax(0, 1fr); }
     .cc-side { display: contents; }
     .cc-legal { order: 3; }
   }
-  @media (max-width: 800px) {
-    .cc-addrs { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 900px) {
+    .cc-loc { grid-template-columns: minmax(0, 1fr); }
+    .cc-map { position: static; }
   }
+  @media (max-width: 900px) { .cc-map__frame { height: 380px; min-height: 0; } }
+  @media (max-width: 560px) { .cc-map__frame { height: 320px; } }
   @media (max-width: 640px) {
     .cc-head { grid-template-columns: minmax(0, 1fr); }
-    .cc-addr__facts { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   }
 </style>
