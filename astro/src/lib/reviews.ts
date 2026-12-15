@@ -5,6 +5,10 @@ import { type Doctor, doctors, deptById } from './data';
 import { FEATURED_DOCTOR } from './featured';
 
 export type ReviewSource = 'Сайт клиники' | 'ПроДокторов' | 'Яндекс Карты' | '2ГИС';
+/** Text, a voice recording or a video. Demo audio and video have no files yet: the cards show what they will look like. */
+export type ReviewKind = 'text' | 'audio' | 'video';
+/** Demo video covers in public/reviews (generated pictures, not real patients). */
+export type VideoCover = 'man' | 'woman' | 'senior';
 export interface Review {
   id: string;
   doctorId: string | null;
@@ -14,6 +18,10 @@ export interface Review {
   text: string;
   source: ReviewSource;
   visited: boolean; // "был на приёме" — confirmed by the booking system on the real site
+  kind: ReviewKind;
+  /** Length of the recording in seconds (audio and video). */
+  duration: number | null;
+  video: { title: string; cover: VideoCover } | null;
 }
 
 const hash = (s: string) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
@@ -70,6 +78,15 @@ const CLINIC_TEXTS = [
   'Записывалась через сайт, выбрала врача по отзывам и не пожалела. Приём точно в назначенное время.',
 ];
 
+const VIDEO_TITLES: Record<Kind, string> = {
+  dental: 'Видео-отзыв после лечения зубов',
+  kids: 'Видео-отзыв о лечении ребёнка',
+  diag: 'Видео-отзыв после обследования',
+  beauty: 'Видео-отзыв после процедур у косметолога',
+  surgery: 'Видео-отзыв после операции',
+  general: 'Видео-отзыв после лечения',
+};
+
 function kindOf(d: Doctor): Kind {
   const groups = d.departments.map((x) => deptById.get(x)?.group);
   const role = d.role.toLowerCase();
@@ -102,14 +119,28 @@ function build(): Review[] {
     for (let i = 0; i < count; i++) {
       const k = hash(d.id + ':' + i);
       const text = pick(texts, k >>> 3);
-      out.push({ id: `${d.id}-${i}`, doctorId: d.id, name: nameFor(text, k >>> 7), date: dateFrom(k >>> 11), rating: ratingFrom(k >>> 5, text), text, source: pick(SOURCES, k >>> 13), visited: (k >>> 2) % 4 !== 0 });
+      const audio = (k >>> 17) % 8 === 0;
+      out.push({ id: `${d.id}-${i}`, doctorId: d.id, name: nameFor(text, k >>> 7), date: dateFrom(k >>> 11), rating: ratingFrom(k >>> 5, text), text, source: pick(SOURCES, k >>> 13), visited: (k >>> 2) % 4 !== 0, kind: audio ? 'audio' : 'text', duration: audio ? 20 + ((k >>> 19) % 95) : null, video: null });
     }
   }
   CLINIC_TEXTS.forEach((text, i) => {
     const k = hash('clinic:' + i);
-    out.push({ id: `clinic-${i}`, doctorId: null, name: nameFor(text, k >>> 7), date: dateFrom(k >>> 11), rating: 5, text, source: pick(SOURCES, k >>> 13), visited: true });
+    out.push({ id: `clinic-${i}`, doctorId: null, name: nameFor(text, k >>> 7), date: dateFrom(k >>> 11), rating: 5, text, source: pick(SOURCES, k >>> 13), visited: true, kind: 'text', duration: null, video: null });
   });
-  return out.sort((a, b) => b.date.localeCompare(a.date));
+  out.sort((a, b) => b.date.localeCompare(a.date));
+  // Demo video reviews: the newest five-star reviews of doctors with a photo, one per field, one per cover.
+  const covers: VideoCover[] = ['man', 'woman', 'senior'];
+  const used = new Set<Kind>();
+  for (const r of out) {
+    if (!covers.length) break;
+    const d = r.doctorId ? doctors.find((x) => x.id === r.doctorId) : null;
+    if (!d?.photo || r.rating !== 5 || r.kind !== 'text') continue;
+    const kind = kindOf(d);
+    if (used.has(kind)) continue;
+    used.add(kind);
+    Object.assign(r, { kind: 'video', duration: 40 + (hash(r.id) % 80), video: { title: VIDEO_TITLES[kind], cover: covers.shift()! } });
+  }
+  return out;
 }
 
 export const reviews = build();
