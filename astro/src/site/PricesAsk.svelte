@@ -257,7 +257,7 @@
 
   <aside class="pa-foot" aria-label="Запись и уточнение цены">
     <p><b>Не нашли услугу?</b> Позвоните, администратор подскажет цену и запишет.</p>
-    <a class="c-btn c-btn--primary pa-foot__call" href={phoneHref}>Позвонить: <span class="pa-nowrap">{phone}</span></a>
+    <a class="c-btn c-btn--primary pa-foot__call" href={phoneHref}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4.2-2 1.4a11.5 11.5 0 0 0 6.3 6.3l1.4-2 4.2 1.4v2.6a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg><span class="pa-nowrap">{phone}</span></a>
     <p class="c-small c-muted">Цены справочные, точную стоимость уточняйте у администратора. Имеются противопоказания, необходима консультация специалиста.</p>
   </aside>
 </div>
@@ -340,7 +340,8 @@
   .pa-foot { display: grid; gap: 12px; padding: 4px 4px 0; }
   .pa-foot p { margin: 0; }
   .pa-nowrap { white-space: nowrap; }
-  .pa-foot__call { justify-self: start; white-space: normal; text-align: center; }
+  .pa-foot__call { justify-self: start; gap: 10px; max-width: 100%; }
+  .pa-foot__call svg { flex: none; width: 20px; height: 20px; }
   @media (min-width: 1100px) { .pa-foot__call { justify-self: stretch; } }
 
   @media (max-width: 640px) {
