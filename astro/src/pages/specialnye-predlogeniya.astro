@@ -9,7 +9,7 @@ const list = CLINIC_DEPTS.map((d) => ({ ...d, offers: deptOffers(d.id) })).filte
 <Layout page="info" title="Акции и специальные цены клиники ИмиджЛаб" description="Специальные цены клиники ИмиджЛаб в Нижнем Новгороде: стоматология, диагностика, косметология, приёмы врачей.">
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь"><ol><li><a href={pageHref('home')}>Главная</a></li><li><span aria-current="page">Акции</span></li></ol></nav>
   <section class="c-wrap" aria-labelledby="sp-t">
-    <div class="c-pagehead"><h1 id="sp-t" class="c-h1">Акции</h1><p class="c-lead">Специальные цены клиники. Сроки и условия уточняйте у администратора: <a class="c-num" href={PHONE_HREF}>{PHONE}</a>.</p></div>
+    <div class="c-pagehead"><h1 id="sp-t" class="c-h1 c-sr">Акции</h1><p class="c-lead">Специальные цены клиники. Сроки и условия уточняйте у администратора: <a class="c-num" href={PHONE_HREF}>{PHONE}</a>.</p></div>
     <div class="sp">
       {list.map((d) => (
         <section class="sp-d c-card">

@@ -21,7 +21,7 @@ const tel = (p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
 
   <section class="c-wrap" aria-labelledby="cl-title">
     <div class="c-pagehead">
-      <h1 id="cl-title" class="c-h1">Анализы<sup class="c-h1__n" aria-hidden="true">{items.length}</sup></h1>
+      <h1 id="cl-title" class="c-h1 c-sr">Анализы</h1>
       <p>{items.length} {analysesWord(items.length)} с ценами. Отметьте анализы, которые назначил врач, и сразу увидите сумму. Список сохранится на этом устройстве.</p>
     </div>
     <LabsAsk client:load items={items} cats={cats} sets={sets} phone={PHONE} phoneHref={PHONE_HREF} />

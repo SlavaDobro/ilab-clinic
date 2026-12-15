@@ -16,7 +16,7 @@ const { raw, total } = priceCatalog();
     </ol>
   </nav>
   <section class="c-wrap" aria-labelledby="cp-title">
-    <div class="c-pagehead"><h1 id="cp-title" class="c-h1">Услуги и цены<sup class="c-h1__n" aria-hidden="true">{total.toLocaleString('ru-RU')}</sup></h1><p>Цены всех отделений клиники на одной странице.</p></div>
+    <div class="c-pagehead"><h1 id="cp-title" class="c-h1 c-sr">Услуги и цены</h1><p>Цены всех отделений клиники на одной странице.</p></div>
     <PricesAsk client:load raw={raw} deptHref={DEPT_HREF_TEMPLATE} labsHref={pageHref('labs')} labsId={LABS_ID} phone={PHONE} phoneHref={PHONE_HREF} />
   </section>
 </Layout>
