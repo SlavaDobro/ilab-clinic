@@ -100,6 +100,44 @@ export function aboutBlocks(html: string): string[] {
     .filter((b) => !/Телекабинет врача/.test(b)); // a video-widget label on the old site, not text
 }
 
+/** One piece of the «Об отделении» text: a paragraph, or a list with the sentence that introduced it («…следующие:»). */
+export type AboutPart = { kind: 'p'; html: string } | { kind: 'list'; ordered: boolean; intro: string | null; items: string[]; long: boolean };
+export interface AboutSection { id: string | null; title: string | null; parts: AboutPart[] }
+/** The old department text laid out for reading: an opening paragraph, then sections by the old subheadings.
+ *  Words stay as on the old site; only leftovers of its layout are dropped (dead «Цены на услуги» links, code scraps)
+ *  and list items lose their trailing «;» and start with a capital letter, because they are shown as separate tiles. */
+export function aboutDoc(html: string): { lead: string | null; sections: AboutSection[]; minutes: number } {
+  const text = (b: string) => b.replace(/<[^>]+>/g, '').replace(/&[a-z]+;|&#\d+;/g, ' ').trim();
+  const blocks = aboutBlocks(html).filter((b) => {
+    const t = text(b);
+    return t.length > 1 && !/^Цены на услуги( отделения)?\.?$/i.test(t) && !/Телекабинет/.test(t) && !/&lt;!|<!/.test(b);
+  });
+  const item = (li: string) => {
+    const h = li.trim().replace(/[;,.]+\s*$/, '');
+    return h.replace(/^((?:<[^>]+>)*)\s*([а-яёa-z])/, (_, tags, c) => tags + c.toUpperCase());
+  };
+  const sections: AboutSection[] = [{ id: null, title: null, parts: [] }];
+  let n = 0;
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i], cur = sections[sections.length - 1];
+    if (/^<h3>/.test(b)) { sections.push({ id: `about-${++n}`, title: text(b).replace(/[:.]\s*$/, ''), parts: [] }); continue; }
+    const list = b.match(/^<(ul|ol)>([\s\S]*)<\/\1>$/);
+    if (list) {
+      const items = (list[2].match(/<li>[\s\S]*?<\/li>/g) ?? []).map((x) => item(x.replace(/<\/?li>/g, ''))).filter((x) => text(x));
+      const prev = cur.parts[cur.parts.length - 1];
+      const intro = prev?.kind === 'p' && /:\s*$/.test(text(prev.html)) ? (cur.parts.pop() as { html: string }).html : null;
+      const avg = items.reduce((s, x) => s + text(x).length, 0) / Math.max(1, items.length);
+      cur.parts.push({ kind: 'list', ordered: list[1] === 'ol', intro, items, long: avg > 90 });
+      continue;
+    }
+    cur.parts.push({ kind: 'p', html: b.replace(/^<p>|<\/p>$/g, '') });
+  }
+  const first = sections[0];
+  const lead = first.parts[0]?.kind === 'p' ? (first.parts.shift() as { html: string }).html : null;
+  const chars = blocks.reduce((s, b) => s + text(b).length, 0);
+  return { lead, sections: sections.filter((x) => x.parts.length), minutes: Math.max(1, Math.round(chars / 1200)) };
+}
+
 /** Special offers of a department: the «Акции» page of the old site (src/data/offers.json). */
 export const deptOffers = (id: string): { name: string; price: number | null; promo: boolean }[] =>
   (offersData.departments as Record<string, { name: string; price: number | null; promo: boolean }[]>)[id] ?? [];

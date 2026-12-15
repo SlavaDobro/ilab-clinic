@@ -6,8 +6,9 @@
 import Layout from './Layout.astro';
 import DocPortrait from './DocPortrait.astro';
 import BeforeAfter from './BeforeAfter.svelte';
+import AboutSection from './AboutSection.astro';
 import { base, pageHref, deptHref, compactDoctors, doctorsWord, PHONE, PHONE_HREF } from './data';
-import { serviceTree, deptServices, priceSections, firstVisit, aboutBlocks, bookingQuery, servicesWord, plural, clinicDeptName, CLINIC_DEPTS, deptOffers, BEFORE_AFTER, DEPT_ICON_FILE, deptIconHref, DEPT_PHOTO_FILE, deptPhotoHref } from './services-data';
+import { serviceTree, deptServices, priceSections, firstVisit, aboutDoc, bookingQuery, servicesWord, plural, clinicDeptName, CLINIC_DEPTS, deptOffers, BEFORE_AFTER, DEPT_ICON_FILE, deptIconHref, DEPT_PHOTO_FILE, deptPhotoHref } from './services-data';
 import { doctors, deptFromPrice, rub, type Department } from '../lib/data';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,12 +26,20 @@ const first = firstVisit(d);
 const from = deptFromPrice(d);
 const docIds = new Set(doctors.filter((x) => x.departments.includes(d.id)).map((x) => x.id));
 const docs = (await compactDoctors(360)).filter((x) => docIds.has(x.id));
-// Description: the first ~600 characters are shown, the rest of the old text opens below.
-const blocks = aboutBlocks(d.html);
-let cut = 0, len = 0;
-while (cut < blocks.length && (len < 600 || /^<h3/.test(blocks[cut]))) { len += blocks[cut].replace(/<[^>]+>/g, '').length; cut++; }
-const aboutLead = blocks.slice(0, cut).filter((b) => !/^<h3/.test(b) || cut > 1).join('');
-const aboutRest = blocks.slice(cut).join('');
+// Description (old site text): an opening paragraph and the first section are shown, the rest opens with «Читать полностью».
+// Subheadings become a contents list next to the text.
+const about = aboutDoc(d.html);
+const plain = (h: string) => h.replace(/<[^>]+>/g, '').length;
+let shownN = 0, shownLen = about.lead ? plain(about.lead) : 0;
+while (shownN < about.sections.length && (shownN === 0 || shownLen < 450)) {
+  shownLen += about.sections[shownN].parts.reduce((s, p) => s + (p.kind === 'p' ? plain(p.html) : p.items.reduce((a, x) => a + plain(x), 0)), 0);
+  shownN++;
+}
+const aboutShown = about.sections.slice(0, shownN);
+const aboutRest = about.sections.slice(shownN);
+const toc = about.sections.filter((x) => x.title && x.id) as { id: string; title: string }[];
+const hasAbout = !!about.lead || about.sections.length > 0;
+const minutesWord = plural(about.minutes, 'минуту', 'минуты', 'минут');
 const offers = deptOffers(d.id);
 const icon = fs.existsSync(path.join(process.cwd(), DEPT_ICON_FILE(d.id))) ? deptIconHref(d.id) : null;
 const photo = fs.existsSync(path.join(process.cwd(), DEPT_PHOTO_FILE(d.id)));
@@ -56,7 +65,7 @@ const empty = !docs.length && !secs.length;
 const summary = facts.length ? facts.join(' ') : 'Подробности об этом отделении уточняйте у администратора: позвоните, и вам подскажут, с чего начать.';
 
 const nav = [
-  aboutLead && { href: '#about', label: 'Об отделении' },
+  hasAbout && { href: '#about', label: 'Об отделении' },
   docs.length && { href: '#doctors', label: 'Врачи' },
   ba.length && { href: '#before-after', label: 'До и после' },
   offers.length && { href: '#offers', label: 'Предложения' },
@@ -107,17 +116,24 @@ const SHOW_DOCS = 8;
   </header>
 
   <div class="c-wrap cd-body">
-    {aboutLead && (
+    {hasAbout && (
       <section class="cd-block cd-block--about" id="about" aria-labelledby="cd-about-t">
-        <div class="cd-block__head">
+        <div class="cd-block__head cd-doc__side">
           <h2 id="cd-about-t" class="cd-block__t">Об отделении</h2>
+          <p class="cd-doc__time c-muted">Читать {about.minutes} {minutesWord}</p>
+          {toc.length > 1 && (
+            <nav class="cd-toc" aria-label="Разделы текста">
+              <ol>{toc.map((t) => <li><a href={`#${t.id}`} data-toc={t.id}>{t.title}</a></li>)}</ol>
+            </nav>
+          )}
         </div>
-        <div class="cd-block__main cd-about__text">
-          <div set:html={aboutLead} />
-          {aboutRest && (
-            <details class="cd-more">
+        <div class="cd-block__main cd-doc" data-doc>
+          {about.lead && <p class="cd-doc__lead" set:html={about.lead} />}
+          {aboutShown.map((sec) => <AboutSection sec={sec} />)}
+          {aboutRest.length > 0 && (
+            <details class="cd-more cd-doc__more" data-doc-more>
               <summary><span class="cd-more__o">Читать полностью</span><span class="cd-more__c">Свернуть</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></summary>
-              <div set:html={aboutRest} />
+              <div class="cd-doc__rest">{aboutRest.map((sec) => <AboutSection sec={sec} />)}</div>
             </details>
           )}
         </div>
@@ -251,6 +267,33 @@ const SHOW_DOCS = 8;
 </Layout>
 
 <script>
+  // «Об отделении»: a contents link opens the folded part first; the current section is highlighted while reading.
+  const doc = document.querySelector<HTMLElement>('[data-doc]');
+  const more = doc?.querySelector<HTMLDetailsElement>('[data-doc-more]');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')];
+  if (doc && links.length) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for (const a of links) a.addEventListener('click', (e) => {
+      const t = document.getElementById(a.dataset.toc!);
+      if (!t) return;
+      e.preventDefault();
+      if (more && more.contains(t)) more.open = true;
+      t.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      history.replaceState(null, '', `#${t.id}`);
+    });
+    const heads = links.map((a) => document.getElementById(a.dataset.toc!)).filter((x): x is HTMLElement => !!x);
+    const mark = () => {
+      const line = innerHeight * 0.35;
+      let cur = -1;
+      heads.forEach((h, i) => { if (h.offsetParent && h.getBoundingClientRect().top < line) cur = i; });
+      links.forEach((a, i) => { a.toggleAttribute('data-passed', i < cur); if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    };
+    let raf = 0;
+    addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, { passive: true });
+    more?.addEventListener('toggle', mark);
+    mark();
+  }
+
   // Long lists: show the first N rows and a "Показать все" button. Without JS everything stays visible.
   const norm = (s: string) => s.toLowerCase().replace(/ё/g, 'е');
   const lists = [...document.querySelectorAll<HTMLUListElement>('[data-collapse]')];
@@ -430,18 +473,21 @@ const SHOW_DOCS = 8;
   .cd-docs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; }
 
   /* about */
-  .cd-about { border-radius: var(--c-r-card); background: var(--c-surface); scroll-margin-top: calc(var(--c-header-h) + 16px); }
-  .cd-about summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 8px clamp(20px, 2.6vw, 32px); font-weight: 600; font-size: 1.125rem; cursor: pointer; list-style: none; border-radius: var(--c-r-card); }
-  .cd-about summary::-webkit-details-marker { display: none; }
-  .cd-about summary svg { width: 22px; height: 22px; color: var(--c-brand); transition: transform 0.2s var(--c-ease); }
-  .cd-about details[open] summary svg { transform: rotate(180deg); }
-  .cd-about__text { max-width: 72ch; padding: 0 clamp(20px, 2.6vw, 32px) clamp(20px, 2.6vw, 28px); color: var(--c-muted); }
-  .cd-about__text :global(ul), .cd-about__text :global(ol) { padding-left: 1.3em; margin: 0 0 1em; display: grid; gap: 4px; }
-  .cd-about__text :global(p:last-child) { margin-bottom: 0; }
 
-  .cd-block--about .cd-about__text { max-width: 72ch; padding: 0; color: var(--c-ink); }
-  .cd-about__text :global(h3) { margin: 1.2em 0 0.4em; font-size: 1.125rem; letter-spacing: -0.01em; }
-  .cd-about__text :global(p) { margin: 0 0 0.8em; }
+  /* «Об отделении»: the text reads as a short article. Contents on the left follow the reading (a rail fills down to
+     the current section), lists are tiles, the opening paragraph is larger. */
+  .cd-block--about .cd-doc__side { position: sticky; top: calc(var(--c-header-h) + 20px); gap: 10px; justify-items: stretch; min-width: 0; }
+  .cd-toc { min-width: 0; }
+  .cd-doc__time { margin: 0; font-size: 0.875rem; }
+  .cd-toc ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; }
+  .cd-toc a { display: block; padding: 8px 0 8px 16px; border-left: 2px solid var(--c-line); color: var(--c-muted); font-size: 0.9375rem; line-height: 1.35; text-decoration: none; transition: color 0.15s ease-out, border-color 0.15s ease-out; }
+  .cd-toc a[data-passed] { border-left-color: var(--c-brand); }
+  .cd-toc a[aria-current='true'] { border-left-color: var(--c-brand); color: var(--c-brand); font-weight: 600; }
+  @media (hover: hover) and (pointer: fine) { .cd-toc a:hover { color: var(--c-ink); } }
+  .cd-doc { gap: 28px; max-width: 760px; }
+  .cd-doc__lead { margin: 0; font-size: 1.125rem; line-height: 1.55; font-weight: 500; color: var(--c-ink); text-wrap: pretty; }
+  .cd-doc__rest { display: grid; gap: 28px; padding-top: 28px; }
+  .cd-doc__more > summary { order: 0; }
   .cd-more { display: grid; }
   .cd-more > summary { display: inline-flex; align-items: center; gap: 6px; justify-self: start; min-height: 44px; padding: 0 16px; border-radius: var(--c-r-chip); background: var(--c-brand-soft); color: var(--c-brand); font-weight: 600; font-size: 0.9375rem; cursor: pointer; list-style: none; }
   .cd-more > summary::-webkit-details-marker { display: none; }
@@ -463,10 +509,18 @@ const SHOW_DOCS = 8;
   .cd-sib__t { font-size: 1.125rem; letter-spacing: -0.01em; }
   .cd-sib ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
 
-  @media (prefers-reduced-motion: reduce) { .cd-sub summary::after, .cd-psec summary::after, .cd-about summary svg, .cd-more > summary svg { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .cd-sub summary::after, .cd-psec summary::after, .cd-more > summary svg { transition: none; } }
   @media (max-width: 1100px) { .cd-docs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 1023px) {
     .cd-block { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    /* Below the two-column layout the contents become a swipe row of chips under the title. */
+    .cd-block--about .cd-doc__side { position: static; }
+    .cd-toc ol { display: flex; gap: 8px; overflow-x: auto; margin: 4px calc(-1 * clamp(20px, 2.6vw, 32px)) 0; padding: 2px clamp(20px, 2.6vw, 32px) 4px; scrollbar-width: none; }
+    .cd-toc ol::-webkit-scrollbar { display: none; }
+    .cd-toc li { flex: none; }
+    .cd-toc a, .cd-toc a[data-passed] { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--c-line); border-radius: var(--c-r-chip); color: var(--c-ink); font-size: 0.875rem; white-space: nowrap; max-width: min(72vw, 320px); overflow: hidden; text-overflow: ellipsis; }
+    .cd-doc__lead { font-size: 1.0625rem; font-weight: 400; }
+    .cd-toc a[aria-current='true'] { border-color: var(--c-brand); background: var(--c-brand-soft); }
   }
   @media (max-width: 760px) {
     .cd-svcs { grid-template-columns: minmax(0, 1fr); }
