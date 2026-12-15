@@ -108,6 +108,9 @@ export const deptOffers = (id: string): { name: string; price: number | null; pr
  *  Pages check that the file exists (node:fs lives in .astro files, not here). */
 export const DEPT_ICON_FILE = (id: string) => `public/dept/${id}.webp`;
 export const deptIconHref = (id: string) => `${base}/dept/${id}.webp`;
+/** Header photo of a department page (generated through ChatGPT, `scripts/dept-photos.mjs`): wide and phone crops. */
+export const DEPT_PHOTO_FILE = (id: string) => `public/dept/photo/${id}.webp`;
+export const deptPhotoHref = (id: string, phone = false) => `${base}/dept/photo/${id}${phone ? '-m' : ''}.webp`;
 
 /** Before/after ILLUSTRATIONS (generated through ChatGPT, not photos of the clinic's patients), shown where the result
  *  is visible to the eye. Files: public/ba/<file>.webp. */

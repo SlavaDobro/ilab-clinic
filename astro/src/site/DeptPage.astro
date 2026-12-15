@@ -7,7 +7,7 @@ import Layout from './Layout.astro';
 import DocPortrait from './DocPortrait.astro';
 import BeforeAfter from './BeforeAfter.svelte';
 import { base, pageHref, deptHref, compactDoctors, doctorsWord, PHONE, PHONE_HREF } from './data';
-import { serviceTree, deptServices, priceSections, firstVisit, aboutBlocks, bookingQuery, servicesWord, plural, clinicDeptName, CLINIC_DEPTS, deptOffers, BEFORE_AFTER, DEPT_ICON_FILE, deptIconHref } from './services-data';
+import { serviceTree, deptServices, priceSections, firstVisit, aboutBlocks, bookingQuery, servicesWord, plural, clinicDeptName, CLINIC_DEPTS, deptOffers, BEFORE_AFTER, DEPT_ICON_FILE, deptIconHref, DEPT_PHOTO_FILE, deptPhotoHref } from './services-data';
 import { doctors, deptFromPrice, rub, type Department } from '../lib/data';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -33,6 +33,7 @@ const aboutLead = blocks.slice(0, cut).filter((b) => !/^<h3/.test(b) || cut > 1)
 const aboutRest = blocks.slice(cut).join('');
 const offers = deptOffers(d.id);
 const icon = fs.existsSync(path.join(process.cwd(), DEPT_ICON_FILE(d.id))) ? deptIconHref(d.id) : null;
+const photo = fs.existsSync(path.join(process.cwd(), DEPT_PHOTO_FILE(d.id)));
 const lead = CLINIC_DEPTS.find((x) => x.id === d.id)?.lead;
 const ba = (BEFORE_AFTER[d.id] ?? []).filter((x) => fs.existsSync(path.join(process.cwd(), 'public', 'ba', x.file + '.webp')));
 const others = CLINIC_DEPTS.filter((x) => x.id !== d.id);
@@ -74,8 +75,16 @@ const SHOW_DOCS = 8;
   </nav>
 
   <header class="c-wrap cd-head">
-    <div class="cd-hero">
-    {icon && <div class="cd-hero__art" aria-hidden="true"><img src={icon} width="160" height="160" alt="" fetchpriority="high" /></div>}
+    <div class:list={['cd-hero', photo && 'cd-hero--photo']}>
+    {photo ? (
+      <div class="cd-hero__media" aria-hidden="true">
+        <picture class="cd-hero__photo">
+          <source media="(max-width: 640px)" srcset={deptPhotoHref(d.id, true)} width="760" height="420" />
+          <img src={deptPhotoHref(d.id)} width="1200" height="800" alt="" fetchpriority="high" />
+        </picture>
+        {icon && <div class="cd-hero__art"><img src={icon} width="160" height="160" alt="" /></div>}
+      </div>
+    ) : icon && <div class="cd-hero__art" aria-hidden="true"><img src={icon} width="160" height="160" alt="" fetchpriority="high" /></div>}
     <div class="cd-head__text">
       <h1 class="c-h1">{name}</h1>
       {simple(d.title) !== simple(name) && <p class="cd-official c-muted">{d.title}</p>}
@@ -330,13 +339,22 @@ const SHOW_DOCS = 8;
 
 <style>
   .cd-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding-block: clamp(20px, 3vw, 36px) clamp(8px, 1.5vw, 16px); }
-  .cd-head__text { display: grid; gap: 8px; }
+  .cd-head__text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
   /* Hero panel: name, one plain sentence, facts and «Записаться», the department's icon on the right. */
   .cd-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'text art' 'say art'; column-gap: clamp(16px, 3vw, 48px); row-gap: 18px; padding: clamp(20px, 3.2vw, 44px); border-radius: var(--c-r-card); background: var(--c-surface); }
   .cd-hero .cd-head__text { grid-area: text; align-content: start; }
   .cd-say { grid-area: say; }
   .cd-hero__art { grid-area: art; align-self: center; width: clamp(140px, 17vw, 220px); aspect-ratio: 1; }
   .cd-hero__art img { width: 100%; height: 100%; object-fit: contain; }
+  /* With a photo: it fills the right part of the panel up to its edges, its inner edge is one soft arc (like the
+     scanner window on the body model), and the icon sits on that arc in a white disc, half on the panel, half on the photo. */
+  .cd-hero--photo { --pad: clamp(20px, 3.2vw, 44px); --ph: min(44%, 560px); position: relative; overflow: hidden; grid-template-columns: minmax(0, 1fr) var(--ph); grid-template-areas: 'text photo' 'say photo'; column-gap: clamp(72px, 7vw, 96px); min-height: clamp(300px, 26vw, 360px); }
+  .cd-hero__media { grid-area: photo; position: relative; margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0; }
+  .cd-hero__media::before { content: ''; position: absolute; inset: 0 0 0 -12px; clip-path: ellipse(100% 74% at 100% 50%); background: var(--c-brand-soft); }
+  .cd-hero__photo { position: relative; display: block; height: 100%; clip-path: ellipse(100% 74% at 100% 50%); background: var(--c-brand-soft); }
+  .cd-hero__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+  .cd-hero--photo .cd-hero__art { position: absolute; z-index: 1; top: 50%; left: -6px; width: clamp(104px, 9vw, 132px); translate: -50% -50%; display: grid; place-items: center; padding: 14px; border-radius: 50%; background: var(--c-surface); box-shadow: 0 10px 30px rgba(0, 26, 139, 0.12); }
+  .cd-hero--photo .cd-hero__art img { width: 100%; height: 100%; }
   .cd-lead { margin: 4px 0 0; max-width: 52ch; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); line-height: 1.45; color: var(--c-ink); }
   .cd-official { margin: 0; }
   .cd-say p { margin: 0; font-weight: 500; }
@@ -480,8 +498,19 @@ const SHOW_DOCS = 8;
     .cd-local ul { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--c-gutter)); padding: 2px var(--c-gutter) 6px; scrollbar-width: none; }
     .cd-local li { flex: none; }
   }
+  @media (max-width: 640px) {
+    /* Phone: the photo crowns the panel with its arc at the bottom, the icon sits on the arc on the right. */
+    .cd-hero--photo { --pad: 16px; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'photo' 'text' 'say'; min-height: 0; padding-top: 0; }
+    .cd-hero__media { margin: 0 -16px 6px; }
+    .cd-hero__media::before { inset: 0 0 -10px; clip-path: ellipse(120% 100% at 50% 0%); }
+    .cd-hero__photo { aspect-ratio: 760 / 420; clip-path: ellipse(120% 100% at 50% 0%); }
+    .cd-hero--photo .cd-hero__art { top: 100%; left: auto; right: 14px; width: 84px; padding: 10px; translate: 0 calc(-50% + 5px); }
+  }
   @media (max-width: 400px) {
     .cd-hero__art { width: 64px; right: 8px; }
     .cd-hero .cd-head__text :global(.c-h1) { padding-right: 64px; font-size: 1.875rem; }
+    .cd-hero--photo .cd-hero__art { width: 76px; }
+    /* Narrowest phones: the title gets the full width and starts below the icon, long words stay whole. */
+    .cd-hero--photo .cd-head__text :global(.c-h1) { padding-right: 0; margin-top: 30px; }
   }
 </style>
