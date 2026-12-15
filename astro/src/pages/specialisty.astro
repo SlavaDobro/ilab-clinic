@@ -17,8 +17,8 @@ const addrs = addresses.filter((a) => a.hours || a.id === 'varvarskaya').map((a)
   </nav>
   <section class="c-wrap" aria-labelledby="cd-title">
     <div class="c-pagehead">
-      <h1 id="cd-title" class="c-h1">Специалисты клиники</h1>
-      <p class="c-muted">{list.length} {doctorsWord(list.length)} для взрослых и детей. Свободное время в макете условное, настоящее появится после подключения расписания.</p>
+      <h1 id="cd-title" class="c-h1">Специалисты клиники<sup class="c-h1__n" aria-hidden="true">{list.length}</sup></h1>
+      <p>{list.length} {doctorsWord(list.length)} для взрослых и детей. Свободное время в макете условное, настоящее появится после подключения расписания.</p>
     </div>
     <DoctorsAsk client:load doctors={list} groups={groups} addresses={addrs} days={DAYS} reviewsUrl={pageHref('reviews')} />
   </section>

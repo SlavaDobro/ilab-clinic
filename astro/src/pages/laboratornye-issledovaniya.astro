@@ -8,6 +8,7 @@ import { addresses } from '../lib/data';
 
 const { items, cats, sets } = labsCatalog();
 const labAddrs = addresses.filter((a) => a.hours);
+const analysesWord = (n: number) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'анализ' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'анализа' : 'анализов'; };
 const tel = (p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
 ---
 <Layout page="labs" title="Анализы в клинике ИмиджЛаб: список и цены" description="Анализы в клинике ИмиджЛаб в Нижнем Новгороде: отметьте нужные и узнайте сумму. Подготовка, адреса и результаты в личном кабинете.">
@@ -20,8 +21,8 @@ const tel = (p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
 
   <section class="c-wrap" aria-labelledby="cl-title">
     <div class="c-pagehead">
-      <h1 id="cl-title" class="c-h1">Анализы</h1>
-      <p class="c-lead">Отметьте анализы, которые назначил врач, и сразу увидите сумму. Список сохранится на этом устройстве.</p>
+      <h1 id="cl-title" class="c-h1">Анализы<sup class="c-h1__n" aria-hidden="true">{items.length}</sup></h1>
+      <p>{items.length} {analysesWord(items.length)} с ценами. Отметьте анализы, которые назначил врач, и сразу увидите сумму. Список сохранится на этом устройстве.</p>
     </div>
     <LabsAsk client:load items={items} cats={cats} sets={sets} phone={PHONE} phoneHref={PHONE_HREF} />
   </section>

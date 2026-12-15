@@ -6,7 +6,7 @@ import PricesAsk from '../site/PricesAsk.svelte';
 import { pageHref, DEPT_HREF_TEMPLATE, PHONE, PHONE_HREF } from '../site/data';
 import { priceCatalog, LABS_ID } from '../site/prices-data';
 
-const { raw } = priceCatalog();
+const { raw, total } = priceCatalog();
 ---
 <Layout page="prices" title="Услуги и цены клиники ИмиджЛаб" description="Услуги и цены клиники ИмиджЛаб в Нижнем Новгороде: приёмы врачей, диагностика, анализы и процедуры. Найдите услугу и цену.">
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
@@ -16,7 +16,7 @@ const { raw } = priceCatalog();
     </ol>
   </nav>
   <section class="c-wrap" aria-labelledby="cp-title">
-    <div class="c-pagehead"><h1 id="cp-title" class="c-h1">Услуги и цены</h1></div>
+    <div class="c-pagehead"><h1 id="cp-title" class="c-h1">Услуги и цены<sup class="c-h1__n" aria-hidden="true">{total.toLocaleString('ru-RU')}</sup></h1><p>Цены всех отделений клиники на одной странице.</p></div>
     <PricesAsk client:load raw={raw} deptHref={DEPT_HREF_TEMPLATE} labsHref={pageHref('labs')} labsId={LABS_ID} phone={PHONE} phoneHref={PHONE_HREF} />
   </section>
 </Layout>

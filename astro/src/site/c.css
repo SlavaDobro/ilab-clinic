@@ -205,8 +205,20 @@ body:has(.c-menu[data-open='true']) .c-scrim { opacity: 1; }
 }
 
 /* ---------- shared page bits ---------- */
-.c-pagehead { display: grid; gap: 8px; padding-block: clamp(16px, 2.4vw, 28px) clamp(16px, 2.4vw, 28px); }
+.c-pagehead { display: grid; gap: 12px; padding-block: clamp(20px, 3vw, 40px) clamp(20px, 2.6vw, 32px); }
 .c-pagehead p { margin: 0; }
+/* Page heads: a large heading; a count from the site's data sits beside it like an index, in the brand orange.
+   On wide screens the lead moves to the right of the heading, on its last line. */
+.c-pagehead .c-h1 { font-size: clamp(2.25rem, 1.25rem + 3.3vw, 4.25rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance; }
+.c-pagehead > p { max-width: 46ch; font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem); color: var(--c-muted); text-wrap: pretty; }
+.c-h1__n { display: inline-block; margin-left: 0.1em; font-size: max(0.8125rem, 0.3em); font-weight: 600; letter-spacing: 0; line-height: 1; vertical-align: top; translate: 0 0.3em; color: var(--c-accent-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .c-h1__n { animation: c-n-in 0.32s var(--c-ease) 0.2s both; }
+  @keyframes c-n-in { from { opacity: 0; translate: 0 0.7em; } }
+}
+@media (min-width: 960px) {
+  .c-pagehead:has(> .c-h1 + p) { grid-template-columns: minmax(0, 1fr) minmax(0, 40ch); align-items: last baseline; column-gap: 56px; }
+}
 .c-card { border-radius: var(--c-r-card); background: var(--c-surface); box-shadow: var(--c-shadow); }
 .c-warn { padding: 12px 16px; border-radius: var(--c-r-s); background: var(--c-accent-soft); color: #5c2b00; font-weight: 500; font-size: 0.9375rem; margin: 0; }
 .c-note { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 0.875rem; color: var(--c-muted); }

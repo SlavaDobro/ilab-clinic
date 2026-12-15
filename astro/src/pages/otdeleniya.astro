@@ -22,9 +22,9 @@ const cards = clinicCards(docCount).map((d) => ({ ...d, icon: fs.existsSync(path
   </nav>
 
   <section class="c-wrap od" aria-labelledby="od-title">
-    <header class="od-head">
-      <h1 id="od-title" class="c-h1 od-h1">Отделения клиники</h1>
-      <p class="c-muted od-lead">{cards.length} отделений. В каждом: чем занимаются, кто принимает, цены и запись.</p>
+    <header class="c-pagehead">
+      <h1 id="od-title" class="c-h1">Отделения клиники<sup class="c-h1__n" aria-hidden="true">{cards.length}</sup></h1>
+      <p>{cards.length} отделений. В каждом: чем занимаются, кто принимает, цены и запись.</p>
     </header>
     <ul class="od-grid">
       {cards.map((d, i) => (
@@ -52,9 +52,6 @@ const cards = clinicCards(docCount).map((d) => ({ ...d, icon: fs.existsSync(path
 
 <style>
   .od { display: grid; gap: clamp(18px, 2.4vw, 28px); }
-  .od-head { display: grid; gap: 8px; margin-top: clamp(8px, 1.6vw, 20px); }
-  .od-h1 { margin: 0; }
-  .od-lead { margin: 0; max-width: 60ch; font-size: 1.0625rem; }
 
   .od-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 

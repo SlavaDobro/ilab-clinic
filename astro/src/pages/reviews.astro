@@ -50,7 +50,7 @@ const known = PLATFORMS.filter((p) => p.rating != null).map((p) => p.name).join(
   <section class="c-wrap rv" aria-labelledby="rv-title">
     <div class="c-pagehead">
       <h1 id="rv-title" class="c-h1">Отзывы</h1>
-      <p class="rv-demo">Ниже демонстрационные отзывы. Настоящие, с видео и аудио, клиника добавит позже.</p>
+      <p>Ниже демонстрационные отзывы. Настоящие, с видео и аудио, клиника добавит позже.</p>
     </div>
 
     <div class="rv-board">
@@ -84,7 +84,6 @@ const known = PLATFORMS.filter((p) => p.rating != null).map((p) => p.name).join(
 <style>
   .rv { display: grid; gap: 20px; padding-bottom: var(--c-sec); }
   .rv .c-pagehead { padding-bottom: 4px; }
-  .rv-demo { color: var(--c-muted); font-size: 0.9375rem; }
 
   /* Rating board: one big average on a blue panel, the platforms as rows next to it. */
   .rv-board { display: grid; grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.6fr); border-radius: var(--c-r-card); background: var(--c-surface); box-shadow: var(--c-shadow); overflow: hidden; }
