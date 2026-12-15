@@ -1,8 +1,9 @@
 <script lang="ts">
-  // «Услуги и цены»: the search asks what service you need and answers with a price range, then shows the matching
-  // lines of the clinic's price lists grouped by department → section. ?q= and ?dept= in the address open a search or a
-  // department (department cards on «Отделения» link here with ?dept=). Without JS the server-rendered default shows
-  // the start of every department; the rest sits in <details>.
+  // «Услуги и цены»: one search over all price lists, and below it the departments as an accordion. Each row says how
+  // many services there are and the lowest price; opening it shows the whole list at once, with links to its sections.
+  // A search replaces the accordion with only the matching lines, grouped by department. ?q= opens a search, ?dept=
+  // opens that department (department pages and the home page link here with ?dept=). Without JS the accordion is
+  // native <details>, so every price is still reachable.
   import { onMount } from 'svelte';
   import { tokenize, prepare, score, markRe, marks, rub, plural, norm } from './prices-search';
 
@@ -40,22 +41,13 @@
   }
   const deptOf = new Map(depts.flatMap((d) => d.items.map((it) => [it.i, d] as const)));
 
-  // ---- the price ruler: one log scale for the whole clinic, so departments compare at a glance ----
-  // Every paid line is a dot on the scale; dots that land on the same spot are merged. Free lines and text-only prices
-  // stay off it. The ruler is a picture (hidden from screen readers); the range is also said in words in the header.
-  const paidAll = flat.filter((it) => it.p != null && it.p > 0).map((it) => it.p!);
-  const LO = Math.log10(Math.min(...paidAll)), HI = Math.log10(Math.max(...paidAll));
-  const at = (p: number) => +(((Math.log10(p) - LO) / (HI - LO)) * 100).toFixed(2);
-  const ticks: { x: number; t: string }[] = [];
-  for (let k = Math.ceil(LO); k <= Math.floor(HI); k++) ticks.push({ x: at(10 ** k), t: k >= 3 ? `${10 ** (k - 3)} тыс.` : `${10 ** k} ₽` });
-  const ruler = new Map(depts.map((d) => {
-    const paid = d.items.filter((it) => it.p != null && it.p > 0);
-    const dots = new Map<number, number[]>();
-    for (const it of paid) { const x = Math.round(at(it.p!) * 2) / 2; (dots.get(x) ?? dots.set(x, []).get(x)!).push(it.i); }
-    const ps = paid.map((it) => it.p!);
-    return [d.id, paid.length ? { min: Math.min(...ps), max: Math.max(...ps), dots: [...dots].map(([x, ids]) => ({ x, ids })) } : null] as const;
+  // ---- what each accordion row says, and the sections to jump to inside it ----
+  const meta = new Map(depts.map((d) => {
+    const paid = d.items.filter((it) => it.p != null && it.p > 0).map((it) => it.p!);
+    const secs: { s: number; title: string }[] = [];
+    for (const it of d.items) if (sections[it.s].title && secs.at(-1)?.s !== it.s) secs.push({ s: it.s, title: sections[it.s].title });
+    return [d.id, { n: d.items.length, min: paid.length ? Math.min(...paid) : null, secs }] as const;
   }));
-  const rangeText = (r: { min: number; max: number }) => (r.min === r.max ? rub(r.min) : `от ${rub(r.min).replace(/\s?₽$/, '')} до ${rub(r.max)}`);
   const href = (id: string) => deptHref.replace('__ID__', id);
 
   let q = $state('');
@@ -88,26 +80,30 @@
   }
 
   let view = $derived.by(() => {
-    const out: { d: Dept; n: number; shown: Block[]; rest: Block[]; best: number }[] = [];
+    const out: { d: Dept; n: number; list: Block[]; best: number }[] = [];
+    if (!hits) return out;
     for (const d of depts) {
       if (dept && d.id !== dept) continue;
-      const items = hits ? d.items.filter((it) => hits!.has(it.i)) : d.items;
+      const items = d.items.filter((it) => hits!.has(it.i));
       if (!items.length) continue;
-      const limit = dept ? Infinity : hits ? 8 : 5;
-      const shown = items.slice(0, limit);
-      const rest = items.slice(limit);
-      const best = hits ? Math.max(...items.map((it) => hits!.get(it.i)!)) : 0;
-      out.push({ d, n: items.length, shown: blocks(shown), rest: blocks(rest, shown.at(-1)?.s), best });
+      out.push({ d, n: items.length, list: blocks(items), best: Math.max(...items.map((it) => hits!.get(it.i)!)) });
     }
-    if (hits) out.sort((a, b) => b.best - a.best || a.d.order - b.d.order);
-    return out;
+    return out.sort((a, b) => b.best - a.best || a.d.order - b.d.order);
   });
+  const allBlocks = new Map(depts.map((d) => [d.id, blocks(d.items)]));
+
+  // Open accordion rows. ?dept= opens one on load; the reader then opens and closes them freely.
+  let opened = $state<string[]>([]);
+  function toggleOpen(id: string, on: boolean) {
+    if (on === opened.includes(id)) return;
+    opened = on ? [...opened, id] : opened.filter((x) => x !== id);
+  }
 
   /** The result in words, also read out by screen readers. */
   type Answer = { text: string; range?: string; after?: string; widen?: boolean; call?: boolean };
   let answer = $derived.by((): Answer => {
     const dName = dept ? (depts.find((d) => d.id === dept)?.name ?? '') : '';
-    if (!hits && !dept) return { text: `В прайсе ${flat.length} ${plural(flat.length, 'позиция', 'позиции', 'позиций')} в ${depts.length} отделениях. Напишите, что ищете, или выберите отделение.` };
+    if (!hits) return { text: `В прайсе ${flat.length} ${plural(flat.length, 'позиция', 'позиции', 'позиций')} в ${depts.length} отделениях. Найдите услугу или откройте отделение.` };
     const scope = view.flatMap((g) => (hits ? g.d.items.filter((it) => hits!.has(it.i)) : g.d.items));
     const n = scope.length;
     if (!n) {
@@ -145,7 +141,11 @@
     const p = new URLSearchParams(location.search);
     q = p.get('q') ?? '';
     const d = p.get('dept');
-    if (d && depts.some((x) => x.id === d)) dept = d;
+    if (!d || !depts.some((x) => x.id === d)) return;
+    if (q.trim()) { dept = d; return; }
+    // Without a search, ?dept= opens that department and brings it into view.
+    opened = [d];
+    requestAnimationFrame(() => document.getElementById(`pa-d-${d}`)?.scrollIntoView({ block: 'start' }));
   });
 
   // Price tags for what people ask most. A tag is a search plus, where needed, a department (so «УЗИ» does not pick up
@@ -178,22 +178,15 @@
     <div class="pa-field">
       <svg class="pa-field__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
       <input id="pa-q" type="search" bind:this={input} value={q} oninput={(e) => setQuery((e.currentTarget as HTMLInputElement).value)}
-        placeholder="Найти услугу" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="pa-answer" />
+        placeholder="Например, МРТ" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="pa-answer" />
       {#if q}<button type="button" class="pa-clear" onclick={clear} aria-label="Очистить поиск"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>{/if}
     </div>
     <div class="pa-tags">
-      <p class="pa-tags__t" id="pa-tags-t">Чаще всего ищут</p>
+      <span class="pa-tags__t" id="pa-tags-t">Часто ищут:</span>
       <ul class="pa-tags__list" aria-labelledby="pa-tags-t">
         {#each tags as t}
           {@const on = norm(q.trim()) === norm(t.label) && dept === t.dept}
-          <li>
-            <button type="button" class="pt" aria-pressed={on} onclick={() => pick(t, on)}>
-              <span class="pt__top"><span class="pt__n">{t.label}</span></span>
-              <span class="pt__p c-num"><span class="pt__from">от</span> {rub(t.min!)}</span>
-              <span class="pt__to c-num">{t.max! > t.min! ? `до ${rub(t.max!)}` : 'одна цена'}</span>
-              <span class="pt__bar" aria-hidden="true"><i style={`left:${at(t.min!)}%;width:max(6px, ${at(t.max!) - at(t.min!)}%)`}></i></span>
-            </button>
-          </li>
+          <li><button type="button" class="pt" aria-pressed={on} onclick={() => pick(t, on)}>{t.label}<span class="pt__p c-num">от {rub(t.min!)}</span></button></li>
         {/each}
       </ul>
     </div>
@@ -206,82 +199,80 @@
     </div>
   </form>
 
-  <div class="pa-body">
-    <nav class="pa-depts" aria-label="Отделения">
-      <p class="pa-depts__t" id="pa-depts-t">Отделения</p>
-      <ul class="pa-depts__list" aria-labelledby="pa-depts-t">
-        <li><button type="button" class="pa-dept" aria-pressed={dept === ''} onclick={() => setDept('')}><span>Все отделения</span><span class="pa-dept__n">{totalHits}</span></button></li>
-        {#each depts as d (d.id)}
-          {@const n = counts.get(d.id) ?? 0}
-          {#if n || dept === d.id}
-            <li><button type="button" class="pa-dept" aria-pressed={dept === d.id} onclick={() => setDept(dept === d.id ? '' : d.id)}><span>{d.name}</span><span class="pa-dept__n">{n}</span></button></li>
-          {/if}
+  {#snippet rowsOf(list: Block[], anchors: boolean)}
+    {#each list as b}
+      {#if sections[b.s].title}<h3 class="pa-sec" id={anchors ? `pa-s-${b.s}` : undefined}>{sections[b.s].title}</h3>{/if}
+      <ul class="pa-rows">
+        {#each b.items as it (it.i)}
+          <li class="pa-row">
+            <span class="pa-name">{#each marks(it.n, re) as part}{#if part.m}<mark>{part.t}</mark>{:else}{part.t}{/if}{/each}{#if it.f & 2}<span class="pa-tag">акция</span>{/if}</span>
+            <span class="pa-price c-num" class:is-free={it.p === 0}>{#if it.f & 1 && it.p}<span class="pa-from">от </span>{/if}{priceText(it)}</span>
+          </li>
         {/each}
       </ul>
-    </nav>
+    {/each}
+  {/snippet}
 
+  {#if hits}
     <div class="pa-results">
       {#each view as g (g.d.id)}
-        {@const r = ruler.get(g.d.id)}
         <section class="pa-group" aria-labelledby={`pa-g-${g.d.id}`}>
           <header class="pa-group__head">
             <h2 class="pa-group__t" id={`pa-g-${g.d.id}`}>{g.d.name}</h2>
-            <span class="pa-group__n c-muted">{hits ? `${g.n} из ${g.d.items.length} ${plural(g.d.items.length, 'позиции', 'позиций', 'позиций')}` : `${g.n} ${plural(g.n, 'позиция', 'позиции', 'позиций')}${r ? `, ${rangeText(r)}` : ''}`}</span>
-            <span class="pa-group__links">
-              {#if g.d.id === labsId}<a class="pa-link" href={labsHref}>Посчитать сумму анализов</a>{/if}
-              <a class="pa-link" href={href(g.d.id)}>Об отделении<span class="c-sr">: {g.d.name}</span></a>
-            </span>
+            <span class="pa-group__n">{g.n} из {g.d.items.length}</span>
+            <a class="pa-link" href={href(g.d.id)}>Об отделении<span class="c-sr">: {g.d.name}</span></a>
           </header>
-          {#if r}
-            <div class="pa-ruler" class:is-search={!!hits} aria-hidden="true">
-              <div class="pa-ruler__track">
-                <span class="pa-ruler__seg" style={`left:${at(r.min)}%;width:${at(r.max) - at(r.min)}%`}></span>
-                {#each ticks as tk}<span class="pa-ruler__tick" style={`left:${tk.x}%`}></span>{/each}
-                {#each r.dots as dt (dt.x)}<i class:is-hit={!!hits && dt.ids.some((id) => hits!.has(id))} style={`left:${dt.x}%`}></i>{/each}
-              </div>
-              <div class="pa-ruler__axis">{#each ticks as tk}<span style={`left:${tk.x}%`}>{tk.t}</span>{/each}</div>
-            </div>
-          {/if}
-          {#snippet rowsOf(list: Block[])}
-            {#each list as b}
-              {#if sections[b.s].title}<h3 class="pa-sec" class:c-sr={b.cont}>{sections[b.s].title}{#if b.cont}, продолжение{/if}</h3>{/if}
-              <ul class="pa-rows">
-                {#each b.items as it (it.i)}
-                  <li class="pa-row">
-                    <span class="pa-name">{#each marks(it.n, re) as part}{#if part.m}<mark>{part.t}</mark>{:else}{part.t}{/if}{/each}{#if it.f & 2}<span class="pa-tag">акция</span>{/if}</span>
-                    <span class="pa-dots" aria-hidden="true"></span>
-                    <span class="pa-price c-num" class:is-free={it.p === 0}>{#if it.f & 1 && it.p}<span class="pa-from">от </span>{/if}{priceText(it)}</span>
-                  </li>
-                {/each}
-              </ul>
-            {/each}
-          {/snippet}
-          {@render rowsOf(g.shown)}
-          {#if g.rest.length}
-            <details class="pa-more">
-              <summary><span class="pa-more__open">Показать все {g.n}</span><span class="pa-more__close">Свернуть</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></summary>
-              {@render rowsOf(g.rest)}
-            </details>
-          {/if}
+          {@render rowsOf(g.list, false)}
         </section>
       {/each}
-
-      <div class="pa-foot">
-        <p><b>Не нашли услугу?</b> Позвоните, администратор подскажет цену и запишет: <a href={phoneHref}>{phone}</a></p>
-        <p class="c-small c-muted">Цены справочные, точную стоимость уточняйте у администратора. Имеются противопоказания, необходима консультация специалиста.</p>
-      </div>
     </div>
-  </div>
+  {:else}
+    <ul class="pa-acc" aria-label="Прайс по отделениям">
+      {#each depts as d (d.id)}
+        {@const m = meta.get(d.id)!}
+        <li>
+          <details class="pa-dep" id={`pa-d-${d.id}`} open={opened.includes(d.id)} ontoggle={(e) => toggleOpen(d.id, (e.currentTarget as HTMLDetailsElement).open)}>
+            <summary class="pa-dep__sum">
+              <h2 class="pa-dep__name">{d.name}</h2>
+              <span class="pa-dep__meta"><span class="c-num">{m.n} {plural(m.n, 'услуга', 'услуги', 'услуг')}</span>{#if m.min}<span class="pa-dep__min c-num">от {rub(m.min)}</span>{/if}</span>
+              <svg class="pa-dep__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </summary>
+            <div class="pa-dep__body">
+              {#if m.secs.length > 2}
+                <nav class="pa-jump" aria-label={`Разделы прайса: ${d.name}`}>
+                  <ul>{#each m.secs as sx (sx.s)}<li><a href={`#pa-s-${sx.s}`}>{sx.title}</a></li>{/each}</ul>
+                </nav>
+              {/if}
+              {@render rowsOf(allBlocks.get(d.id)!, true)}
+              <p class="pa-dep__links">
+                {#if d.id === labsId}<a class="pa-link" href={labsHref}>Посчитать сумму анализов</a>{/if}
+                <a class="pa-link" href={href(d.id)}>Об отделении<span class="c-sr">: {d.name}</span></a>
+              </p>
+            </div>
+          </details>
+        </li>
+      {/each}
+    </ul>
+  {/if}
+
+  <aside class="pa-foot" aria-label="Запись и уточнение цены">
+    <p><b>Не нашли услугу?</b> Позвоните, администратор подскажет цену и запишет.</p>
+    <a class="c-btn c-btn--primary pa-foot__call" href={phoneHref}>Позвонить: <span class="pa-nowrap">{phone}</span></a>
+    <p class="c-small c-muted">Цены справочные, точную стоимость уточняйте у администратора. Имеются противопоказания, необходима консультация специалиста.</p>
+  </aside>
 </div>
 
 <style>
-  .pa { display: grid; gap: clamp(24px, 3vw, 40px); }
+  .pa { display: grid; gap: clamp(20px, 2.6vw, 32px); }
+  /* Wide screens: the price list on the left, a sticky «call us» card on the right. */
+  @media (min-width: 1100px) {
+    .pa { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; column-gap: clamp(24px, 3vw, 40px); }
+    .pa > :not(.pa-foot) { grid-column: 1; }
+    .pa-foot { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: calc(var(--c-header-h) + 20px); padding: 24px !important; border-radius: var(--c-r-card); background: var(--c-surface); }
+  }
 
   /* ---- search ---- */
-  .pa-ask {
-    display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 14px; align-items: start;
-    padding: clamp(20px, 3vw, 36px); border-radius: var(--c-r-card); background: var(--c-surface);
-  }
+  .pa-ask { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 14px; padding: clamp(18px, 2.6vw, 28px); border-radius: var(--c-r-card); background: var(--c-surface); }
   .pa-field { position: relative; display: flex; align-items: center; border-radius: var(--c-r-field); background: var(--c-surface); box-shadow: inset 0 0 0 1.5px var(--c-line-strong); transition: box-shadow 0.15s ease-out; }
   .pa-field:focus-within { box-shadow: inset 0 0 0 2px var(--c-brand); }
   .pa-field__icon { position: absolute; left: 20px; width: 22px; height: 22px; color: var(--c-muted); pointer-events: none; }
@@ -289,111 +280,86 @@
   .pa-field input::-webkit-search-cancel-button { display: none; }
   .pa-field input::placeholder { color: var(--c-muted); opacity: 1; }
   .pa-field input:focus-visible { outline: none; }
-  .pa-clear { position: absolute; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--c-surface); cursor: pointer; }
+  .pa-clear { position: absolute; right: 8px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--c-surface); cursor: pointer; }
   .pa-clear svg { width: 18px; height: 18px; }
 
-  /* ---- popular prices ---- */
-  .pa-tags { display: grid; gap: 10px; }
-  .pa-tags__t { margin: 0; font-size: 0.9375rem; color: var(--c-muted); }
-  .pa-tags__list { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
-  .pt { display: grid; align-content: space-between; gap: 2px; width: 100%; height: 100%; padding: 14px 16px; border: 0; border-radius: var(--c-r-s); background: var(--c-bg); text-align: left; cursor: pointer; color: var(--c-ink); transition: background-color 0.15s ease-out, color 0.15s ease-out; }
-  .pt__n { font-weight: 600; font-size: 0.9375rem; line-height: 1.25; }
-  .pt__p { margin-top: 8px; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
-  .pt__from, .pt__to { font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; color: var(--c-muted); }
-  .pt__bar { position: relative; display: block; height: 4px; margin-top: 10px; border-radius: 2px; background: color-mix(in oklab, var(--c-line-strong) 55%, transparent); }
-  .pt__bar i { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: var(--c-accent); }
-  .pt[aria-pressed='true'] .pt__bar { background: rgba(255, 255, 255, 0.28); }
-  .pt[aria-pressed='true'] .pt__bar i { background: #fff; }
+  .pa-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+  .pa-tags__t { font-size: 0.9375rem; color: var(--c-muted); }
+  .pa-tags__list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pt { display: inline-flex; align-items: baseline; gap: 8px; min-height: 40px; padding: 9px 14px; border: 0; border-radius: var(--c-r-chip); background: var(--c-bg); color: var(--c-ink); font-size: 0.9375rem; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color 0.15s ease-out; }
+  .pt__p { font-size: 0.875rem; color: var(--c-muted); font-variant-numeric: tabular-nums; }
   .pt[aria-pressed='true'] { background: var(--c-brand); color: #fff; }
-  .pt[aria-pressed='true'] :is(.pt__from, .pt__to) { color: #dfe6ff; }
-  @media (hover: hover) { .pt[aria-pressed='false']:hover { background: var(--c-brand-soft); } }
-  .pa-answer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 44px; }
+  .pt[aria-pressed='true'] .pt__p { color: #dfe6ff; }
+  @media (hover: hover) and (pointer: fine) { .pt[aria-pressed='false']:hover { background: var(--c-brand-soft); } }
+  .pa-answer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 28px; }
   .pa-answer__b { margin: 0; font-weight: 500; }
   .pa-answer__b b { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .pa-answer__btn { min-height: 44px; }
 
-  /* ---- departments: sticky list on desktop, a swipe row on phones ---- */
-  .pa-body { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); align-items: start; }
-  .pa-depts { position: sticky; top: calc(var(--c-header-h) + 20px); max-height: calc(100vh - var(--c-header-h) - 40px); overflow: auto; overscroll-behavior: contain; padding: 14px 10px; border-radius: var(--c-r-card); background: var(--c-surface); scrollbar-width: thin; }
-  .pa-depts__t { margin: 0 0 6px; padding: 0 12px; font-size: 0.875rem; font-weight: 600; color: var(--c-muted); }
-  .pa-depts__list { list-style: none; display: grid; gap: 2px; }
-  .pa-dept { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 14px; background: transparent; text-align: left; font-size: 0.9375rem; font-weight: 500; line-height: 1.25; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
-  .pa-dept:hover { background: var(--c-brand-soft); }
-  .pa-dept[aria-pressed='true'] { background: var(--c-brand); color: #fff; }
-  .pa-dept__n { flex: none; font-size: 0.8125rem; color: var(--c-muted); font-variant-numeric: tabular-nums; }
-  .pa-dept[aria-pressed='true'] .pa-dept__n { color: #dfe3ff; }
-
-  /* ---- price tables ---- */
-  .pa-results { display: grid; gap: 20px; min-width: 0; }
-  .pa-group { padding: clamp(18px, 2.4vw, 28px) clamp(18px, 2.6vw, 32px) clamp(10px, 1.4vw, 16px); border-radius: var(--c-r-card); background: var(--c-surface); }
-  .pa-group__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding-bottom: 6px; }
-  .pa-group__t { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); letter-spacing: -0.02em; }
-  .pa-group__n { font-size: 0.9375rem; }
-  .pa-group__links { display: flex; flex-wrap: wrap; gap: 0 16px; margin-left: auto; }
-  .pa-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 0.9375rem; }
-  /* The ruler: the clinic's whole price range on a log scale, this department's span and every line as a dot. */
-  .pa-ruler { margin: 2px 0 14px; }
-  .pa-ruler__track { position: relative; height: 18px; margin-inline: 6px; }
-  .pa-ruler__track::before { content: ''; position: absolute; left: 0; right: 0; top: 8px; height: 2px; border-radius: 1px; background: var(--c-line); }
-  .pa-ruler__seg { position: absolute; top: 6px; height: 6px; min-width: 6px; margin-left: -3px; padding-right: 6px; border-radius: 3px; background: var(--c-brand-soft-2); box-sizing: content-box; }
-  .pa-ruler__tick { position: absolute; top: 4px; width: 1px; height: 10px; background: var(--c-line-strong); }
-  .pa-ruler__track i { position: absolute; top: 5px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--c-brand); opacity: 0.55; transition: opacity 0.15s ease-out, background-color 0.15s ease-out; }
-  .pa-ruler.is-search .pa-ruler__track i { opacity: 0.16; }
-  .pa-ruler.is-search .pa-ruler__track i.is-hit { opacity: 1; background: var(--c-accent); }
-  .pa-ruler__axis { position: relative; height: 16px; margin-inline: 6px; }
-  .pa-ruler__axis span { position: absolute; top: 2px; transform: translateX(-50%); font-size: 0.75rem; line-height: 1; color: var(--c-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .pa-sec { margin: 14px 0 2px; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.01em; color: var(--c-muted); }
+  /* ---- price lines (shared by the accordion and the search) ---- */
+  /* Room for the sticky header and the department's sticky name above a section that was jumped to. */
+  .pa-sec { margin: 18px 0 4px; font-size: 0.9375rem; font-weight: 600; color: var(--c-muted); scroll-margin-top: calc(var(--c-header-h) + 96px); }
   .pa-rows { list-style: none; }
-  .pa-row { display: grid; grid-template-columns: minmax(0, max-content) minmax(32px, 1fr) auto; gap: 4px 10px; align-items: end; margin-inline: -12px; padding: 10px 12px; border-radius: 12px; transition: background-color 0.15s ease; }
-  @media (hover: hover) and (pointer: fine) { .pa-row:hover { background: #f4f5fd; } }
-  /* Dot leaders from the name to the price, as in a printed price list. */
-  .pa-dots { align-self: end; height: 4px; margin-bottom: 0.42em; background: radial-gradient(circle, var(--c-line-strong) 1.1px, transparent 1.5px) left center / 7px 4px repeat-x; }
+  .pa-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--c-line); }
   .pa-name { font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; }
   .pa-name mark { background: linear-gradient(transparent 58%, #ffd6ad 58%); color: inherit; }
   .pa-tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: var(--c-r-chip); background: var(--c-user); color: var(--c-accent-ink); font-size: 0.75rem; font-weight: 600; vertical-align: 2px; line-height: 1.5; }
-  .pa-price { font-weight: 700; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .pa-price { font-weight: 700; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
   .pa-price.is-free { color: var(--c-ok-ink); }
   .pa-from { font-weight: 400; color: var(--c-muted); }
-  .pa-more { border-top: 1px solid var(--c-line); }
-  .pa-more > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 6px 0 4px; padding: 0 16px; border-radius: var(--c-r-chip); background: var(--c-brand-soft); color: var(--c-brand); font-weight: 600; font-size: 0.9375rem; cursor: pointer; list-style: none; transition: background-color 0.15s ease; }
-  .pa-more > summary::-webkit-details-marker { display: none; }
-  .pa-more > summary:hover { background: var(--c-brand-soft-2); }
-  .pa-more > summary svg { width: 18px; height: 18px; transition: transform 0.2s var(--c-ease); }
-  .pa-more[open] > summary svg { transform: rotate(180deg); }
-  .pa-more__close, .pa-more[open] .pa-more__open { display: none; }
-  .pa-more[open] .pa-more__close { display: inline; }
-  @media (prefers-reduced-motion: reduce) { .pa-more > summary svg, .pa-ruler__track i { transition: none; } }
-  .pa-foot { display: grid; gap: 6px; padding: 8px 4px 0; }
-  .pa-foot p { margin: 0; }
+  .pa-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 0.9375rem; }
 
-  @media (max-width: 1023px) {
-    .pa-tags__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .pa-body { grid-template-columns: minmax(0, 1fr); }
-    .pa-depts { position: static; max-height: none; overflow: visible; padding: 0; background: none; border-radius: 0; }
-    .pa-depts__t { padding: 0; }
-    /* One swipeable row; the page itself never scrolls sideways. */
-    .pa-depts__list { display: flex; gap: 8px; overflow-x: auto; margin-inline: calc(-1 * var(--c-gutter)); padding: 4px var(--c-gutter) 8px; scroll-padding-inline: var(--c-gutter); scrollbar-width: none; }
-    .pa-depts__list::-webkit-scrollbar { display: none; }
-    .pa-depts__list li { flex: none; }
-    .pa-dept { width: auto; white-space: nowrap; padding: 0 16px; border-radius: var(--c-r-chip); background: var(--c-surface); box-shadow: inset 0 0 0 1.5px var(--c-line); }
-    .pa-dept[aria-pressed='true'] { box-shadow: none; }
-  }
+  /* ---- the accordion ---- */
+  .pa-acc { list-style: none; display: grid; gap: 8px; }
+  .pa-dep { border-radius: var(--c-r-card); background: var(--c-surface); }
+  .pa-dep__sum { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 20px; min-height: 72px; padding: 14px clamp(16px, 2.4vw, 28px); border-radius: var(--c-r-card); cursor: pointer; list-style: none; scroll-margin-top: calc(var(--c-header-h) + 16px); }
+  .pa-dep__sum::-webkit-details-marker { display: none; }
+  .pa-dep__sum:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) { .pa-dep__sum:hover .pa-dep__chev { background: var(--c-brand-soft); color: var(--c-brand); } }
+  .pa-dep__name { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+  .pa-dep__meta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 16px; font-size: 0.9375rem; color: var(--c-muted); white-space: nowrap; }
+  .pa-dep__min { color: var(--c-ink); font-weight: 600; }
+  .pa-dep__chev { width: 36px; height: 36px; padding: 6px; border-radius: 50%; background: var(--c-bg); color: var(--c-ink); transition: transform 0.2s var(--c-ease), background-color 0.15s ease-out; }
+  .pa-dep[open] .pa-dep__chev { transform: rotate(180deg); }
+  .pa-dep__body { padding: 0 clamp(16px, 2.4vw, 28px) 8px; }
+  /* An open department keeps its name at the top while its list scrolls, so it can be closed from anywhere. */
+  .pa-dep[open] .pa-dep__sum { position: sticky; top: var(--c-header-h); z-index: 2; background: var(--c-surface); border-bottom-left-radius: 0; border-bottom-right-radius: 0; box-shadow: 0 1px 0 var(--c-line); }
+  .pa-jump ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 6px; }
+  .pa-jump a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: var(--c-r-chip); background: var(--c-bg); color: var(--c-ink); font-size: 0.875rem; text-decoration: none; }
+  @media (hover: hover) and (pointer: fine) { .pa-jump a:hover { background: var(--c-brand-soft); color: var(--c-brand); } }
+  .pa-dep__links { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 4px 0 0; border-top: 1px solid var(--c-line); }
+
+  /* ---- search results ---- */
+  .pa-results { display: grid; gap: 8px; }
+  .pa-group { padding: 6px clamp(16px, 2.4vw, 28px) 10px; border-radius: var(--c-r-card); background: var(--c-surface); }
+  .pa-group__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; min-height: 56px; }
+  .pa-group__t { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); font-weight: 600; letter-spacing: -0.01em; }
+  .pa-group__n { font-size: 0.9375rem; color: var(--c-muted); font-variant-numeric: tabular-nums; }
+  .pa-group__head .pa-link { margin-left: auto; }
+
+  .pa-foot { display: grid; gap: 12px; padding: 4px 4px 0; }
+  .pa-foot p { margin: 0; }
+  .pa-nowrap { white-space: nowrap; }
+  .pa-foot__call { justify-self: start; white-space: normal; text-align: center; }
+  @media (min-width: 1100px) { .pa-foot__call { justify-self: stretch; } }
+
   @media (max-width: 640px) {
-    .pa-tags__list { display: flex; overflow-x: auto; margin-inline: -16px; padding: 8px 16px 8px; scrollbar-width: none; }
-    .pa-tags__list li { flex: none; width: 168px; }
-    .pa-ask { padding: 16px; border-radius: var(--c-r-card); row-gap: 12px; column-gap: 12px; align-items: center; }
-    .pa-field input { min-height: 56px; padding: 0 52px 0 46px; }
+    .pa-ask { padding: 16px; row-gap: 12px; }
+    .pa-field input { min-height: 56px; padding: 0 52px 0 46px; font-size: 1rem; }
     .pa-field__icon { left: 16px; width: 20px; height: 20px; }
     .pa-clear { right: 6px; }
+    /* Phones: the tags become one swipeable row. */
+    .pa-tags { display: grid; gap: 8px; }
+    .pa-tags__list { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 0 16px 4px; scrollbar-width: none; }
     .pa-tags__list::-webkit-scrollbar { display: none; }
-    .pa-answer__b { margin: 0; font-weight: 500; }
-    .pa-group { border-radius: 20px; padding: 16px 16px 8px; }
-    .pa-group__links { margin-left: 0; width: 100%; }
-    /* Phones: the name gets the full width, the price sits under it on the right. */
-    .pa-row { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; margin-inline: 0; padding: 9px 0; border-radius: 0; }
-    .pa-name { grid-column: 1 / -1; }
-    .pa-price { text-align: right; }
-    .pa-name { font-size: 0.9375rem; }
-    .pa-price { font-size: 0.9375rem; }
+    .pa-tags__list li { flex: none; }
+    .pa-dep__sum { grid-template-columns: minmax(0, 1fr) auto; min-height: 64px; padding: 12px 16px; }
+    .pa-dep__meta { grid-row: 2; justify-content: flex-start; font-size: 0.875rem; }
+    .pa-dep__chev { grid-row: 1 / span 2; grid-column: 2; }
+    .pa-dep__body, .pa-group { padding-inline: 16px; }
+    .pa-row { gap: 12px; padding: 10px 0; }
+    .pa-name, .pa-price { font-size: 0.9375rem; }
+    .pa-group__head .pa-link { margin-left: 0; }
   }
+  @media (prefers-reduced-motion: reduce) { .pa-dep__chev { transition: none; } }
 </style>
