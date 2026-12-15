@@ -212,6 +212,8 @@ body:has(.c-menu[data-open='true']) .c-scrim { opacity: 1; }
 .c-pagehead > p { max-width: 68ch; font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem); color: var(--c-muted); text-wrap: pretty; }
 /* Most pages keep their h1 for search and screen readers only: the breadcrumbs already name the page. */
 .c-pagehead:has(> .c-h1.c-sr), .c-pagehead:has(> div > .c-h1.c-sr) { padding-block: clamp(12px, 1.6vw, 20px) clamp(16px, 2vw, 24px); }
+/* Nothing visible in the head (only the hidden h1): just a small gap under the breadcrumbs. */
+.c-pagehead:has(> .c-h1.c-sr:only-child) { padding-block: 4px clamp(12px, 1.4vw, 16px); }
 
 .c-card { border-radius: var(--c-r-card); background: var(--c-surface); box-shadow: var(--c-shadow); }
 .c-warn { padding: 12px 16px; border-radius: var(--c-r-s); background: var(--c-accent-soft); color: #5c2b00; font-weight: 500; font-size: 0.9375rem; margin: 0; }

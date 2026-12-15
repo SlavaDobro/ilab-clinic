@@ -130,10 +130,8 @@ const tel = (p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
     <div class="c-wrap">
       <div class="h-center">
         <h2 id="h-scan-t" class="c-h1">Что нужно обследовать?</h2>
-        <p class="c-lead">Выберите область: покажем исследования, цены и длительность. МРТ от <b class="c-num">{rub(min('mri'))}</b>, КТ от <b class="c-num">{rub(min('ct'))}</b>.</p>
       </div>
       <BodyScan client:visible={{ rootMargin: '500px' }} zones={zones} moreHref={pageHref('scan')} bookHref={pageHref('contacts')} imgBase={img} />
-      <p class="c-warn h-warn">Имеются противопоказания, необходима консультация специалиста. Какое исследование подойдёт, решает врач.</p>
     </div>
   </section>
 
@@ -238,7 +236,6 @@ const tel = (p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
   .h-sec { padding-top: var(--c-sec); }
   .h-center { display: grid; justify-items: center; gap: 10px; text-align: center; margin-bottom: clamp(20px, 3vw, 40px); }
   .h-center p { margin: 0; } .h-center b { color: var(--c-ink); font-weight: 600; }
-  .h-warn { margin: 24px auto 0; max-width: 760px; text-align: center; }
   .h-cmp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 48px; align-items: start; }
   .h-cmp__l { display: grid; gap: 12px; justify-items: start; } .h-cmp__l p { margin: 0 0 8px; }
 
@@ -273,7 +270,7 @@ const tel = (p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
     .h-top { gap: 12px; padding-top: 10px; }
     .h-book { display: flex; padding: 20px; }
     .h-quick { gap: 8px; } .h-quick a { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; }
-    .h-center { justify-items: start; text-align: start; } .h-warn { text-align: start; }
+    .h-center { justify-items: start; text-align: start; }
     /* Fifteen departments as a compact list, so the block stays within about two screens. */
     .h-deps { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 4px 0 !important; border-radius: var(--c-r-card); background: var(--c-surface); overflow: hidden; }
     .h-deps a { grid-template-columns: 44px minmax(0, 1fr); align-items: center; align-content: center; min-height: 60px; padding: 6px 16px; border-radius: 0; font-weight: 500; }

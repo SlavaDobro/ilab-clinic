@@ -24,7 +24,6 @@ const cards = clinicCards(docCount).map((d) => ({ ...d, icon: fs.existsSync(path
   <section class="c-wrap od" aria-labelledby="od-title">
     <header class="c-pagehead">
       <h1 id="od-title" class="c-h1 c-sr">Отделения клиники</h1>
-      <p>{cards.length} отделений. В каждом: чем занимаются, кто принимает, цены и запись.</p>
     </header>
     <ul class="od-grid">
       {cards.map((d, i) => (

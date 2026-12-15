@@ -51,7 +51,6 @@ const hoursOf = (h: string) => { const m = h.match(/(\d{1,2}):(\d{2})\s*[–-]\s
     <div class="c-pagehead cc-head">
       <div>
         <h1 id="cc-title" class="c-h1 c-sr">Контакты</h1>
-        <p class="cc-lead">Четыре адреса в Нижнем Новгороде.</p>
       </div>
       <p class="cc-main"><span class="c-muted">Основной телефон</span><a class="cc-main__tel c-num" href={PHONE_HREF}>{PHONE}</a></p>
     </div>
@@ -153,9 +152,8 @@ const hoursOf = (h: string) => { const m = h.match(/(\d{1,2}):(\d{2})\s*[–-]\s
 </script>
 
 <style>
-  .cc-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 16px 32px; }
-  .cc-head > div { display: grid; gap: 12px; }
-  .cc-lead { color: var(--c-muted); font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem); }
+  /* Only the main phone is visible in the head (the h1 is for search and screen readers). */
+  .cc-head { grid-template-columns: minmax(0, 1fr); }
   .cc-main { display: grid; gap: 2px; }
   .cc-main__tel { justify-self: start; white-space: nowrap; font-size: clamp(1.25rem, 0.85rem + 2.5vw, 2.25rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; text-decoration: none; color: var(--c-ink) !important; }
   .cc-main__tel:hover { color: var(--c-brand) !important; text-decoration: underline; }
@@ -219,6 +217,5 @@ const hoursOf = (h: string) => { const m = h.match(/(\d{1,2}):(\d{2})\s*[–-]\s
   @media (max-width: 900px) { .cc-map__frame { height: 480px; min-height: 0; } }
   @media (max-width: 560px) { .cc-map__frame { height: 460px; } }
   @media (max-width: 640px) {
-    .cc-head { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
