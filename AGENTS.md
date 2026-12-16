@@ -34,7 +34,8 @@
 - Проверка: `node wordpress/tools/parity.mjs http://localhost:8094/` → «same»; затем сравнить геометрию со сборкой Astro на 1440/390/320.
 - Выдача: `python wordpress/package.py` → `wordpress/dist/ilab-home.zip`, копию и `ПРОЧТИ.md` положить в `ilab-clinic.ru/wordpress-gotovo/`.
 - В Svelte-компонентах, которые идут в PHP, нельзя `Intl.*` и `new` неизвестных классов: рантайм их не знает. Числа — `toLocaleString('ru-RU')`.
-- test.ilab-clinic.ru отсюда не открывается (блокировка). Ставит и настраивает плагин пользователь.
+- test.ilab-clinic.ru открывается и отсюда: проверять как посетитель (curl, встроенный браузер). Ставит, обновляет и настраивает плагин только пользователь, в админку не входить.
+- Чат Verbox на localhost не грузится. Его кнопку и приглашение проверять на test.ilab-clinic.ru; через ~8 с Verbox сам показывает приглашение `.popup-notification`.
 
 ## Без разрешения пользователя нельзя
 - Пушить в `main`: пуш сразу публикует сайт на https://slavadobro.github.io/ilab-clinic/ (`.github/workflows/pages.yml`).
