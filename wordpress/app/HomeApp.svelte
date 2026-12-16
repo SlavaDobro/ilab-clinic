@@ -353,4 +353,11 @@
     .cmp tbody tr + tr { border-top: 1px solid var(--c-line); }
     .cmp tbody td { padding-top: 2px; font-size: 0.9375rem; line-height: 1.4; }
   }
+
+  /* Verbox chat (WordPress footer code): on phones its «Задать вопрос» button sits on the bottom bar.
+     Verbox pins it with `.online-chat-root-Verbox #supportTrigger { bottom: 0 !important }`, so this selector is more specific. */
+  @media (max-width: 760px) {
+    :global(body.c-body > .online-chat-root-Verbox #supportTrigger) { bottom: calc(var(--c-bar-h) + env(safe-area-inset-bottom) + 8px) !important; }
+    :global(body.c-body:has(#c-menu[data-open='true']) > .online-chat-root-Verbox #supportTrigger) { visibility: hidden; }
+  }
 </style>
