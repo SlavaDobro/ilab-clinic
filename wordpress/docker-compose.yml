@@ -1,0 +1,47 @@
+# Стенд: копия сайта ilab-clinic.ru из бэкапа 09.12.2026 (база, тема imidj, плагины). http://localhost:8094
+# Тестовый домен клиники test.ilab-clinic.ru из-за блокировки отсюда не открывается, поэтому проверяем здесь.
+# Как собрать стенд с нуля: bash wordpress/stand.sh (из папки repo, в Git Bash).
+# Вход в админку стенда: http://localhost:8094/wp-admin, логин standadmin, пароль stand-local-only (только для этого компьютера).
+name: ilab-wp
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    command: ["--max-allowed-packet=256M"]
+    volumes: [db:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      retries: 30
+  wordpress:
+    image: wordpress:7.1.5-php8.3-apache
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["127.0.0.1:8094:80"]
+    environment: &env
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_TABLE_PREFIX: zdxqj_
+      WORDPRESS_DEBUG: "1"
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_DEBUG_DISPLAY', false );
+        define( 'WP_DEBUG_LOG', '/var/www/html/wp-content/debug.log' );
+        @ini_set( 'display_errors', '0' );
+    volumes:
+      - site:/var/www/html
+      - ./dist:/dist:ro
+  cli:
+    image: wordpress:cli-php8.3
+    profiles: [tools]
+    user: "33:33"
+    depends_on: [wordpress]
+    environment: *env
+    volumes:
+      - site:/var/www/html
+      - ./dist:/dist:ro
+volumes: { db: {}, site: {} }
