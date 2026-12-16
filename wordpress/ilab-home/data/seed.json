@@ -1,0 +1,1140 @@
+{
+ "base": "",
+ "links": {
+  "home": "/",
+  "doctors": "/specialisty.html",
+  "services": "/otdeleniya.html",
+  "prices": "/ceny.html",
+  "labs": "/laboratornye-issledovaniya.html",
+  "reviews": "/reviews.html",
+  "contacts": "/kontakty.html",
+  "scan": "/diagnostika.html",
+  "offers": "/specialnye-predlogeniya.html",
+  "patients": "/patsientam.html",
+  "results": "https://lk.ilab-clinic.ru/",
+  "online": "/online-consult.html",
+  "licenses": "/licenzii.html",
+  "policy": "/policy.html"
+ },
+ "phone": "+7 (831) 420-55-55",
+ "phoneHref": "tel:+78314205555",
+ "hoursText": "Ежедневно 8:00–20:00",
+ "socials": [
+  {
+   "label": "Telegram",
+   "href": ""
+  },
+  {
+   "label": "MAX",
+   "href": ""
+  },
+  {
+   "label": "ВКонтакте",
+   "href": ""
+  }
+ ],
+ "legal": {
+  "warn": "Имеются противопоказания, необходима консультация специалиста.",
+  "org": "ООО «ИмиджЛаб», Нижний Новгород. Цены на сайте справочные, точную стоимость уточняйте у администратора."
+ },
+ "addresses": [
+  {
+   "id": "kazanskoe",
+   "title": "Казанское шоссе, 7 к1",
+   "phone": "+7 (831) 420-55-55",
+   "hours": "Ежедневно, 8:00–20:00",
+   "note": ""
+  },
+  {
+   "id": "novaya",
+   "title": "ул. Новая, 28",
+   "phone": "+7 (831) 420-65-55",
+   "hours": "Ежедневно, 8:00–20:00",
+   "note": "120 м от метро «Горьковская». Платная парковка на ул. Воровского, 12а, в 5 минутах ходьбы."
+  },
+  {
+   "id": "varvarskaya",
+   "title": "ул. Варварская, 13",
+   "phone": "+7 (831) 200-00-33",
+   "hours": "",
+   "note": ""
+  },
+  {
+   "id": "piskunova",
+   "title": "ул. Пискунова, 21/2",
+   "phone": "",
+   "hours": "",
+   "note": ""
+  }
+ ],
+ "stories": [
+  {
+   "id": "doctors",
+   "title": "Наши врачи",
+   "cover": "@media/_astro/krupko-aleksej-vladimirovich.Bmxjee2I_1pFEsN.webp",
+   "slides": [
+    {
+     "kind": "doctor",
+     "img": "@media/_astro/krupko-aleksej-vladimirovich.Bmxjee2I_1pFEsN.webp",
+     "title": "Крупко Алексей Владимирович",
+     "text": "Травматолог-ортопед, Артроскопист",
+     "facts": [
+      [
+       "Стаж",
+       "21 год"
+      ],
+      [
+       "Приём врача",
+       "от 3 600 ₽"
+      ]
+     ],
+     "cta": "Записаться",
+     "href": "/krupko-aleksej-vladimirovich.html#booking",
+     "cta2": "О враче",
+     "href2": "/krupko-aleksej-vladimirovich.html"
+    },
+    {
+     "kind": "doctor",
+     "img": "@media/_astro/illarionova-natalya-aleksandrovna.DGq3JZa1_Z2bJAd9.webp",
+     "title": "Илларионова Наталья Александровна",
+     "text": "Гинеколог, Онколог",
+     "facts": [
+      [
+       "Стаж",
+       "31 год"
+      ],
+      [
+       "Приём врача",
+       "от 3 300 ₽"
+      ]
+     ],
+     "cta": "Записаться",
+     "href": "/illarionova-natalya-aleksandrovna.html#booking",
+     "cta2": "О враче",
+     "href2": "/illarionova-natalya-aleksandrovna.html"
+    },
+    {
+     "kind": "doctor",
+     "img": "@media/_astro/peshexonova-elena-nikolaevna.BU2oJyOx_nrojw.webp",
+     "title": "Пешехонова Елена Николаевна",
+     "text": "Педиатр, Врач УЗИ",
+     "facts": [
+      [
+       "Стаж",
+       "17 лет"
+      ]
+     ],
+     "cta": "Записаться",
+     "href": "/peshexonova-elena-nikolaevna.html#booking",
+     "cta2": "О враче",
+     "href2": "/peshexonova-elena-nikolaevna.html"
+    },
+    {
+     "kind": "doctor",
+     "img": "@media/_astro/polyakova-nataliya-vyacheslavovna.BrGoHuAL_RzyW9.webp",
+     "title": "Полякова Наталия Вячеславовна",
+     "text": "Кардиолог, Врач УЗИ",
+     "facts": [
+      [
+       "Стаж",
+       "21 год"
+      ],
+      [
+       "Приём врача",
+       "от 3 300 ₽"
+      ]
+     ],
+     "cta": "Записаться",
+     "href": "/polyakova-nataliya-vyacheslavovna.html#booking",
+     "cta2": "О враче",
+     "href2": "/polyakova-nataliya-vyacheslavovna.html"
+    }
+   ]
+  },
+  {
+   "id": "mri",
+   "title": "МРТ",
+   "cover": "@media/img/st-mri.webp",
+   "slides": [
+    {
+     "kind": "photo",
+     "img": "@media/img/mri-m.webp",
+     "title": "МРТ: 20–40 минут без облучения",
+     "text": "Хорошо видны мозг, связки, хрящи, диски и внутренние органы.",
+     "cta": "Выбрать область",
+     "href": "#mri-ct",
+     "cta2": "Все цены",
+     "href2": "/diagnostika.html#prices"
+    },
+    {
+     "kind": "prices",
+     "title": "Цены на МРТ",
+     "items": [
+      {
+       "name": "МРТ головного мозга",
+       "price": "5 500 ₽"
+      },
+      {
+       "name": "МРТ позвоночника (один отдел)",
+       "price": "7 000 ₽"
+      },
+      {
+       "name": "МРТ коленного сустава",
+       "price": "6 500 ₽"
+      }
+     ],
+     "cta": "Записаться",
+     "href": "/kontakty.html?service=%D0%9C%D0%A0%D0%A2#callback"
+    },
+    {
+     "kind": "photo",
+     "img": "@media/img/body-mri.webp",
+     "pos": "50% 0",
+     "title": "Как подготовиться к МРТ",
+     "text": "Снимите всё металлическое. Обязательно предупредите о кардиостимуляторе и имплантах.",
+     "cta": "Подробнее о подготовке",
+     "href": "/diagnostika.html#prep"
+    }
+   ]
+  },
+  {
+   "id": "ct",
+   "title": "КТ",
+   "cover": "@media/img/st-ct.webp",
+   "slides": [
+    {
+     "kind": "photo",
+     "img": "@media/img/body-ct.webp",
+     "pos": "50% 0",
+     "title": "КТ занимает 5–15 минут",
+     "text": "Хорошо видны кости, лёгкие, камни и свежие травмы. Есть небольшая доза облучения.",
+     "cta": "Цены и подготовка",
+     "href": "/diagnostika.html"
+    },
+    {
+     "kind": "prices",
+     "title": "Цены на КТ",
+     "items": [
+      {
+       "name": "КТ легких",
+       "price": "5 400 ₽"
+      },
+      {
+       "name": "КТ головного мозга",
+       "price": "5 400 ₽"
+      },
+      {
+       "name": "МСКТ-ангиография брюшного отдела аорты с внутривенным болюсным контрастированием",
+       "price": "16 000 ₽"
+      }
+     ],
+     "cta": "Записаться",
+     "href": "/kontakty.html?service=%D0%9A%D0%A2#callback"
+    }
+   ]
+  },
+  {
+   "id": "dental",
+   "title": "Стоматология",
+   "cover": "@media/img/st-dental.webp",
+   "slides": [
+    {
+     "kind": "photo",
+     "img": "@media/img/dental-m.webp",
+     "title": "Брекеты и лечение зубов",
+     "text": "Ортодонты, терапевты, хирурги и ортопеды в одном отделении.",
+     "cta": "Врачи-стоматологи",
+     "href": "/specialisty.html?spec=%D0%A1%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%BE%D0%BB%D0%BE%D0%B3",
+     "cta2": "Об отделении",
+     "href2": "/stomatologiya.html"
+    },
+    {
+     "kind": "prices",
+     "title": "Цены в стоматологии",
+     "items": [
+      {
+       "name": "Консультация ортодонта",
+       "price": "1 500 ₽"
+      },
+      {
+       "name": "Профессиональная гигиена Air-Flow, 1 челюсть",
+       "price": "4 800 ₽"
+      },
+      {
+       "name": "Пломба светового отверждения",
+       "price": "2 300 ₽"
+      },
+      {
+       "name": "Брекеты металлические, 1 челюсть",
+       "price": "19 900 ₽"
+      }
+     ],
+     "cta": "Все цены",
+     "href": "/ceny.html?dept=stomatologiya"
+    }
+   ]
+  },
+  {
+   "id": "kids",
+   "title": "Детям",
+   "cover": "@media/img/st-kids.webp",
+   "slides": [
+    {
+     "kind": "photo",
+     "img": "@media/img/kids-m.webp",
+     "pos": "50% 20%",
+     "title": "Детская клиника «ИмиджКроха»",
+     "text": "Педиатр и узкие детские специалисты.",
+     "cta": "Детские врачи",
+     "href": "/specialisty.html?kids=1",
+     "cta2": "Об отделении",
+     "href2": "/imagekroha.html"
+    },
+    {
+     "kind": "prices",
+     "title": "Первичный приём детских врачей",
+     "items": [
+      {
+       "name": "Приём педиатра",
+       "price": "3 000 ₽"
+      },
+      {
+       "name": "Приём детского офтальмолога",
+       "price": "3 000 ₽"
+      },
+      {
+       "name": "Приём детского невролога",
+       "price": "3 000 ₽"
+      },
+      {
+       "name": "Приём детского отоларинголога",
+       "price": "3 000 ₽"
+      }
+     ],
+     "cta": "Выбрать врача",
+     "href": "/specialisty.html?kids=1"
+    }
+   ]
+  },
+  {
+   "id": "labs",
+   "title": "Анализы",
+   "cover": "@media/img/st-lab.webp",
+   "slides": [
+    {
+     "kind": "photo",
+     "img": "@media/img/lab.webp",
+     "pos": "50% 20%",
+     "title": "Собственная лаборатория",
+     "text": "Сдать анализы можно на Казанском шоссе и на улице Новой.",
+     "cta": "Найти анализ",
+     "href": "/laboratornye-issledovaniya.html",
+     "cta2": "Результаты",
+     "href2": "https://lk.ilab-clinic.ru/"
+    },
+    {
+     "kind": "prices",
+     "title": "Частые анализы",
+     "items": [
+      {
+       "name": "Общий анализ крови с СОЭ",
+       "price": "550 ₽"
+      },
+      {
+       "name": "Глюкоза",
+       "price": "300 ₽"
+      },
+      {
+       "name": "Холестерин общий",
+       "price": "300 ₽"
+      },
+      {
+       "name": "Т4 свободный",
+       "price": "630 ₽"
+      },
+      {
+       "name": "Витамин D",
+       "price": "2 500 ₽"
+      }
+     ],
+     "cta": "Все анализы",
+     "href": "/laboratornye-issledovaniya.html"
+    }
+   ]
+  },
+  {
+   "id": "offers",
+   "title": "Акции",
+   "cover": "@media/dept/kosmetologiya.webp",
+   "slides": [
+    {
+     "kind": "prices",
+     "title": "Специальные предложения",
+     "items": [
+      {
+       "name": "Чистка зубов системой Air Flow + ультразвук",
+       "price": "5 500 ₽"
+      },
+      {
+       "name": "Лечение кариеса при ортодонтическом лечении",
+       "price": "5 500 ₽"
+      },
+      {
+       "name": "МРТ 1,5Тл. молочных желез",
+       "price": "9 000 ₽"
+      },
+      {
+       "name": "Селективная коронарография",
+       "price": "23 000 ₽"
+      },
+      {
+       "name": "Диспорт (1 единица)",
+       "price": "170 ₽"
+      }
+     ],
+     "cta": "Все предложения",
+     "href": "/specialnye-predlogeniya.html"
+    }
+   ]
+  }
+ ],
+ "slides": [
+  {
+   "id": "clinic",
+   "tab": "Клиника",
+   "img": "mri",
+   "title": "Врачи, МРТ, КТ и анализы в одной клинике",
+   "text": "Медицинский центр ИмиджЛаб в Нижнем Новгороде. Принимаем взрослых и детей каждый день с 8:00 до 20:00.",
+   "cta": "Выбрать врача",
+   "href": "/specialisty.html",
+   "cta2": "МРТ и КТ",
+   "href2": "#mri-ct",
+   "src": "@media/img/mri.webp",
+   "srcM": "@media/img/mri-m.webp"
+  },
+  {
+   "id": "braces",
+   "tab": "Брекеты",
+   "img": "dental",
+   "title": "Брекеты за 19 900 ₽",
+   "text": "Установка металлической брекет-системы. План лечения и полную стоимость врач назовёт после осмотра.",
+   "cta": "Выбрать ортодонта",
+   "href": "/specialisty.html?spec=%D0%9E%D1%80%D1%82%D0%BE%D0%B4%D0%BE%D0%BD%D1%82",
+   "cta2": "Стоматология",
+   "href2": "/stomatologiya.html",
+   "src": "@media/img/dental.webp",
+   "srcM": "@media/img/dental-m.webp"
+  },
+  {
+   "id": "kids",
+   "tab": "Детям",
+   "img": "kids",
+   "title": "Педиатр и детские специалисты",
+   "text": "Первичный приём педиатра 3 000 ₽. Невролог, ЛОР, офтальмолог и стоматолог принимают здесь же.",
+   "cta": "Детские врачи",
+   "href": "/specialisty.html?kids=1",
+   "cta2": "ИмиджКроха",
+   "href2": "/imagekroha.html",
+   "src": "@media/img/kids.webp",
+   "srcM": "@media/img/kids-m.webp"
+  }
+ ],
+ "booking": {
+  "specs": [
+   "Врач УЗИ",
+   "Гастроэнтеролог",
+   "Гинеколог",
+   "Дерматолог",
+   "Кардиолог",
+   "Косметолог",
+   "ЛОР-врач",
+   "Маммолог",
+   "Массажист",
+   "Невролог",
+   "Нейрохирург",
+   "Онколог",
+   "Ортодонт",
+   "Офтальмолог",
+   "Педиатр",
+   "Психотерапевт",
+   "Ревматолог",
+   "Стоматолог",
+   "Терапевт",
+   "Травматолог-ортопед",
+   "Уролог",
+   "Флеболог",
+   "Хирург",
+   "Эндокринолог"
+  ],
+  "addresses": [
+   {
+    "id": "kazanskoe",
+    "title": "Казанское шоссе, 7 к1"
+   },
+   {
+    "id": "novaya",
+    "title": "ул. Новая, 28"
+   },
+   {
+    "id": "varvarskaya",
+    "title": "ул. Варварская, 13"
+   },
+   {
+    "id": "piskunova",
+    "title": "ул. Пискунова, 21/2"
+   }
+  ]
+ },
+ "quick": [
+  {
+   "href": "/ceny.html",
+   "t": "Услуги и цены",
+   "s": "Поиск по прайсу",
+   "icon": "M9 20V4h4.8a4.2 4.2 0 0 1 0 8.4H7M7 16h7.5"
+  },
+  {
+   "href": "/laboratornye-issledovaniya.html",
+   "t": "Анализы",
+   "s": "Найти и узнать цену",
+   "icon": "M9 3h6M10 3v6.2L5.2 17a2.6 2.6 0 0 0 2.2 4h9.2a2.6 2.6 0 0 0 2.2-4L14 9.2V3M7.5 14h9"
+  },
+  {
+   "href": "https://lk.ilab-clinic.ru/",
+   "t": "Результаты",
+   "s": "Личный кабинет",
+   "icon": "M7 3h7l4 4v14H7zM14 3v4h4M10 13l1.8 1.8L15 11.5"
+  },
+  {
+   "href": "/online-consult.html",
+   "t": "Онлайн-консультация",
+   "s": "Врач по видеосвязи",
+   "icon": "M4 6h11v12H4zM15 10.5l5-3v9l-5-3"
+  }
+ ],
+ "scan": {
+  "title": "Что нужно обследовать?",
+  "zones": [
+   {
+    "id": "head",
+    "title": "Голова",
+    "hint": "Мозг, гипофиз, пазухи, глазницы",
+    "mri": [
+     {
+      "name": "МРТ головного мозга",
+      "price": 5500
+     },
+     {
+      "name": "МРТ гипофиза",
+      "price": 6000
+     },
+     {
+      "name": "МРТ глазницы",
+      "price": 6000
+     },
+     {
+      "name": "МРТ лицевого отдела черепа",
+      "price": 6000
+     }
+    ],
+    "ct": [
+     {
+      "name": "КТ головного мозга",
+      "price": 5400
+     },
+     {
+      "name": "КТ придаточных пазух носа",
+      "price": 4700
+     },
+     {
+      "name": "КТ височной кости",
+      "price": 5400
+     },
+     {
+      "name": "КТ челюстно-лицевой области",
+      "price": 5400
+     }
+    ],
+    "mriWhen": "Головные боли и головокружения, нарушения памяти и сна, после инсульта и травм, контроль после лечения.",
+    "ctWhen": "Травмы головы, синуситы, состояние костей черепа и височной кости, подготовка к операции."
+   },
+   {
+    "id": "neck",
+    "title": "Шея",
+    "hint": "Мягкие ткани, сосуды, гортань",
+    "mri": [
+     {
+      "name": "МРТ шеи",
+      "price": 6000
+     },
+     {
+      "name": "МР-ангиография сосудов шеи",
+      "price": 6000
+     }
+    ],
+    "ct": [
+     {
+      "name": "КТ шеи",
+      "price": 5400
+     },
+     {
+      "name": "КТ гортани",
+      "price": 5400
+     },
+     {
+      "name": "КТ верхних дыхательных путей и шеи",
+      "price": 5400
+     }
+    ],
+    "mriWhen": "Образования в мягких тканях шеи, лимфоузлы, состояние сосудов шеи при головокружениях.",
+    "ctWhen": "Образования шеи и гортани, затруднённое дыхание или глотание."
+   },
+   {
+    "id": "spine",
+    "title": "Позвоночник",
+    "hint": "Шейный, грудной, поясничный отделы",
+    "mri": [
+     {
+      "name": "МРТ позвоночника (один отдел)",
+      "price": 7000
+     }
+    ],
+    "ct": [
+     {
+      "name": "КТ позвоночника, один отдел",
+      "price": 5500
+     },
+     {
+      "name": "КТ пояснично-крестцового отдела позвоночника",
+      "price": 8700
+     },
+     {
+      "name": "КТ двух отделов позвоночного столба",
+      "price": 9900
+     }
+    ],
+    "mriWhen": "Боли в спине и шее, онемение рук и ног, грыжи и протрузии дисков, контроль после лечения.",
+    "ctWhen": "Травмы и переломы позвонков, состояние костной ткани, подготовка к операции."
+   },
+   {
+    "id": "chest",
+    "title": "Грудная клетка",
+    "hint": "Лёгкие, бронхи, средостение",
+    "mri": [],
+    "ct": [
+     {
+      "name": "КТ легких",
+      "price": 5400
+     },
+     {
+      "name": "КТ органов грудной полости",
+      "price": 6500
+     },
+     {
+      "name": "КТ бронхов",
+      "price": 3700
+     },
+     {
+      "name": "КТ органов средостения",
+      "price": 5400
+     }
+    ],
+    "mriWhen": "",
+    "ctWhen": "Кашель и одышка, после пневмонии, образования в лёгких, плановая проверка курильщиков."
+   },
+   {
+    "id": "abdomen",
+    "title": "Живот",
+    "hint": "Печень, почки, брюшная полость",
+    "mri": [
+     {
+      "name": "МРТ органов брюшной полости",
+      "price": 8500
+     },
+     {
+      "name": "МРТ печени",
+      "price": 6000
+     },
+     {
+      "name": "МРТ почек",
+      "price": 6000
+     }
+    ],
+    "ct": [
+     {
+      "name": "МСКТ-ангиография брюшного отдела аорты с внутривенным болюсным контрастированием",
+      "price": 16000
+     }
+    ],
+    "mriWhen": "Изменения печени, поджелудочной железы и почек, найденные на УЗИ, боли в животе.",
+    "ctWhen": "Состояние брюшной аорты и крупных сосудов (с контрастом)."
+   },
+   {
+    "id": "pelvis",
+    "title": "Малый таз",
+    "hint": "Органы малого таза, кости таза",
+    "mri": [
+     {
+      "name": "МРТ органов малого таза",
+      "price": 9000
+     }
+    ],
+    "ct": [
+     {
+      "name": "МСКТ органов малого таза у женщин",
+      "price": 5400
+     },
+     {
+      "name": "СКТ костей таза",
+      "price": 5500
+     }
+    ],
+    "mriWhen": "Заболевания матки и яичников, предстательной железы, мочевого пузыря.",
+    "ctWhen": "Травмы и изменения костей таза, образования органов малого таза."
+   },
+   {
+    "id": "joints",
+    "title": "Суставы",
+    "hint": "Колени, плечи, бёдра, ВНЧС",
+    "mri": [
+     {
+      "name": "МРТ коленного сустава",
+      "price": 6500
+     },
+     {
+      "name": "МРТ одного сустава",
+      "price": 7000
+     },
+     {
+      "name": "МРТ тазобедренных суставов (пара)",
+      "price": 8000
+     }
+    ],
+    "ct": [
+     {
+      "name": "КТ сустава",
+      "price": 4700
+     },
+     {
+      "name": "КТ височно-нижнечелюстных суставов",
+      "price": 6300
+     }
+    ],
+    "mriWhen": "Боль и отёк сустава, травмы связок, менисков и хряща, спортивные травмы.",
+    "ctWhen": "Переломы и изменения костей в суставе, подготовка к эндопротезированию."
+   },
+   {
+    "id": "limbs",
+    "title": "Кости и мягкие ткани",
+    "hint": "Руки, ноги, мягкие ткани",
+    "mri": [
+     {
+      "name": "МРТ мягких тканей",
+      "price": 6500
+     }
+    ],
+    "ct": [
+     {
+      "name": "КТ кости",
+      "price": 5400
+     },
+     {
+      "name": "КТ нижней конечности",
+      "price": 5400
+     },
+     {
+      "name": "КТ верхней конечности (свободная чсть)",
+      "price": 5400
+     }
+    ],
+    "mriWhen": "Образования и воспаления мягких тканей, повреждения мышц.",
+    "ctWhen": "Переломы, в том числе сложные, контроль сращения костей."
+   }
+  ],
+  "moreHref": "/diagnostika.html",
+  "bookHref": "/kontakty.html"
+ },
+ "compare": {
+  "title": "Чем отличаются МРТ и КТ",
+  "text": "Оба метода показывают тело послойно, но видят разное. Если направления нет, начните с приёма врача.",
+  "rows": [
+   [
+    "Как работает",
+    "Магнитное поле и радиоволны",
+    "Рентгеновское излучение"
+   ],
+   [
+    "Облучение",
+    "Нет",
+    "Есть, небольшая доза"
+   ],
+   [
+    "Лучше видно",
+    "Мозг, связки, хрящи, диски, органы",
+    "Кости, лёгкие, камни, свежие травмы"
+   ],
+   [
+    "Длительность",
+    "20–40 минут",
+    "5–15 минут"
+   ],
+   [
+    "Ограничения",
+    "Кардиостимулятор и металл в теле",
+    "Беременность"
+   ],
+   [
+    "Стоимость",
+    "от 5 500 ₽",
+    "от 3 700 ₽"
+   ]
+  ]
+ },
+ "depts": [
+  {
+   "id": "stomatologiya",
+   "name": "Стоматология и ЧЛХ",
+   "lead": "Все виды стоматологической помощи: лечение, протезирование, имплантация, на современном оборудовании.",
+   "icon": "@media/dept/stomatologiya.webp",
+   "href": "/stomatologiya.html"
+  },
+  {
+   "id": "woman",
+   "name": "Женское здоровье",
+   "lead": "Гинекология: консультация, осмотр, диагностика и лечение, ЭКО.",
+   "icon": "@media/dept/woman.webp",
+   "href": "/woman.html"
+  },
+  {
+   "id": "urologiya",
+   "name": "Мужское здоровье",
+   "lead": "Уролог: диагностика и лечение болезней мочеполовой системы, конфиденциально.",
+   "icon": "@media/dept/urologiya.webp",
+   "href": "/urologiya.html"
+  },
+  {
+   "id": "xirurgiya",
+   "name": "Центр хирургии",
+   "lead": "Оперативное лечение: хирург подбирает метод под каждого пациента.",
+   "icon": "@media/dept/xirurgiya.webp",
+   "href": "/xirurgiya.html"
+  },
+  {
+   "id": "lor-otdelenie",
+   "name": "ЛОР отделение",
+   "lead": "ЛОР-врач: болезни уха, горла и носа.",
+   "icon": "@media/dept/lor-otdelenie.webp",
+   "href": "/lor-otdelenie.html"
+  },
+  {
+   "id": "poliklinicheskoe-otdelenie",
+   "name": "Поликлиническое отделение",
+   "lead": "Терапевт и узкие специалисты: осмотр, обследование и лечение.",
+   "icon": "@media/dept/poliklinicheskoe-otdelenie.webp",
+   "href": "/poliklinicheskoe-otdelenie.html"
+  },
+  {
+   "id": "imagekroha",
+   "name": "Детская клиника «ИмиджКроха»",
+   "lead": "Детская стоматология: лечение зубов, брекеты, чистка, всё в одном месте.",
+   "icon": "@media/dept/imagekroha.webp",
+   "href": "/imagekroha.html"
+  },
+  {
+   "id": "plasticheskaya-xirurgiya",
+   "name": "Пластическая хирургия",
+   "lead": "Коррекция внешности, возрастных изменений и последствий травм.",
+   "icon": "@media/dept/plasticheskaya-xirurgiya.webp",
+   "href": "/plasticheskaya-xirurgiya.html"
+  },
+  {
+   "id": "kosmetologiya",
+   "name": "Эстетическая косметология",
+   "lead": "Врачебная косметология для лица и тела, для женщин и мужчин.",
+   "icon": "@media/dept/kosmetologiya.webp",
+   "href": "/kosmetologiya.html"
+  },
+  {
+   "id": "meditsinskie-spravki",
+   "name": "Медицинские справки",
+   "lead": "Справки о состоянии здоровья для взрослых и детей, с обследованием в клинике.",
+   "icon": "@media/dept/meditsinskie-spravki.webp",
+   "href": "/meditsinskie-spravki.html"
+  },
+  {
+   "id": "diagnosticheskoe-otdelenie",
+   "name": "Отделение диагностики",
+   "lead": "МРТ, КТ, УЗИ и другие обследования, чтобы точно поставить диагноз.",
+   "icon": "@media/dept/diagnosticheskoe-otdelenie.webp",
+   "href": "/diagnosticheskoe-otdelenie.html"
+  },
+  {
+   "id": "laboratornye-issledovaniya",
+   "name": "Клинико-диагностическая лаборатория",
+   "lead": "Своя лаборатория, сдать анализы можно на Казанском шоссе и ул. Новой.",
+   "icon": "@media/dept/laboratornye-issledovaniya.webp",
+   "href": "/laboratornye-issledovaniya.html"
+  },
+  {
+   "id": "tsentr-onkologii",
+   "name": "Центр онкологии",
+   "lead": "Диагностика и лечение доброкачественных и злокачественных новообразований.",
+   "icon": "@media/dept/tsentr-onkologii.webp",
+   "href": "/tsentr-onkologii.html"
+  },
+  {
+   "id": "travmatologiya-i-ortopediya",
+   "name": "Центр травматологии",
+   "lead": "Травмы и болезни костей и суставов, плановые операции и эндопротезирование.",
+   "icon": "@media/dept/travmatologiya-i-ortopediya.webp",
+   "href": "/travmatologiya-i-ortopediya.html"
+  },
+  {
+   "id": "tsentr-nejrohirurgii",
+   "name": "Центр нейрохирургии",
+   "lead": "Грыжи дисков, стеноз, остеохондроз и другие болезни позвоночника.",
+   "icon": "@media/dept/tsentr-nejrohirurgii.webp",
+   "href": "/tsentr-nejrohirurgii.html"
+  }
+ ],
+ "doctors": {
+  "total": 169,
+  "totalText": "Все 169 врачей",
+  "list": [
+   {
+    "id": "zhdanov-sergej-evgenevich",
+    "name": "Жданов Сергей Евгеньевич",
+    "role": "Стоматолог-ортопед",
+    "href": "/zhdanov-sergej-evgenevich.html",
+    "photo": "@media/_astro/zhdanov-sergej-evgenevich.Dfjn98SK_Z1rBfXP.webp",
+    "initials": "ЖС",
+    "groups": [
+     "stomatologiya"
+    ],
+    "addresses": [
+     "kazanskoe"
+    ],
+    "kids": false,
+    "price": 0,
+    "since": 2006,
+    "day": "Сегодня",
+    "times": [
+     "12:00",
+     "12:30",
+     "13:30"
+    ],
+    "rating": {
+     "avg": 5,
+     "count": 7
+    },
+    "degree": "kmn",
+    "gender": "m",
+    "specs": [
+     "Стоматолог-ортопед"
+    ]
+   },
+   {
+    "id": "kazakova-anna-viktorovna",
+    "name": "Казакова Анна Викторовна",
+    "role": "Стоматолог - ортодонт",
+    "href": "/kazakova-anna-viktorovna.html",
+    "photo": "@media/_astro/kazakova-anna-viktorovna.CPpfBF9G_2npMTi.webp",
+    "initials": "КА",
+    "groups": [
+     "stomatologiya"
+    ],
+    "addresses": [
+     "kazanskoe"
+    ],
+    "kids": false,
+    "price": 0,
+    "since": 2014,
+    "day": "Завтра",
+    "times": [
+     "09:30",
+     "10:00",
+     "11:00"
+    ],
+    "rating": {
+     "avg": 5,
+     "count": 2
+    },
+    "degree": null,
+    "gender": "f",
+    "specs": [
+     "Стоматолог-ортодонт"
+    ]
+   },
+   {
+    "id": "makarycheva-darya-aleksandrovna",
+    "name": "Макарычева Дарья Александровна",
+    "role": "Стоматолог-ортодонт",
+    "href": "/makarycheva-darya-aleksandrovna.html",
+    "photo": "@media/_astro/makarycheva-darya-aleksandrovna.Bp8qWwwe_Z1skAU5.webp",
+    "initials": "МД",
+    "groups": [
+     "stomatologiya"
+    ],
+    "addresses": [
+     "kazanskoe",
+     "novaya"
+    ],
+    "kids": false,
+    "price": 1500,
+    "since": 2012,
+    "day": "Послезавтра",
+    "times": [
+     "13:00",
+     "14:30",
+     "16:00"
+    ],
+    "rating": null,
+    "degree": null,
+    "gender": "f",
+    "specs": [
+     "Стоматолог-ортодонт"
+    ]
+   },
+   {
+    "id": "sedova-ekaterina-valerevna",
+    "name": "Седова Екатерина Валерьевна",
+    "role": "Врач терапевт",
+    "href": "/sedova-ekaterina-valerevna.html",
+    "photo": "@media/_astro/sedova-ekaterina-valerevna.DVgoHuKX_zp1Di.webp",
+    "initials": "СЕ",
+    "groups": [
+     "vzroslym"
+    ],
+    "addresses": [
+     "kazanskoe",
+     "novaya"
+    ],
+    "kids": false,
+    "price": 1700,
+    "since": 2008,
+    "day": "Завтра",
+    "times": [
+     "11:00",
+     "12:30",
+     "14:00"
+    ],
+    "rating": {
+     "avg": 4.3,
+     "count": 8
+    },
+    "degree": null,
+    "gender": "f",
+    "specs": [
+     "Терапевт"
+    ]
+   }
+  ]
+ },
+ "cases": [
+  {
+   "file": "brekety",
+   "title": "Исправление прикуса брекетами",
+   "dept": "Стоматология и ЧЛХ",
+   "deptHref": "/stomatologiya.html",
+   "bookHref": "/specialisty.html?q=%D0%A1%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%BE%D0%BB%D0%BE%D0%B3",
+   "src": "@media/ba/brekety.webp"
+  },
+  {
+   "file": "otbelivanie",
+   "title": "Отбеливание зубов",
+   "dept": "Стоматология и ЧЛХ",
+   "deptHref": "/stomatologiya.html",
+   "bookHref": "/specialisty.html?q=%D0%A1%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%BE%D0%BB%D0%BE%D0%B3",
+   "src": "@media/ba/otbelivanie.webp"
+  },
+  {
+   "file": "rinoplastika",
+   "title": "Ринопластика",
+   "dept": "Пластическая хирургия",
+   "deptHref": "/plasticheskaya-xirurgiya.html",
+   "bookHref": "/specialisty.html?group=krasota",
+   "src": "@media/ba/rinoplastika.webp"
+  },
+  {
+   "file": "blefaroplastika",
+   "title": "Блефаропластика",
+   "dept": "Пластическая хирургия",
+   "deptHref": "/plasticheskaya-xirurgiya.html",
+   "bookHref": "/specialisty.html?group=krasota",
+   "src": "@media/ba/blefaroplastika.webp"
+  },
+  {
+   "file": "otoplastika",
+   "title": "Отопластика",
+   "dept": "Пластическая хирургия",
+   "deptHref": "/plasticheskaya-xirurgiya.html",
+   "bookHref": "/specialisty.html?group=krasota",
+   "src": "@media/ba/otoplastika.webp"
+  },
+  {
+   "file": "fotoomolozhenie",
+   "title": "Фотоомоложение",
+   "dept": "Эстетическая косметология",
+   "deptHref": "/kosmetologiya.html",
+   "bookHref": "/specialisty.html?q=%D0%9A%D0%BE%D1%81%D0%BC%D0%B5%D1%82%D0%BE%D0%BB%D0%BE%D0%B3",
+   "src": "@media/ba/fotoomolozhenie.webp"
+  },
+  {
+   "file": "chistka-lica",
+   "title": "Чистка лица",
+   "dept": "Эстетическая косметология",
+   "deptHref": "/kosmetologiya.html",
+   "bookHref": "/specialisty.html?q=%D0%9A%D0%BE%D1%81%D0%BC%D0%B5%D1%82%D0%BE%D0%BB%D0%BE%D0%B3",
+   "src": "@media/ba/chistka-lica.webp"
+  },
+  {
+   "file": "halljuks",
+   "title": "Лечение вальгусной деформации стопы",
+   "dept": "Центр травматологии",
+   "deptHref": "/travmatologiya-i-ortopediya.html",
+   "bookHref": "/specialisty.html?q=%D0%A2%D1%80%D0%B0%D0%B2%D0%BC%D0%B0%D1%82%D0%BE%D0%BB%D0%BE%D0%B3",
+   "src": "@media/ba/halljuks.webp"
+  }
+ ],
+ "reviews": {
+  "avg": 4.701666666666667,
+  "avgText": "4,7",
+  "countText": "600 отзывов",
+  "note": "В макете отзывы и оценки условные. Настоящие появятся после модерации клиники.",
+  "quotes": [
+   {
+    "name": "Ирина П.",
+    "rating": 5,
+    "date": "2026-12-07",
+    "dateText": "7 декабря 2026",
+    "text": "Пришли с непонятной сыпью, врач быстро разобрался и назначил лечение. Через три дня всё прошло.",
+    "doctor": {
+     "name": "Озеров Михаил Викторович",
+     "href": "/ozerov-mihail-viktorovich.html"
+    }
+   },
+   {
+    "name": "Татьяна Н.",
+    "rating": 5,
+    "date": "2026-12-05",
+    "dateText": "5 декабря 2026",
+    "text": "Приём начался вовремя, без очереди. Всё объяснили простыми словами, на бумаге расписали назначения. Отдельное спасибо за то, что не назначили ничего лишнего.",
+    "doctor": {
+     "name": "Кукош Валентин Михайлович",
+     "href": "/kukosh-valentin-mihajlovich.html"
+    }
+   },
+   {
+    "name": "Анна К.",
+    "rating": 5,
+    "date": "2026-12-04",
+    "dateText": "4 декабря 2026",
+    "text": "Пришла с давними жалобами, которые никто толком не объяснял. Врач внимательно выслушал, посмотрел все прошлые анализы и составил понятный план обследования. Через месяц стало заметно легче.",
+    "doctor": {
+     "name": "Проничев Максим Андреевич",
+     "href": "/pronichev-maksim-andreevich.html"
+    }
+   }
+  ]
+ },
+ "footerCode": "<!-- Begin Verbox {literal} --> <script type='text/javascript'> (function(d, w, m) { window.supportAPIMethod = m; var s = d.createElement('script'); s.type ='text/javascript'; s.id = 'supportScript'; s.charset = 'utf-8'; s.async = true; var id = '4576aa0b5f2d36823af77a10aab83e95'; s.src = '//admin.verbox.ru/support/support.js?h='+id; var sc = d.getElementsByTagName('script')[0]; w[m] = w[m] || function() { (w[m].q = w[m].q || []).push(arguments); }; if (sc) sc.parentNode.insertBefore(s, sc); else d.documentElement.firstChild.appendChild(s); })(document, window, 'Verbox'); </script> <!-- {/literal} End Verbox -->"
+}

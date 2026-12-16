@@ -22,7 +22,7 @@
   let lists = $derived({ mri: zones.filter((z) => z.mri.length), ct: zones.filter((z) => z.ct.length) });
   let box = $derived(BOX[zoneId] ?? BOX.head);
   const inset = (b: [number, number, number, number], d = 0) => `inset(${b[1] - d * 0.667}% ${100 - b[2] - d}% ${100 - b[3] - d * 0.667}% ${b[0] - d}% round 14px)`;
-  const rub = (n: number) => new Intl.NumberFormat('ru-RU').format(n) + ' ₽';
+  const rub = (n: number) => n.toLocaleString('ru-RU') + ' ₽'; // toLocaleString: the WordPress copy of this card (PHP) knows it
   const from = (z: ScanZone, m: Mode) => Math.min(...z[m].map((s) => s.price));
   const book = (z: ScanZone, m: Mode) => `${bookHref}?service=${encodeURIComponent(`${NAME[m]}: ${z.title.toLowerCase()}`)}#callback`;
 

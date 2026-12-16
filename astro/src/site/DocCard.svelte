@@ -12,7 +12,7 @@
 
   const plural = (n: number, one: string, few: string, many: string) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many; };
   const fmt = (n: number) => n.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const rub = (n: number) => new Intl.NumberFormat('ru-RU').format(n) + ' ₽';
+  const rub = (n: number) => n.toLocaleString('ru-RU') + ' ₽'; // toLocaleString: the WordPress copy of this card (PHP) knows it
   const ADDR: Record<string, string> = { kazanskoe: 'Казанское ш., 7 к1', novaya: 'Новая, 28', varvarskaya: 'Варварская, 13', piskunova: 'Пискунова, 21/2' };
 
   const exp = $derived(d.since ? 2026 - d.since : 0);

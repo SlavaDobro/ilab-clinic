@@ -1,6 +1,6 @@
 <script lang="ts">
-  // Home banner: three slides the visitor turns himself (swipe, buttons). No autoplay.
-  export interface HeroSlide { id: string; tab: string; title: string; text: string; price?: string; img: string; cta: string; href: string; cta2?: string; href2?: string }
+  // Home banner (src/srcM: photos chosen in the WordPress admin): three slides the visitor turns himself (swipe, buttons). No autoplay.
+  export interface HeroSlide { id: string; tab: string; title: string; text: string; price?: string; img: string; src?: string; srcM?: string; cta: string; href: string; cta2?: string; href2?: string }
   let { slides, imgBase }: { slides: HeroSlide[]; imgBase: string } = $props();
   let track: HTMLElement;
   let cur = $state(0);
@@ -13,8 +13,8 @@
     {#each slides as s, i (s.id)}
       <div class="hs-slide" role="group" aria-label={`${i + 1} из ${slides.length}: ${s.tab}`} inert={i !== cur}>
         <picture>
-          <source media="(max-width: 760px)" srcset={`${imgBase}/${s.img}-m.webp`} width="700" height="800" />
-          <img src={`${imgBase}/${s.img}.webp`} width="1536" height="1024" alt="" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'low' : 'high'} decoding="async" />
+          <source media="(max-width: 760px)" srcset={s.srcM || `${imgBase}/${s.img}-m.webp`} width="700" height="800" />
+          <img src={s.src || `${imgBase}/${s.img}.webp`} width="1536" height="1024" alt="" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'low' : 'high'} decoding="async" />
         </picture>
         <div class="hs-txt">
           <svelte:element this={i ? 'h2' : 'h1'} class="c-display">{s.title}</svelte:element>

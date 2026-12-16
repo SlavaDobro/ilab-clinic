@@ -35,6 +35,7 @@ services:
     volumes:
       - site:/var/www/html
       - ./dist:/dist:ro
+      - ./ilab-home:/var/www/html/wp-content/plugins/ilab-home
   cli:
     image: wordpress:cli-php8.3
     profiles: [tools]
@@ -44,4 +45,5 @@ services:
     volumes:
       - site:/var/www/html
       - ./dist:/dist:ro
+      - ./ilab-home:/var/www/html/wp-content/plugins/ilab-home
 volumes: { db: {}, site: {} }

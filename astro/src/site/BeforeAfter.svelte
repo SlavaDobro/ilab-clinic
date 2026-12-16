@@ -1,12 +1,12 @@
 <script lang="ts">
   // «До и после»: one big comparison with a draggable border and a list of cases.
   // Pictures hold «до» on the left half and «после» on the right half (public/ba/*.webp). They are illustrations, and the caption says so.
-  export interface Case { file: string; title: string; dept?: string; deptHref?: string; bookHref: string | null }
+  export interface Case { file: string; src?: string; title: string; dept?: string; deptHref?: string; bookHref: string | null }
   let { cases, base }: { cases: Case[]; base: string } = $props();
   let i = $state(0);
   let v = $state(50);
   let c = $derived(cases[i]);
-  const src = (f: string) => `${base}/ba/${f}.webp`;
+  const src = (x: Case) => x.src || `${base}/ba/${x.file}.webp`; // src: a picture chosen in the WordPress admin
   function pick(k: number) { i = k; v = 50; }
 </script>
 
@@ -14,14 +14,14 @@
   {#if cases.length > 1}
     <ul class="ba-list" aria-label="Примеры">
       {#each cases as x, k (x.file)}
-        <li><button type="button" aria-pressed={k === i} onclick={() => pick(k)}><span class="ba-th"><img src={src(x.file)} alt="" loading="lazy" width="120" height="75" /></span><span>{x.title}</span></button></li>
+        <li><button type="button" aria-pressed={k === i} onclick={() => pick(k)}><span class="ba-th"><img src={src(x)} alt="" loading="lazy" width="120" height="75" /></span><span>{x.title}</span></button></li>
       {/each}
     </ul>
   {/if}
   <div class="ba-view" style:--v={`${v}%`}>
     {#key c.file}
-      <img class="ba-img ba-img--after" src={src(c.file)} alt={`${c.title}: после, иллюстрация`} loading="lazy" width="1200" height="750" />
-      <span class="ba-clip"><img class="ba-img" src={src(c.file)} alt={`${c.title}: до, иллюстрация`} loading="lazy" width="1200" height="750" /></span>
+      <img class="ba-img ba-img--after" src={src(c)} alt={`${c.title}: после, иллюстрация`} loading="lazy" width="1200" height="750" />
+      <span class="ba-clip"><img class="ba-img" src={src(c)} alt={`${c.title}: до, иллюстрация`} loading="lazy" width="1200" height="750" /></span>
     {/key}
     <span class="ba-tag ba-tag--b" aria-hidden="true">До</span><span class="ba-tag ba-tag--a" aria-hidden="true">После</span>
     <span class="ba-line" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" /></svg></i></span>
