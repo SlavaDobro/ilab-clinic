@@ -1,0 +1,493 @@
+from,to,code,note
+/hasyanov-ramil-hajdyarovich.html,/specialisty.html,301,если врач не работает
+/shherbakova-svetlana-vladimirovna.html,/specialisty.html,301,если врач не работает
+/sidorova-elena-valerevna.html,/specialisty.html,301,если врач не работает
+/zamotaeva-oksana-vladimirovna.html,/specialisty.html,301,если врач не работает
+/kompyuternaya-tomografiya-po-oms.html,/diagnostika.html,301,только если страницу не переносим
+/oksid-dioksid-cirkoniya.html,/stomatologiya.html,301,только если страницу не переносим
+/allergolog-immunolog.html,/imagekroha.html,301,только если страницу не переносим
+/brekety-v-rannem-vozraste.html,/imagekroha.html,301,только если страницу не переносим
+/dermatovenerolog.html,/imagekroha.html,301,только если страницу не переносим
+/detskaya-otolaringologiya.html,/imagekroha.html,301,только если страницу не переносим
+/detskoe-poliklinicheskoe-otdelenie.html,/imagekroha.html,301,только если страницу не переносим
+/endokrinolog.html,/imagekroha.html,301,только если страницу не переносим
+/funkcionalnaya-diagnostika.html,/imagekroha.html,301,только если страницу не переносим
+/gastroenterolog.html,/imagekroha.html,301,только если страницу не переносим
+/ginekolog.html,/imagekroha.html,301,только если страницу не переносим
+/imidzhkroxa-detskaya-stomatologiya.html,/imagekroha.html,301,только если страницу не переносим
+/kardiolog.html,/imagekroha.html,301,только если страницу не переносим
+/laboratornaya-diagnostika.html,/imagekroha.html,301,только если страницу не переносим
+/lechenie-kariesa.html,/imagekroha.html,301,только если страницу не переносим
+/lechenie-zubov-vo-sne.html,/imagekroha.html,301,только если страницу не переносим
+/manualnyj-terapevt.html,/imagekroha.html,301,только если страницу не переносим
+/massazhist.html,/imagekroha.html,301,только если страницу не переносим
+/nefrolog.html,/imagekroha.html,301,только если страницу не переносим
+/nevrolog.html,/imagekroha.html,301,только если страницу не переносим
+/oftalmolog.html,/imagekroha.html,301,только если страницу не переносим
+/onkolog.html,/imagekroha.html,301,только если страницу не переносим
+/patronazh.html,/imagekroha.html,301,только если страницу не переносим
+/pediatriya.html,/imagekroha.html,301,только если страницу не переносим
+/profgigiena-polosti-rta.html,/imagekroha.html,301,только если страницу не переносим
+/travmatolog-ortoped.html,/imagekroha.html,301,только если страницу не переносим
+/urolog-androlog.html,/imagekroha.html,301,только если страницу не переносим
+/vakcinaciya.html,/imagekroha.html,301,только если страницу не переносим
+/xirurg.html,/imagekroha.html,301,только если страницу не переносим
+/angiografiya-sosudov.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/dentalnyj-tomograf.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/elektroentsefalografiya-eeg.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/elektrokardiografiya-ekg.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/endoskopicheskie-issledovaniya.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/fgds.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/gsg.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/holangiopankreatografiya.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/kardiotokografiya-ktg.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/kolonoskopiya.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/kompyuternaya-tomografiya.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/kt-angiografiya-sosudov-mozga.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/magnitno-rezonansnaya-tomografiya.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mammografiya.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mestnaya-anesteziya.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-detyam.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-gipofiza.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-glaznyh-orbit.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-golovnogo-mozga.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-gortanoglotki.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-grudnogo-otdela-pozvonochnika.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-holangiografiya.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-kolennogo-sustava.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-kopchika.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-kresttsovo-podvzdoshnyh-sochlenenij.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-loktevogo-sustava.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-molochnoj-zhelezy.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-moshonki.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-nadpochechnikov.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-okolonosovyh-pazuh.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-organov-bryushnoj-polosti.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-organov-malogo-taza.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-pochek.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-podzheludochnoj-zhelezy.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-poyasnichno-kresttsovogo-otdela-pozvonochnika.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-pozvonochnika.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-shejnogo-otdela-pozvonochnika.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-spinnogo-mozga.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-sustavov.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mrt-tazobedrennyh-sustavov.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-bryushnoj-aorty.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-dentalnaya.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-glaznyh-orbit.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-golenostopnogo-sustava.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-golovnogo-mozga.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-gortani.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-grudnogo-otdela-pozvonochnika.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-grudnoj-aorty.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-grudnoj-kletki.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-kistej.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-kolennogo-sustava.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-kostej-bedra.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-kostej-goleni.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-kostej-plecha.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-kostej-predplechya.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-kostej-taza.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-kresttsovo-podvzdoshnyh-sochlenenij.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-litsevogo-skeleta.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-loktevogo-sustava.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-luchezapyastnogo-sustava.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-myagkih-tkanej-shei.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-organov-bryushnoj-polosti.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-organov-grudnoj-polosti.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-organov-malogo-taza.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-plechevogo-sustava.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-poyasnichno-kresttsovogo-otdela.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-pridatochnyh-pazuh-nosa.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-reber-klyuchitsy-grudiny.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-shejnogo-otdela-pozvonochnika.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-shhitovidnoj-zhelezy.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-stop.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-tazobedrennyh-sustavov.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-treh-segmentov-pozvonochnika.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-visochnoj-kosti.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/mskt-zabryushinnogo-prostranstva.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/rentgen-bryushnoj-polosti.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/rentgen-detyam.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/rentgen-grudnoj-kletki.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/rentgen-kostej-i-sustavov.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/rentgen-pozvonochnika.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/rentgen-zheludka.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/rentgen.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/uzi-3d4d.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/uzi-bryushnoj-polosti.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/uzi-matki-i-pridatkov.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/uzi-molochnyx-zhelez.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/uzi-organov-malogo-taza.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/uzi-pecheni.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/uzi-perifericheskih-nervov.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/uzi-ploda-pri-beremennosti.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/uzi-pochek.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/uzi-prostaty.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/uzi-serdca.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/uzi-shhitovidnoj-zhelezy.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/uzi-sosudov-shei-i-golovy.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/uzi-yaichnikov.html,/diagnosticheskoe-otdelenie.html,301,только если страницу не переносим
+/analizy-pered-eko-po-oms.html,/woman.html,301,только если страницу не переносим
+/analizy-pri-beremennosti.html,/woman.html,301,только если страницу не переносим
+/analizy-pri-planirovanii-beremennosti.html,/woman.html,301,только если страницу не переносим
+/eko-po-oms-dlya-inogorodnih.html,/woman.html,301,только если страницу не переносим
+/eko-po-oms.html,/woman.html,301,только если страницу не переносим
+/eko-v-imidzhlab.html,/woman.html,301,только если страницу не переносим
+/esteticheskaya-ginekologiya.html,/woman.html,301,только если страницу не переносим
+/gisteroskopiya-i-gisterorezektoskopiya.html,/woman.html,301,только если страницу не переносим
+/inseminaciya.html,/woman.html,301,только если страницу не переносим
+/kontracepciya.html,/woman.html,301,только если страницу не переносим
+/lazernoe-omolozhenie-vlagalishha.html,/woman.html,301,только если страницу не переносим
+/lazernyj-hetching.html,/woman.html,301,только если страницу не переносим
+/lechenie-kisty-bartolinevoj-zhelezy.html,/woman.html,301,только если страницу не переносим
+/lechenie-laktostaza.html,/woman.html,301,только если страницу не переносим
+/mammologiya.html,/woman.html,301,только если страницу не переносим
+/obsledovanie-pered-vrt.html,/woman.html,301,только если страницу не переносим
+/predimplantatsionnaya-geneticheskaya-diagnostika.html,/woman.html,301,только если страницу не переносим
+/prichiny-zhenskogo-besplodiya.html,/woman.html,301,только если страницу не переносим
+/reproduktologiyalechenie-besplodiya.html,/woman.html,301,только если страницу не переносим
+/shkola-budushhix-mam.html,/woman.html,301,только если страницу не переносим
+/vedenie-beremennosti.html,/woman.html,301,только если страницу не переносим
+/allergodiagnostika.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/analiz-krovi-antitela-igm-igg.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/bak-posevy.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/diagnostika-otdelnyh-vidov-zabolevanij.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/diagnostika-posle-covid-19.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/geneticheskie-issledovaniya-embrionov.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/geneticheskie-issledovaniya-po-bukkalnomu-epiteliyu.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/geneticheskie-issledovaniya-po-krovi.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/geneticheskie-issledovaniya.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/issledovaniya-kala.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/issledovaniya-krovi.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/issledovaniya-mochepolovogo-otdelyaemogo.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/issledovaniya-mochi.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/issledovaniya-mokroty.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/issledovaniya-nogtej-resnits-soskobov-s-kozhi.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/kompleksnye-laboratornye-obsledovaniya.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/obshhie-kompleksnye-obsledovaniya.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/obsledovanie-na-covid-19.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/obsledovanie-na-vich.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/obsledovaniya-muzhchin.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/obsledovaniya-na-infektsii-peredayushhiesya-polovym-putem.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/obsledovaniya-pered-eko-iksi.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/obsledovaniya-pered-himioterapiej.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/obsledovaniya-pered-operatsiej.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/obsledovaniya-pered-shkoloj-detskim-sadom-sektsiej-sorevnovaniyami-bassejnom.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/obsledovaniya-zhenshhin.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/onkodiagnostika.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/podgotovka-k-analizam.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/prenatalnye-skriningi.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/ptsr-test-covid-19.html,/laboratornye-issledovaniya.html,301,только если страницу не переносим
+/apparatnoe-promyvanie-nebnyh-mindalin.html,/lor-otdelenie.html,301,только если страницу не переносим
+/diagnosticheskaya-videoendorinoskopiya.html,/lor-otdelenie.html,301,только если страницу не переносим
+/endoskopicheskaya-podslizistaya-rezektsiya-grebnya-nosovoj-peregorodki.html,/lor-otdelenie.html,301,только если страницу не переносим
+/endoskopicheskoe-udalenie-novoobrazovaniya-polosti-nosa-i-nosoglotki.html,/lor-otdelenie.html,301,только если страницу не переносим
+/endoskopiya-polosti-nosa.html,/lor-otdelenie.html,301,только если страницу не переносим
+/endoskopiya.html,/lor-otdelenie.html,301,только если страницу не переносим
+/kateterizatsiya-pridatochnyh-pazuh-nosa.html,/lor-otdelenie.html,301,только если страницу не переносим
+/konhotomiya-nosa.html,/lor-otdelenie.html,301,только если страницу не переносим
+/lechenie-sinusitov.html,/lor-otdelenie.html,301,только если страницу не переносим
+/podslizistaya-vazotomiya-nosovyh-rakovin.html,/lor-otdelenie.html,301,только если страницу не переносим
+/produvanie-sluhovyh-trub.html,/lor-otdelenie.html,301,только если страницу не переносим
+/punktsiya-okolonosovyh-pazuh.html,/lor-otdelenie.html,301,только если страницу не переносим
+/udalenie-adenoidov.html,/lor-otdelenie.html,301,только если страницу не переносим
+/udalenie-chuzherodnyh-tel-iz-uha.html,/lor-otdelenie.html,301,только если страницу не переносим
+/udalenie-nebnyh-mindalin.html,/lor-otdelenie.html,301,только если страницу не переносим
+/udalenie-sernoj-probki.html,/lor-otdelenie.html,301,только если страницу не переносим
+/vnutrinosovaya-blokada.html,/lor-otdelenie.html,301,только если страницу не переносим
+/meditsinskie-osmotry-dlya-organizatsij.html,/meditsinskie-spravki.html,301,только если страницу не переносим
+/sanatorno-kurortnye-karty.html,/meditsinskie-spravki.html,301,только если страницу не переносим
+/spravka-v-shkolu-detskij-sad.html,/meditsinskie-spravki.html,301,только если страницу не переносим
+/spravki-dlya-gibdd.html,/meditsinskie-spravki.html,301,только если страницу не переносим
+/spravki-na-oruzhie.html,/meditsinskie-spravki.html,301,только если страницу не переносим
+/spravki-v-lager.html,/meditsinskie-spravki.html,301,только если страницу не переносим
+/falloprotezirovanie.html,/urologiya.html,301,только если страницу не переносим
+/lechenie-adenomi-prostati.html,/urologiya.html,301,только если страницу не переносим
+/lechenie-besplodiya.html,/urologiya.html,301,только если страницу не переносим
+/lechenie-prostatita.html,/urologiya.html,301,только если страницу не переносим
+/utolshhenie-polovogo-chlena.html,/urologiya.html,301,только если страницу не переносим
+/uvelichenie-polovogo-chlena.html,/urologiya.html,301,только если страницу не переносим
+/vodyanka-yaichek.html,/urologiya.html,301,только если страницу не переносим
+/vosstanovlenie-potentsii.html,/urologiya.html,301,только если страницу не переносим
+/zabolevaniya-mochevogo-puzyrya.html,/urologiya.html,301,только если страницу не переносим
+/lechenie-prikusa-esteticheskimi-breketami.html,/ortodonticheskaya-klinika.html,301,только если страницу не переносим
+/lechenie-prikusa-metallicheskimi-breketami.html,/ortodonticheskaya-klinika.html,301,только если страницу не переносим
+/ortodonticheskie-plastinki-dlya-detej.html,/ortodonticheskaya-klinika.html,301,только если страницу не переносим
+/primescan.html,/ortodonticheskaya-klinika.html,301,только если страницу не переносим
+/rayface.html,/ortodonticheskaya-klinika.html,301,только если страницу не переносим
+/tsifrovaya-diagnostika.html,/ortodonticheskaya-klinika.html,301,только если страницу не переносим
+/blefaroplastika.html,/plasticheskaya-xirurgiya.html,301,только если страницу не переносим
+/mammoplastika.html,/plasticheskaya-xirurgiya.html,301,только если страницу не переносим
+/otoplastika.html,/plasticheskaya-xirurgiya.html,301,только если страницу не переносим
+/rinoplastika.html,/plasticheskaya-xirurgiya.html,301,только если страницу не переносим
+/ad-monitoring.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/aritmolog.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/cardiology.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/check-up-diagnostika.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/dermatovenerologiya.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/ekg-monitoring.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/endokrinologiya.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/gastroehnterolog.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/gematolog.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/iglorefleksoterapevt.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/infekcii-kozhi.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/infektsionist.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/kardiologiya.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/kineziotejpirovanie.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/lechenie-borodavok.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/lechenie-gepatita.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/lechenie-psoriaza.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/manualnaya-terapiya.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/massaz.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/nevrologiya.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/novoobrazovaniya-kozhi.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/oftalmologiya.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/otolaringologiya.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/proktolog.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/refleksoterapiya.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/revmatolog.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/terapevt.html,/poliklinicheskoe-otdelenie.html,301,только если страницу не переносим
+/3d-skanirovanie-zubov.html,/stomatologiya.html,301,только если страницу не переносим
+/brekety.html,/stomatologiya.html,301,только если страницу не переносим
+/chelyustno-licevaya-xirurgiya.html,/stomatologiya.html,301,только если страницу не переносим
+/implantaciya-zubov.html,/stomatologiya.html,301,только если страницу не переносим
+/ispravlenie-s-pomoshhyu-invisalign.html,/stomatologiya.html,301,только если страницу не переносим
+/ispravlenie-s-pomoshhyu-star-smile.html,/stomatologiya.html,301,только если страницу не переносим
+/keramicheskie-brekety.html,/stomatologiya.html,301,только если страницу не переносим
+/lazernaya-stomatologiya.html,/stomatologiya.html,301,только если страницу не переносим
+/lazernoe-otbelivanie.html,/stomatologiya.html,301,только если страницу не переносим
+/lyuminiry.html,/stomatologiya.html,301,только если страницу не переносим
+/metallicheskie-brekety.html,/stomatologiya.html,301,только если страницу не переносим
+/metallokeramicheskie-koronki.html,/stomatologiya.html,301,только если страницу не переносим
+/ortodonticheskie-plastinki.html,/stomatologiya.html,301,только если страницу не переносим
+/ortodontiya.html,/stomatologiya.html,301,только если страницу не переносим
+/ortopedicheskaya-stomatologiya.html,/stomatologiya.html,301,только если страницу не переносим
+/otbelivanie-zubov-zoom-4.html,/stomatologiya.html,301,только если страницу не переносим
+/otbelivanie-zubov.html,/stomatologiya.html,301,только если страницу не переносим
+/parodontologiya.html,/stomatologiya.html,301,только если страницу не переносим
+/plazmolifting.html,/stomatologiya.html,301,только если страницу не переносим
+/protezirovanie-na-implantax.html,/stomatologiya.html,301,только если страницу не переносим
+/sapfirovye-brekety.html,/stomatologiya.html,301,только если страницу не переносим
+/semnoe-protezirovanie.html,/stomatologiya.html,301,только если страницу не переносим
+/terapevticheskaya-stomatologiya.html,/stomatologiya.html,301,только если страницу не переносим
+/viniry.html,/stomatologiya.html,301,только если страницу не переносим
+/artroskopicheskaya-meniskektomiya-kolennogo-sustava.html,/travmatologiya-i-ortopediya.html,301,только если страницу не переносим
+/artroskopiya-kolennogo-i-loktevogo-sustava.html,/travmatologiya-i-ortopediya.html,301,только если страницу не переносим
+/artroskopiya-tazobedrennogo-sustava.html,/travmatologiya-i-ortopediya.html,301,только если страницу не переносим
+/ctelki-formtotiks.html,/travmatologiya-i-ortopediya.html,301,только если страницу не переносим
+/endoprotezirovanie-plechevogo-sustava.html,/travmatologiya-i-ortopediya.html,301,только если страницу не переносим
+/lechenie-halyusa-valgusa-bez-operatsii.html,/travmatologiya-i-ortopediya.html,301,только если страницу не переносим
+/opuholi-oporno-dvigatelnogo-apparata.html,/travmatologiya-i-ortopediya.html,301,только если страницу не переносим
+/ortopediya.html,/travmatologiya-i-ortopediya.html,301,только если страницу не переносим
+/perelomy-konechnostej.html,/travmatologiya-i-ortopediya.html,301,только если страницу не переносим
+/protezirovanie-kolennogo-sustava.html,/travmatologiya-i-ortopediya.html,301,только если страницу не переносим
+/protezirovanie-tazobedrennogo-sustava.html,/travmatologiya-i-ortopediya.html,301,только если страницу не переносим
+/reabilitatsiya-s-pomoshhyu-elgos.html,/travmatologiya-i-ortopediya.html,301,только если страницу не переносим
+/svf-terapiya-kolennogo-sustava.html,/travmatologiya-i-ortopediya.html,301,только если страницу не переносим
+/svf-terapiya-tazobedrennogo-sustava.html,/travmatologiya-i-ortopediya.html,301,только если страницу не переносим
+/trepanobiopsiya.html,/travmatologiya-i-ortopediya.html,301,только если страницу не переносим
+/udalenie-kostochki-na-nogah.html,/travmatologiya-i-ortopediya.html,301,только если страницу не переносим
+/vpravlenie-vyvihov.html,/travmatologiya-i-ortopediya.html,301,только если страницу не переносим
+/vvedenie-preparatov.html,/travmatologiya-i-ortopediya.html,301,только если страницу не переносим
+/elektrostaticheskij-massazh.html,/fizioterapiya.html,301,только если страницу не переносим
+/fizioterapevt.html,/fizioterapiya.html,301,только если страницу не переносим
+/magnitno-volnovoj-massazh.html,/fizioterapiya.html,301,только если страницу не переносим
+/flebologiya.html,/flebologicheskoe-otdelenie.html,301,только если страницу не переносим
+/lazernoe-lechenie-varikoza.html,/flebologicheskoe-otdelenie.html,301,только если страницу не переносим
+/lechenie-varikoza.html,/flebologicheskoe-otdelenie.html,301,только если страницу не переносим
+/miniflebektomiya.html,/flebologicheskoe-otdelenie.html,301,только если страницу не переносим
+/skleroterapiya.html,/flebologicheskoe-otdelenie.html,301,только если страницу не переносим
+/ateroskleroz.html,/tsentr-kardiologii.html,301,только если страницу не переносим
+/chreskozhnye-vmeshatelstva.html,/tsentr-kardiologii.html,301,только если страницу не переносим
+/endovaskulyarnaya-hirurgiya.html,/tsentr-kardiologii.html,301,только если страницу не переносим
+/infarkt-miokarda.html,/tsentr-kardiologii.html,301,только если страницу не переносим
+/ishemicheskaya-bolezn-serdtsa.html,/tsentr-kardiologii.html,301,только если страницу не переносим
+/koronarografiya.html,/tsentr-kardiologii.html,301,только если страницу не переносим
+/selektivnaya-koronarografiya.html,/tsentr-kardiologii.html,301,только если страницу не переносим
+/stenokardiya.html,/tsentr-kardiologii.html,301,только если страницу не переносим
+/veloergometriya.html,/tsentr-kardiologii.html,301,только если страницу не переносим
+/dekrement-test.html,/tsentr-nejrohirurgii.html,301,только если страницу не переносим
+/elektronejromiografiya-enmg-litsevogo-nerva.html,/tsentr-nejrohirurgii.html,301,только если страницу не переносим
+/elektronejromiografiya-nizhnih-konechnostej.html,/tsentr-nejrohirurgii.html,301,только если страницу не переносим
+/elektronejromiografiya-verhnih-konechnostej.html,/tsentr-nejrohirurgii.html,301,только если страницу не переносим
+/gryzha-diskov-pozvonochnika.html,/tsentr-nejrohirurgii.html,301,только если страницу не переносим
+/igolchataya-elektronejromiografiya.html,/tsentr-nejrohirurgii.html,301,только если страницу не переносим
+/lechenie-osteohondroza-pozvonochnika.html,/tsentr-nejrohirurgii.html,301,только если страницу не переносим
+/lechenie-osteoporoza-i-perelomov-pozvonkov.html,/tsentr-nejrohirurgii.html,301,только если страницу не переносим
+/lechenie-spondilolisteza-pozvonochnika.html,/tsentr-nejrohirurgii.html,301,только если страницу не переносим
+/lechenie-stenoza-pozvonochnogo-kanala.html,/tsentr-nejrohirurgii.html,301,только если страницу не переносим
+/programmy-reabilitatsii.html,/tsentr-reabilitatsii.html,301,только если страницу не переносим
+/analiz-krovi-na-onkomarkery.html,/tsentr-onkologii.html,301,только если страницу не переносим
+/apparatnaya-diagnostika.html,/tsentr-onkologii.html,301,только если страницу не переносим
+/biopsiya.html,/tsentr-onkologii.html,301,только если страницу не переносим
+/gistologiya.html,/tsentr-onkologii.html,301,только если страницу не переносим
+/himioterapiya.html,/tsentr-onkologii.html,301,только если страницу не переносим
+/hirurgicheskoe-lechenie.html,/tsentr-onkologii.html,301,только если страницу не переносим
+/obshheklinicheskie-analizy-krovi.html,/tsentr-onkologii.html,301,только если страницу не переносим
+/onko-diagnostika.html,/tsentr-onkologii.html,301,только если страницу не переносим
+/appendektomiya.html,/xirurgiya.html,301,только если страницу не переносим
+/artrozy.html,/xirurgiya.html,301,только если страницу не переносим
+/biopsiya-molochnoj-zhelezy.html,/xirurgiya.html,301,только если страницу не переносим
+/biopsiya-shhitovidnoj-zhelezy.html,/xirurgiya.html,301,только если страницу не переносим
+/holetsistektomiya.html,/xirurgiya.html,301,только если страницу не переносим
+/laparoskopicheskie-operatsii.html,/xirurgiya.html,301,только если страницу не переносим
+/laparoskopiya-ginekologii.html,/xirurgiya.html,301,только если страницу не переносим
+/lazernoe-udalenie-rodinok-i-papillom.html,/xirurgiya.html,301,только если страницу не переносим
+/lechenie-gemorroya.html,/xirurgiya.html,301,только если страницу не переносим
+/lechenie-varikotsele.html,/xirurgiya.html,301,только если страницу не переносим
+/obrezanie-krajnej-ploti.html,/xirurgiya.html,301,только если страницу не переносим
+/pho-ran.html,/xirurgiya.html,301,только если страницу не переносим
+/prp-terapiya.html,/xirurgiya.html,301,только если страницу не переносим
+/punktsiya-krupnogo-sustava.html,/xirurgiya.html,301,только если страницу не переносим
+/rezektsiya-molochnyh-zhelez.html,/xirurgiya.html,301,только если страницу не переносим
+/rezektsiya-shhitovidnoj-zhelezy.html,/xirurgiya.html,301,только если страницу не переносим
+/sinovity.html,/xirurgiya.html,301,только если страницу не переносим
+/snyatie-shvov.html,/xirurgiya.html,301,только если страницу не переносим
+/udalenie-kleshha.html,/xirurgiya.html,301,только если страницу не переносим
+/udalenie-novoobrazovanij-kozhi.html,/xirurgiya.html,301,только если страницу не переносим
+/udalenie-pahovyh-gryzh.html,/xirurgiya.html,301,только если страницу не переносим
+/udalenie-pupochnoj-gryzhi.html,/xirurgiya.html,301,только если страницу не переносим
+/vazektomiya.html,/xirurgiya.html,301,только если страницу не переносим
+/vnutrisustavnoe-vvedenie-preparatov.html,/xirurgiya.html,301,только если страницу не переносим
+/zabolevaniya-oporno-dvigatelnoj-sistemy.html,/xirurgiya.html,301,только если страницу не переносим
+/allergicheskie-zabolevaniya-kozhi.html,/kosmetologiya.html,301,только если страницу не переносим
+/apparatnaya-korrektsiya-tela.html,/kosmetologiya.html,301,только если страницу не переносим
+/aptos-nano.html,/kosmetologiya.html,301,только если страницу не переносим
+/atopicheskij-dermatit.html,/kosmetologiya.html,301,только если страницу не переносим
+/biorevitalizaciya-gialuronovoj-kislotoj.html,/kosmetologiya.html,301,только если страницу не переносим
+/bolezni-kozhi-lica.html,/kosmetologiya.html,301,только если страницу не переносим
+/chistka-lica.html,/kosmetologiya.html,301,только если страницу не переносим
+/endoskopicheskaya-podtyazhka-lica.html,/kosmetologiya.html,301,только если страницу не переносим
+/fotoepilyaciya.html,/kosmetologiya.html,301,только если страницу не переносим
+/fotoomolozhenie.html,/kosmetologiya.html,301,только если страницу не переносим
+/hifu-terapiya.html,/kosmetologiya.html,301,только если страницу не переносим
+/inekcii-botox-ukoly.html,/kosmetologiya.html,301,только если страницу не переносим
+/kapillyary-na-lice.html,/kosmetologiya.html,301,только если страницу не переносим
+/konturnaya-plastika.html,/kosmetologiya.html,301,только если страницу не переносим
+/korrekciya-figury.html,/kosmetologiya.html,301,только если страницу не переносим
+/kosmeticheskij-piling-lica.html,/kosmetologiya.html,301,только если страницу не переносим
+/kosmetologiya-lica.html,/kosmetologiya.html,301,только если страницу не переносим
+/kozhnyj-zud.html,/kosmetologiya.html,301,только если страницу не переносим
+/kseomin-xeomin.html,/kosmetologiya.html,301,только если страницу не переносим
+/lazernaya-epilyaciya.html,/kosmetologiya.html,301,только если страницу не переносим
+/lazernaya-shlifovka-rubtsov.html,/kosmetologiya.html,301,только если страницу не переносим
+/lazernoe-omolozhenie.html,/kosmetologiya.html,301,только если страницу не переносим
+/lechenie-gipergidroza.html,/kosmetologiya.html,301,только если страницу не переносим
+/lechenie-kozhi-golovy.html,/kosmetologiya.html,301,только если страницу не переносим
+/lechenie-ot-vypadeniya-volos.html,/kosmetologiya.html,301,только если страницу не переносим
+/lifting-lica.html,/kosmetologiya.html,301,только если страницу не переносим
+/lifting-tela.html,/kosmetologiya.html,301,только если страницу не переносим
+/lifting-zhivota.html,/kosmetologiya.html,301,только если страницу не переносим
+/lipofiling.html,/kosmetologiya.html,301,только если страницу не переносим
+/liposakciya.html,/kosmetologiya.html,301,только если страницу не переносим
+/massazh-lica.html,/kosmetologiya.html,301,только если страницу не переносим
+/mezoterapiya.html,/kosmetologiya.html,301,только если страницу не переносим
+/morshhiny-pod-glazami.html,/kosmetologiya.html,301,только если страницу не переносим
+/obertivanie-tela-vodoraslyami-guam.html,/kosmetologiya.html,301,только если страницу не переносим
+/pigmentnye-pyatna-na-kozhe.html,/kosmetologiya.html,301,только если страницу не переносим
+/piling-lica-v-salone.html,/kosmetologiya.html,301,только если страницу не переносим
+/piling-lica.html,/kosmetologiya.html,301,только если страницу не переносим
+/piling-tela.html,/kosmetologiya.html,301,только если страницу не переносим
+/plazmalifting.html,/kosmetologiya.html,301,только если страницу не переносим
+/rastyazhki-na-kozhe.html,/kosmetologiya.html,301,только если страницу не переносим
+/shelushenie-kozhi-na-lice.html,/kosmetologiya.html,301,только если страницу не переносим
+/sprs.html,/kosmetologiya.html,301,только если страницу не переносим
+/sredstva-ot-vypadeniya-volos.html,/kosmetologiya.html,301,только если страницу не переносим
+/suxaya-kozha-lica.html,/kosmetologiya.html,301,только если страницу не переносим
+/suxaya-kozha-na-nogax.html,/kosmetologiya.html,301,только если страницу не переносим
+/tipy-kozhi-lica.html,/kosmetologiya.html,301,только если страницу не переносим
+/udalenie-pigmenta-lazerom.html,/kosmetologiya.html,301,только если страницу не переносим
+/udalenie-sosudistyh-obrazovanij.html,/kosmetologiya.html,301,только если страницу не переносим
+/udalenie-sosudistyh-zvezdochek.html,/kosmetologiya.html,301,только если страницу не переносим
+/uvelichenie-gub.html,/kosmetologiya.html,301,только если страницу не переносим
+/uxod-za-kozhej-lica.html,/kosmetologiya.html,301,только если страницу не переносим
+/uxod-za-kozhej-posle-30-let.html,/kosmetologiya.html,301,только если страницу не переносим
+/volosy-na-lice-u-zhenshhin.html,/kosmetologiya.html,301,только если страницу не переносим
+/zhirnaya-kozha-lica.html,/kosmetologiya.html,301,только если страницу не переносим
+/14-fevralya-1600-vyezdnaya-lekciya-shkoly-mam.html,/woman.html,301,
+/17-fevralya-v-1100-grudnoe-vskarmlivanie-besplatnyj-seminar-dlya-vsex-zhelayushhix.html,/woman.html,301,
+/28-03-2016g-sostoyalsya-seminar-v-klinike-imid.html,/,301,
+/345-avgusta-2016-goda-chego-nuzhno-boyatsya-pr.html,/woman.html,301,
+/404-2.html,/imagekroha.html,301,
+/8-marta-check-up.html,/specialnye-predlogeniya.html,301,
+/besplatnyj-seminar-po-voprosam-besplodiya.html,/woman.html,301,
+/detskoe-otdelenie-price.html,/ceny.html?dept=imagekroha,301,
+/diagnosticheskoe-otdelenie-ceny.html,/ceny.html?dept=diagnosticheskoe-otdelenie,301,
+/docs-dogovor.html,/patsientam.html,301,
+/eko-iksi-pod-klyuch.html,/woman.html,301,
+/eko-prosto.html,/woman.html,301,
+/ekstrakorporalnaya-magnitnaya-stimulyatsiya.html,/imagekroha.html,301,
+/endokrinologicheskoe-otdelenie.html,/ceny.html?dept=poliklinicheskoe-otdelenie,301,
+/fimoza-polovyh-organov-malchikov.html,/urologiya.html,301,
+/fizioterapevticheskoe-otdelenie.html,/fizioterapiya.html,301,
+/flebologicheskoe-otdelenie-ceny.html,/flebologicheskoe-otdelenie.html,301,
+/ginekologicheskoe-otdelenie.html,/ceny.html?dept=woman,301,
+/kardiologicheskoe-otdelenie.html,/tsentr-kardiologii.html,301,
+/karioznaya-bolezn-i-nekarioznye-zabolevaniya-u-detej-i-vzroslyx.html,/stomatologiya.html,301,
+/kompyuternaya-tomografiya-tceny.html,/diagnostika.html,301,
+/konferenc-zal.html,/,301,
+/kosmetologicheskoe-otdelenie.html,/ceny.html?dept=kosmetologiya,301,
+/laboratornye-issledovaniya-2.html,/laboratornye-issledovaniya.html,301,
+/lazernaya-epilyatsiya-za-9500-rub.html,/kosmetologiya.html,301,
+/massage-stoimost.html,/fizioterapiya.html,301,
+/mobilnoe-prilozhenie.html,/patsientam.html,301,
+/nevrologicheskoe-otdelenie.html,/ceny.html?dept=poliklinicheskoe-otdelenie,301,
+/novosti.html,/,301,
+/ok.html,/,301,
+/onlajn-zapis.html,/specialisty.html,301,
+/online-zapis.html,/specialisty.html,301,
+/operatsionnyj-blok.html,/ceny.html?dept=xirurgiya,301,
+/oplata.html,/online-consult.html,301,
+/partnery.html,/,301,
+/pervyj-vizit-predstavitelej-avtors.html,/,301,
+/plasticheskaya-xirurgiya-ceny.html,/ceny.html?dept=plasticheskaya-xirurgiya,301,
+/podarochnyj-sertifikat.html,/specialnye-predlogeniya.html,301,
+/priyom-ivanova-sergeya-yurevicha.html,/specialisty.html,301,
+/revolyucionnye-resheniya.html,/,301,
+/rossijskaya-associaciya-reprodukcii-cheloveka-2016.html,/woman.html,301,
+/seminar-klinicheskie-aspekty-lecheniya-vzroslyx-pacientov-trudnosti-oshibki-i-ix-resheniya.html,/,301,
+/seminar-master-klass-estetika-myagkix-tkanej-planirovanie-i-realizaciya.html,/,301,
+/seminar-po-vkladkam-dlya-ortopedov.html,/stomatologiya.html,301,
+/seminar-upravlenie-zdorovem-cherez.html,/,301,
+/sert-admin.html,/,301,
+/sert.html,/,301,
+/sertifikat.html,/specialnye-predlogeniya.html,301,
+/specialisty-detskogo-otdeleniya.html,/imagekroha.html,301,
+/specialisty-diagnosticheskogo-otdeleniya.html,/diagnosticheskoe-otdelenie.html,301,
+/specialisty-otdeleniya-esteticheskoj-kosmetologii.html,/kosmetologiya.html,301,
+/specialisty-otdeleniya-muzhskogo-zdorovya.html,/urologiya.html,301,
+/specialisty-otdeleniya-plasticheskoj-xirurgii.html,/plasticheskaya-xirurgiya.html,301,
+/specialisty-otdeleniya-stomatologii.html,/stomatologiya.html,301,
+/specialisty-otdeleniya-zhenskogo-zdorovya.html,/woman.html,301,
+/specialisty-poliklinicheskogo-otdeleniya.html,/poliklinicheskoe-otdelenie.html,301,
+/specialisty-poliklinicheskogo-otdeleniya.html,/poliklinicheskoe-otdelenie.html,301,
+/spetsialisty-operatsionnogo-bloka.html,/xirurgiya.html,301,
+/stomatologicheskoe-otdelenie.html,/ceny.html?dept=stomatologiya,301,
+/terapevticheskoe-otdelenie.html,/ceny.html?dept=poliklinicheskoe-otdelenie,301,
+/travmatologiya-i-ortopediya-ceny.html,/ceny.html?dept=travmatologiya-i-ortopediya,301,
+/tsentr-kardiologii-tceny.html,/tsentr-kardiologii.html,301,
+/urologicheskoe-otdelenie.html,/ceny.html?dept=urologiya,301,
+/uspeh.html,/,301,
+/vyezdnaya-shkola-budushhix-mam.html,/woman.html,301,
+/x-yubilejnyj-mezhdunarodnyj-kongress-p.html,/woman.html,301,
+/xirurgiya/endovazalnaya-lazernaya-koagulyatsiya-ven-nizhnih-konechnostej.html,/endovazalnaya-lazernaya-koagulyatsiya-ven-nizhnih-konechnostej.html,301,"цель — услуга, до её переноса вести на /flebologicheskoe-otdelenie.html"
+/zapis-na-onlajn-konsultatsiyu.html,/online-consult.html,301,
+/zapis-na-priem-kazanskoe-shosse-7.html,/specialisty.html?address=kazanskoe,301,
+/zapis-na-priem-novaya-28.html,/specialisty.html?address=novaya,301,
+/zapis-na-priem.html,/specialisty.html,301,
+/o-klinike.html,/,301,была на старом сайте
+/nashi-uslugi.html,/otdeleniya.html,301,была на старом сайте
+/uzi-molochnyh-zhelez.html,/uzi-molochnyx-zhelez.html,301,"была на старом сайте; цель — услуга, до её переноса вести на /diagnosticheskoe-otdelenie.html"
+/uzi-sosudov.html,/uzi-sosudov-shei-i-golovy.html,301,"была на старом сайте; цель — услуга, до её переноса вести на /diagnosticheskoe-otdelenie.html"
+/uzi-diagnostika.html,/uzi-3d4d.html,301,"была на старом сайте; цель — услуга, до её переноса вести на /diagnosticheskoe-otdelenie.html"
+/uzi-matki.html,/uzi-matki-i-pridatkov.html,301,"была на старом сайте; цель — услуга, до её переноса вести на /diagnosticheskoe-otdelenie.html"
+/uzi-ploda.html,/uzi-ploda-pri-beremennosti.html,301,"была на старом сайте; цель — услуга, до её переноса вести на /diagnosticheskoe-otdelenie.html"
+/lazernaya-stomatologiya-2.html,/lazernaya-stomatologiya.html,301,"была на старом сайте; цель — услуга, до её переноса вести на /stomatologiya.html"
+/kosmeticheskoe-otbelivanie.html,/lazernoe-otbelivanie.html,301,"была на старом сайте; цель — услуга, до её переноса вести на /stomatologiya.html"
+/zadat-vopros-specialistu.html,/specialisty.html,301,была на старом сайте
+/otdelenie-esteticheskoj-mediciny.html,/kosmetologiya.html,301,была на старом сайте
+/otdelenie-stomatologii.html,/stomatologiya.html,301,была на старом сайте
+/otdelenie-ultrazvukovoj-diagnostiki.html,/uzi-3d4d.html,301,"была на старом сайте; цель — услуга, до её переноса вести на /diagnosticheskoe-otdelenie.html"
+/muzhskoe-zdorove.html,/urologiya.html,301,была на старом сайте
+/ginekologiya.html,/woman.html,301,была на старом сайте
