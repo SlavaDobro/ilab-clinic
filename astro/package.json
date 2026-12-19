@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
+    "svelte-check": "^4.8.1",
     "typescript": "^5.9.0"
   }
 }
