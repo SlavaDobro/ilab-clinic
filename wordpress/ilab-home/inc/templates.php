@@ -3,324 +3,37 @@
 defined( 'ABSPATH' ) || defined( 'BB_TEST' ) || exit;
 
 $onMount = BB_S::import('svelte', 'onMount');
-$Stories = function ($__renderer = null, $__props = null) use (&$onMount) {
+$Shell = function ($__renderer = null, $__props = null) use (&$onMount) {
 $__renderer->component(function ($__renderer2 = null) use (&$__props, &$onMount) {
 $_d1 = $__props;
-$stories = BB_JS::get($_d1, 'stories');
-BB_JS::call($stories, 'map', [function () {
-return 0;
-}]);
-$seen = [];
-$KEY = 'ilab-stories-seen';
-$onMount(function () {
-BB_JS::unsupported('try');
-});
-$C = (BB_JS::num((BB_JS::num(2) * BB_JS::num(M_PI))) * BB_JS::num(47));
-$dash = function ($n = null) use (&$C) {
-return ((BB_JS::eq($n, 1)) ? (BB_JS::str($C) . ' 0') : (BB_JS::str((BB_JS::num(BB_JS::div($C, $n)) - BB_JS::num(9))) . ' 9'));
-};
-$__renderer2->push('<ul class="st svelte-rxw33e" aria-label="Истории клиники"><!--[-->');
-$each_array = BB_S::ensure_array_like($stories);
-for ($i = 0, $__length = BB_JS::get($each_array, 'length'); (($i < $__length)); $i++) {
-$s = BB_JS::get($each_array, $i);
-$__renderer2->push(('<li class="svelte-rxw33e"><button type="button"' . BB_S::attr_class('st-b svelte-rxw33e', null, ['is-seen' => BB_JS::call($seen, 'includes', [BB_JS::get($s, 'id')])]) . ' aria-haspopup="dialog"><span class="st-c svelte-rxw33e"><svg viewBox="0 0 100 100" aria-hidden="true" class="svelte-rxw33e"><circle cx="50" cy="50" r="47"' . BB_S::attr('stroke-dasharray', $dash(BB_JS::get(BB_JS::get($s, 'slides'), 'length'))) . ' class="svelte-rxw33e"></circle></svg> <img' . BB_S::attr('src', BB_JS::get($s, 'cover')) . ' width="144" height="144" alt="" class="svelte-rxw33e"/></span> <span class="st-t svelte-rxw33e">' . BB_S::escape(BB_JS::get($s, 'title')) . '</span></button></li>'));
-}
-$__renderer2->push('<!--]--></ul> <dialog class="sv svelte-rxw33e" aria-label="Истории клиники">');
-{
-$__renderer2->push('<!--[-1-->');
-}
-$__renderer2->push('<!--]--> <button type="button" class="sv-x svelte-rxw33e" aria-label="Закрыть истории"><svg viewBox="0 0 24 24" aria-hidden="true" class="svelte-rxw33e"><path d="M6 6l12 12M18 6 6 18" class="svelte-rxw33e"></path></svg></button></dialog>');
-});
-};
-$HeroSlides = function ($__renderer__1 = null, $__props__1 = null) {
-$__renderer__1->component(function ($__renderer2__1 = null) use (&$__props__1) {
-$_d2 = $__props__1;
-$slides = BB_JS::get($_d2, 'slides');
-$imgBase = BB_JS::get($_d2, 'imgBase');
-$cur = 0;
-$__renderer2__1->push('<section class="hs svelte-1svy49x" aria-roledescription="карусель" aria-label="Главное о клинике"><div class="hs-track svelte-1svy49x"><!--[-->');
-$each_array__1 = BB_S::ensure_array_like($slides);
-for ($i__1 = 0, $__length__1 = BB_JS::get($each_array__1, 'length'); (($i__1 < $__length__1)); $i__1++) {
-$s__1 = BB_JS::get($each_array__1, $i__1);
-$__renderer2__1->push(('<div class="hs-slide svelte-1svy49x" role="group"' . BB_S::attr('aria-label', (BB_JS::str(BB_JS::add($i__1, 1)) . ' из ' . BB_JS::str(BB_JS::get($slides, 'length')) . ': ' . BB_JS::str(BB_JS::get($s__1, 'tab')))) . BB_S::attr('inert', !BB_JS::eq($i__1, $cur), true) . '><picture class="svelte-1svy49x"><source media="(max-width: 760px)"' . BB_S::attr('srcset', (BB_JS::t($_t3 = BB_JS::get($s__1, 'srcM')) ? $_t3 : (BB_JS::str($imgBase) . '/' . BB_JS::str(BB_JS::get($s__1, 'img')) . '-m.webp'))) . ' width="700" height="800"/> <img' . BB_S::attr('src', (BB_JS::t($_t4 = BB_JS::get($s__1, 'src')) ? $_t4 : (BB_JS::str($imgBase) . '/' . BB_JS::str(BB_JS::get($s__1, 'img')) . '.webp'))) . ' width="1536" height="1024" alt=""' . BB_S::attr('loading', (BB_JS::t($i__1) ? 'lazy' : 'eager')) . BB_S::attr('fetchpriority', (BB_JS::t($i__1) ? 'low' : 'high')) . ' decoding="async" class="svelte-1svy49x"/></picture> <div class="hs-txt svelte-1svy49x">'));
-BB_S::element($__renderer2__1, (BB_JS::t($i__1) ? 'h2' : 'h1'), function () use (&$__renderer2__1) {
-$__renderer2__1->push(' class="c-display svelte-1svy49x"');
-}, function () use (&$__renderer2__1, &$s__1) {
-$__renderer2__1->push(BB_S::escape(BB_JS::get($s__1, 'title')));
-});
-$__renderer2__1->push((' <p class="c-lead svelte-1svy49x">' . BB_S::escape(BB_JS::get($s__1, 'text')) . '</p> <div class="hs-act svelte-1svy49x"><a class="c-btn c-btn--primary c-btn--big svelte-1svy49x"' . BB_S::attr('href', BB_JS::get($s__1, 'href')) . '>' . BB_S::escape(BB_JS::get($s__1, 'cta')) . '</a> '));
-if (BB_JS::t(BB_JS::get($s__1, 'cta2'))) {
-$__renderer2__1->push(('<!--[0--><a class="c-btn c-btn--line c-btn--big svelte-1svy49x"' . BB_S::attr('href', BB_JS::get($s__1, 'href2')) . '>' . BB_S::escape(BB_JS::get($s__1, 'cta2')) . '</a>'));
-} else {
-$__renderer2__1->push('<!--[-1-->');
-}
-$__renderer2__1->push('<!--]--></div></div></div>');
-}
-$__renderer2__1->push('<!--]--></div> <div class="hs-tabs svelte-1svy49x"><!--[-->');
-$each_array_1 = BB_S::ensure_array_like($slides);
-for ($i__2 = 0, $__length__2 = BB_JS::get($each_array_1, 'length'); (($i__2 < $__length__2)); $i__2++) {
-$s__2 = BB_JS::get($each_array_1, $i__2);
-$__renderer2__1->push(('<button type="button"' . BB_S::attr('aria-current', ((BB_JS::eq($cur, $i__2)) ? 'true' : null)) . ' class="svelte-1svy49x">' . BB_S::escape(BB_JS::get($s__2, 'tab')) . '</button>'));
-}
-$__renderer2__1->push('<!--]--></div></section>');
-});
-};
-$BodyScan = function ($__renderer__2 = null, $__props__2 = null) {
-$__renderer__2->component(function ($__renderer2__2 = null) use (&$__props__2) {
-$_d5 = $__props__2;
-$zones = BB_JS::get($_d5, 'zones');
-$moreHref = BB_JS::get($_d5, 'moreHref');
-$bookHref = BB_JS::get($_d5, 'bookHref');
-$imgBase__1 = BB_JS::get($_d5, 'imgBase');
-$eager = BB_JS::get($_d5, 'eager') ?? false;
-$MODES = ['mri', 'ct'];
-$NAME = ['mri' => 'МРТ', 'ct' => 'КТ'];
-$SUB = ['mri' => 'Мягкие ткани, без облучения', 'ct' => 'Кости и лёгкие, быстро'];
-$DURATION = ['mri' => '20–40 минут', 'ct' => '5–15 минут'];
-$BOX = ['head' => [39, 0.5, 61, 13.6], 'neck' => [40, 10.5, 60, 20.5], 'spine' => [42.5, 12, 57.5, 51], 'chest' => [34.5, 17, 65.5, 31.5], 'abdomen' => [37, 27.5, 63, 45.5], 'pelvis' => [34.5, 40, 65.5, 52.5], 'joints' => [35, 62.5, 65, 73], 'limbs' => [14, 34, 34.5, 57.5]];
-$DOT = ['head' => [50, 5], 'neck' => [50, 15.5], 'spine' => [50, 23], 'chest' => [41.5, 24], 'abdomen' => [44, 31.5], 'pelvis' => [40, 44], 'joints' => [41.5, 66.8], 'limbs' => [26, 41]];
-$mode = 'mri';
-$zoneId = 'head';
-$lists = BB_S::derived(function () use (&$zones) {
-return ['mri' => BB_JS::call($zones, 'filter', [function ($z = null) {
-return BB_JS::get(BB_JS::get($z, 'mri'), 'length');
-}]), 'ct' => BB_JS::call($zones, 'filter', [function ($z__1 = null) {
-return BB_JS::get(BB_JS::get($z__1, 'ct'), 'length');
-}])];
-});
-$box = BB_S::derived(function () use (&$BOX, &$zoneId) {
-return (BB_JS::get($BOX, $zoneId) ?? BB_JS::get($BOX, 'head'));
-});
-$inset = function ($b = null, $d = null) {
-$d = $d ?? 0;
-return ('inset(' . BB_JS::str((BB_JS::num(BB_JS::get($b, 1)) - BB_JS::num((BB_JS::num($d) * BB_JS::num(0.667))))) . '% ' . BB_JS::str((BB_JS::num((BB_JS::num(100) - BB_JS::num(BB_JS::get($b, 2)))) - BB_JS::num($d))) . '% ' . BB_JS::str((BB_JS::num((BB_JS::num(100) - BB_JS::num(BB_JS::get($b, 3)))) - BB_JS::num((BB_JS::num($d) * BB_JS::num(0.667))))) . '% ' . BB_JS::str((BB_JS::num(BB_JS::get($b, 0)) - BB_JS::num($d))) . '% round 14px)');
-};
-$rub = function ($n__1 = null) {
-return (BB_JS::str(BB_JS::call($n__1, 'toLocaleString', ['ru-RU'])) . ' ₽');
-};
-$from = function ($z__2 = null, $m = null) {
-return BB_JS::math_min(...BB_JS::iter(BB_JS::call(BB_JS::get($z__2, $m), 'map', [function ($s__3 = null) {
-return BB_JS::get($s__3, 'price');
-}])));
-};
-$book = function ($z__3 = null, $m__1 = null) use (&$bookHref, &$NAME) {
-return (BB_JS::str($bookHref) . '?service=' . BB_JS::str(BB_JS::g_encodeuricomponent((BB_JS::str(BB_JS::get($NAME, $m__1)) . ': ' . BB_JS::str(BB_JS::call(BB_JS::get($z__3, 'title'), 'toLowerCase', []))))) . '#callback');
-};
-$__renderer2__2->push(('<div class="bs svelte-1h4ynpw"' . BB_S::attr('data-mode', $mode) . '><div class="bs-modes svelte-1h4ynpw" role="group" aria-label="Вид исследования"><!--[-->'));
-$each_array__2 = BB_S::ensure_array_like($MODES);
-for ($__index = 0, $__length__3 = BB_JS::get($each_array__2, 'length'); (($__index < $__length__3)); $__index++) {
-$m__2 = BB_JS::get($each_array__2, $__index);
-$__renderer2__2->push(('<button type="button"' . BB_S::attr('aria-pressed', BB_JS::eq($mode, $m__2)) . BB_S::attr('data-m', $m__2) . ' class="svelte-1h4ynpw"><b class="svelte-1h4ynpw">' . BB_S::escape(BB_JS::get($NAME, $m__2)) . '</b><span class="svelte-1h4ynpw">' . BB_S::escape(BB_JS::get($SUB, $m__2)) . '</span></button>'));
-}
-$__renderer2__2->push('<!--]--></div> <!--[-->');
-$each_array_1__1 = BB_S::ensure_array_like($MODES);
-for ($__index_3 = 0, $__length__4 = BB_JS::get($each_array_1__1, 'length'); (($__index_3 < $__length__4)); $__index_3++) {
-$m__3 = BB_JS::get($each_array_1__1, $__index_3);
-$__renderer2__2->push(('<section' . BB_S::attr_class(('bs-list bs-list--' . BB_S::stringify($m__3)), 'svelte-1h4ynpw', ['is-off' => !BB_JS::eq($mode, $m__3)]) . BB_S::attr('aria-labelledby', ('bs-' . BB_JS::str($m__3))) . '><header class="svelte-1h4ynpw"><h3' . BB_S::attr('id', ('bs-' . BB_JS::str($m__3))) . ' class="svelte-1h4ynpw">' . BB_S::escape(BB_JS::get($NAME, $m__3)) . '</h3><p class="svelte-1h4ynpw">' . BB_S::escape(BB_JS::get($SUB, $m__3)) . '</p></header> <ul class="svelte-1h4ynpw"><!--[-->'));
-$each_array_2 = BB_S::ensure_array_like(BB_JS::get($lists(), $m__3));
-for ($__index_2 = 0, $__length2 = BB_JS::get($each_array_2, 'length'); (($__index_2 < $__length2)); $__index_2++) {
-$z__4 = BB_JS::get($each_array_2, $__index_2);
-$open = ((BB_JS::eq($mode, $m__3)) && (BB_JS::eq($zoneId, BB_JS::get($z__4, 'id'))));
-$__renderer2__2->push(('<li' . BB_S::attr_class('bs-item svelte-1h4ynpw', null, ['is-open' => $open]) . '><button type="button" class="bs-row svelte-1h4ynpw"' . BB_S::attr('aria-expanded', $open) . BB_S::attr('aria-controls', ('bs-' . BB_JS::str($m__3) . '-' . BB_JS::str(BB_JS::get($z__4, 'id')))) . '><span class="bs-row__t svelte-1h4ynpw">' . BB_S::escape(BB_JS::get($z__4, 'title')) . '</span> <span class="bs-row__p c-num svelte-1h4ynpw">от ' . BB_S::escape($rub($from($z__4, $m__3))) . '</span> <span class="bs-row__h svelte-1h4ynpw">' . BB_S::escape(BB_JS::get($z__4, 'hint')) . '</span></button> '));
-if (BB_JS::t($open)) {
-$__renderer2__2->push(('<!--[0--><div class="bs-more svelte-1h4ynpw"' . BB_S::attr('id', ('bs-' . BB_JS::str($m__3) . '-' . BB_JS::str(BB_JS::get($z__4, 'id')))) . '><p class="bs-when svelte-1h4ynpw">' . BB_S::escape(((BB_JS::eq($m__3, 'mri')) ? BB_JS::get($z__4, 'mriWhen') : BB_JS::get($z__4, 'ctWhen'))) . '</p> <ul class="bs-prices svelte-1h4ynpw"><!--[-->'));
-$each_array_3 = BB_S::ensure_array_like(BB_JS::get($z__4, $m__3));
-for ($__index_1 = 0, $__length3 = BB_JS::get($each_array_3, 'length'); (($__index_1 < $__length3)); $__index_1++) {
-$s__4 = BB_JS::get($each_array_3, $__index_1);
-$__renderer2__2->push(('<li class="svelte-1h4ynpw"><span class="svelte-1h4ynpw">' . BB_S::escape(BB_JS::get($s__4, 'name')) . '</span><b class="c-num svelte-1h4ynpw">' . BB_S::escape($rub(BB_JS::get($s__4, 'price'))) . '</b></li>'));
-}
-$__renderer2__2->push(('<!--]--></ul> <p class="bs-time svelte-1h4ynpw">Длительность <b class="svelte-1h4ynpw">' . BB_S::escape(BB_JS::get($DURATION, $m__3)) . '</b></p> <div class="bs-act svelte-1h4ynpw"><a class="c-btn c-btn--primary svelte-1h4ynpw"' . BB_S::attr('href', $book($z__4, $m__3)) . '>Записаться<span class="c-sr svelte-1h4ynpw">на ' . BB_S::escape(BB_JS::get($NAME, $m__3)) . ': ' . BB_S::escape(BB_JS::call(BB_JS::get($z__4, 'title'), 'toLowerCase', [])) . '</span></a> <a class="c-btn c-btn--line svelte-1h4ynpw"' . BB_S::attr('href', $moreHref) . '>Подробнее<span class="c-sr svelte-1h4ynpw">о подготовке и ценах</span></a></div></div>'));
-} else {
-$__renderer2__2->push('<!--[-1-->');
-}
-$__renderer2__2->push('<!--]--></li>');
-}
-$__renderer2__2->push('<!--]--></ul></section>');
-}
-$__renderer2__2->push(('<!--]--> <div class="bs-fig svelte-1h4ynpw" aria-hidden="true"><div class="bs-pic svelte-1h4ynpw"><img' . BB_S::attr('src', (BB_JS::str($imgBase__1) . '/body.webp')) . ' width="800" height="1200" alt=""' . BB_S::attr('loading', (BB_JS::t($eager) ? 'eager' : 'lazy')) . BB_S::attr('fetchpriority', (BB_JS::t($eager) ? 'high' : null)) . ' decoding="async" class="svelte-1h4ynpw"/> <span class="bs-frame svelte-1h4ynpw"' . BB_S::attr_style('', ['clip-path' => $inset($box(), 0.7)]) . '></span> <span class="bs-scan svelte-1h4ynpw"' . BB_S::attr_style('', ['clip-path' => $inset($box())]) . '><img class="bs-scan__mri svelte-1h4ynpw"' . BB_S::attr('src', (BB_JS::str($imgBase__1) . '/body-mri.webp')) . ' width="800" height="1200" alt="" loading="lazy" decoding="async"/> <img class="bs-scan__ct svelte-1h4ynpw"' . BB_S::attr('src', (BB_JS::str($imgBase__1) . '/body-ct.webp')) . ' width="800" height="1200" alt="" loading="lazy" decoding="async"/></span> <!--[-->'));
-$each_array_4 = BB_S::ensure_array_like($zones);
-for ($__index_4 = 0, $__length__5 = BB_JS::get($each_array_4, 'length'); (($__index_4 < $__length__5)); $__index_4++) {
-$z__5 = BB_JS::get($each_array_4, $__index_4);
-if (BB_JS::t(BB_JS::get($DOT, BB_JS::get($z__5, 'id')))) {
-$__renderer2__2->push(('<!--[0--><button type="button" tabindex="-1"' . BB_S::attr_class('bs-dot svelte-1h4ynpw', null, ['is-on' => BB_JS::eq($zoneId, BB_JS::get($z__5, 'id'))]) . BB_S::attr('title', BB_JS::get($z__5, 'title')) . BB_S::attr_style('', ['left' => (BB_JS::str(BB_JS::get(BB_JS::get($DOT, BB_JS::get($z__5, 'id')), 0)) . '%'), 'top' => (BB_JS::str(BB_JS::get(BB_JS::get($DOT, BB_JS::get($z__5, 'id')), 1)) . '%')]) . '></button>'));
-} else {
-$__renderer2__2->push('<!--[-1-->');
-}
-$__renderer2__2->push('<!--]-->');
-}
-$__renderer2__2->push('<!--]--></div></div></div>');
-});
-};
-$BeforeAfter = function ($__renderer__3 = null, $__props__3 = null) {
-$__renderer__3->component(function ($__renderer2__3 = null) use (&$__props__3) {
-$_d6 = $__props__3;
-$cases = BB_JS::get($_d6, 'cases');
-$base = BB_JS::get($_d6, 'base');
-$i__3 = 0;
-$v = 50;
-$c = BB_S::derived(function () use (&$cases, &$i__3) {
-return BB_JS::get($cases, $i__3);
-});
-$src = function ($x = null) use (&$base) {
-return (BB_JS::t($_t7 = BB_JS::get($x, 'src')) ? $_t7 : (BB_JS::str($base) . '/ba/' . BB_JS::str(BB_JS::get($x, 'file')) . '.webp'));
-};
-$__renderer2__3->push(('<div' . BB_S::attr_class('ba svelte-139pmzo', null, ['ba--one' => (BB_JS::get($cases, 'length') < 2)]) . '>'));
-if (((BB_JS::get($cases, 'length') > 1))) {
-$__renderer2__3->push('<!--[0--><ul class="ba-list svelte-139pmzo" aria-label="Примеры"><!--[-->');
-$each_array__3 = BB_S::ensure_array_like($cases);
-for ($k = 0, $__length__6 = BB_JS::get($each_array__3, 'length'); (($k < $__length__6)); $k++) {
-$x__1 = BB_JS::get($each_array__3, $k);
-$__renderer2__3->push(('<li class="svelte-139pmzo"><button type="button"' . BB_S::attr('aria-pressed', BB_JS::eq($k, $i__3)) . ' class="svelte-139pmzo"><span class="ba-th svelte-139pmzo"><img' . BB_S::attr('src', $src($x__1)) . ' alt="" loading="lazy" width="120" height="75" class="svelte-139pmzo"/></span><span>' . BB_S::escape(BB_JS::get($x__1, 'title')) . '</span></button></li>'));
-}
-$__renderer2__3->push('<!--]--></ul>');
-} else {
-$__renderer2__3->push('<!--[-1-->');
-}
-$__renderer2__3->push(('<!--]--> <div class="ba-view svelte-139pmzo"' . BB_S::attr_style('', ['--v' => (BB_JS::str($v) . '%')]) . '><!---->'));
-{
-$__renderer2__3->push(('<img class="ba-img ba-img--after svelte-139pmzo"' . BB_S::attr('src', $src($c())) . BB_S::attr('alt', (BB_JS::str(BB_JS::get($c(), 'title')) . ': после, иллюстрация')) . ' loading="lazy" width="1200" height="750"/> <span class="ba-clip svelte-139pmzo"><img class="ba-img svelte-139pmzo"' . BB_S::attr('src', $src($c())) . BB_S::attr('alt', (BB_JS::str(BB_JS::get($c(), 'title')) . ': до, иллюстрация')) . ' loading="lazy" width="1200" height="750"/></span>'));
-}
-$__renderer2__3->push(('<!----> <span class="ba-tag ba-tag--b svelte-139pmzo" aria-hidden="true">До</span><span class="ba-tag ba-tag--a svelte-139pmzo" aria-hidden="true">После</span> <span class="ba-line svelte-139pmzo" aria-hidden="true"><i class="svelte-139pmzo"><svg viewBox="0 0 24 24" class="svelte-139pmzo"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"></path></svg></i></span> <input type="range" min="0" max="100" step="1"' . BB_S::attr('value', $v) . BB_S::attr('aria-label', ('Граница между «до» и «после»: ' . BB_JS::str(BB_JS::get($c(), 'title')))) . BB_S::attr('aria-valuetext', ('Видно ' . BB_JS::str($v) . '% снимка «до»')) . ' class="svelte-139pmzo"/></div> <div class="ba-info svelte-139pmzo"><h3 class="c-h3">' . BB_S::escape(BB_JS::get($c(), 'title')) . '</h3> '));
-if (BB_JS::t(BB_JS::get($c(), 'dept'))) {
-$__renderer2__3->push(('<!--[0--><p class="svelte-139pmzo"><a' . BB_S::attr('href', BB_JS::get($c(), 'deptHref')) . '>' . BB_S::escape(BB_JS::get($c(), 'dept')) . '</a></p>'));
-} else {
-$__renderer2__3->push('<!--[-1-->');
-}
-$__renderer2__3->push('<!--]--> <p class="c-muted svelte-139pmzo">Подойдёт ли процедура вам и какой результат возможен, врач скажет на консультации.</p> <p class="c-note svelte-139pmzo">Это иллюстрация, а не фото пациента клиники.</p> ');
-if (BB_JS::t(BB_JS::get($c(), 'bookHref'))) {
-$__renderer2__3->push(('<!--[0--><a class="c-btn c-btn--primary svelte-139pmzo"' . BB_S::attr('href', BB_JS::get($c(), 'bookHref')) . '>Записаться на консультацию</a>'));
-} else {
-$__renderer2__3->push('<!--[-1-->');
-}
-$__renderer2__3->push('<!--]--></div></div>');
-});
-};
-$DocCard = function ($__renderer__4 = null, $__props__4 = null) {
-$__renderer__4->component(function ($__renderer2__4 = null) use (&$__props__4) {
-$_d8 = $__props__4;
-$d__1 = BB_JS::get($_d8, 'd');
-$reviewsUrl = BB_JS::get($_d8, 'reviewsUrl');
-$eager__1 = BB_JS::get($_d8, 'eager') ?? false;
-$slots = BB_JS::get($_d8, 'slots');
-$plural = function ($n__2 = null, $one = null, $few = null, $many = null) {
-$m10 = BB_JS::mod($n__2, 10);
-$m100 = BB_JS::mod($n__2, 100);
-return (((BB_JS::eq($m10, 1)) && (!BB_JS::eq($m100, 11))) ? $one : ((((($m10 >= 2)) && (($m10 <= 4))) && ((($m100 < 12)) || (($m100 > 14)))) ? $few : $many));
-};
-$fmt = function ($n__3 = null) {
-return BB_JS::call($n__3, 'toLocaleString', ['ru-RU', ['minimumFractionDigits' => 1, 'maximumFractionDigits' => 1]]);
-};
-$rub__1 = function ($n__4 = null) {
-return (BB_JS::str(BB_JS::call($n__4, 'toLocaleString', ['ru-RU'])) . ' ₽');
-};
-$ADDR = ['kazanskoe' => 'Казанское ш., 7 к1', 'novaya' => 'Новая, 28', 'varvarskaya' => 'Варварская, 13', 'piskunova' => 'Пискунова, 21/2'];
-$exp = BB_S::derived(function () use (&$d__1) {
-return (BB_JS::t(BB_JS::get($d__1, 'since')) ? (BB_JS::num(2026) - BB_JS::num(BB_JS::get($d__1, 'since'))) : 0);
-});
-$spec = BB_S::derived(function () use (&$d__1) {
-return (BB_JS::get(BB_JS::get($d__1, 'specs'), 0) ?? BB_JS::get($d__1, 'role'));
-});
-$more = BB_S::derived(function () use (&$d__1) {
-return BB_JS::call(BB_JS::get($d__1, 'specs'), 'slice', [1]);
-});
-$surname = BB_S::derived(function () use (&$d__1) {
-return BB_JS::get(BB_JS::call(BB_JS::get($d__1, 'name'), 'split', [' ']), 0);
-});
-$given = BB_S::derived(function () use (&$d__1) {
-return BB_JS::call(BB_JS::call(BB_JS::call(BB_JS::get($d__1, 'name'), 'split', [' ']), 'slice', [1]), 'join', [' ']);
-});
-$__renderer2__4->push(('<article class="dc svelte-11umn5n"' . BB_S::attr('aria-labelledby', ('dc-n-' . BB_JS::str(BB_JS::get($d__1, 'id')))) . '><div class="dc-photo svelte-11umn5n">'));
-if (BB_JS::t(BB_JS::get($d__1, 'photo'))) {
-$__renderer2__4->push(('<!--[0--><img' . BB_S::attr('src', BB_JS::get($d__1, 'photo')) . ' alt=""' . BB_S::attr('loading', (BB_JS::t($eager__1) ? 'eager' : 'lazy')) . ' width="360" height="400" class="svelte-11umn5n"/>'));
-} else {
-$__renderer2__4->push(('<!--[-1--><span class="dc-initials svelte-11umn5n" aria-hidden="true">' . BB_S::escape(BB_JS::get($d__1, 'initials')) . '</span>'));
-}
-$__renderer2__4->push('<!--]--> ');
-if ((BB_JS::t(BB_JS::get($d__1, 'kids')) || BB_JS::t(BB_JS::get($d__1, 'degree')))) {
-$__renderer2__4->push('<!--[0--><p class="dc-tags svelte-11umn5n">');
-if (BB_JS::t(BB_JS::get($d__1, 'kids'))) {
-$__renderer2__4->push('<!--[0--><span class="dc-tag dc-tag--kids svelte-11umn5n">Детский врач</span>');
-} else {
-$__renderer2__4->push('<!--[-1-->');
-}
-$__renderer2__4->push('<!--]--> ');
-if (BB_JS::t(BB_JS::get($d__1, 'degree'))) {
-$__renderer2__4->push(('<!--[0--><span class="dc-tag svelte-11umn5n">' . BB_S::escape(((BB_JS::eq(BB_JS::get($d__1, 'degree'), 'dmn')) ? 'Доктор наук' : 'Кандидат наук')) . '</span>'));
-} else {
-$__renderer2__4->push('<!--[-1-->');
-}
-$__renderer2__4->push('<!--]--></p>');
-} else {
-$__renderer2__4->push('<!--[-1-->');
-}
-$__renderer2__4->push('<!--]--> ');
-if (BB_JS::t(BB_JS::get($d__1, 'rating'))) {
-$__renderer2__4->push(('<!--[0--><a class="dc-rate svelte-11umn5n"' . BB_S::attr('href', (BB_JS::str($reviewsUrl) . '?doctor=' . BB_JS::str(BB_JS::get($d__1, 'id')))) . '><span class="dc-star svelte-11umn5n" aria-hidden="true">★</span><b class="svelte-11umn5n">' . BB_S::escape($fmt(BB_JS::get(BB_JS::get($d__1, 'rating'), 'avg'))) . '</b><span class="c-sr">из 5,</span> <span class="dc-rate__n svelte-11umn5n">' . BB_S::escape(BB_JS::get(BB_JS::get($d__1, 'rating'), 'count')) . ' ' . BB_S::escape($plural(BB_JS::get(BB_JS::get($d__1, 'rating'), 'count'), 'отзыв', 'отзыва', 'отзывов')) . '</span></a>'));
-} else {
-$__renderer2__4->push('<!--[-1--><span class="dc-rate dc-rate--none svelte-11umn5n">Отзывов пока нет</span>');
-}
-$__renderer2__4->push(('<!--]--></div> <div class="dc-body svelte-11umn5n"><h3 class="dc-name svelte-11umn5n"' . BB_S::attr('id', ('dc-n-' . BB_JS::str(BB_JS::get($d__1, 'id')))) . '><a' . BB_S::attr('href', BB_JS::get($d__1, 'href')) . BB_S::attr('title', BB_JS::get($d__1, 'name')) . ' class="svelte-11umn5n"><span class="dc-name__s svelte-11umn5n">' . BB_S::escape($surname()) . '</span> <span class="dc-name__g svelte-11umn5n">' . BB_S::escape($given()) . '</span></a></h3> <p class="dc-spec svelte-11umn5n"' . BB_S::attr('title', (((BB_JS::get(BB_JS::get($d__1, 'specs'), 'length') > 1)) ? BB_JS::call(BB_JS::get($d__1, 'specs'), 'join', [', ']) : null)) . '><span class="svelte-11umn5n">' . BB_S::escape($spec()) . '</span> '));
-if (BB_JS::t(BB_JS::get($more(), 'length'))) {
-$__renderer2__4->push(('<!--[0--><span class="dc-more svelte-11umn5n" aria-hidden="true">+' . BB_S::escape(BB_JS::get($more(), 'length')) . '</span><span class="c-sr svelte-11umn5n">, а также ' . BB_S::escape(BB_JS::call(BB_JS::call($more(), 'join', [', ']), 'toLowerCase', [])) . '</span>'));
-} else {
-$__renderer2__4->push('<!--[-1-->');
-}
-$__renderer2__4->push(('<!--]--></p> <dl class="dc-facts svelte-11umn5n"><div class="svelte-11umn5n"><dt class="svelte-11umn5n">Стаж</dt><dd' . BB_S::attr_class('svelte-11umn5n', null, ['dc-none' => !BB_JS::t($exp())]) . '>' . BB_S::escape((BB_JS::t($exp()) ? (BB_JS::str($exp()) . ' ' . BB_JS::str($plural($exp(), 'год', 'года', 'лет'))) : '—')) . '</dd></div> <div class="svelte-11umn5n"><dt class="svelte-11umn5n">Приём</dt><dd' . BB_S::attr_class('svelte-11umn5n', null, ['dc-none' => (BB_JS::get($d__1, 'price') === null)]) . '>' . BB_S::escape((((BB_JS::get($d__1, 'price') === null)) ? '—' : ((BB_JS::eq(BB_JS::get($d__1, 'price'), 0)) ? 'бесплатно' : ('от ' . BB_JS::str($rub__1(BB_JS::get($d__1, 'price'))))))) . '</dd></div></dl> '));
-if (BB_JS::t(BB_JS::get(BB_JS::get($d__1, 'addresses'), 0))) {
-$__renderer2__4->push(('<!--[0--><p class="dc-addr svelte-11umn5n"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" class="svelte-11umn5n"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="8" cy="6.5" r="1.8" fill="currentColor"></circle></svg> <span class="svelte-11umn5n">' . BB_S::escape((BB_JS::get($ADDR, BB_JS::get(BB_JS::get($d__1, 'addresses'), 0)) ?? BB_JS::get(BB_JS::get($d__1, 'addresses'), 0)))));
-if (((BB_JS::get(BB_JS::get($d__1, 'addresses'), 'length') > 1))) {
-$__renderer2__4->push(('<!--[0--> и ещё ' . BB_S::escape((BB_JS::num(BB_JS::get(BB_JS::get($d__1, 'addresses'), 'length')) - BB_JS::num(1)))));
-} else {
-$__renderer2__4->push('<!--[-1-->');
-}
-$__renderer2__4->push('<!--]--></span></p>');
-} else {
-$__renderer2__4->push('<!--[-1-->');
-}
-$__renderer2__4->push('<!--]--></div> ');
-if (BB_JS::t(BB_JS::get(BB_JS::get($slots, 'times'), 'length'))) {
-$__renderer2__4->push(('<!--[0--><div class="dc-slots svelte-11umn5n"><p class="dc-slots__t svelte-11umn5n">Свободно <b class="svelte-11umn5n">' . BB_S::escape(BB_JS::get($slots, 'day')) . '</b></p> <ul class="dc-slots__list svelte-11umn5n"><!--[-->'));
-$each_array__4 = BB_S::ensure_array_like(BB_JS::get($slots, 'times'));
-for ($__index__1 = 0, $__length__7 = BB_JS::get($each_array__4, 'length'); (($__index__1 < $__length__7)); $__index__1++) {
-$s__5 = BB_JS::get($each_array__4, $__index__1);
-$__renderer2__4->push(('<li><a class="dc-slot svelte-11umn5n"' . BB_S::attr('href', BB_JS::get($s__5, 'href')) . '>' . BB_S::escape(BB_JS::get($s__5, 't')) . '<span class="c-sr">, ' . BB_S::escape(BB_JS::get($slots, 'day')) . ', записаться к врачу ' . BB_S::escape(BB_JS::get($d__1, 'name')) . '</span></a></li>'));
-}
-$__renderer2__4->push('<!--]--></ul></div>');
-} else {
-$__renderer2__4->push('<!--[-1-->');
-}
-$__renderer2__4->push(('<!--]--> <a class="c-btn c-btn--primary dc-cta svelte-11umn5n"' . BB_S::attr('href', (BB_JS::str(BB_JS::get($d__1, 'href')) . '#booking')) . '><span>Записаться</span><span class="c-sr">к врачу ' . BB_S::escape(BB_JS::get($d__1, 'name')) . '</span></a></article>'));
-});
-};
-$HomeApp = function ($__renderer__5 = null, $__props__5 = null) use (&$onMount, &$Stories, &$HeroSlides, &$BodyScan, &$DocCard, &$BeforeAfter) {
-$__renderer__5->component(function ($__renderer2__5 = null) use (&$__props__5, &$onMount, &$Stories, &$HeroSlides, &$BodyScan, &$DocCard, &$BeforeAfter) {
-$_d9 = $__props__5;
-$d__2 = BB_JS::get($_d9, 'd');
-$media = BB_JS::get($_d9, 'media');
-$L = BB_S::derived(function () use (&$d__2) {
-return BB_JS::get($d__2, 'links');
+$d = BB_JS::get($_d1, 'd');
+$media = BB_JS::get($_d1, 'media');
+$page = BB_JS::get($_d1, 'page');
+$children = BB_JS::get($_d1, 'children');
+$L = BB_S::derived(function () use (&$d) {
+return BB_JS::get($d, 'links');
 });
 $nav = BB_S::derived(function () use (&$L) {
-return [['href' => BB_JS::get($L(), 'doctors'), 'label' => 'Специалисты'], ['href' => BB_JS::get($L(), 'services'), 'label' => 'Отделения'], ['href' => BB_JS::get($L(), 'prices'), 'label' => 'Услуги и цены'], ['href' => BB_JS::get($L(), 'labs'), 'label' => 'Анализы'], ['href' => BB_JS::get($L(), 'reviews'), 'label' => 'Отзывы'], ['href' => BB_JS::get($L(), 'contacts'), 'label' => 'Контакты']];
+return [['href' => BB_JS::get($L(), 'doctors'), 'label' => 'Специалисты', 'key' => 'doctors'], ['href' => BB_JS::get($L(), 'services'), 'label' => 'Отделения', 'key' => 'services'], ['href' => BB_JS::get($L(), 'prices'), 'label' => 'Услуги и цены', 'key' => 'prices'], ['href' => BB_JS::get($L(), 'labs'), 'label' => 'Анализы', 'key' => 'labs'], ['href' => BB_JS::get($L(), 'reviews'), 'label' => 'Отзывы', 'key' => 'reviews'], ['href' => BB_JS::get($L(), 'contacts'), 'label' => 'Контакты', 'key' => 'contacts']];
 });
 $extra = BB_S::derived(function () use (&$L) {
-return [['href' => BB_JS::get($L(), 'scan'), 'label' => 'МРТ и КТ'], ['href' => BB_JS::get($L(), 'offers'), 'label' => 'Акции'], ['href' => BB_JS::get($L(), 'patients'), 'label' => 'Пациентам'], ['href' => BB_JS::get($L(), 'results'), 'label' => 'Результаты анализов']];
+return [['href' => BB_JS::get($L(), 'scan'), 'label' => 'МРТ и КТ', 'key' => 'scan'], ['href' => BB_JS::get($L(), 'offers'), 'label' => 'Акции', 'key' => ''], ['href' => BB_JS::get($L(), 'patients'), 'label' => 'Пациентам', 'key' => ''], ['href' => BB_JS::get($L(), 'results'), 'label' => 'Результаты анализов', 'key' => '']];
 });
-$openAddrs = BB_S::derived(function () use (&$d__2) {
-return BB_JS::call(BB_JS::get($d__2, 'addresses'), 'filter', [function ($a = null) {
+$cur = function ($k = null) use (&$page) {
+return ((BB_JS::t($k) && (BB_JS::eq($k, $page))) ? 'page' : null);
+};
+$openAddrs = BB_S::derived(function () use (&$d) {
+return BB_JS::call(BB_JS::get($d, 'addresses'), 'filter', [function ($a = null) {
 return BB_JS::get($a, 'hours');
 }]);
 });
-$footAddrs = BB_S::derived(function () use (&$d__2) {
-return BB_JS::call(BB_JS::get($d__2, 'addresses'), 'filter', [function ($a__1 = null) {
+$footAddrs = BB_S::derived(function () use (&$d) {
+return BB_JS::call(BB_JS::get($d, 'addresses'), 'filter', [function ($a__1 = null) {
 return BB_JS::get($a__1, 'phone');
 }]);
 });
 $tel = function ($p = null) {
 return ('tel:' . BB_JS::str(BB_JS::call($p, 'replace', [new BB_JSRegex('[^+\\d]', 'g'), ''])));
-};
-$route = function ($t = null) {
-return ('https://yandex.ru/maps/?text=' . BB_JS::str(BB_JS::g_encodeuricomponent(('Нижний Новгород, ' . BB_JS::str($t)))));
 };
 $onMount(function () {
 $toggles = array_merge(BB_JS::iter(BB_JS::call(BB_JS::unsupported('global document'), 'querySelectorAll', ['[data-menu-toggle]'])));
@@ -334,25 +47,25 @@ return BB_JS::call($t2, 'removeEventListener', [$e, $f, $o]);
 };
 if ((BB_JS::t(BB_JS::get($toggles, 'length')) && BB_JS::t($menu))) {
 $visible = function () use (&$toggles) {
-return BB_JS::call($toggles, 'find', [function ($b__1 = null) {
-return (((BB_JS::get($b__1, 'offsetParent') !== null)) || (BB_JS::eq(BB_JS::get(BB_JS::unsupported('call getComputedStyle'), 'position'), 'fixed')));
+return BB_JS::call($toggles, 'find', [function ($b = null) {
+return (((BB_JS::get($b, 'offsetParent') !== null)) || (BB_JS::eq(BB_JS::get(BB_JS::unsupported('call getComputedStyle'), 'position'), 'fixed')));
 }]);
 };
-$set = function ($open__1 = null) use (&$toggles, &$menu) {
-BB_JS::call($toggles, 'forEach', [function ($b__2 = null) use (&$open__1) {
-BB_JS::call($b__2, 'setAttribute', ['aria-expanded', BB_JS::g_string($open__1)]);
-if (BB_JS::t(BB_JS::call(BB_JS::get($b__2, 'classList'), 'contains', ['c-burger']))) {
-BB_JS::call($b__2, 'setAttribute', ['aria-label', (BB_JS::t($open__1) ? 'Закрыть меню' : 'Открыть меню')]);
+$set = function ($open = null) use (&$toggles, &$menu) {
+BB_JS::call($toggles, 'forEach', [function ($b__1 = null) use (&$open) {
+BB_JS::call($b__1, 'setAttribute', ['aria-expanded', BB_JS::g_string($open)]);
+if (BB_JS::t(BB_JS::call(BB_JS::get($b__1, 'classList'), 'contains', ['c-burger']))) {
+BB_JS::call($b__1, 'setAttribute', ['aria-label', (BB_JS::t($open) ? 'Закрыть меню' : 'Открыть меню')]);
 }
 }]);
-($menu['dataset']['open'] = BB_JS::g_string($open__1));
-($menu['inert'] = !BB_JS::t($open__1));
+($menu['dataset']['open'] = BB_JS::g_string($open));
+($menu['inert'] = !BB_JS::t($open));
 };
 $isOpen = function () use (&$menu) {
 return BB_JS::eq(BB_JS::get(BB_JS::get($menu, 'dataset'), 'open'), 'true');
 };
-BB_JS::call($toggles, 'forEach', [function ($b__3 = null) use (&$on, &$set, &$isOpen) {
-return $on($b__3, 'click', function () use (&$set, &$isOpen) {
+BB_JS::call($toggles, 'forEach', [function ($b__2 = null) use (&$on, &$set, &$isOpen) {
+return $on($b__2, 'click', function () use (&$set, &$isOpen) {
 return $set(!BB_JS::t($isOpen()));
 });
 }]);
@@ -363,8 +76,8 @@ BB_JS::call($visible(), 'focus', []);
 }
 });
 $on(BB_JS::unsupported('global document'), 'pointerdown', function ($e__2 = null) use (&$isOpen, &$menu, &$toggles, &$set) {
-if (((BB_JS::t($isOpen()) && !BB_JS::t(BB_JS::call($menu, 'contains', [BB_JS::get($e__2, 'target')]))) && !BB_JS::t(BB_JS::call($toggles, 'some', [function ($b__4 = null) use (&$e__2) {
-return BB_JS::call($b__4, 'contains', [BB_JS::get($e__2, 'target')]);
+if (((BB_JS::t($isOpen()) && !BB_JS::t(BB_JS::call($menu, 'contains', [BB_JS::get($e__2, 'target')]))) && !BB_JS::t(BB_JS::call($toggles, 'some', [function ($b__3 = null) use (&$e__2) {
+return BB_JS::call($b__3, 'contains', [BB_JS::get($e__2, 'target')]);
 }])))) {
 $set(false);
 }
@@ -384,14 +97,14 @@ $onScroll();
 }
 $clock = BB_JS::unsupported('new ?');
 $hours = function () use (&$clock) {
-$p__1 = BB_JS::object_fromEntries(BB_JS::call(BB_JS::call($clock, 'formatToParts', [new BB_JSDate()]), 'map', [function ($x__2 = null) {
-return [BB_JS::get($x__2, 'type'), BB_JS::get($x__2, 'value')];
+$p__1 = BB_JS::object_fromEntries(BB_JS::call(BB_JS::call($clock, 'formatToParts', [new BB_JSDate()]), 'map', [function ($x = null) {
+return [BB_JS::get($x, 'type'), BB_JS::get($x, 'value')];
 }]));
-$m__4 = BB_JS::add((BB_JS::num(BB_JS::g_number(BB_JS::get($p__1, 'hour'))) * BB_JS::num(60)), BB_JS::g_number(BB_JS::get($p__1, 'minute')));
-$open__2 = ((($m__4 >= 480)) && (($m__4 < 1200)));
-$text = (BB_JS::t($open__2) ? 'Открыто до 20:00' : ((($m__4 < 480)) ? 'Откроемся в 8:00' : 'Откроемся завтра в 8:00'));
-BB_JS::call(BB_JS::call(BB_JS::unsupported('global document'), 'querySelectorAll', ['[data-hours]']), 'forEach', [function ($el = null) use (&$open__2, &$text) {
-($el['dataset']['state'] = (BB_JS::t($open__2) ? 'open' : 'closed'));
+$m = BB_JS::add((BB_JS::num(BB_JS::g_number(BB_JS::get($p__1, 'hour'))) * BB_JS::num(60)), BB_JS::g_number(BB_JS::get($p__1, 'minute')));
+$open__1 = ((($m >= 480)) && (($m < 1200)));
+$text = (BB_JS::t($open__1) ? 'Открыто до 20:00' : ((($m < 480)) ? 'Откроемся в 8:00' : 'Откроемся завтра в 8:00'));
+BB_JS::call(BB_JS::call(BB_JS::unsupported('global document'), 'querySelectorAll', ['[data-hours]']), 'forEach', [function ($el = null) use (&$open__1, &$text) {
+($el['dataset']['state'] = (BB_JS::t($open__1) ? 'open' : 'closed'));
 $st = BB_JS::call($el, 'querySelector', ['.c-call__st']);
 if (BB_JS::t($st)) {
 ($st['textContent'] = $text);
@@ -399,7 +112,7 @@ if (BB_JS::t($st)) {
 }]);
 };
 $hours();
-$t__1 = BB_JS::unsupported('call setInterval');
+$t = BB_JS::unsupported('call setInterval');
 return function () use (&$off) {
 BB_JS::unsupported('call clearInterval');
 BB_JS::call($off, 'forEach', [function ($f__1 = null) {
@@ -407,154 +120,976 @@ return $f__1();
 }]);
 };
 });
-$__renderer2__5->push('<a class="c-skip" href="#main">Перейти к содержимому</a> <div class="c-top"><div class="c-wrap c-top__in"><ul><!--[-->');
-$each_array__5 = BB_S::ensure_array_like($openAddrs());
-for ($__index__2 = 0, $__length__8 = BB_JS::get($each_array__5, 'length'); (($__index__2 < $__length__8)); $__index__2++) {
-$a__2 = BB_JS::get($each_array__5, $__index__2);
-$__renderer2__5->push(('<li><a' . BB_S::attr('href', (BB_JS::str(BB_JS::get($L(), 'contacts')) . '#addr-' . BB_JS::str(BB_JS::get($a__2, 'id')))) . '>' . BB_S::escape(BB_JS::get($a__2, 'title')) . '</a></li>'));
+$__renderer2->push('<a class="c-skip" href="#main">Перейти к содержимому</a> <div class="c-top"><div class="c-wrap c-top__in"><ul><!--[-->');
+$each_array = BB_S::ensure_array_like($openAddrs());
+for ($__index = 0, $__length = BB_JS::get($each_array, 'length'); (($__index < $__length)); $__index++) {
+$a__2 = BB_JS::get($each_array, $__index);
+$__renderer2->push(('<li><a' . BB_S::attr('href', (BB_JS::str(BB_JS::get($L(), 'contacts')) . '#addr-' . BB_JS::str(BB_JS::get($a__2, 'id')))) . '>' . BB_S::escape(BB_JS::get($a__2, 'title')) . '</a></li>'));
 }
-$__renderer2__5->push('<!--]--></ul> <ul><!--[-->');
-$each_array_1__2 = BB_S::ensure_array_like($extra());
-for ($__index_1__1 = 0, $__length__9 = BB_JS::get($each_array_1__2, 'length'); (($__index_1__1 < $__length__9)); $__index_1__1++) {
-$x__3 = BB_JS::get($each_array_1__2, $__index_1__1);
-$__renderer2__5->push(('<li><a' . BB_S::attr('href', BB_JS::get($x__3, 'href')) . '>' . BB_S::escape(BB_JS::get($x__3, 'label')) . '</a></li>'));
+$__renderer2->push('<!--]--></ul> <ul><!--[-->');
+$each_array_1 = BB_S::ensure_array_like($extra());
+for ($__index_1 = 0, $__length__1 = BB_JS::get($each_array_1, 'length'); (($__index_1 < $__length__1)); $__index_1++) {
+$x__1 = BB_JS::get($each_array_1, $__index_1);
+$__renderer2->push(('<li><a' . BB_S::attr('href', BB_JS::get($x__1, 'href')) . BB_S::attr('aria-current', $cur(BB_JS::get($x__1, 'key'))) . '>' . BB_S::escape(BB_JS::get($x__1, 'label')) . '</a></li>'));
 }
-$__renderer2__5->push(('<!--]--></ul></div></div> <header class="c-header" data-header=""><div class="c-wrap c-header__row"><a class="c-logo"' . BB_S::attr('href', BB_JS::get($L(), 'home')) . '><img' . BB_S::attr('src', (BB_JS::str($media) . '/brand/logo-imidzhlab.png')) . ' width="480" height="107" alt="ИмиджЛаб, медицинский центр, на главную"/></a> <nav class="c-nav" aria-label="Основные разделы"><ul><!--[-->'));
-$each_array_2__1 = BB_S::ensure_array_like($nav());
-for ($__index_2__1 = 0, $__length__10 = BB_JS::get($each_array_2__1, 'length'); (($__index_2__1 < $__length__10)); $__index_2__1++) {
-$n__5 = BB_JS::get($each_array_2__1, $__index_2__1);
-$__renderer2__5->push(('<li><a' . BB_S::attr('href', BB_JS::get($n__5, 'href')) . '>' . BB_S::escape(BB_JS::get($n__5, 'label')) . '</a></li>'));
+$__renderer2->push(('<!--]--></ul></div></div> <header class="c-header" data-header=""><div class="c-wrap c-header__row"><a class="c-logo"' . BB_S::attr('href', BB_JS::get($L(), 'home')) . '><img' . BB_S::attr('src', (BB_JS::str($media) . '/brand/logo-imidzhlab.png')) . ' width="480" height="107" alt="ИмиджЛаб, медицинский центр, на главную"/></a> <nav class="c-nav" aria-label="Основные разделы"><ul><!--[-->'));
+$each_array_2 = BB_S::ensure_array_like($nav());
+for ($__index_2 = 0, $__length__2 = BB_JS::get($each_array_2, 'length'); (($__index_2 < $__length__2)); $__index_2++) {
+$n = BB_JS::get($each_array_2, $__index_2);
+$__renderer2->push(('<li><a' . BB_S::attr('href', BB_JS::get($n, 'href')) . BB_S::attr('aria-current', $cur(BB_JS::get($n, 'key'))) . '>' . BB_S::escape(BB_JS::get($n, 'label')) . '</a></li>'));
 }
-$__renderer2__5->push(('<!--]--></ul></nav> <div class="c-header__actions"><a class="c-call"' . BB_S::attr('href', BB_JS::get($d__2, 'phoneHref')) . ' data-hours=""><b>' . BB_S::escape(BB_JS::get($d__2, 'phone')) . '</b><span class="c-call__st">' . BB_S::escape(BB_JS::get($d__2, 'hoursText')) . '</span></a> <a class="c-btn c-btn--primary"' . BB_S::attr('href', BB_JS::get($L(), 'doctors')) . '>Записаться</a> <button class="c-burger" type="button" data-menu-toggle="" aria-expanded="false" aria-controls="c-menu" aria-label="Открыть меню"><i></i><i></i></button></div></div> <div class="c-menu" id="c-menu" data-open="false" inert=""><nav aria-label="Меню"><ul><!--[-->'));
-$each_array_3__1 = BB_S::ensure_array_like($nav());
-for ($__index_3__1 = 0, $__length__11 = BB_JS::get($each_array_3__1, 'length'); (($__index_3__1 < $__length__11)); $__index_3__1++) {
-$n__6 = BB_JS::get($each_array_3__1, $__index_3__1);
-$__renderer2__5->push(('<li><a' . BB_S::attr('href', BB_JS::get($n__6, 'href')) . '>' . BB_S::escape(BB_JS::get($n__6, 'label')) . '</a></li>'));
+$__renderer2->push(('<!--]--></ul></nav> <div class="c-header__actions"><a class="c-call"' . BB_S::attr('href', BB_JS::get($d, 'phoneHref')) . ' data-hours=""><b>' . BB_S::escape(BB_JS::get($d, 'phone')) . '</b><span class="c-call__st">' . BB_S::escape(BB_JS::get($d, 'hoursText')) . '</span></a> <a class="c-btn c-btn--primary"' . BB_S::attr('href', BB_JS::get($L(), 'doctors')) . '>Записаться</a> <button class="c-burger" type="button" data-menu-toggle="" aria-expanded="false" aria-controls="c-menu" aria-label="Открыть меню"><i></i><i></i></button></div></div> <div class="c-menu" id="c-menu" data-open="false" inert=""><nav aria-label="Меню"><ul><!--[-->'));
+$each_array_3 = BB_S::ensure_array_like($nav());
+for ($__index_3 = 0, $__length__3 = BB_JS::get($each_array_3, 'length'); (($__index_3 < $__length__3)); $__index_3++) {
+$n__1 = BB_JS::get($each_array_3, $__index_3);
+$__renderer2->push(('<li><a' . BB_S::attr('href', BB_JS::get($n__1, 'href')) . BB_S::attr('aria-current', $cur(BB_JS::get($n__1, 'key'))) . '>' . BB_S::escape(BB_JS::get($n__1, 'label')) . '</a></li>'));
 }
-$__renderer2__5->push('<!--]--></ul> <ul class="c-menu__more"><!--[-->');
-$each_array_4__1 = BB_S::ensure_array_like($extra());
-for ($__index_4__1 = 0, $__length__12 = BB_JS::get($each_array_4__1, 'length'); (($__index_4__1 < $__length__12)); $__index_4__1++) {
-$x__4 = BB_JS::get($each_array_4__1, $__index_4__1);
-$__renderer2__5->push(('<li><a' . BB_S::attr('href', BB_JS::get($x__4, 'href')) . '>' . BB_S::escape(BB_JS::get($x__4, 'label')) . '</a></li>'));
+$__renderer2->push('<!--]--></ul> <ul class="c-menu__more"><!--[-->');
+$each_array_4 = BB_S::ensure_array_like($extra());
+for ($__index_4 = 0, $__length__4 = BB_JS::get($each_array_4, 'length'); (($__index_4 < $__length__4)); $__index_4++) {
+$x__2 = BB_JS::get($each_array_4, $__index_4);
+$__renderer2->push(('<li><a' . BB_S::attr('href', BB_JS::get($x__2, 'href')) . BB_S::attr('aria-current', $cur(BB_JS::get($x__2, 'key'))) . '>' . BB_S::escape(BB_JS::get($x__2, 'label')) . '</a></li>'));
 }
-$__renderer2__5->push(('<!--]--></ul></nav> <div class="c-menu__foot"><a class="c-call"' . BB_S::attr('href', BB_JS::get($d__2, 'phoneHref')) . ' data-hours=""><b>' . BB_S::escape(BB_JS::get($d__2, 'phone')) . '</b><span class="c-call__st">' . BB_S::escape(BB_JS::get($d__2, 'hoursText')) . '</span></a> <a class="c-btn c-btn--primary"' . BB_S::attr('href', BB_JS::get($L(), 'doctors')) . '>Записаться к врачу</a></div></div></header> <div class="c-scrim" aria-hidden="true"></div> <main id="main"><section class="c-wrap h-top svelte-1mtmz3u" aria-label="Главное">'));
-$Stories($__renderer2__5, ['stories' => BB_JS::get($d__2, 'stories')]);
-$__renderer2__5->push('<!----> <div class="h-hero svelte-1mtmz3u">');
-$HeroSlides($__renderer2__5, ['slides' => BB_JS::get($d__2, 'slides'), 'imgBase' => (BB_JS::str($media) . '/img')]);
-$__renderer2__5->push(('<!----> <form class="h-book c-card svelte-1mtmz3u"' . BB_S::attr('action', BB_JS::get($L(), 'doctors')) . ' method="get" aria-labelledby="h-book-t"><h2 id="h-book-t" class="h-book__t svelte-1mtmz3u">Запись на приём</h2> <fieldset class="h-seg svelte-1mtmz3u"><legend class="c-sr">Кому нужен врач</legend> <label class="svelte-1mtmz3u"><input type="radio" name="who" value="adults" checked="" class="svelte-1mtmz3u"/><span class="svelte-1mtmz3u">Взрослому</span></label> <label class="svelte-1mtmz3u"><input type="radio" name="who" value="kids" class="svelte-1mtmz3u"/><span class="svelte-1mtmz3u">Ребёнку</span></label></fieldset> <label class="h-f svelte-1mtmz3u"><span class="svelte-1mtmz3u">Специальность</span> <select name="spec" class="svelte-1mtmz3u">'));
-$__renderer2__5->option(['value' => ''], function ($__renderer3 = null) {
-$__renderer3->push('Любая');
-});
-$__renderer2__5->push('<!--[-->');
-$each_array_5 = BB_S::ensure_array_like(BB_JS::get(BB_JS::get($d__2, 'booking'), 'specs'));
-for ($__index_5 = 0, $__length__13 = BB_JS::get($each_array_5, 'length'); (($__index_5 < $__length__13)); $__index_5++) {
-$s__6 = BB_JS::get($each_array_5, $__index_5);
-$__renderer2__5->option(['value' => $s__6], function ($__renderer3__1 = null) use (&$s__6) {
-$__renderer3__1->push(BB_S::escape($s__6));
-});
-}
-$__renderer2__5->push('<!--]--></select></label> <label class="h-f svelte-1mtmz3u"><span class="svelte-1mtmz3u">Клиника</span> <select name="address" class="svelte-1mtmz3u">');
-$__renderer2__5->option(['value' => ''], function ($__renderer3__2 = null) {
-$__renderer3__2->push('Любая');
-});
-$__renderer2__5->push('<!--[-->');
-$each_array_6 = BB_S::ensure_array_like(BB_JS::get(BB_JS::get($d__2, 'booking'), 'addresses'));
-for ($__index_6 = 0, $__length__14 = BB_JS::get($each_array_6, 'length'); (($__index_6 < $__length__14)); $__index_6++) {
-$a__3 = BB_JS::get($each_array_6, $__index_6);
-$__renderer2__5->option(['value' => BB_JS::get($a__3, 'id')], function ($__renderer3__3 = null) use (&$a__3) {
-$__renderer3__3->push(BB_S::escape(BB_JS::get($a__3, 'title')));
-});
-}
-$__renderer2__5->push(('<!--]--></select></label> <button class="c-btn c-btn--primary c-btn--big svelte-1mtmz3u" type="submit">Показать врачей</button> <p class="h-book__tel svelte-1mtmz3u">Или по телефону <a class="c-num svelte-1mtmz3u"' . BB_S::attr('href', BB_JS::get($d__2, 'phoneHref')) . '>' . BB_S::escape(BB_JS::get($d__2, 'phone')) . '</a></p></form></div> <ul class="h-quick svelte-1mtmz3u"><!--[-->'));
-$each_array_7 = BB_S::ensure_array_like(BB_JS::get($d__2, 'quick'));
-for ($__index_7 = 0, $__length__15 = BB_JS::get($each_array_7, 'length'); (($__index_7 < $__length__15)); $__index_7++) {
-$q = BB_JS::get($each_array_7, $__index_7);
-$__renderer2__5->push(('<li><a' . BB_S::attr('href', BB_JS::get($q, 'href')) . ' class="svelte-1mtmz3u"><svg viewBox="0 0 24 24" aria-hidden="true" class="svelte-1mtmz3u"><path' . BB_S::attr('d', BB_JS::get($q, 'icon')) . '></path></svg><span class="svelte-1mtmz3u"><b class="svelte-1mtmz3u">' . BB_S::escape(BB_JS::get($q, 't')) . '</b><small class="svelte-1mtmz3u">' . BB_S::escape(BB_JS::get($q, 's')) . '</small></span></a></li>'));
-}
-$__renderer2__5->push(('<!--]--></ul></section> <section class="h-sec h-scan svelte-1mtmz3u" id="mri-ct" aria-labelledby="h-scan-t"><div class="c-wrap"><div class="h-center svelte-1mtmz3u"><h2 id="h-scan-t" class="c-h1">' . BB_S::escape(BB_JS::get(BB_JS::get($d__2, 'scan'), 'title')) . '</h2></div> '));
-$BodyScan($__renderer2__5, ['zones' => BB_JS::get(BB_JS::get($d__2, 'scan'), 'zones'), 'moreHref' => BB_JS::get(BB_JS::get($d__2, 'scan'), 'moreHref'), 'bookHref' => BB_JS::get(BB_JS::get($d__2, 'scan'), 'bookHref'), 'imgBase' => (BB_JS::str($media) . '/img')]);
-$__renderer2__5->push(('<!----></div></section> <section class="h-sec svelte-1mtmz3u" aria-labelledby="h-cmp-t"><div class="c-wrap h-cmp svelte-1mtmz3u"><div class="h-cmp__l svelte-1mtmz3u"><h2 id="h-cmp-t" class="c-h2">' . BB_S::escape(BB_JS::get(BB_JS::get($d__2, 'compare'), 'title')) . '</h2> <p class="c-muted svelte-1mtmz3u">' . BB_S::escape(BB_JS::get(BB_JS::get($d__2, 'compare'), 'text')) . '</p> <a class="c-btn c-btn--line"' . BB_S::attr('href', BB_JS::get($L(), 'scan')) . '>Цены и подготовка</a></div> <div class="cmp c-card svelte-1mtmz3u"><table class="svelte-1mtmz3u"><caption class="c-sr">Сравнение МРТ и КТ</caption><thead class="svelte-1mtmz3u"><tr class="svelte-1mtmz3u"><td class="svelte-1mtmz3u"></td><th scope="col" class="cmp-mri svelte-1mtmz3u">МРТ</th><th scope="col" class="cmp-ct svelte-1mtmz3u">КТ</th></tr></thead><tbody class="svelte-1mtmz3u"><!--[-->'));
-$each_array_8 = BB_S::ensure_array_like(BB_JS::get(BB_JS::get($d__2, 'compare'), 'rows'));
-for ($__index_8 = 0, $__length__16 = BB_JS::get($each_array_8, 'length'); (($__index_8 < $__length__16)); $__index_8++) {
-$_d10 = BB_JS::get($each_array_8, $__index_8);
-$k__1 = BB_JS::get($_d10, 0);
-$a__4 = BB_JS::get($_d10, 1);
-$b__5 = BB_JS::get($_d10, 2);
-$__renderer2__5->push(('<tr class="svelte-1mtmz3u"><th scope="row" class="svelte-1mtmz3u">' . BB_S::escape($k__1) . '</th><td class="svelte-1mtmz3u">' . BB_S::escape($a__4) . '</td><td class="svelte-1mtmz3u">' . BB_S::escape($b__5) . '</td></tr>'));
-}
-$__renderer2__5->push(('<!--]--></tbody></table></div></div></section> <section class="h-sec svelte-1mtmz3u" aria-labelledby="h-dep-t"><div class="c-wrap"><div class="c-sechead"><h2 id="h-dep-t" class="c-h2">Отделения клиники</h2><a' . BB_S::attr('href', BB_JS::get($L(), 'services')) . '>Чем занимается каждое</a></div> <ul class="h-deps svelte-1mtmz3u"><!--[-->'));
-$each_array_9 = BB_S::ensure_array_like(BB_JS::get($d__2, 'depts'));
-for ($__index_9 = 0, $__length__17 = BB_JS::get($each_array_9, 'length'); (($__index_9 < $__length__17)); $__index_9++) {
-$dp = BB_JS::get($each_array_9, $__index_9);
-$__renderer2__5->push(('<li><a' . BB_S::attr('href', BB_JS::get($dp, 'href')) . ' class="svelte-1mtmz3u">'));
-if (BB_JS::t(BB_JS::get($dp, 'icon'))) {
-$__renderer2__5->push(('<!--[0--><img' . BB_S::attr('src', BB_JS::get($dp, 'icon')) . ' width="72" height="72" alt="" loading="lazy" decoding="async" class="svelte-1mtmz3u"/>'));
+$__renderer2->push(('<!--]--></ul></nav> <div class="c-menu__foot"><a class="c-call"' . BB_S::attr('href', BB_JS::get($d, 'phoneHref')) . ' data-hours=""><b>' . BB_S::escape(BB_JS::get($d, 'phone')) . '</b><span class="c-call__st">' . BB_S::escape(BB_JS::get($d, 'hoursText')) . '</span></a> <a class="c-btn c-btn--primary"' . BB_S::attr('href', BB_JS::get($L(), 'doctors')) . '>Записаться к врачу</a></div></div></header> <div class="c-scrim" aria-hidden="true"></div> <main id="main">'));
+$children($__renderer2);
+$__renderer2->push('<!----></main> <footer class="c-footer"><div class="c-wrap"><div class="c-footer__grid"><section aria-labelledby="cf-addr"><h2 id="cf-addr">Адреса</h2> <ul><!--[-->');
+$each_array_5 = BB_S::ensure_array_like($footAddrs());
+for ($__index_5 = 0, $__length__5 = BB_JS::get($each_array_5, 'length'); (($__index_5 < $__length__5)); $__index_5++) {
+$a__3 = BB_JS::get($each_array_5, $__index_5);
+$__renderer2->push(('<li class="c-footer__addr"><b>' . BB_S::escape(BB_JS::get($a__3, 'title')) . '</b><a' . BB_S::attr('href', $tel(BB_JS::get($a__3, 'phone'))) . '>' . BB_S::escape(BB_JS::get($a__3, 'phone')) . '</a>'));
+if (BB_JS::t(BB_JS::get($a__3, 'hours'))) {
+$__renderer2->push(('<!--[0--><span>' . BB_S::escape(BB_JS::get($a__3, 'hours')) . '</span>'));
 } else {
-$__renderer2__5->push('<!--[-1-->');
+$__renderer2->push('<!--[-1-->');
 }
-$__renderer2__5->push(('<!--]--><span>' . BB_S::escape(BB_JS::get($dp, 'name')) . '</span></a></li>'));
+$__renderer2->push('<!--]--></li>');
 }
-$__renderer2__5->push(('<!--]--></ul></div></section> <section class="h-sec svelte-1mtmz3u" aria-labelledby="h-doc-t"><div class="c-wrap"><div class="c-sechead"><h2 id="h-doc-t" class="c-h2">Врачи</h2><a' . BB_S::attr('href', BB_JS::get($L(), 'doctors')) . '>' . BB_S::escape(BB_JS::get(BB_JS::get($d__2, 'doctors'), 'totalText')) . '</a></div> <div class="h-docs c-rail svelte-1mtmz3u"><!--[-->'));
-$each_array_10 = BB_S::ensure_array_like(BB_JS::get(BB_JS::get($d__2, 'doctors'), 'list'));
-for ($__index_10 = 0, $__length__18 = BB_JS::get($each_array_10, 'length'); (($__index_10 < $__length__18)); $__index_10++) {
-$doc = BB_JS::get($each_array_10, $__index_10);
-$DocCard($__renderer2__5, ['d' => $doc, 'reviewsUrl' => BB_JS::get($L(), 'reviews')]);
-}
-$__renderer2__5->push('<!--]--></div></div></section> <section class="h-sec svelte-1mtmz3u" aria-labelledby="h-ba-t"><div class="c-wrap"><div class="c-sechead"><div><h2 id="h-ba-t" class="c-h2">До и после</h2><p>Двигайте границу, чтобы сравнить.</p></div></div> ');
-$BeforeAfter($__renderer2__5, ['cases' => BB_JS::get($d__2, 'cases'), 'base' => $media]);
-$__renderer2__5->push(('<!----></div></section> <section class="h-sec svelte-1mtmz3u" aria-labelledby="h-rev-t"><div class="c-wrap"><div class="c-sechead"><h2 id="h-rev-t" class="c-h2">Отзывы пациентов</h2><a' . BB_S::attr('href', BB_JS::get($L(), 'reviews')) . '>Все отзывы</a></div> <div class="h-rev c-rail svelte-1mtmz3u"><div class="h-rate svelte-1mtmz3u"><p class="h-rate__n c-num svelte-1mtmz3u">' . BB_S::escape(BB_JS::get(BB_JS::get($d__2, 'reviews'), 'avgText')) . '</p> <span class="c-stars"' . BB_S::attr_style(('--size:22px;--v:' . BB_JS::str(BB_JS::div(BB_JS::get(BB_JS::get($d__2, 'reviews'), 'avg'), 5)))) . ' role="img"' . BB_S::attr('aria-label', (BB_JS::str(BB_JS::get(BB_JS::get($d__2, 'reviews'), 'avgText')) . ' из 5')) . '></span> <p class="svelte-1mtmz3u">' . BB_S::escape(BB_JS::get(BB_JS::get($d__2, 'reviews'), 'countText')) . '</p> '));
-if (BB_JS::t(BB_JS::get(BB_JS::get($d__2, 'reviews'), 'note'))) {
-$__renderer2__5->push(('<!--[0--><p class="c-note svelte-1mtmz3u">' . BB_S::escape(BB_JS::get(BB_JS::get($d__2, 'reviews'), 'note')) . '</p>'));
-} else {
-$__renderer2__5->push('<!--[-1-->');
-}
-$__renderer2__5->push('<!--]--></div> <!--[-->');
-$each_array_11 = BB_S::ensure_array_like(BB_JS::get(BB_JS::get($d__2, 'reviews'), 'quotes'));
-for ($i__4 = 0, $__length__19 = BB_JS::get($each_array_11, 'length'); (($i__4 < $__length__19)); $i__4++) {
-$r = BB_JS::get($each_array_11, $i__4);
-$__renderer2__5->push(('<figure class="h-q svelte-1mtmz3u"><figcaption class="svelte-1mtmz3u"><b class="svelte-1mtmz3u">' . BB_S::escape(BB_JS::get($r, 'name')) . '</b><span class="c-stars"' . BB_S::attr_style(('--v:' . BB_JS::str(BB_JS::div(BB_JS::get($r, 'rating'), 5)))) . ' role="img"' . BB_S::attr('aria-label', ('Оценка ' . BB_JS::str(BB_JS::get($r, 'rating')) . ' из 5')) . '></span><time' . BB_S::attr('datetime', BB_JS::get($r, 'date')) . ' class="svelte-1mtmz3u">' . BB_S::escape(BB_JS::get($r, 'dateText')) . '</time></figcaption> <blockquote class="svelte-1mtmz3u">' . BB_S::escape(BB_JS::get($r, 'text')) . '</blockquote> '));
-if (BB_JS::t(BB_JS::get($r, 'doctor'))) {
-$__renderer2__5->push(('<!--[0--><a' . BB_S::attr('href', BB_JS::get(BB_JS::get($r, 'doctor'), 'href')) . ' class="svelte-1mtmz3u">' . BB_S::escape(BB_JS::get(BB_JS::get($r, 'doctor'), 'name')) . '</a>'));
-} else {
-$__renderer2__5->push('<!--[-1-->');
-}
-$__renderer2__5->push('<!--]--></figure>');
-}
-$__renderer2__5->push(('<!--]--></div></div></section> <section class="h-sec svelte-1mtmz3u" aria-labelledby="h-addr-t"><div class="c-wrap"><div class="c-sechead"><h2 id="h-addr-t" class="c-h2">Где мы находимся</h2><a' . BB_S::attr('href', BB_JS::get($L(), 'contacts')) . '>Все адреса</a></div> <ul class="h-addr svelte-1mtmz3u"><!--[-->'));
-$each_array_12 = BB_S::ensure_array_like($openAddrs());
-for ($__index_12 = 0, $__length__20 = BB_JS::get($each_array_12, 'length'); (($__index_12 < $__length__20)); $__index_12++) {
-$a__5 = BB_JS::get($each_array_12, $__index_12);
-$__renderer2__5->push(('<li class="svelte-1mtmz3u"><h3 class="c-h3 svelte-1mtmz3u">' . BB_S::escape(BB_JS::get($a__5, 'title')) . '</h3> <p class="c-muted svelte-1mtmz3u">' . BB_S::escape(BB_JS::get($a__5, 'hours')) . BB_S::escape((BB_JS::t($_t11 = BB_JS::get($a__5, 'note')) ? ('. ' . BB_JS::str(BB_JS::get($a__5, 'note'))) : $_t11)) . '</p> <div class="h-addr__a svelte-1mtmz3u"><a class="c-btn c-btn--soft c-num"' . BB_S::attr('href', $tel(BB_JS::get($a__5, 'phone'))) . '>' . BB_S::escape(BB_JS::get($a__5, 'phone')) . '</a> <a class="c-btn c-btn--line"' . BB_S::attr('href', $route(BB_JS::get($a__5, 'title'))) . ' target="_blank" rel="noopener">Маршрут<span class="c-sr">, откроется Яндекс Карты</span></a></div></li>'));
-}
-$__renderer2__5->push('<!--]--></ul></div></section></main> <footer class="c-footer"><div class="c-wrap"><div class="c-footer__grid"><section aria-labelledby="cf-addr"><h2 id="cf-addr">Адреса</h2> <ul><!--[-->');
-$each_array_13 = BB_S::ensure_array_like($footAddrs());
-for ($__index_13 = 0, $__length__21 = BB_JS::get($each_array_13, 'length'); (($__index_13 < $__length__21)); $__index_13++) {
-$a__6 = BB_JS::get($each_array_13, $__index_13);
-$__renderer2__5->push(('<li class="c-footer__addr"><b>' . BB_S::escape(BB_JS::get($a__6, 'title')) . '</b><a' . BB_S::attr('href', $tel(BB_JS::get($a__6, 'phone'))) . '>' . BB_S::escape(BB_JS::get($a__6, 'phone')) . '</a>'));
-if (BB_JS::t(BB_JS::get($a__6, 'hours'))) {
-$__renderer2__5->push(('<!--[0--><span>' . BB_S::escape(BB_JS::get($a__6, 'hours')) . '</span>'));
-} else {
-$__renderer2__5->push('<!--[-1-->');
-}
-$__renderer2__5->push('<!--]--></li>');
-}
-$__renderer2__5->push(('<!--]--></ul></section> <nav aria-labelledby="cf-pat"><h2 id="cf-pat">Пациентам</h2> <ul><li><a' . BB_S::attr('href', BB_JS::get($L(), 'services')) . '>Отделения</a></li> <li><a' . BB_S::attr('href', BB_JS::get($L(), 'prices')) . '>Услуги и цены</a></li> <li><a' . BB_S::attr('href', BB_JS::get($L(), 'labs')) . '>Анализы</a></li> <li><a' . BB_S::attr('href', BB_JS::get($L(), 'scan')) . '>МРТ и КТ</a></li> <li><a' . BB_S::attr('href', BB_JS::get($L(), 'results')) . '>Результаты анализов в личном кабинете</a></li> <li><a' . BB_S::attr('href', BB_JS::get($L(), 'online')) . '>Онлайн-консультация</a></li> <li><a' . BB_S::attr('href', (BB_JS::str(BB_JS::get($L(), 'scan')) . '#prep')) . '>Как подготовиться к МРТ и КТ</a></li> <li><a' . BB_S::attr('href', BB_JS::get($L(), 'offers')) . '>Акции</a></li></ul></nav> <nav aria-labelledby="cf-doc"><h2 id="cf-doc">Документы</h2> <ul><li><a' . BB_S::attr('href', BB_JS::get($L(), 'patients')) . '>Сведения о медицинской организации</a></li> <li><a' . BB_S::attr('href', BB_JS::get($L(), 'licenses')) . '>Лицензии</a></li> <li><a' . BB_S::attr('href', BB_JS::get($L(), 'policy')) . '>Политика конфиденциальности</a></li></ul></nav> '));
-if (BB_JS::t(BB_JS::call(BB_JS::get($d__2, 'socials'), 'some', [function ($s__7 = null) {
-return BB_JS::get($s__7, 'href');
+$__renderer2->push(('<!--]--></ul></section> <nav aria-labelledby="cf-pat"><h2 id="cf-pat">Пациентам</h2> <ul><li><a' . BB_S::attr('href', BB_JS::get($L(), 'services')) . '>Отделения</a></li> <li><a' . BB_S::attr('href', BB_JS::get($L(), 'prices')) . '>Услуги и цены</a></li> <li><a' . BB_S::attr('href', BB_JS::get($L(), 'labs')) . '>Анализы</a></li> <li><a' . BB_S::attr('href', BB_JS::get($L(), 'scan')) . '>МРТ и КТ</a></li> <li><a' . BB_S::attr('href', BB_JS::get($L(), 'results')) . '>Результаты анализов в личном кабинете</a></li> <li><a' . BB_S::attr('href', BB_JS::get($L(), 'online')) . '>Онлайн-консультация</a></li> <li><a' . BB_S::attr('href', (BB_JS::str(BB_JS::get($L(), 'scan')) . '#prep')) . '>Как подготовиться к МРТ и КТ</a></li> <li><a' . BB_S::attr('href', BB_JS::get($L(), 'offers')) . '>Акции</a></li></ul></nav> <nav aria-labelledby="cf-doc"><h2 id="cf-doc">Документы</h2> <ul><li><a' . BB_S::attr('href', BB_JS::get($L(), 'patients')) . '>Сведения о медицинской организации</a></li> <li><a' . BB_S::attr('href', BB_JS::get($L(), 'licenses')) . '>Лицензии</a></li> <li><a' . BB_S::attr('href', BB_JS::get($L(), 'policy')) . '>Политика конфиденциальности</a></li></ul></nav> '));
+if (BB_JS::t(BB_JS::call(BB_JS::get($d, 'socials'), 'some', [function ($s = null) {
+return BB_JS::get($s, 'href');
 }]))) {
-$__renderer2__5->push('<!--[0--><section aria-labelledby="cf-msg"><h2 id="cf-msg">Написать нам</h2> <ul><!--[-->');
-$each_array_14 = BB_S::ensure_array_like(BB_JS::call(BB_JS::get($d__2, 'socials'), 'filter', [function ($s__8 = null) {
-return BB_JS::get($s__8, 'href');
+$__renderer2->push('<!--[0--><section aria-labelledby="cf-msg"><h2 id="cf-msg">Написать нам</h2> <ul><!--[-->');
+$each_array_6 = BB_S::ensure_array_like(BB_JS::call(BB_JS::get($d, 'socials'), 'filter', [function ($s__1 = null) {
+return BB_JS::get($s__1, 'href');
 }]));
-for ($__index_14 = 0, $__length__22 = BB_JS::get($each_array_14, 'length'); (($__index_14 < $__length__22)); $__index_14++) {
-$s__9 = BB_JS::get($each_array_14, $__index_14);
-$__renderer2__5->push(('<li><a' . BB_S::attr('href', BB_JS::get($s__9, 'href')) . '>' . BB_S::escape(BB_JS::get($s__9, 'label')) . '</a></li>'));
+for ($__index_6 = 0, $__length__6 = BB_JS::get($each_array_6, 'length'); (($__index_6 < $__length__6)); $__index_6++) {
+$s__2 = BB_JS::get($each_array_6, $__index_6);
+$__renderer2->push(('<li><a' . BB_S::attr('href', BB_JS::get($s__2, 'href')) . '>' . BB_S::escape(BB_JS::get($s__2, 'label')) . '</a></li>'));
 }
-$__renderer2__5->push('<!--]--></ul></section>');
+$__renderer2->push('<!--]--></ul></section>');
 } else {
-$__renderer2__5->push('<!--[-1-->');
+$__renderer2->push('<!--[-1-->');
 }
-$__renderer2__5->push(('<!--]--></div> <div class="c-footer__legal"><p class="c-footer__warn">' . BB_S::escape(BB_JS::get(BB_JS::get($d__2, 'legal'), 'warn')) . '</p> <p>' . BB_S::escape(BB_JS::get(BB_JS::get($d__2, 'legal'), 'org')) . '</p></div></div></footer> <nav class="c-bar" aria-label="Быстрые действия"><a' . BB_S::attr('href', BB_JS::get($L(), 'home')) . ' aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"></path></svg><span>Главная</span></a> <a' . BB_S::attr('href', BB_JS::get($L(), 'doctors')) . '><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M5 20c.6-3.6 3.4-6 7-6s6.4 2.4 7 6"></path></svg><span>Врачи</span></a> <a' . BB_S::attr('href', BB_JS::get($L(), 'prices')) . '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20V4h4.8a4.2 4.2 0 0 1 0 8.4H7M7 16h7.5"></path></svg><span>Цены</span></a> <a' . BB_S::attr('href', BB_JS::get($d__2, 'phoneHref')) . BB_S::attr('aria-label', ('Позвонить: ' . BB_JS::str(BB_JS::get($d__2, 'phone')))) . '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 4H5a1 1 0 0 0-1 1.1A16 16 0 0 0 18.9 20a1 1 0 0 0 1.1-1v-3.2l-4.2-1.4-1.9 1.9a12 12 0 0 1-6.2-6.2l1.9-1.9z"></path></svg><span>Позвонить</span></a> <button type="button" data-menu-toggle="" aria-expanded="false" aria-controls="c-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span>Меню</span></button></nav>'));
+$__renderer2->push(('<!--]--></div> <div class="c-footer__legal"><p class="c-footer__warn">' . BB_S::escape(BB_JS::get(BB_JS::get($d, 'legal'), 'warn')) . '</p> <p>' . BB_S::escape(BB_JS::get(BB_JS::get($d, 'legal'), 'org')) . '</p></div></div></footer> <nav class="c-bar" aria-label="Быстрые действия"><a' . BB_S::attr('href', BB_JS::get($L(), 'home')) . BB_S::attr('aria-current', $cur('home')) . '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"></path></svg><span>Главная</span></a> <a' . BB_S::attr('href', BB_JS::get($L(), 'doctors')) . BB_S::attr('aria-current', $cur('doctors')) . '><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M5 20c.6-3.6 3.4-6 7-6s6.4 2.4 7 6"></path></svg><span>Врачи</span></a> <a' . BB_S::attr('href', BB_JS::get($L(), 'prices')) . BB_S::attr('aria-current', $cur('prices')) . '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20V4h4.8a4.2 4.2 0 0 1 0 8.4H7M7 16h7.5"></path></svg><span>Цены</span></a> <a' . BB_S::attr('href', BB_JS::get($d, 'phoneHref')) . BB_S::attr('aria-label', ('Позвонить: ' . BB_JS::str(BB_JS::get($d, 'phone')))) . '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 4H5a1 1 0 0 0-1 1.1A16 16 0 0 0 18.9 20a1 1 0 0 0 1.1-1v-3.2l-4.2-1.4-1.9 1.9a12 12 0 0 1-6.2-6.2l1.9-1.9z"></path></svg><span>Позвонить</span></a> <button type="button" data-menu-toggle="" aria-expanded="false" aria-controls="c-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span>Меню</span></button></nav>'));
 });
 };
-return ['HomeApp' => $HomeApp];
+$Stories = function ($__renderer__1 = null, $__props__1 = null) use (&$onMount) {
+$__renderer__1->component(function ($__renderer2__1 = null) use (&$__props__1, &$onMount) {
+$_d2 = $__props__1;
+$stories = BB_JS::get($_d2, 'stories');
+BB_JS::call($stories, 'map', [function () {
+return 0;
+}]);
+$seen = [];
+$KEY = 'ilab-stories-seen';
+$onMount(function () {
+BB_JS::unsupported('try');
+});
+$C = (BB_JS::num((BB_JS::num(2) * BB_JS::num(M_PI))) * BB_JS::num(47));
+$dash = function ($n__2 = null) use (&$C) {
+return ((BB_JS::eq($n__2, 1)) ? (BB_JS::str($C) . ' 0') : (BB_JS::str((BB_JS::num(BB_JS::div($C, $n__2)) - BB_JS::num(9))) . ' 9'));
+};
+$__renderer2__1->push('<ul class="st svelte-rxw33e" aria-label="Истории клиники"><!--[-->');
+$each_array__1 = BB_S::ensure_array_like($stories);
+for ($i = 0, $__length__7 = BB_JS::get($each_array__1, 'length'); (($i < $__length__7)); $i++) {
+$s__3 = BB_JS::get($each_array__1, $i);
+$__renderer2__1->push(('<li class="svelte-rxw33e"><button type="button"' . BB_S::attr_class('st-b svelte-rxw33e', null, ['is-seen' => BB_JS::call($seen, 'includes', [BB_JS::get($s__3, 'id')])]) . ' aria-haspopup="dialog"><span class="st-c svelte-rxw33e"><svg viewBox="0 0 100 100" aria-hidden="true" class="svelte-rxw33e"><circle cx="50" cy="50" r="47"' . BB_S::attr('stroke-dasharray', $dash(BB_JS::get(BB_JS::get($s__3, 'slides'), 'length'))) . ' class="svelte-rxw33e"></circle></svg> <img' . BB_S::attr('src', BB_JS::get($s__3, 'cover')) . ' width="144" height="144" alt="" class="svelte-rxw33e"/></span> <span class="st-t svelte-rxw33e">' . BB_S::escape(BB_JS::get($s__3, 'title')) . '</span></button></li>'));
+}
+$__renderer2__1->push('<!--]--></ul> <dialog class="sv svelte-rxw33e" aria-label="Истории клиники">');
+{
+$__renderer2__1->push('<!--[-1-->');
+}
+$__renderer2__1->push('<!--]--> <button type="button" class="sv-x svelte-rxw33e" aria-label="Закрыть истории"><svg viewBox="0 0 24 24" aria-hidden="true" class="svelte-rxw33e"><path d="M6 6l12 12M18 6 6 18" class="svelte-rxw33e"></path></svg></button></dialog>');
+});
+};
+$HeroSlides = function ($__renderer__2 = null, $__props__2 = null) {
+$__renderer__2->component(function ($__renderer2__2 = null) use (&$__props__2) {
+$_d3 = $__props__2;
+$slides = BB_JS::get($_d3, 'slides');
+$imgBase = BB_JS::get($_d3, 'imgBase');
+$cur__1 = 0;
+$__renderer2__2->push('<section class="hs svelte-1svy49x" aria-roledescription="карусель" aria-label="Главное о клинике"><div class="hs-track svelte-1svy49x"><!--[-->');
+$each_array__2 = BB_S::ensure_array_like($slides);
+for ($i__1 = 0, $__length__8 = BB_JS::get($each_array__2, 'length'); (($i__1 < $__length__8)); $i__1++) {
+$s__4 = BB_JS::get($each_array__2, $i__1);
+$__renderer2__2->push(('<div class="hs-slide svelte-1svy49x" role="group"' . BB_S::attr('aria-label', (BB_JS::str(BB_JS::add($i__1, 1)) . ' из ' . BB_JS::str(BB_JS::get($slides, 'length')) . ': ' . BB_JS::str(BB_JS::get($s__4, 'tab')))) . BB_S::attr('inert', !BB_JS::eq($i__1, $cur__1), true) . '><picture class="svelte-1svy49x"><source media="(max-width: 760px)"' . BB_S::attr('srcset', (BB_JS::t($_t4 = BB_JS::get($s__4, 'srcM')) ? $_t4 : (BB_JS::str($imgBase) . '/' . BB_JS::str(BB_JS::get($s__4, 'img')) . '-m.webp'))) . ' width="700" height="800"/> <img' . BB_S::attr('src', (BB_JS::t($_t5 = BB_JS::get($s__4, 'src')) ? $_t5 : (BB_JS::str($imgBase) . '/' . BB_JS::str(BB_JS::get($s__4, 'img')) . '.webp'))) . ' width="1536" height="1024" alt=""' . BB_S::attr('loading', (BB_JS::t($i__1) ? 'lazy' : 'eager')) . BB_S::attr('fetchpriority', (BB_JS::t($i__1) ? 'low' : 'high')) . ' decoding="async" class="svelte-1svy49x"/></picture> <div class="hs-txt svelte-1svy49x">'));
+BB_S::element($__renderer2__2, (BB_JS::t($i__1) ? 'h2' : 'h1'), function () use (&$__renderer2__2) {
+$__renderer2__2->push(' class="c-display svelte-1svy49x"');
+}, function () use (&$__renderer2__2, &$s__4) {
+$__renderer2__2->push(BB_S::escape(BB_JS::get($s__4, 'title')));
+});
+$__renderer2__2->push((' <p class="c-lead svelte-1svy49x">' . BB_S::escape(BB_JS::get($s__4, 'text')) . '</p> <div class="hs-act svelte-1svy49x"><a class="c-btn c-btn--primary c-btn--big svelte-1svy49x"' . BB_S::attr('href', BB_JS::get($s__4, 'href')) . '>' . BB_S::escape(BB_JS::get($s__4, 'cta')) . '</a> '));
+if (BB_JS::t(BB_JS::get($s__4, 'cta2'))) {
+$__renderer2__2->push(('<!--[0--><a class="c-btn c-btn--line c-btn--big svelte-1svy49x"' . BB_S::attr('href', BB_JS::get($s__4, 'href2')) . '>' . BB_S::escape(BB_JS::get($s__4, 'cta2')) . '</a>'));
+} else {
+$__renderer2__2->push('<!--[-1-->');
+}
+$__renderer2__2->push('<!--]--></div></div></div>');
+}
+$__renderer2__2->push('<!--]--></div> <div class="hs-tabs svelte-1svy49x"><!--[-->');
+$each_array_1__1 = BB_S::ensure_array_like($slides);
+for ($i__2 = 0, $__length__9 = BB_JS::get($each_array_1__1, 'length'); (($i__2 < $__length__9)); $i__2++) {
+$s__5 = BB_JS::get($each_array_1__1, $i__2);
+$__renderer2__2->push(('<button type="button"' . BB_S::attr('aria-current', ((BB_JS::eq($cur__1, $i__2)) ? 'true' : null)) . ' class="svelte-1svy49x">' . BB_S::escape(BB_JS::get($s__5, 'tab')) . '</button>'));
+}
+$__renderer2__2->push('<!--]--></div></section>');
+});
+};
+$BodyScan = function ($__renderer__3 = null, $__props__3 = null) {
+$__renderer__3->component(function ($__renderer2__3 = null) use (&$__props__3) {
+$_d6 = $__props__3;
+$zones = BB_JS::get($_d6, 'zones');
+$moreHref = BB_JS::get($_d6, 'moreHref');
+$bookHref = BB_JS::get($_d6, 'bookHref');
+$imgBase__1 = BB_JS::get($_d6, 'imgBase');
+$eager = BB_JS::get($_d6, 'eager') ?? false;
+$MODES = ['mri', 'ct'];
+$NAME = ['mri' => 'МРТ', 'ct' => 'КТ'];
+$SUB = ['mri' => 'Мягкие ткани, без облучения', 'ct' => 'Кости и лёгкие, быстро'];
+$DURATION = ['mri' => '20–40 минут', 'ct' => '5–15 минут'];
+$BOX = ['head' => [39, 0.5, 61, 13.6], 'neck' => [40, 10.5, 60, 20.5], 'spine' => [42.5, 12, 57.5, 51], 'chest' => [34.5, 17, 65.5, 31.5], 'abdomen' => [37, 27.5, 63, 45.5], 'pelvis' => [34.5, 40, 65.5, 52.5], 'joints' => [35, 62.5, 65, 73], 'limbs' => [14, 34, 34.5, 57.5]];
+$DOT = ['head' => [50, 5], 'neck' => [50, 15.5], 'spine' => [50, 23], 'chest' => [41.5, 24], 'abdomen' => [44, 31.5], 'pelvis' => [40, 44], 'joints' => [41.5, 66.8], 'limbs' => [26, 41]];
+$mode = 'mri';
+$zoneId = 'head';
+$lists = BB_S::derived(function () use (&$zones) {
+return ['mri' => BB_JS::call($zones, 'filter', [function ($z = null) {
+return BB_JS::get(BB_JS::get($z, 'mri'), 'length');
+}]), 'ct' => BB_JS::call($zones, 'filter', [function ($z__1 = null) {
+return BB_JS::get(BB_JS::get($z__1, 'ct'), 'length');
+}])];
+});
+$box = BB_S::derived(function () use (&$BOX, &$zoneId) {
+return (BB_JS::get($BOX, $zoneId) ?? BB_JS::get($BOX, 'head'));
+});
+$inset = function ($b__4 = null, $d__1 = null) {
+$d__1 = $d__1 ?? 0;
+return ('inset(' . BB_JS::str((BB_JS::num(BB_JS::get($b__4, 1)) - BB_JS::num((BB_JS::num($d__1) * BB_JS::num(0.667))))) . '% ' . BB_JS::str((BB_JS::num((BB_JS::num(100) - BB_JS::num(BB_JS::get($b__4, 2)))) - BB_JS::num($d__1))) . '% ' . BB_JS::str((BB_JS::num((BB_JS::num(100) - BB_JS::num(BB_JS::get($b__4, 3)))) - BB_JS::num((BB_JS::num($d__1) * BB_JS::num(0.667))))) . '% ' . BB_JS::str((BB_JS::num(BB_JS::get($b__4, 0)) - BB_JS::num($d__1))) . '% round 14px)');
+};
+$rub = function ($n__3 = null) {
+return (BB_JS::str(BB_JS::call($n__3, 'toLocaleString', ['ru-RU'])) . ' ₽');
+};
+$from = function ($z__2 = null, $m__1 = null) {
+return BB_JS::math_min(...BB_JS::iter(BB_JS::call(BB_JS::get($z__2, $m__1), 'map', [function ($s__6 = null) {
+return BB_JS::get($s__6, 'price');
+}])));
+};
+$book = function ($z__3 = null, $m__2 = null) use (&$bookHref, &$NAME) {
+return (BB_JS::str($bookHref) . '?service=' . BB_JS::str(BB_JS::g_encodeuricomponent((BB_JS::str(BB_JS::get($NAME, $m__2)) . ': ' . BB_JS::str(BB_JS::call(BB_JS::get($z__3, 'title'), 'toLowerCase', []))))) . '#callback');
+};
+$__renderer2__3->push(('<div class="bs svelte-1h4ynpw"' . BB_S::attr('data-mode', $mode) . '><div class="bs-modes svelte-1h4ynpw" role="group" aria-label="Вид исследования"><!--[-->'));
+$each_array__3 = BB_S::ensure_array_like($MODES);
+for ($__index__1 = 0, $__length__10 = BB_JS::get($each_array__3, 'length'); (($__index__1 < $__length__10)); $__index__1++) {
+$m__3 = BB_JS::get($each_array__3, $__index__1);
+$__renderer2__3->push(('<button type="button"' . BB_S::attr('aria-pressed', BB_JS::eq($mode, $m__3)) . BB_S::attr('data-m', $m__3) . ' class="svelte-1h4ynpw"><b class="svelte-1h4ynpw">' . BB_S::escape(BB_JS::get($NAME, $m__3)) . '</b><span class="svelte-1h4ynpw">' . BB_S::escape(BB_JS::get($SUB, $m__3)) . '</span></button>'));
+}
+$__renderer2__3->push('<!--]--></div> <!--[-->');
+$each_array_1__2 = BB_S::ensure_array_like($MODES);
+for ($__index_3__1 = 0, $__length__11 = BB_JS::get($each_array_1__2, 'length'); (($__index_3__1 < $__length__11)); $__index_3__1++) {
+$m__4 = BB_JS::get($each_array_1__2, $__index_3__1);
+$__renderer2__3->push(('<section' . BB_S::attr_class(('bs-list bs-list--' . BB_S::stringify($m__4)), 'svelte-1h4ynpw', ['is-off' => !BB_JS::eq($mode, $m__4)]) . BB_S::attr('aria-labelledby', ('bs-' . BB_JS::str($m__4))) . '><header class="svelte-1h4ynpw"><h3' . BB_S::attr('id', ('bs-' . BB_JS::str($m__4))) . ' class="svelte-1h4ynpw">' . BB_S::escape(BB_JS::get($NAME, $m__4)) . '</h3><p class="svelte-1h4ynpw">' . BB_S::escape(BB_JS::get($SUB, $m__4)) . '</p></header> <ul class="svelte-1h4ynpw"><!--[-->'));
+$each_array_2__1 = BB_S::ensure_array_like(BB_JS::get($lists(), $m__4));
+for ($__index_2__1 = 0, $__length2 = BB_JS::get($each_array_2__1, 'length'); (($__index_2__1 < $__length2)); $__index_2__1++) {
+$z__4 = BB_JS::get($each_array_2__1, $__index_2__1);
+$open__2 = ((BB_JS::eq($mode, $m__4)) && (BB_JS::eq($zoneId, BB_JS::get($z__4, 'id'))));
+$__renderer2__3->push(('<li' . BB_S::attr_class('bs-item svelte-1h4ynpw', null, ['is-open' => $open__2]) . '><button type="button" class="bs-row svelte-1h4ynpw"' . BB_S::attr('aria-expanded', $open__2) . BB_S::attr('aria-controls', ('bs-' . BB_JS::str($m__4) . '-' . BB_JS::str(BB_JS::get($z__4, 'id')))) . '><span class="bs-row__t svelte-1h4ynpw">' . BB_S::escape(BB_JS::get($z__4, 'title')) . '</span> <span class="bs-row__p c-num svelte-1h4ynpw">от ' . BB_S::escape($rub($from($z__4, $m__4))) . '</span> <span class="bs-row__h svelte-1h4ynpw">' . BB_S::escape(BB_JS::get($z__4, 'hint')) . '</span></button> '));
+if (BB_JS::t($open__2)) {
+$__renderer2__3->push(('<!--[0--><div class="bs-more svelte-1h4ynpw"' . BB_S::attr('id', ('bs-' . BB_JS::str($m__4) . '-' . BB_JS::str(BB_JS::get($z__4, 'id')))) . '><p class="bs-when svelte-1h4ynpw">' . BB_S::escape(((BB_JS::eq($m__4, 'mri')) ? BB_JS::get($z__4, 'mriWhen') : BB_JS::get($z__4, 'ctWhen'))) . '</p> <ul class="bs-prices svelte-1h4ynpw"><!--[-->'));
+$each_array_3__1 = BB_S::ensure_array_like(BB_JS::get($z__4, $m__4));
+for ($__index_1__1 = 0, $__length3 = BB_JS::get($each_array_3__1, 'length'); (($__index_1__1 < $__length3)); $__index_1__1++) {
+$s__7 = BB_JS::get($each_array_3__1, $__index_1__1);
+$__renderer2__3->push(('<li class="svelte-1h4ynpw"><span class="svelte-1h4ynpw">' . BB_S::escape(BB_JS::get($s__7, 'name')) . '</span><b class="c-num svelte-1h4ynpw">' . BB_S::escape($rub(BB_JS::get($s__7, 'price'))) . '</b></li>'));
+}
+$__renderer2__3->push(('<!--]--></ul> <p class="bs-time svelte-1h4ynpw">Длительность <b class="svelte-1h4ynpw">' . BB_S::escape(BB_JS::get($DURATION, $m__4)) . '</b></p> <div class="bs-act svelte-1h4ynpw"><a class="c-btn c-btn--primary svelte-1h4ynpw"' . BB_S::attr('href', $book($z__4, $m__4)) . '>Записаться<span class="c-sr svelte-1h4ynpw">на ' . BB_S::escape(BB_JS::get($NAME, $m__4)) . ': ' . BB_S::escape(BB_JS::call(BB_JS::get($z__4, 'title'), 'toLowerCase', [])) . '</span></a> <a class="c-btn c-btn--line svelte-1h4ynpw"' . BB_S::attr('href', $moreHref) . '>Подробнее<span class="c-sr svelte-1h4ynpw">о подготовке и ценах</span></a></div></div>'));
+} else {
+$__renderer2__3->push('<!--[-1-->');
+}
+$__renderer2__3->push('<!--]--></li>');
+}
+$__renderer2__3->push('<!--]--></ul></section>');
+}
+$__renderer2__3->push(('<!--]--> <div class="bs-fig svelte-1h4ynpw" aria-hidden="true"><div class="bs-pic svelte-1h4ynpw"><img' . BB_S::attr('src', (BB_JS::str($imgBase__1) . '/body.webp')) . ' width="800" height="1200" alt=""' . BB_S::attr('loading', (BB_JS::t($eager) ? 'eager' : 'lazy')) . BB_S::attr('fetchpriority', (BB_JS::t($eager) ? 'high' : null)) . ' decoding="async" class="svelte-1h4ynpw"/> <span class="bs-frame svelte-1h4ynpw"' . BB_S::attr_style('', ['clip-path' => $inset($box(), 0.7)]) . '></span> <span class="bs-scan svelte-1h4ynpw"' . BB_S::attr_style('', ['clip-path' => $inset($box())]) . '><img class="bs-scan__mri svelte-1h4ynpw"' . BB_S::attr('src', (BB_JS::str($imgBase__1) . '/body-mri.webp')) . ' width="800" height="1200" alt="" loading="lazy" decoding="async"/> <img class="bs-scan__ct svelte-1h4ynpw"' . BB_S::attr('src', (BB_JS::str($imgBase__1) . '/body-ct.webp')) . ' width="800" height="1200" alt="" loading="lazy" decoding="async"/></span> <!--[-->'));
+$each_array_4__1 = BB_S::ensure_array_like($zones);
+for ($__index_4__1 = 0, $__length__12 = BB_JS::get($each_array_4__1, 'length'); (($__index_4__1 < $__length__12)); $__index_4__1++) {
+$z__5 = BB_JS::get($each_array_4__1, $__index_4__1);
+if (BB_JS::t(BB_JS::get($DOT, BB_JS::get($z__5, 'id')))) {
+$__renderer2__3->push(('<!--[0--><button type="button" tabindex="-1"' . BB_S::attr_class('bs-dot svelte-1h4ynpw', null, ['is-on' => BB_JS::eq($zoneId, BB_JS::get($z__5, 'id'))]) . BB_S::attr('title', BB_JS::get($z__5, 'title')) . BB_S::attr_style('', ['left' => (BB_JS::str(BB_JS::get(BB_JS::get($DOT, BB_JS::get($z__5, 'id')), 0)) . '%'), 'top' => (BB_JS::str(BB_JS::get(BB_JS::get($DOT, BB_JS::get($z__5, 'id')), 1)) . '%')]) . '></button>'));
+} else {
+$__renderer2__3->push('<!--[-1-->');
+}
+$__renderer2__3->push('<!--]-->');
+}
+$__renderer2__3->push('<!--]--></div></div></div>');
+});
+};
+$BeforeAfter = function ($__renderer__4 = null, $__props__4 = null) {
+$__renderer__4->component(function ($__renderer2__4 = null) use (&$__props__4) {
+$_d7 = $__props__4;
+$cases = BB_JS::get($_d7, 'cases');
+$base = BB_JS::get($_d7, 'base');
+$i__3 = 0;
+$v = 50;
+$c = BB_S::derived(function () use (&$cases, &$i__3) {
+return BB_JS::get($cases, $i__3);
+});
+$src = function ($x__3 = null) use (&$base) {
+return (BB_JS::t($_t8 = BB_JS::get($x__3, 'src')) ? $_t8 : (BB_JS::str($base) . '/ba/' . BB_JS::str(BB_JS::get($x__3, 'file')) . '.webp'));
+};
+$__renderer2__4->push(('<div' . BB_S::attr_class('ba svelte-139pmzo', null, ['ba--one' => (BB_JS::get($cases, 'length') < 2)]) . '>'));
+if (((BB_JS::get($cases, 'length') > 1))) {
+$__renderer2__4->push('<!--[0--><ul class="ba-list svelte-139pmzo" aria-label="Примеры"><!--[-->');
+$each_array__4 = BB_S::ensure_array_like($cases);
+for ($k__1 = 0, $__length__13 = BB_JS::get($each_array__4, 'length'); (($k__1 < $__length__13)); $k__1++) {
+$x__4 = BB_JS::get($each_array__4, $k__1);
+$__renderer2__4->push(('<li class="svelte-139pmzo"><button type="button"' . BB_S::attr('aria-pressed', BB_JS::eq($k__1, $i__3)) . ' class="svelte-139pmzo"><span class="ba-th svelte-139pmzo"><img' . BB_S::attr('src', $src($x__4)) . ' alt="" loading="lazy" width="120" height="75" class="svelte-139pmzo"/></span><span>' . BB_S::escape(BB_JS::get($x__4, 'title')) . '</span></button></li>'));
+}
+$__renderer2__4->push('<!--]--></ul>');
+} else {
+$__renderer2__4->push('<!--[-1-->');
+}
+$__renderer2__4->push(('<!--]--> <div class="ba-view svelte-139pmzo"' . BB_S::attr_style('', ['--v' => (BB_JS::str($v) . '%')]) . '><!---->'));
+{
+$__renderer2__4->push(('<img class="ba-img ba-img--after svelte-139pmzo"' . BB_S::attr('src', $src($c())) . BB_S::attr('alt', (BB_JS::str(BB_JS::get($c(), 'title')) . ': после, иллюстрация')) . ' loading="lazy" width="1200" height="750"/> <span class="ba-clip svelte-139pmzo"><img class="ba-img svelte-139pmzo"' . BB_S::attr('src', $src($c())) . BB_S::attr('alt', (BB_JS::str(BB_JS::get($c(), 'title')) . ': до, иллюстрация')) . ' loading="lazy" width="1200" height="750"/></span>'));
+}
+$__renderer2__4->push(('<!----> <span class="ba-tag ba-tag--b svelte-139pmzo" aria-hidden="true">До</span><span class="ba-tag ba-tag--a svelte-139pmzo" aria-hidden="true">После</span> <span class="ba-line svelte-139pmzo" aria-hidden="true"><i class="svelte-139pmzo"><svg viewBox="0 0 24 24" class="svelte-139pmzo"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"></path></svg></i></span> <input type="range" min="0" max="100" step="1"' . BB_S::attr('value', $v) . BB_S::attr('aria-label', ('Граница между «до» и «после»: ' . BB_JS::str(BB_JS::get($c(), 'title')))) . BB_S::attr('aria-valuetext', ('Видно ' . BB_JS::str($v) . '% снимка «до»')) . ' class="svelte-139pmzo"/></div> <div class="ba-info svelte-139pmzo"><h3 class="c-h3">' . BB_S::escape(BB_JS::get($c(), 'title')) . '</h3> '));
+if (BB_JS::t(BB_JS::get($c(), 'dept'))) {
+$__renderer2__4->push(('<!--[0--><p class="svelte-139pmzo"><a' . BB_S::attr('href', BB_JS::get($c(), 'deptHref')) . '>' . BB_S::escape(BB_JS::get($c(), 'dept')) . '</a></p>'));
+} else {
+$__renderer2__4->push('<!--[-1-->');
+}
+$__renderer2__4->push('<!--]--> <p class="c-muted svelte-139pmzo">Подойдёт ли процедура вам и какой результат возможен, врач скажет на консультации.</p> <p class="c-note svelte-139pmzo">Это иллюстрация, а не фото пациента клиники.</p> ');
+if (BB_JS::t(BB_JS::get($c(), 'bookHref'))) {
+$__renderer2__4->push(('<!--[0--><a class="c-btn c-btn--primary svelte-139pmzo"' . BB_S::attr('href', BB_JS::get($c(), 'bookHref')) . '>Записаться на консультацию</a>'));
+} else {
+$__renderer2__4->push('<!--[-1-->');
+}
+$__renderer2__4->push('<!--]--></div></div>');
+});
+};
+$DocCard = function ($__renderer__5 = null, $__props__5 = null) {
+$__renderer__5->component(function ($__renderer2__5 = null) use (&$__props__5) {
+$_d9 = $__props__5;
+$d__2 = BB_JS::get($_d9, 'd');
+$reviewsUrl = BB_JS::get($_d9, 'reviewsUrl');
+$eager__1 = BB_JS::get($_d9, 'eager') ?? false;
+$slots = BB_JS::get($_d9, 'slots');
+$plural = function ($n__4 = null, $one = null, $few = null, $many = null) {
+$m10 = BB_JS::mod($n__4, 10);
+$m100 = BB_JS::mod($n__4, 100);
+return (((BB_JS::eq($m10, 1)) && (!BB_JS::eq($m100, 11))) ? $one : ((((($m10 >= 2)) && (($m10 <= 4))) && ((($m100 < 12)) || (($m100 > 14)))) ? $few : $many));
+};
+$fmt = function ($n__5 = null) {
+return BB_JS::call($n__5, 'toLocaleString', ['ru-RU', ['minimumFractionDigits' => 1, 'maximumFractionDigits' => 1]]);
+};
+$rub__1 = function ($n__6 = null) {
+return (BB_JS::str(BB_JS::call($n__6, 'toLocaleString', ['ru-RU'])) . ' ₽');
+};
+$ADDR = ['kazanskoe' => 'Казанское ш., 7 к1', 'novaya' => 'Новая, 28', 'varvarskaya' => 'Варварская, 13', 'piskunova' => 'Пискунова, 21/2'];
+$exp = BB_S::derived(function () use (&$d__2) {
+return (BB_JS::t(BB_JS::get($d__2, 'since')) ? (BB_JS::num(2026) - BB_JS::num(BB_JS::get($d__2, 'since'))) : 0);
+});
+$spec = BB_S::derived(function () use (&$d__2) {
+return (BB_JS::get(BB_JS::get($d__2, 'specs'), 0) ?? BB_JS::get($d__2, 'role'));
+});
+$more = BB_S::derived(function () use (&$d__2) {
+return BB_JS::call(BB_JS::get($d__2, 'specs'), 'slice', [1]);
+});
+$surname = BB_S::derived(function () use (&$d__2) {
+return BB_JS::get(BB_JS::call(BB_JS::get($d__2, 'name'), 'split', [' ']), 0);
+});
+$given = BB_S::derived(function () use (&$d__2) {
+return BB_JS::call(BB_JS::call(BB_JS::call(BB_JS::get($d__2, 'name'), 'split', [' ']), 'slice', [1]), 'join', [' ']);
+});
+$__renderer2__5->push(('<article class="dc svelte-11umn5n"' . BB_S::attr('aria-labelledby', ('dc-n-' . BB_JS::str(BB_JS::get($d__2, 'id')))) . '><div class="dc-photo svelte-11umn5n">'));
+if (BB_JS::t(BB_JS::get($d__2, 'photo'))) {
+$__renderer2__5->push(('<!--[0--><img' . BB_S::attr('src', BB_JS::get($d__2, 'photo')) . ' alt=""' . BB_S::attr('loading', (BB_JS::t($eager__1) ? 'eager' : 'lazy')) . ' width="360" height="400" class="svelte-11umn5n"/>'));
+} else {
+$__renderer2__5->push(('<!--[-1--><span class="dc-initials svelte-11umn5n" aria-hidden="true">' . BB_S::escape(BB_JS::get($d__2, 'initials')) . '</span>'));
+}
+$__renderer2__5->push('<!--]--> ');
+if ((BB_JS::t(BB_JS::get($d__2, 'kids')) || BB_JS::t(BB_JS::get($d__2, 'degree')))) {
+$__renderer2__5->push('<!--[0--><p class="dc-tags svelte-11umn5n">');
+if (BB_JS::t(BB_JS::get($d__2, 'kids'))) {
+$__renderer2__5->push('<!--[0--><span class="dc-tag dc-tag--kids svelte-11umn5n">Детский врач</span>');
+} else {
+$__renderer2__5->push('<!--[-1-->');
+}
+$__renderer2__5->push('<!--]--> ');
+if (BB_JS::t(BB_JS::get($d__2, 'degree'))) {
+$__renderer2__5->push(('<!--[0--><span class="dc-tag svelte-11umn5n">' . BB_S::escape(((BB_JS::eq(BB_JS::get($d__2, 'degree'), 'dmn')) ? 'Доктор наук' : 'Кандидат наук')) . '</span>'));
+} else {
+$__renderer2__5->push('<!--[-1-->');
+}
+$__renderer2__5->push('<!--]--></p>');
+} else {
+$__renderer2__5->push('<!--[-1-->');
+}
+$__renderer2__5->push('<!--]--> ');
+if (BB_JS::t(BB_JS::get($d__2, 'rating'))) {
+$__renderer2__5->push(('<!--[0--><a class="dc-rate svelte-11umn5n"' . BB_S::attr('href', (BB_JS::str($reviewsUrl) . '?doctor=' . BB_JS::str(BB_JS::get($d__2, 'id')))) . '><span class="dc-star svelte-11umn5n" aria-hidden="true">★</span><b class="svelte-11umn5n">' . BB_S::escape($fmt(BB_JS::get(BB_JS::get($d__2, 'rating'), 'avg'))) . '</b><span class="c-sr">из 5,</span> <span class="dc-rate__n svelte-11umn5n">' . BB_S::escape(BB_JS::get(BB_JS::get($d__2, 'rating'), 'count')) . ' ' . BB_S::escape($plural(BB_JS::get(BB_JS::get($d__2, 'rating'), 'count'), 'отзыв', 'отзыва', 'отзывов')) . '</span></a>'));
+} else {
+$__renderer2__5->push('<!--[-1--><span class="dc-rate dc-rate--none svelte-11umn5n">Отзывов пока нет</span>');
+}
+$__renderer2__5->push(('<!--]--></div> <div class="dc-body svelte-11umn5n"><h3 class="dc-name svelte-11umn5n"' . BB_S::attr('id', ('dc-n-' . BB_JS::str(BB_JS::get($d__2, 'id')))) . '><a' . BB_S::attr('href', BB_JS::get($d__2, 'href')) . BB_S::attr('title', BB_JS::get($d__2, 'name')) . ' class="svelte-11umn5n"><span class="dc-name__s svelte-11umn5n">' . BB_S::escape($surname()) . '</span> <span class="dc-name__g svelte-11umn5n">' . BB_S::escape($given()) . '</span></a></h3> <p class="dc-spec svelte-11umn5n"' . BB_S::attr('title', (((BB_JS::get(BB_JS::get($d__2, 'specs'), 'length') > 1)) ? BB_JS::call(BB_JS::get($d__2, 'specs'), 'join', [', ']) : null)) . '><span class="svelte-11umn5n">' . BB_S::escape($spec()) . '</span> '));
+if (BB_JS::t(BB_JS::get($more(), 'length'))) {
+$__renderer2__5->push(('<!--[0--><span class="dc-more svelte-11umn5n" aria-hidden="true">+' . BB_S::escape(BB_JS::get($more(), 'length')) . '</span><span class="c-sr svelte-11umn5n">, а также ' . BB_S::escape(BB_JS::call(BB_JS::call($more(), 'join', [', ']), 'toLowerCase', [])) . '</span>'));
+} else {
+$__renderer2__5->push('<!--[-1-->');
+}
+$__renderer2__5->push(('<!--]--></p> <dl class="dc-facts svelte-11umn5n"><div class="svelte-11umn5n"><dt class="svelte-11umn5n">Стаж</dt><dd' . BB_S::attr_class('svelte-11umn5n', null, ['dc-none' => !BB_JS::t($exp())]) . '>' . BB_S::escape((BB_JS::t($exp()) ? (BB_JS::str($exp()) . ' ' . BB_JS::str($plural($exp(), 'год', 'года', 'лет'))) : '—')) . '</dd></div> <div class="svelte-11umn5n"><dt class="svelte-11umn5n">Приём</dt><dd' . BB_S::attr_class('svelte-11umn5n', null, ['dc-none' => (BB_JS::get($d__2, 'price') === null)]) . '>' . BB_S::escape((((BB_JS::get($d__2, 'price') === null)) ? '—' : ((BB_JS::eq(BB_JS::get($d__2, 'price'), 0)) ? 'бесплатно' : ('от ' . BB_JS::str($rub__1(BB_JS::get($d__2, 'price'))))))) . '</dd></div></dl> '));
+if (BB_JS::t(BB_JS::get(BB_JS::get($d__2, 'addresses'), 0))) {
+$__renderer2__5->push(('<!--[0--><p class="dc-addr svelte-11umn5n"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" class="svelte-11umn5n"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="8" cy="6.5" r="1.8" fill="currentColor"></circle></svg> <span class="svelte-11umn5n">' . BB_S::escape((BB_JS::get($ADDR, BB_JS::get(BB_JS::get($d__2, 'addresses'), 0)) ?? BB_JS::get(BB_JS::get($d__2, 'addresses'), 0)))));
+if (((BB_JS::get(BB_JS::get($d__2, 'addresses'), 'length') > 1))) {
+$__renderer2__5->push(('<!--[0--> и ещё ' . BB_S::escape((BB_JS::num(BB_JS::get(BB_JS::get($d__2, 'addresses'), 'length')) - BB_JS::num(1)))));
+} else {
+$__renderer2__5->push('<!--[-1-->');
+}
+$__renderer2__5->push('<!--]--></span></p>');
+} else {
+$__renderer2__5->push('<!--[-1-->');
+}
+$__renderer2__5->push('<!--]--></div> ');
+if (BB_JS::t(BB_JS::get(BB_JS::get($slots, 'times'), 'length'))) {
+$__renderer2__5->push(('<!--[0--><div class="dc-slots svelte-11umn5n"><p class="dc-slots__t svelte-11umn5n">Свободно <b class="svelte-11umn5n">' . BB_S::escape(BB_JS::get($slots, 'day')) . '</b></p> <ul class="dc-slots__list svelte-11umn5n"><!--[-->'));
+$each_array__5 = BB_S::ensure_array_like(BB_JS::get($slots, 'times'));
+for ($__index__2 = 0, $__length__14 = BB_JS::get($each_array__5, 'length'); (($__index__2 < $__length__14)); $__index__2++) {
+$s__8 = BB_JS::get($each_array__5, $__index__2);
+$__renderer2__5->push(('<li><a class="dc-slot svelte-11umn5n"' . BB_S::attr('href', BB_JS::get($s__8, 'href')) . '>' . BB_S::escape(BB_JS::get($s__8, 't')) . '<span class="c-sr">, ' . BB_S::escape(BB_JS::get($slots, 'day')) . ', записаться к врачу ' . BB_S::escape(BB_JS::get($d__2, 'name')) . '</span></a></li>'));
+}
+$__renderer2__5->push('<!--]--></ul></div>');
+} else {
+$__renderer2__5->push('<!--[-1-->');
+}
+$__renderer2__5->push(('<!--]--> <a class="c-btn c-btn--primary dc-cta svelte-11umn5n"' . BB_S::attr('href', (BB_JS::str(BB_JS::get($d__2, 'href')) . '#booking')) . '><span>Записаться</span><span class="c-sr">к врачу ' . BB_S::escape(BB_JS::get($d__2, 'name')) . '</span></a></article>'));
+});
+};
+$HomeApp = function ($__renderer__6 = null, $__props__6 = null) use (&$Shell, &$Stories, &$HeroSlides, &$BodyScan, &$DocCard, &$BeforeAfter) {
+$__renderer__6->component(function ($__renderer2__6 = null) use (&$__props__6, &$Shell, &$Stories, &$HeroSlides, &$BodyScan, &$DocCard, &$BeforeAfter) {
+$_d10 = $__props__6;
+$d__3 = BB_JS::get($_d10, 'd');
+$media__1 = BB_JS::get($_d10, 'media');
+$L__1 = BB_S::derived(function () use (&$d__3) {
+return BB_JS::get($d__3, 'links');
+});
+$openAddrs__1 = BB_S::derived(function () use (&$d__3) {
+return BB_JS::call(BB_JS::get($d__3, 'addresses'), 'filter', [function ($a__4 = null) {
+return BB_JS::get($a__4, 'hours');
+}]);
+});
+$tel__1 = function ($p__2 = null) {
+return ('tel:' . BB_JS::str(BB_JS::call($p__2, 'replace', [new BB_JSRegex('[^+\\d]', 'g'), ''])));
+};
+$route = function ($t__1 = null) {
+return ('https://yandex.ru/maps/?text=' . BB_JS::str(BB_JS::g_encodeuricomponent(('Нижний Новгород, ' . BB_JS::str($t__1)))));
+};
+$Shell($__renderer2__6, ['d' => $d__3, 'media' => $media__1, 'page' => 'home', 'children' => function ($__renderer3 = null) use (&$Stories, &$d__3, &$HeroSlides, &$media__1, &$L__1, &$BodyScan, &$DocCard, &$BeforeAfter, &$openAddrs__1, &$tel__1, &$route) {
+$__renderer3->push('<section class="c-wrap h-top svelte-1mtmz3u" aria-label="Главное">');
+$Stories($__renderer3, ['stories' => BB_JS::get($d__3, 'stories')]);
+$__renderer3->push('<!----> <div class="h-hero svelte-1mtmz3u">');
+$HeroSlides($__renderer3, ['slides' => BB_JS::get($d__3, 'slides'), 'imgBase' => (BB_JS::str($media__1) . '/img')]);
+$__renderer3->push(('<!----> <form class="h-book c-card svelte-1mtmz3u"' . BB_S::attr('action', BB_JS::get($L__1(), 'doctors')) . ' method="get" aria-labelledby="h-book-t"><h2 id="h-book-t" class="h-book__t svelte-1mtmz3u">Запись на приём</h2> <fieldset class="h-seg svelte-1mtmz3u"><legend class="c-sr">Кому нужен врач</legend> <label class="svelte-1mtmz3u"><input type="radio" name="who" value="adults" checked="" class="svelte-1mtmz3u"/><span class="svelte-1mtmz3u">Взрослому</span></label> <label class="svelte-1mtmz3u"><input type="radio" name="who" value="kids" class="svelte-1mtmz3u"/><span class="svelte-1mtmz3u">Ребёнку</span></label></fieldset> <label class="h-f svelte-1mtmz3u"><span class="svelte-1mtmz3u">Специальность</span> <select name="spec" class="svelte-1mtmz3u">'));
+$__renderer3->option(['value' => ''], function ($__renderer4 = null) {
+$__renderer4->push('Любая');
+});
+$__renderer3->push('<!--[-->');
+$each_array__6 = BB_S::ensure_array_like(BB_JS::get(BB_JS::get($d__3, 'booking'), 'specs'));
+for ($__index__3 = 0, $__length__15 = BB_JS::get($each_array__6, 'length'); (($__index__3 < $__length__15)); $__index__3++) {
+$s__9 = BB_JS::get($each_array__6, $__index__3);
+$__renderer3->option(['value' => $s__9], function ($__renderer4__1 = null) use (&$s__9) {
+$__renderer4__1->push(BB_S::escape($s__9));
+});
+}
+$__renderer3->push('<!--]--></select></label> <label class="h-f svelte-1mtmz3u"><span class="svelte-1mtmz3u">Клиника</span> <select name="address" class="svelte-1mtmz3u">');
+$__renderer3->option(['value' => ''], function ($__renderer4__2 = null) {
+$__renderer4__2->push('Любая');
+});
+$__renderer3->push('<!--[-->');
+$each_array_1__3 = BB_S::ensure_array_like(BB_JS::get(BB_JS::get($d__3, 'booking'), 'addresses'));
+for ($__index_1__2 = 0, $__length__16 = BB_JS::get($each_array_1__3, 'length'); (($__index_1__2 < $__length__16)); $__index_1__2++) {
+$a__5 = BB_JS::get($each_array_1__3, $__index_1__2);
+$__renderer3->option(['value' => BB_JS::get($a__5, 'id')], function ($__renderer4__3 = null) use (&$a__5) {
+$__renderer4__3->push(BB_S::escape(BB_JS::get($a__5, 'title')));
+});
+}
+$__renderer3->push(('<!--]--></select></label> <button class="c-btn c-btn--primary c-btn--big svelte-1mtmz3u" type="submit">Показать врачей</button> <p class="h-book__tel svelte-1mtmz3u">Или по телефону <a class="c-num svelte-1mtmz3u"' . BB_S::attr('href', BB_JS::get($d__3, 'phoneHref')) . '>' . BB_S::escape(BB_JS::get($d__3, 'phone')) . '</a></p></form></div> <ul class="h-quick svelte-1mtmz3u"><!--[-->'));
+$each_array_2__2 = BB_S::ensure_array_like(BB_JS::get($d__3, 'quick'));
+for ($__index_2__2 = 0, $__length__17 = BB_JS::get($each_array_2__2, 'length'); (($__index_2__2 < $__length__17)); $__index_2__2++) {
+$q = BB_JS::get($each_array_2__2, $__index_2__2);
+$__renderer3->push(('<li><a' . BB_S::attr('href', BB_JS::get($q, 'href')) . ' class="svelte-1mtmz3u"><svg viewBox="0 0 24 24" aria-hidden="true" class="svelte-1mtmz3u"><path' . BB_S::attr('d', BB_JS::get($q, 'icon')) . '></path></svg><span class="svelte-1mtmz3u"><b class="svelte-1mtmz3u">' . BB_S::escape(BB_JS::get($q, 't')) . '</b><small class="svelte-1mtmz3u">' . BB_S::escape(BB_JS::get($q, 's')) . '</small></span></a></li>'));
+}
+$__renderer3->push(('<!--]--></ul></section> <section class="h-sec h-scan svelte-1mtmz3u" id="mri-ct" aria-labelledby="h-scan-t"><div class="c-wrap"><div class="h-center svelte-1mtmz3u"><h2 id="h-scan-t" class="c-h1">' . BB_S::escape(BB_JS::get(BB_JS::get($d__3, 'scan'), 'title')) . '</h2></div> '));
+$BodyScan($__renderer3, ['zones' => BB_JS::get(BB_JS::get($d__3, 'scan'), 'zones'), 'moreHref' => BB_JS::get(BB_JS::get($d__3, 'scan'), 'moreHref'), 'bookHref' => BB_JS::get(BB_JS::get($d__3, 'scan'), 'bookHref'), 'imgBase' => (BB_JS::str($media__1) . '/img')]);
+$__renderer3->push(('<!----></div></section> <section class="h-sec svelte-1mtmz3u" aria-labelledby="h-cmp-t"><div class="c-wrap h-cmp svelte-1mtmz3u"><div class="h-cmp__l svelte-1mtmz3u"><h2 id="h-cmp-t" class="c-h2">' . BB_S::escape(BB_JS::get(BB_JS::get($d__3, 'compare'), 'title')) . '</h2> <p class="c-muted svelte-1mtmz3u">' . BB_S::escape(BB_JS::get(BB_JS::get($d__3, 'compare'), 'text')) . '</p> <a class="c-btn c-btn--line"' . BB_S::attr('href', BB_JS::get($L__1(), 'scan')) . '>Цены и подготовка</a></div> <div class="cmp c-card svelte-1mtmz3u"><table class="svelte-1mtmz3u"><caption class="c-sr">Сравнение МРТ и КТ</caption><thead class="svelte-1mtmz3u"><tr class="svelte-1mtmz3u"><td class="svelte-1mtmz3u"></td><th scope="col" class="cmp-mri svelte-1mtmz3u">МРТ</th><th scope="col" class="cmp-ct svelte-1mtmz3u">КТ</th></tr></thead><tbody class="svelte-1mtmz3u"><!--[-->'));
+$each_array_3__2 = BB_S::ensure_array_like(BB_JS::get(BB_JS::get($d__3, 'compare'), 'rows'));
+for ($__index_3__2 = 0, $__length__18 = BB_JS::get($each_array_3__2, 'length'); (($__index_3__2 < $__length__18)); $__index_3__2++) {
+$_d11 = BB_JS::get($each_array_3__2, $__index_3__2);
+$k__2 = BB_JS::get($_d11, 0);
+$a__6 = BB_JS::get($_d11, 1);
+$b__5 = BB_JS::get($_d11, 2);
+$__renderer3->push(('<tr class="svelte-1mtmz3u"><th scope="row" class="svelte-1mtmz3u">' . BB_S::escape($k__2) . '</th><td class="svelte-1mtmz3u">' . BB_S::escape($a__6) . '</td><td class="svelte-1mtmz3u">' . BB_S::escape($b__5) . '</td></tr>'));
+}
+$__renderer3->push(('<!--]--></tbody></table></div></div></section> <section class="h-sec svelte-1mtmz3u" aria-labelledby="h-dep-t"><div class="c-wrap"><div class="c-sechead"><h2 id="h-dep-t" class="c-h2">Отделения клиники</h2><a' . BB_S::attr('href', BB_JS::get($L__1(), 'services')) . '>Чем занимается каждое</a></div> <ul class="h-deps svelte-1mtmz3u"><!--[-->'));
+$each_array_4__2 = BB_S::ensure_array_like(BB_JS::get($d__3, 'depts'));
+for ($__index_4__2 = 0, $__length__19 = BB_JS::get($each_array_4__2, 'length'); (($__index_4__2 < $__length__19)); $__index_4__2++) {
+$dp = BB_JS::get($each_array_4__2, $__index_4__2);
+$__renderer3->push(('<li><a' . BB_S::attr('href', BB_JS::get($dp, 'href')) . ' class="svelte-1mtmz3u">'));
+if (BB_JS::t(BB_JS::get($dp, 'icon'))) {
+$__renderer3->push(('<!--[0--><img' . BB_S::attr('src', BB_JS::get($dp, 'icon')) . ' width="72" height="72" alt="" loading="lazy" decoding="async" class="svelte-1mtmz3u"/>'));
+} else {
+$__renderer3->push('<!--[-1-->');
+}
+$__renderer3->push(('<!--]--><span>' . BB_S::escape(BB_JS::get($dp, 'name')) . '</span></a></li>'));
+}
+$__renderer3->push(('<!--]--></ul></div></section> <section class="h-sec svelte-1mtmz3u" aria-labelledby="h-doc-t"><div class="c-wrap"><div class="c-sechead"><h2 id="h-doc-t" class="c-h2">Врачи</h2><a' . BB_S::attr('href', BB_JS::get($L__1(), 'doctors')) . '>' . BB_S::escape(BB_JS::get(BB_JS::get($d__3, 'doctors'), 'totalText')) . '</a></div> <div class="h-docs c-rail svelte-1mtmz3u"><!--[-->'));
+$each_array_5__1 = BB_S::ensure_array_like(BB_JS::get(BB_JS::get($d__3, 'doctors'), 'list'));
+for ($__index_5__1 = 0, $__length__20 = BB_JS::get($each_array_5__1, 'length'); (($__index_5__1 < $__length__20)); $__index_5__1++) {
+$doc = BB_JS::get($each_array_5__1, $__index_5__1);
+$DocCard($__renderer3, ['d' => $doc, 'reviewsUrl' => BB_JS::get($L__1(), 'reviews')]);
+}
+$__renderer3->push('<!--]--></div></div></section> <section class="h-sec svelte-1mtmz3u" aria-labelledby="h-ba-t"><div class="c-wrap"><div class="c-sechead"><div><h2 id="h-ba-t" class="c-h2">До и после</h2><p>Двигайте границу, чтобы сравнить.</p></div></div> ');
+$BeforeAfter($__renderer3, ['cases' => BB_JS::get($d__3, 'cases'), 'base' => $media__1]);
+$__renderer3->push(('<!----></div></section> <section class="h-sec svelte-1mtmz3u" aria-labelledby="h-rev-t"><div class="c-wrap"><div class="c-sechead"><h2 id="h-rev-t" class="c-h2">Отзывы пациентов</h2><a' . BB_S::attr('href', BB_JS::get($L__1(), 'reviews')) . '>Все отзывы</a></div> <div class="h-rev c-rail svelte-1mtmz3u"><div class="h-rate svelte-1mtmz3u"><p class="h-rate__n c-num svelte-1mtmz3u">' . BB_S::escape(BB_JS::get(BB_JS::get($d__3, 'reviews'), 'avgText')) . '</p> <span class="c-stars"' . BB_S::attr_style(('--size:22px;--v:' . BB_JS::str(BB_JS::div(BB_JS::get(BB_JS::get($d__3, 'reviews'), 'avg'), 5)))) . ' role="img"' . BB_S::attr('aria-label', (BB_JS::str(BB_JS::get(BB_JS::get($d__3, 'reviews'), 'avgText')) . ' из 5')) . '></span> <p class="svelte-1mtmz3u">' . BB_S::escape(BB_JS::get(BB_JS::get($d__3, 'reviews'), 'countText')) . '</p> '));
+if (BB_JS::t(BB_JS::get(BB_JS::get($d__3, 'reviews'), 'note'))) {
+$__renderer3->push(('<!--[0--><p class="c-note svelte-1mtmz3u">' . BB_S::escape(BB_JS::get(BB_JS::get($d__3, 'reviews'), 'note')) . '</p>'));
+} else {
+$__renderer3->push('<!--[-1-->');
+}
+$__renderer3->push('<!--]--></div> <!--[-->');
+$each_array_6__1 = BB_S::ensure_array_like(BB_JS::get(BB_JS::get($d__3, 'reviews'), 'quotes'));
+for ($i__4 = 0, $__length__21 = BB_JS::get($each_array_6__1, 'length'); (($i__4 < $__length__21)); $i__4++) {
+$r = BB_JS::get($each_array_6__1, $i__4);
+$__renderer3->push(('<figure class="h-q svelte-1mtmz3u"><figcaption class="svelte-1mtmz3u"><b class="svelte-1mtmz3u">' . BB_S::escape(BB_JS::get($r, 'name')) . '</b><span class="c-stars"' . BB_S::attr_style(('--v:' . BB_JS::str(BB_JS::div(BB_JS::get($r, 'rating'), 5)))) . ' role="img"' . BB_S::attr('aria-label', ('Оценка ' . BB_JS::str(BB_JS::get($r, 'rating')) . ' из 5')) . '></span><time' . BB_S::attr('datetime', BB_JS::get($r, 'date')) . ' class="svelte-1mtmz3u">' . BB_S::escape(BB_JS::get($r, 'dateText')) . '</time></figcaption> <blockquote class="svelte-1mtmz3u">' . BB_S::escape(BB_JS::get($r, 'text')) . '</blockquote> '));
+if (BB_JS::t(BB_JS::get($r, 'doctor'))) {
+$__renderer3->push(('<!--[0--><a' . BB_S::attr('href', BB_JS::get(BB_JS::get($r, 'doctor'), 'href')) . ' class="svelte-1mtmz3u">' . BB_S::escape(BB_JS::get(BB_JS::get($r, 'doctor'), 'name')) . '</a>'));
+} else {
+$__renderer3->push('<!--[-1-->');
+}
+$__renderer3->push('<!--]--></figure>');
+}
+$__renderer3->push(('<!--]--></div></div></section> <section class="h-sec svelte-1mtmz3u" aria-labelledby="h-addr-t"><div class="c-wrap"><div class="c-sechead"><h2 id="h-addr-t" class="c-h2">Где мы находимся</h2><a' . BB_S::attr('href', BB_JS::get($L__1(), 'contacts')) . '>Все адреса</a></div> <ul class="h-addr svelte-1mtmz3u"><!--[-->'));
+$each_array_7 = BB_S::ensure_array_like($openAddrs__1());
+for ($__index_7 = 0, $__length__22 = BB_JS::get($each_array_7, 'length'); (($__index_7 < $__length__22)); $__index_7++) {
+$a__7 = BB_JS::get($each_array_7, $__index_7);
+$__renderer3->push(('<li class="svelte-1mtmz3u"><h3 class="c-h3 svelte-1mtmz3u">' . BB_S::escape(BB_JS::get($a__7, 'title')) . '</h3> <p class="c-muted svelte-1mtmz3u">' . BB_S::escape(BB_JS::get($a__7, 'hours')) . BB_S::escape((BB_JS::t($_t12 = BB_JS::get($a__7, 'note')) ? ('. ' . BB_JS::str(BB_JS::get($a__7, 'note'))) : $_t12)) . '</p> <div class="h-addr__a svelte-1mtmz3u"><a class="c-btn c-btn--soft c-num"' . BB_S::attr('href', $tel__1(BB_JS::get($a__7, 'phone'))) . '>' . BB_S::escape(BB_JS::get($a__7, 'phone')) . '</a> <a class="c-btn c-btn--line"' . BB_S::attr('href', $route(BB_JS::get($a__7, 'title'))) . ' target="_blank" rel="noopener">Маршрут<span class="c-sr">, откроется Яндекс Карты</span></a></div></li>'));
+}
+$__renderer3->push('<!--]--></ul></div></section>');
+}]);
+});
+};
+$chev = function ($__renderer__7 = null) {
+$__renderer__7->push('<svg class="dk-fld__chev svelte-qpwjlk" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>');
+};
+$DoctorsAsk = function ($__renderer__8 = null, $__props__7 = null) use (&$chev, &$onMount, &$DocCard) {
+$__renderer__8->component(function ($__renderer2__7 = null) use (&$chev, &$__props__7, &$onMount, &$DocCard) {
+$parse = function ($raw = null) use (&$norm, &$DAY_RE, &$days, &$ADDR__1, &$WHO_KIDS, &$WHO_ADULT, &$SPECS, &$GROUP_RE, &$STOP) {
+$t__2 = ((' ' . BB_JS::str(BB_JS::call(BB_JS::call($norm($raw), 'replace', [new BB_JSRegex('[,.!?;:]+', 'g'), ' ']), 'replace', [new BB_JSRegex('\\s+', 'g'), ' ']))) . ' ');
+$out = ['frags' => []];
+$take = function ($re = null, $key = null) use (&$t__2, &$out) {
+$m__5 = BB_JS::call($t__2, 'match', [$re]);
+if (!BB_JS::t($m__5)) {
+return null;
+}
+($out['frags'][$key] = new BB_JSRegex(BB_JS::str(BB_JS::call(BB_JS::call(BB_JS::get($m__5, 0), 'trim', []), 'replace', [new BB_JSRegex('[.*+?^${}()|[\\]\\\\]', 'g'), '\\$&'])), 'i'));
+($t__2 = BB_JS::call($t__2, 'replace', [BB_JS::get($m__5, 0), ' ']));
+return $m__5;
+};
+foreach (BB_JS::iter($DAY_RE) as $_i13) {
+$re__1 = BB_JS::get($_i13, 0);
+$i__5 = BB_JS::get($_i13, 1);
+if (BB_JS::t($take($re__1, 'day'))) {
+($out['day'] = BB_JS::get($days, $i__5));
+break;
+}
+}
+foreach (BB_JS::iter($ADDR__1) as $_i14) {
+$re__2 = BB_JS::get($_i14, 0);
+$id = BB_JS::get($_i14, 1);
+if (BB_JS::t($take($re__2, 'address'))) {
+($out['address'] = $id);
+break;
+}
+}
+if (BB_JS::t($take($WHO_KIDS, 'who'))) {
+($out['who'] = 'kids');
+} else if (BB_JS::t($take($WHO_ADULT, 'who'))) {
+($out['who'] = 'adults');
+}
+foreach (BB_JS::iter($SPECS) as $_i15) {
+$s__10 = $_i15;
+if (BB_JS::t($take(BB_JS::get($s__10, 're'), 'spec'))) {
+($out['spec'] = ['stems' => BB_JS::get($s__10, 'stems'), 'label' => BB_JS::get($s__10, 'label')]);
+break;
+}
+}
+if (!BB_JS::t(BB_JS::get($out, 'spec'))) {
+foreach (BB_JS::iter($GROUP_RE) as $_i16) {
+$re__3 = BB_JS::get($_i16, 0);
+$id__1 = BB_JS::get($_i16, 1);
+if (BB_JS::t($take($re__3, 'group'))) {
+($out['group'] = $id__1);
+break;
+}
+}
+}
+$rest = BB_JS::call(BB_JS::call($t__2, 'split', [' ']), 'filter', [function ($w = null) use (&$STOP) {
+return (((BB_JS::get($w, 'length') >= 3)) && !BB_JS::t(BB_JS::call($STOP, 'has', [$w])));
+}]);
+if (BB_JS::t(BB_JS::get($rest, 'length'))) {
+($out['text'] = BB_JS::call($rest, 'join', [' ']));
+}
+return $out;
+};
+$apply = function ($f__2 = null, $list = null) use (&$doctors, &$partOf, &$years, &$norm) {
+$list = $list ?? $doctors;
+$words = (BB_JS::t(BB_JS::get($f__2, 'text')) ? BB_JS::call(BB_JS::get($f__2, 'text'), 'split', [' ']) : []);
+return BB_JS::call($list, 'filter', [function ($d__4 = null) use (&$f__2, &$partOf, &$years, &$norm, &$words) {
+if (((BB_JS::eq(BB_JS::get($f__2, 'who'), 'kids')) && !BB_JS::t(BB_JS::get($d__4, 'kids')))) {
+return false;
+}
+if ((((BB_JS::eq(BB_JS::get($f__2, 'who'), 'adults')) && BB_JS::t(BB_JS::get($d__4, 'kids'))) && !BB_JS::t(BB_JS::call(BB_JS::get($d__4, 'groups'), 'some', [function ($g = null) {
+return !BB_JS::eq($g, 'detyam');
+}])))) {
+return false;
+}
+if ((BB_JS::t(BB_JS::get($f__2, 'group')) && !BB_JS::t(BB_JS::call(BB_JS::get($d__4, 'groups'), 'includes', [BB_JS::get($f__2, 'group')])))) {
+return false;
+}
+if ((BB_JS::t(BB_JS::get($f__2, 'address')) && !BB_JS::t(BB_JS::call(BB_JS::get($d__4, 'addresses'), 'includes', [BB_JS::get($f__2, 'address')])))) {
+return false;
+}
+if ((BB_JS::t(BB_JS::get($f__2, 'day')) && (!BB_JS::eq(BB_JS::get($d__4, 'day'), BB_JS::get($f__2, 'day'))))) {
+return false;
+}
+if ((BB_JS::t(BB_JS::get($f__2, 'gender')) && (!BB_JS::eq(BB_JS::get($d__4, 'gender'), BB_JS::get($f__2, 'gender'))))) {
+return false;
+}
+if ((BB_JS::t(BB_JS::get($f__2, 'part')) && !BB_JS::t(BB_JS::call(BB_JS::get($d__4, 'times'), 'some', [function ($t__3 = null) use (&$partOf, &$f__2) {
+return BB_JS::eq($partOf($t__3), BB_JS::get($f__2, 'part'));
+}])))) {
+return false;
+}
+if ((BB_JS::t(BB_JS::get($f__2, 'exp')) && (($years($d__4) < BB_JS::get($f__2, 'exp'))))) {
+return false;
+}
+if (((BB_JS::eq(BB_JS::get($f__2, 'price'), 'free')) && (!BB_JS::eq(BB_JS::get($d__4, 'price'), 0)))) {
+return false;
+}
+if ((((BB_JS::eq(BB_JS::get($f__2, 'price'), '2000')) || (BB_JS::eq(BB_JS::get($f__2, 'price'), '3000'))) && (((BB_JS::get($d__4, 'price') === null)) || ((BB_JS::get($d__4, 'price') > BB_JS::g_number(BB_JS::get($f__2, 'price'))))))) {
+return false;
+}
+if ((BB_JS::t(BB_JS::get($f__2, 'rated')) && !(BB_JS::t(BB_JS::get($d__4, 'rating')) && ((BB_JS::get(BB_JS::get($d__4, 'rating'), 'avg') >= 4.5))))) {
+return false;
+}
+if ((BB_JS::t(BB_JS::get($f__2, 'degree')) && !BB_JS::t(BB_JS::get($d__4, 'degree')))) {
+return false;
+}
+$role = $norm(BB_JS::get($d__4, 'role'));
+if ((BB_JS::t(BB_JS::get($f__2, 'spec')) && !BB_JS::t(BB_JS::call(BB_JS::get(BB_JS::get($f__2, 'spec'), 'stems'), 'some', [function ($s__11 = null) use (&$role) {
+return BB_JS::call($role, 'includes', [$s__11]);
+}])))) {
+return false;
+}
+if (BB_JS::t(BB_JS::get($words, 'length'))) {
+$hay = $norm(((BB_JS::str(BB_JS::get($d__4, 'name')) . ' ') . BB_JS::str(BB_JS::get($d__4, 'role'))));
+if (!BB_JS::t(BB_JS::call($words, 'every', [function ($w__1 = null) use (&$hay) {
+return BB_JS::call($hay, 'includes', [(((BB_JS::get($w__1, 'length') > 4)) ? BB_JS::call($w__1, 'slice', [0, (-BB_JS::num(1))]) : $w__1)]);
+}]))) {
+return false;
+}
+}
+return true;
+}]);
+};
+$without = function ($f__3 = null, $ch = null) {
+$g__1 = BB_JS::spread($f__3);
+if ((BB_JS::eq(BB_JS::get($ch, 'key'), 'who'))) {
+($g__1['who'] = 'all');
+} else if ((((BB_JS::eq(BB_JS::get($ch, 'key'), 'group')) || (BB_JS::eq(BB_JS::get($ch, 'key'), 'address'))) || (BB_JS::eq(BB_JS::get($ch, 'key'), 'day')))) {
+($g__1[BB_JS::get($ch, 'key')] = '');
+} else {
+($g__1[BB_JS::get($ch, 'key')] = null);
+}
+return $g__1;
+};
+$setManual = function ($k__3 = null, $v__1 = null) use (&$manual, &$shown, &$pageSize) {
+($manual = array_replace(BB_JS::spread($manual), [$k__3 => $v__1]));
+($shown = $pageSize);
+};
+$pickField = function ($__renderer3__1 = null, $k__4 = null, $label = null, $value = null, $set__1 = null, $opts = null, $pickIt = null, $end = null) use (&$pop, &$chev) {
+$__renderer3__1->push(('<div class="dk-pick svelte-qpwjlk"><button type="button"' . BB_S::attr_class('dk-fld svelte-qpwjlk', null, ['is-set' => $set__1]) . BB_S::attr('aria-expanded', BB_JS::eq($pop, $k__4)) . BB_S::attr('aria-controls', ('dk-pop-' . BB_JS::str($k__4))) . '><span class="dk-fld__l svelte-qpwjlk">' . BB_S::escape($label) . '</span> <span class="dk-fld__v svelte-qpwjlk">' . BB_S::escape($value) . '</span> '));
+$chev($__renderer3__1);
+$__renderer3__1->push('<!----></button> ');
+if ((BB_JS::eq($pop, $k__4))) {
+$__renderer3__1->push(('<!--[0--><div' . BB_S::attr_class('dk-pop svelte-qpwjlk', null, ['dk-pop--end' => $end]) . BB_S::attr('id', ('dk-pop-' . BB_JS::str($k__4))) . ' role="dialog"' . BB_S::attr('aria-label', $label) . '><ul class="dk-pop__list svelte-qpwjlk"><!--[-->'));
+$each_array_1__4 = BB_S::ensure_array_like($opts);
+for ($__index_1__3 = 0, $__length__23 = BB_JS::get($each_array_1__4, 'length'); (($__index_1__3 < $__length__23)); $__index_1__3++) {
+$o__1 = BB_JS::get($each_array_1__4, $__index_1__3);
+$__renderer3__1->push(('<li><button type="button" class="dk-opt svelte-qpwjlk"' . BB_S::attr('aria-pressed', BB_JS::get($o__1, 'on')) . BB_S::attr('disabled', ((BB_JS::eq(BB_JS::get($o__1, 'n'), 0)) && !BB_JS::t(BB_JS::get($o__1, 'on'))), true) . '><span>' . BB_S::escape(BB_JS::get($o__1, 'l')) . '</span>'));
+if (((BB_JS::get($o__1, 'n') !== null))) {
+$__renderer3__1->push(('<!--[0--><span class="dk-opt__n svelte-qpwjlk">' . BB_S::escape(BB_JS::get($o__1, 'n')) . '</span>'));
+} else {
+$__renderer3__1->push('<!--[-1-->');
+}
+$__renderer3__1->push('<!--]--></button></li>');
+}
+$__renderer3__1->push('<!--]--></ul></div>');
+} else {
+$__renderer3__1->push('<!--[-1-->');
+}
+$__renderer3__1->push('<!--]--></div>');
+};
+$_d17 = $__props__7;
+$doctors = BB_JS::get($_d17, 'doctors');
+$groups = BB_JS::get($_d17, 'groups');
+$addresses = BB_JS::get($_d17, 'addresses');
+$days = BB_JS::get($_d17, 'days');
+$reviewsUrl__1 = BB_JS::get($_d17, 'reviewsUrl');
+$pageSize = BB_JS::get($_d17, 'pageSize') ?? 12;
+$norm = function ($s__12 = null) {
+return BB_JS::call(BB_JS::call($s__12, 'toLowerCase', []), 'replace', [new BB_JSRegex('ё', 'g'), 'е']);
+};
+$W = '[а-яa-z]*';
+$SPECS = [['re' => new BB_JSRegex(BB_JS::str(('(^|\\s)(лор' . BB_JS::str($W) . '|отоларинг' . BB_JS::str($W) . '|оторинолар' . BB_JS::str($W) . ')')), ''), 'stems' => ['оларинголог'], 'label' => 'ЛОР-врач'], ['re' => new BB_JSRegex(BB_JS::str(('нейрохирург' . BB_JS::str($W))), ''), 'stems' => ['нейрохирург'], 'label' => 'Нейрохирург'], ['re' => new BB_JSRegex(BB_JS::str(('(невролог|невропатолог)' . BB_JS::str($W))), ''), 'stems' => ['невролог'], 'label' => 'Невролог'], ['re' => new BB_JSRegex(BB_JS::str(('кардиолог' . BB_JS::str($W) . '|аритмолог' . BB_JS::str($W))), ''), 'stems' => ['кардиолог', 'аритмолог'], 'label' => 'Кардиолог'], ['re' => new BB_JSRegex(BB_JS::str(('терапевт' . BB_JS::str($W))), ''), 'stems' => ['терапевт'], 'label' => 'Терапевт'], ['re' => new BB_JSRegex(BB_JS::str(('педиатр' . BB_JS::str($W))), ''), 'stems' => ['педиатр'], 'label' => 'Педиатр'], ['re' => new BB_JSRegex(BB_JS::str(('гинеколог' . BB_JS::str($W))), ''), 'stems' => ['гинеколог'], 'label' => 'Гинеколог'], ['re' => new BB_JSRegex(BB_JS::str(('(уролог|андролог)' . BB_JS::str($W))), ''), 'stems' => ['уролог', 'андролог'], 'label' => 'Уролог'], ['re' => new BB_JSRegex(BB_JS::str(('(ортодонт|брекет)' . BB_JS::str($W))), ''), 'stems' => ['ортодонт'], 'label' => 'Ортодонт'], ['re' => new BB_JSRegex(BB_JS::str(('(стоматолог|зуб|зубн)' . BB_JS::str($W))), ''), 'stems' => ['стоматолог'], 'label' => 'Стоматолог'], ['re' => new BB_JSRegex(BB_JS::str(('(травматолог|ортопед)' . BB_JS::str($W))), ''), 'stems' => ['травматолог', 'ортопед'], 'label' => 'Травматолог-ортопед'], ['re' => new BB_JSRegex(BB_JS::str(('эндокринолог' . BB_JS::str($W))), ''), 'stems' => ['эндокринолог'], 'label' => 'Эндокринолог'], ['re' => new BB_JSRegex(BB_JS::str(('(офтальмолог|окулист|глазн)' . BB_JS::str($W))), ''), 'stems' => ['офтальмолог'], 'label' => 'Офтальмолог'], ['re' => new BB_JSRegex(BB_JS::str(('(дерматолог|дерматовенеролог|дерматоонколог)' . BB_JS::str($W))), ''), 'stems' => ['дермат'], 'label' => 'Дерматолог'], ['re' => new BB_JSRegex(BB_JS::str(('косметолог' . BB_JS::str($W))), ''), 'stems' => ['косметолог'], 'label' => 'Косметолог'], ['re' => new BB_JSRegex(BB_JS::str(('гастроэнтеролог' . BB_JS::str($W))), ''), 'stems' => ['гастроэнтеролог'], 'label' => 'Гастроэнтеролог'], ['re' => new BB_JSRegex(BB_JS::str(('флеболог' . BB_JS::str($W))), ''), 'stems' => ['флеболог'], 'label' => 'Флеболог'], ['re' => new BB_JSRegex(BB_JS::str(('маммолог' . BB_JS::str($W))), ''), 'stems' => ['маммолог'], 'label' => 'Маммолог'], ['re' => new BB_JSRegex(BB_JS::str(('онколог' . BB_JS::str($W))), ''), 'stems' => ['онколог'], 'label' => 'Онколог'], ['re' => new BB_JSRegex(BB_JS::str(('(психотерапевт|психиатр|психолог)' . BB_JS::str($W))), ''), 'stems' => ['психотерапевт', 'психиатр'], 'label' => 'Психотерапевт'], ['re' => new BB_JSRegex(BB_JS::str(('ревматолог' . BB_JS::str($W))), ''), 'stems' => ['ревматолог'], 'label' => 'Ревматолог'], ['re' => new BB_JSRegex(BB_JS::str(('(^|\\s)(узи|узд|ультразвук' . BB_JS::str($W) . ')')), ''), 'stems' => ['узи', 'узд', 'ультразвук'], 'label' => 'Врач УЗИ'], ['re' => new BB_JSRegex(BB_JS::str(('массаж' . BB_JS::str($W))), ''), 'stems' => ['массаж'], 'label' => 'Массажист'], ['re' => new BB_JSRegex(BB_JS::str(('(^|\\s)хирург' . BB_JS::str($W))), ''), 'stems' => ['хирург'], 'label' => 'Хирург']];
+$WHO_KIDS = new BB_JSRegex(BB_JS::str(('(^|\\s)(дет' . BB_JS::str($W) . '|ребен' . BB_JS::str($W) . '|малыш' . BB_JS::str($W) . '|сын' . BB_JS::str($W) . '|доч' . BB_JS::str($W) . '|подрост' . BB_JS::str($W) . ')')), '');
+$WHO_ADULT = new BB_JSRegex(BB_JS::str(('(^|\\s)взросл' . BB_JS::str($W))), '');
+$ADDR__1 = [[new BB_JSRegex(BB_JS::str(('((рядом|возле|около)\\s+(с\\s+)?|у\\s+|на\\s+)?(горьковск' . BB_JS::str($W) . '|пл\\.?\\s*горького|площад' . BB_JS::str($W) . '\\s+горького|ул\\.?\\s*нов' . BB_JS::str($W) . '|нов(ая|ой|ую)(\\s+улиц' . BB_JS::str($W) . ')?|центр' . BB_JS::str($W) . ')')), ''), 'novaya'], [new BB_JSRegex(BB_JS::str(('((рядом|возле|около)\\s+(с\\s+)?|на\\s+)?казанск' . BB_JS::str($W) . '(\\s+шосс' . BB_JS::str($W) . ')?')), ''), 'kazanskoe'], [new BB_JSRegex(BB_JS::str(('((рядом|возле|около)\\s+(с\\s+)?|на\\s+)?варварск' . BB_JS::str($W))), ''), 'varvarskaya']];
+$DAY_RE = [[new BB_JSRegex('(^|\\s)(на\\s+)?сегодня', ''), 0], [new BB_JSRegex('(^|\\s)(на\\s+)?послезавтра|пятниц\\S*|12\\s+дек\\S*', ''), 2], [new BB_JSRegex('(^|\\s)(на\\s+)?завтра', ''), 1]];
+$GROUP_RE = [[new BB_JSRegex('(^|\\s)(мрт|кт|анализ\\S*|диагност\\S*)', ''), 'diagnostika'], [new BB_JSRegex('красот\\S*', ''), 'krasota'], [new BB_JSRegex('реабилит\\S*|восстановл\\S*|физиотерап\\S*|лфк', ''), 'vosstanovlenie']];
+$STOP = BB_JS::set(['и', 'с', 'у', 'в', 'к', 'ко', 'на', 'для', 'мне', 'нам', 'нужен', 'нужна', 'нужно', 'врач', 'врача', 'врачи', 'доктор', 'доктора', 'хочу', 'записаться', 'запись', 'ищу', 'ищем', 'кого', 'или', 'пожалуйста', 'прием', 'приём', 'рядом', 'возле', 'около', 'время', 'свободное', 'есть', 'по', 'который', 'которая', 'что', 'кто']);
+$phrase = '';
+$manual = [];
+$sort = 'soon';
+$shown = $pageSize;
+$specQ = '';
+$pop = null;
+$more__1 = false;
+$parsed = BB_S::derived(function () use (&$parse, &$phrase) {
+return $parse($phrase);
+});
+$who = BB_S::derived(function () use (&$manual, &$parsed) {
+return ((BB_JS::get($manual, 'who') ?? BB_JS::get($parsed(), 'who')) ?? 'all');
+});
+$group = BB_S::derived(function () use (&$manual, &$parsed) {
+return ((BB_JS::get($manual, 'group') ?? BB_JS::get($parsed(), 'group')) ?? '');
+});
+$address = BB_S::derived(function () use (&$manual, &$parsed) {
+return ((BB_JS::get($manual, 'address') ?? BB_JS::get($parsed(), 'address')) ?? '');
+});
+$day = BB_S::derived(function () use (&$manual, &$parsed) {
+return ((BB_JS::get($manual, 'day') ?? BB_JS::get($parsed(), 'day')) ?? '');
+});
+$specByLabel = function ($l = null) use (&$SPECS) {
+$s__13 = BB_JS::call($SPECS, 'find', [function ($x__5 = null) use (&$l) {
+return BB_JS::eq(BB_JS::get($x__5, 'label'), $l);
+}]);
+return (BB_JS::t($s__13) ? ['stems' => BB_JS::get($s__13, 'stems'), 'label' => BB_JS::get($s__13, 'label')] : null);
+};
+$spec__1 = BB_S::derived(function () use (&$manual, &$specByLabel, &$parsed) {
+return (((BB_JS::get($manual, 'spec') !== null)) ? (BB_JS::t(BB_JS::get($manual, 'spec')) ? $specByLabel(BB_JS::get($manual, 'spec')) : null) : BB_JS::get($parsed(), 'spec'));
+});
+$partOf = function ($t__4 = null) {
+$h = BB_JS::g_number(BB_JS::call($t__4, 'slice', [0, 2]));
+return ((($h < 12)) ? 'morning' : ((($h < 17)) ? 'day' : 'evening'));
+};
+$years = function ($d__5 = null) {
+return (BB_JS::t(BB_JS::get($d__5, 'since')) ? (BB_JS::num(2026) - BB_JS::num(BB_JS::get($d__5, 'since'))) : 0);
+};
+$current = BB_S::derived(function () use (&$who, &$group, &$address, &$day, &$spec__1, &$parsed, &$manual) {
+return ['who' => $who(), 'group' => $group(), 'address' => $address(), 'day' => $day(), 'spec' => $spec__1(), 'text' => BB_JS::get($parsed(), 'text'), 'gender' => BB_JS::get($manual, 'gender'), 'part' => BB_JS::get($manual, 'part'), 'exp' => BB_JS::get($manual, 'exp'), 'price' => BB_JS::get($manual, 'price'), 'rated' => BB_JS::get($manual, 'rated'), 'degree' => BB_JS::get($manual, 'degree')];
+});
+$when = function ($d__6 = null) use (&$days) {
+return BB_JS::add(BB_JS::add((BB_JS::num(BB_JS::call($days, 'indexOf', [BB_JS::get($d__6, 'day')])) * BB_JS::num(10000)), BB_JS::g_number(BB_JS::call((BB_JS::get(BB_JS::get($d__6, 'times'), 0) ?? '23:59'), 'replace', [':', '']))), (BB_JS::t(BB_JS::get($d__6, 'photo')) ? 0 : 5000));
+};
+$SORTS = ['soon' => ['label' => 'Ближайшее время', 'fn' => function ($a__8 = null, $b__6 = null) use (&$when) {
+return (BB_JS::num($when($a__8)) - BB_JS::num($when($b__6)));
+}], 'rating' => ['label' => 'Высокий рейтинг', 'fn' => function ($a__9 = null, $b__7 = null) use (&$when) {
+return (BB_JS::t($_t18 = (BB_JS::t($_t19 = (BB_JS::num((BB_JS::get(BB_JS::get($b__7, 'rating'), 'avg') ?? 0)) - BB_JS::num((BB_JS::get(BB_JS::get($a__9, 'rating'), 'avg') ?? 0)))) ? $_t19 : (BB_JS::num((BB_JS::get(BB_JS::get($b__7, 'rating'), 'count') ?? 0)) - BB_JS::num((BB_JS::get(BB_JS::get($a__9, 'rating'), 'count') ?? 0))))) ? $_t18 : (BB_JS::num($when($a__9)) - BB_JS::num($when($b__7))));
+}], 'exp' => ['label' => 'Больше опыта', 'fn' => function ($a__10 = null, $b__8 = null) use (&$years, &$when) {
+return (BB_JS::t($_t20 = (BB_JS::num($years($b__8)) - BB_JS::num($years($a__10)))) ? $_t20 : (BB_JS::num($when($a__10)) - BB_JS::num($when($b__8))));
+}], 'price' => ['label' => 'Дешевле приём', 'fn' => function ($a__11 = null, $b__9 = null) use (&$when) {
+return (BB_JS::t($_t21 = (BB_JS::num((BB_JS::get($a__11, 'price') ?? 1000000000)) - BB_JS::num((BB_JS::get($b__9, 'price') ?? 1000000000)))) ? $_t21 : (BB_JS::num($when($a__11)) - BB_JS::num($when($b__9))));
+}]];
+$filtered = BB_S::derived(function () use (&$apply, &$current, &$SORTS, &$sort) {
+return BB_JS::call($apply($current()), 'toSorted', [BB_JS::get(BB_JS::get($SORTS, $sort), 'fn')]);
+});
+$visible__1 = BB_S::derived(function () use (&$filtered, &$shown) {
+return BB_JS::call($filtered(), 'slice', [0, $shown]);
+});
+$railBase = BB_S::derived(function () use (&$apply, &$current) {
+return $apply(array_replace(BB_JS::spread($current()), ['spec' => null]));
+});
+$rail = BB_S::derived(function () use (&$SPECS, &$railBase, &$norm, &$spec__1) {
+return BB_JS::call(BB_JS::call(BB_JS::call($SPECS, 'map', [function ($s__14 = null) use (&$railBase, &$norm) {
+return ['label' => BB_JS::get($s__14, 'label'), 'n' => BB_JS::get(BB_JS::call($railBase(), 'filter', [function ($d__7 = null) use (&$s__14, &$norm) {
+return BB_JS::call(BB_JS::get($s__14, 'stems'), 'some', [function ($x__6 = null) use (&$norm, &$d__7) {
+return BB_JS::call($norm(BB_JS::get($d__7, 'role')), 'includes', [$x__6]);
+}]);
+}]), 'length')];
+}]), 'filter', [function ($s__15 = null) use (&$spec__1) {
+return (((BB_JS::get($s__15, 'n') > 0)) || (BB_JS::eq(BB_JS::get($s__15, 'label'), BB_JS::get($spec__1(), 'label'))));
+}]), 'sort', [function ($a__12 = null, $b__10 = null) {
+return (BB_JS::num(BB_JS::get($b__10, 'n')) - BB_JS::num(BB_JS::get($a__12, 'n')));
+}]);
+});
+BB_S::derived(function () use (&$rail, &$norm, &$specQ) {
+return BB_JS::call(BB_JS::call($rail(), 'filter', [function ($s__16 = null) use (&$norm, &$specQ) {
+return BB_JS::call($norm(BB_JS::get($s__16, 'label')), 'includes', [$norm(BB_JS::call($specQ, 'trim', []))]);
+}]), 'toSorted', [function ($a__13 = null, $b__11 = null) {
+return BB_JS::call(BB_JS::get($a__13, 'label'), 'localeCompare', [BB_JS::get($b__11, 'label'), 'ru']);
+}]);
+});
+$addrOpts = BB_S::derived(function () {
+return [];
+});
+$dayOpts = BB_S::derived(function () {
+return [];
+});
+$addrTitle = function ($id__2 = null) use (&$addresses) {
+return (BB_JS::get(BB_JS::call($addresses, 'find', [function ($a__14 = null) use (&$id__2) {
+return BB_JS::eq(BB_JS::get($a__14, 'id'), $id__2);
+}]), 'title') ?? $id__2);
+};
+$groupTitle = function ($id__3 = null) use (&$groups) {
+return (BB_JS::get(BB_JS::call($groups, 'find', [function ($g__2 = null) use (&$id__3) {
+return BB_JS::eq(BB_JS::get($g__2, 'id'), $id__3);
+}]), 'title') ?? $id__3);
+};
+$PART = ['morning' => 'Утром', 'day' => 'Днём', 'evening' => 'Вечером'];
+$PRICE = ['free' => 'Бесплатная консультация', '2000' => 'Приём до 2 000 ₽', '3000' => 'Приём до 3 000 ₽'];
+$chips = BB_S::derived(function () use (&$manual, &$spec__1, &$who, &$group, &$groupTitle, &$address, &$addrTitle, &$day, &$PART, &$PRICE, &$parsed) {
+$c__1 = [];
+$src__1 = function ($k__5 = null) use (&$manual) {
+return (((BB_JS::get($manual, $k__5) !== null)) ? 'manual' : 'parsed');
+};
+if (BB_JS::t($spec__1())) {
+BB_JS::push($c__1, ['key' => 'spec', 'label' => BB_JS::get($spec__1(), 'label'), 'from' => $src__1('spec')]);
+}
+if ((!BB_JS::eq($who(), 'all'))) {
+BB_JS::push($c__1, ['key' => 'who', 'label' => ((BB_JS::eq($who(), 'kids')) ? 'Детям' : 'Взрослым'), 'from' => $src__1('who')]);
+}
+if (BB_JS::t($group())) {
+BB_JS::push($c__1, ['key' => 'group', 'label' => $groupTitle($group()), 'from' => $src__1('group')]);
+}
+if (BB_JS::t($address())) {
+BB_JS::push($c__1, ['key' => 'address', 'label' => $addrTitle($address()), 'from' => $src__1('address')]);
+}
+if (BB_JS::t($day())) {
+BB_JS::push($c__1, ['key' => 'day', 'label' => $day(), 'from' => $src__1('day')]);
+}
+if (BB_JS::t(BB_JS::get($manual, 'part'))) {
+BB_JS::push($c__1, ['key' => 'part', 'label' => BB_JS::get($PART, BB_JS::get($manual, 'part')), 'from' => 'manual']);
+}
+if (BB_JS::t(BB_JS::get($manual, 'gender'))) {
+BB_JS::push($c__1, ['key' => 'gender', 'label' => ((BB_JS::eq(BB_JS::get($manual, 'gender'), 'f')) ? 'Врач-женщина' : 'Врач-мужчина'), 'from' => 'manual']);
+}
+if (BB_JS::t(BB_JS::get($manual, 'exp'))) {
+BB_JS::push($c__1, ['key' => 'exp', 'label' => ('Опыт от ' . BB_JS::str(BB_JS::get($manual, 'exp')) . ' лет'), 'from' => 'manual']);
+}
+if (BB_JS::t(BB_JS::get($manual, 'price'))) {
+BB_JS::push($c__1, ['key' => 'price', 'label' => BB_JS::get($PRICE, BB_JS::get($manual, 'price')), 'from' => 'manual']);
+}
+if (BB_JS::t(BB_JS::get($manual, 'rated'))) {
+BB_JS::push($c__1, ['key' => 'rated', 'label' => 'Рейтинг 4,5+', 'from' => 'manual']);
+}
+if (BB_JS::t(BB_JS::get($manual, 'degree'))) {
+BB_JS::push($c__1, ['key' => 'degree', 'label' => 'Кандидат или доктор наук', 'from' => 'manual']);
+}
+if (BB_JS::t(BB_JS::get($parsed(), 'text'))) {
+BB_JS::push($c__1, ['key' => 'text', 'label' => ('«' . BB_JS::str(BB_JS::get($parsed(), 'text')) . '» в имени или специальности'), 'from' => 'parsed']);
+}
+return $c__1;
+});
+$moreCount = BB_S::derived(function () use (&$manual, &$group) {
+return BB_JS::get(BB_JS::call([BB_JS::get($manual, 'part'), $group(), BB_JS::get($manual, 'gender'), BB_JS::get($manual, 'exp'), ((BB_JS::t(BB_JS::get($manual, 'price')) && (!BB_JS::eq(BB_JS::get($manual, 'price'), 'free'))) ? BB_JS::get($manual, 'price') : '')], 'filter', [BB_JS::fn('Boolean')]), 'length');
+});
+$relax = BB_S::derived(function () use (&$filtered, &$chips, &$apply, &$without, &$current) {
+if (BB_JS::t(BB_JS::get($filtered(), 'length'))) {
+return [];
+}
+$one__1 = BB_JS::call(BB_JS::call($chips(), 'map', [function ($ch__1 = null) use (&$apply, &$without, &$current) {
+return ['drop' => [$ch__1], 'n' => BB_JS::get($apply($without($current(), $ch__1)), 'length')];
+}]), 'filter', [function ($r__1 = null) {
+return (BB_JS::get($r__1, 'n') > 0);
+}]);
+if (BB_JS::t(BB_JS::get($one__1, 'length'))) {
+return BB_JS::call(BB_JS::call($one__1, 'sort', [function ($a__15 = null, $b__12 = null) {
+return (BB_JS::num(BB_JS::get($b__12, 'n')) - BB_JS::num(BB_JS::get($a__15, 'n')));
+}]), 'slice', [0, 3]);
+}
+$two = [];
+for ($i__6 = 0; (($i__6 < BB_JS::get($chips(), 'length'))); $i__6++) {
+for ($j = BB_JS::add($i__6, 1); (($j < BB_JS::get($chips(), 'length'))); $j++) {
+$n__7 = BB_JS::get($apply($without($without($current(), BB_JS::get($chips(), $i__6)), BB_JS::get($chips(), $j))), 'length');
+if ((($n__7 > 0))) {
+BB_JS::push($two, ['drop' => [BB_JS::get($chips(), $i__6), BB_JS::get($chips(), $j)], 'n' => $n__7]);
+}
+}
+}
+return BB_JS::call(BB_JS::call($two, 'sort', [function ($a__16 = null, $b__13 = null) {
+return (BB_JS::num(BB_JS::get($b__13, 'n')) - BB_JS::num(BB_JS::get($a__16, 'n')));
+}]), 'slice', [0, 3]);
+});
+$plural__1 = function ($n__8 = null, $one__2 = null, $few__1 = null, $many__1 = null) {
+$m10__1 = BB_JS::mod($n__8, 10);
+$m100__1 = BB_JS::mod($n__8, 100);
+return (((BB_JS::eq($m10__1, 1)) && (!BB_JS::eq($m100__1, 11))) ? $one__2 : ((((($m10__1 >= 2)) && (($m10__1 <= 4))) && ((($m100__1 < 12)) || (($m100__1 > 14)))) ? $few__1 : $many__1));
+};
+$slot = function ($d__8 = null, $t__5 = null) {
+return (BB_JS::str(BB_JS::get($d__8, 'href')) . '?day=' . BB_JS::str(BB_JS::g_encodeuricomponent(BB_JS::get($d__8, 'day'))) . '&time=' . BB_JS::str(BB_JS::g_encodeuricomponent($t__5)) . '#booking');
+};
+$summary = BB_S::derived(function () use (&$filtered, &$plural__1, &$chips) {
+return ((BB_JS::eq(BB_JS::get($filtered(), 'length'), 0)) ? 'Таких врачей нет.' : (BB_JS::str(BB_JS::get($filtered(), 'length')) . ' ' . BB_JS::str($plural__1(BB_JS::get($filtered(), 'length'), 'врач', 'врача', 'врачей')) . BB_JS::str((BB_JS::t(BB_JS::get($chips(), 'length')) ? '' : ' в клинике'))));
+});
+$onMount(function () use (&$phrase, &$parse, &$manual, &$specByLabel, &$addresses) {
+BB_JS::get(BB_JS::unsupported('call matchMedia'), 'matches');
+$p__3 = BB_JS::unsupported('new URLSearchParams');
+$q__1 = BB_JS::call($p__3, 'get', ['q']);
+if (BB_JS::t($q__1)) {
+($phrase = $q__1);
+$parse($q__1);
+}
+if ((BB_JS::eq(BB_JS::call($p__3, 'get', ['kids']), '1'))) {
+($manual = array_replace(BB_JS::spread($manual), ['who' => 'kids']));
+}
+$w__2 = BB_JS::call($p__3, 'get', ['who']);
+$sp = BB_JS::call($p__3, 'get', ['spec']);
+$ad = BB_JS::call($p__3, 'get', ['address']);
+if (((BB_JS::eq($w__2, 'kids')) || (BB_JS::eq($w__2, 'adults')))) {
+($manual = array_replace(BB_JS::spread($manual), ['who' => $w__2]));
+}
+if ((BB_JS::t($sp) && BB_JS::t($specByLabel($sp)))) {
+($manual = array_replace(BB_JS::spread($manual), ['spec' => $sp]));
+}
+if ((BB_JS::t($ad) && BB_JS::t(BB_JS::call($addresses, 'some', [function ($a__17 = null) use (&$ad) {
+return BB_JS::eq(BB_JS::get($a__17, 'id'), $ad);
+}])))) {
+($manual = array_replace(BB_JS::spread($manual), ['address' => $ad]));
+}
+if (BB_JS::t(BB_JS::call($p__3, 'get', ['group']))) {
+($manual = array_replace(BB_JS::spread($manual), ['group' => BB_JS::call($p__3, 'get', ['group'])]));
+}
+$away = function ($e__3 = null) {
+
+};
+BB_JS::call(BB_JS::unsupported('global document'), 'addEventListener', ['pointerdown', $away]);
+return function () use (&$away) {
+return BB_JS::call(BB_JS::unsupported('global document'), 'removeEventListener', ['pointerdown', $away]);
+};
+});
+$__renderer2__7->push(('<div class="dk svelte-qpwjlk"><div class="dk-ask svelte-qpwjlk"><div class="dk-field svelte-qpwjlk"><svg class="dk-field__icon svelte-qpwjlk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg> <label class="c-sr" for="dk-phrase">Имя врача или специальность</label> <input id="dk-phrase" type="search"' . BB_S::attr('value', $phrase) . ' placeholder="Врач или специальность" autocomplete="off" enterkeyhint="search" class="svelte-qpwjlk"/> '));
+if (BB_JS::t($phrase)) {
+$__renderer2__7->push('<!--[0--><button type="button" class="dk-clear svelte-qpwjlk" aria-label="Очистить поиск"><svg viewBox="0 0 24 24" aria-hidden="true" class="svelte-qpwjlk"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>');
+} else {
+$__renderer2__7->push('<!--[-1-->');
+}
+$__renderer2__7->push(('<!--]--></div> <div class="dk-bar svelte-qpwjlk" aria-label="Фильтры" role="group"><div class="dk-who svelte-qpwjlk" role="radiogroup" aria-label="Кому"' . BB_S::attr_style(('--i: ' . BB_JS::str(BB_JS::call(['all', 'adults', 'kids'], 'indexOf', [$who()])))) . '><span class="dk-who__thumb svelte-qpwjlk" aria-hidden="true"></span> <!--[-->'));
+$each_array_2__3 = BB_S::ensure_array_like([['all', 'Все врачи'], ['adults', 'Взрослым'], ['kids', 'Детям']]);
+for ($__index_2__3 = 0, $__length__24 = BB_JS::get($each_array_2__3, 'length'); (($__index_2__3 < $__length__24)); $__index_2__3++) {
+$_d22 = BB_JS::get($each_array_2__3, $__index_2__3);
+$v__2 = BB_JS::get($_d22, 0);
+$l__1 = BB_JS::get($_d22, 1);
+$__renderer2__7->push(('<label class="dk-who__opt svelte-qpwjlk"><input type="radio" name="dk-who"' . BB_S::attr('value', $v__2) . BB_S::attr('checked', BB_JS::eq($who(), $v__2), true) . ' class="svelte-qpwjlk"/><span>' . BB_S::escape($l__1) . '</span></label>'));
+}
+$__renderer2__7->push(('<!--]--></div> <div class="dk-fields svelte-qpwjlk"><div class="dk-pick dk-pick--spec svelte-qpwjlk"><button type="button"' . BB_S::attr_class('dk-fld svelte-qpwjlk', null, ['is-set' => !!BB_JS::t($spec__1())]) . BB_S::attr('aria-expanded', BB_JS::eq($pop, 'spec')) . ' aria-controls="dk-pop-spec"><span class="dk-fld__l svelte-qpwjlk">Специальность</span> <span class="dk-fld__v svelte-qpwjlk">' . BB_S::escape((BB_JS::get($spec__1(), 'label') ?? 'Любая')) . '</span> '));
+$chev($__renderer2__7);
+$__renderer2__7->push('<!----></button> ');
+{
+$__renderer2__7->push('<!--[-1-->');
+}
+$__renderer2__7->push('<!--]--></div> ');
+$pickField($__renderer2__7, 'address', 'Клиника', (BB_JS::t($address()) ? $addrTitle($address()) : 'Любая'), !!BB_JS::t($address()), $addrOpts(), function ($v__3 = null) use (&$setManual) {
+return $setManual('address', $v__3);
+}, false);
+$__renderer2__7->push('<!----> ');
+$pickField($__renderer2__7, 'day', 'Дата приёма', (BB_JS::t($_t23 = $day()) ? $_t23 : 'Любая'), !!BB_JS::t($day()), $dayOpts(), function ($v__4 = null) use (&$setManual) {
+return $setManual('day', $v__4);
+}, true);
+$__renderer2__7->push(('<!----> <button type="button"' . BB_S::attr_class('dk-fld dk-fld--more svelte-qpwjlk', null, ['is-set' => ($moreCount() > 0)]) . BB_S::attr('aria-expanded', $more__1) . ' aria-controls="dk-more"><svg viewBox="0 0 24 24" aria-hidden="true" class="svelte-qpwjlk"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"></circle></svg> <span>Ещё фильтры</span>'));
+if (BB_JS::t($moreCount())) {
+$__renderer2__7->push(('<!--[0--><span class="dk-count svelte-qpwjlk">' . BB_S::escape($moreCount()) . '</span>'));
+} else {
+$__renderer2__7->push('<!--[-1-->');
+}
+$__renderer2__7->push('<!--]--> ');
+$chev($__renderer2__7);
+$__renderer2__7->push('<!----></button></div> ');
+{
+$__renderer2__7->push('<!--[-1-->');
+}
+$__renderer2__7->push(('<!--]--> <div class="dk-foot svelte-qpwjlk"><div class="dk-ticks svelte-qpwjlk"><label class="dk-tick svelte-qpwjlk"><input type="checkbox"' . BB_S::attr('checked', BB_JS::eq(BB_JS::get($manual, 'price'), 'free'), true) . ' class="svelte-qpwjlk"/><span>Бесплатная консультация</span></label> <label class="dk-tick svelte-qpwjlk"><input type="checkbox"' . BB_S::attr('checked', !!BB_JS::t(BB_JS::get($manual, 'rated')), true) . ' class="svelte-qpwjlk"/><span>Рейтинг 4,5 и выше</span></label> <label class="dk-tick svelte-qpwjlk"><input type="checkbox"' . BB_S::attr('checked', !!BB_JS::t(BB_JS::get($manual, 'degree')), true) . ' class="svelte-qpwjlk"/><span>Кандидат или доктор наук</span></label></div> <div class="dk-foot__end svelte-qpwjlk">'));
+if (BB_JS::t(BB_JS::get($chips(), 'length'))) {
+$__renderer2__7->push('<!--[0--><button type="button" class="dk-reset svelte-qpwjlk">Сбросить всё</button>');
+} else {
+$__renderer2__7->push('<!--[-1-->');
+}
+$__renderer2__7->push(('<!--]--> <div class="dk-pick dk-pick--sort svelte-qpwjlk"><button type="button" class="dk-sortbtn svelte-qpwjlk"' . BB_S::attr('aria-expanded', BB_JS::eq($pop, 'sort')) . ' aria-controls="dk-pop-sort"><span>Сначала <b class="svelte-qpwjlk">' . BB_S::escape(BB_JS::call(BB_JS::get(BB_JS::get($SORTS, $sort), 'label'), 'toLowerCase', [])) . '</b></span>'));
+$chev($__renderer2__7);
+$__renderer2__7->push('<!----></button> ');
+{
+$__renderer2__7->push('<!--[-1-->');
+}
+$__renderer2__7->push(('<!--]--></div></div></div></div></div> <div class="dk-results svelte-qpwjlk"><p class="c-sr svelte-qpwjlk" role="status" aria-live="polite">' . BB_S::escape($summary()) . '</p> '));
+if ((BB_JS::eq(BB_JS::get($filtered(), 'length'), 0))) {
+$__renderer2__7->push('<!--[0--><div class="dk-empty svelte-qpwjlk">');
+if (BB_JS::t(BB_JS::get($relax(), 'length'))) {
+$__renderer2__7->push('<!--[0--><p class="svelte-qpwjlk">Вот что найдётся, если убрать часть условий:</p> <ul class="svelte-qpwjlk"><!--[-->');
+$each_array_5__2 = BB_S::ensure_array_like($relax());
+for ($__index_5__2 = 0, $__length__25 = BB_JS::get($each_array_5__2, 'length'); (($__index_5__2 < $__length__25)); $__index_5__2++) {
+$r__2 = BB_JS::get($each_array_5__2, $__index_5__2);
+$__renderer2__7->push(('<li><button type="button" class="c-btn c-btn--soft">Убрать ' . BB_S::escape(BB_JS::call(BB_JS::call(BB_JS::get($r__2, 'drop'), 'map', [function ($c__2 = null) {
+return ('«' . BB_JS::str(BB_JS::get($c__2, 'label')) . '»');
+}]), 'join', [' и '])) . ': ' . BB_S::escape(BB_JS::get($r__2, 'n')) . ' ' . BB_S::escape($plural__1(BB_JS::get($r__2, 'n'), 'врач', 'врача', 'врачей')) . '</button></li>'));
+}
+$__renderer2__7->push('<!--]--></ul>');
+} else {
+$__renderer2__7->push('<!--[-1-->');
+}
+$__renderer2__7->push('<!--]--> <p class="svelte-qpwjlk">Или позвоните: администратор подберёт врача. <a href="tel:+78314205555">+7 (831) 420-55-55</a></p></div>');
+} else {
+$__renderer2__7->push('<!--[-1--><ul class="dk-grid svelte-qpwjlk"><!--[-->');
+$each_array_6__2 = BB_S::ensure_array_like($visible__1());
+for ($__index_6__1 = 0, $__length__26 = BB_JS::get($each_array_6__2, 'length'); (($__index_6__1 < $__length__26)); $__index_6__1++) {
+$d__9 = BB_JS::get($each_array_6__2, $__index_6__1);
+$__renderer2__7->push('<li class="dk-card svelte-qpwjlk">');
+$DocCard($__renderer2__7, ['d' => $d__9, 'reviewsUrl' => $reviewsUrl__1, 'slots' => ['day' => BB_JS::get($d__9, 'day'), 'times' => BB_JS::call(BB_JS::call(BB_JS::get($d__9, 'times'), 'slice', [0, 3]), 'map', [function ($t__6 = null) use (&$slot, &$d__9) {
+return ['t' => $t__6, 'href' => $slot($d__9, $t__6)];
+}])]]);
+$__renderer2__7->push('<!----></li>');
+}
+$__renderer2__7->push('<!--]--></ul> ');
+if (((BB_JS::get($filtered(), 'length') > $shown))) {
+$__renderer2__7->push(('<!--[0--><button type="button" class="c-btn c-btn--line dk-more svelte-qpwjlk">Показать ещё ' . BB_S::escape(BB_JS::math_min($pageSize, (BB_JS::num(BB_JS::get($filtered(), 'length')) - BB_JS::num($shown)))) . ' из ' . BB_S::escape((BB_JS::num(BB_JS::get($filtered(), 'length')) - BB_JS::num($shown))) . '</button>'));
+} else {
+$__renderer2__7->push('<!--[-1-->');
+}
+$__renderer2__7->push('<!--]-->');
+}
+$__renderer2__7->push('<!--]--></div></div>');
+});
+};
+$DoctorsApp = function ($__renderer__9 = null, $__props__8 = null) use (&$Shell, &$DoctorsAsk) {
+$__renderer__9->component(function ($__renderer2__8 = null) use (&$__props__8, &$Shell, &$DoctorsAsk) {
+$_d24 = $__props__8;
+$d__10 = BB_JS::get($_d24, 'd');
+$media__2 = BB_JS::get($_d24, 'media');
+$cat = BB_JS::get($_d24, 'cat');
+$L__2 = BB_S::derived(function () use (&$d__10) {
+return BB_JS::get($d__10, 'links');
+});
+$Shell($__renderer2__8, ['d' => $d__10, 'media' => $media__2, 'page' => 'doctors', 'children' => function ($__renderer3__2 = null) use (&$L__2, &$DoctorsAsk, &$cat) {
+$__renderer3__2->push(('<nav class="c-crumbs c-wrap" aria-label="Вы здесь"><ol><li><a' . BB_S::attr('href', BB_JS::get($L__2(), 'home')) . '>Главная</a></li> <li><span aria-current="page">Специалисты</span></li></ol></nav> <section class="c-wrap" aria-labelledby="cd-title"><div class="c-pagehead"><h1 id="cd-title" class="c-h1 c-sr">Специалисты клиники</h1></div> '));
+$DoctorsAsk($__renderer3__2, ['doctors' => BB_JS::get($cat, 'list'), 'groups' => BB_JS::get($cat, 'groups'), 'addresses' => BB_JS::get($cat, 'addresses'), 'days' => BB_JS::get($cat, 'days'), 'reviewsUrl' => BB_JS::get($L__2(), 'reviews')]);
+$__renderer3__2->push('<!----></section>');
+}]);
+});
+};
+return ['DoctorsApp' => $DoctorsApp, 'HomeApp' => $HomeApp];

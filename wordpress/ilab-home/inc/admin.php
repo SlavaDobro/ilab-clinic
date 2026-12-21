@@ -19,7 +19,7 @@ add_action(
 add_action(
 	'admin_enqueue_scripts',
 	static function ( $hook ) {
-		if ( 'toplevel_page_ilab-home' !== $hook ) {
+		if ( ! in_array( $hook, array( 'toplevel_page_ilab-home', 'toplevel_page_ilab-doctors' ), true ) ) {
 			return;
 		}
 		wp_enqueue_media();
@@ -56,6 +56,25 @@ function ilh_name( $path ) {
 	return 'ilh[' . implode( '][', explode( '.', $path ) ) . ']';
 }
 
+/**
+ * The form's values as $_POST['ilh'] would hold them. admin.js sends them as one JSON field:
+ * a long list (169 doctors) has more inputs than PHP's max_input_vars lets through, and PHP drops the rest without a word.
+ */
+function ilh_posted() {
+	if ( isset( $_POST['ilh_json'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- checked by the caller.
+		$data = json_decode( wp_unslash( (string) $_POST['ilh_json'] ), true ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification
+		return is_array( $data ) ? wp_slash( $data ) : array();
+	}
+	return isset( $_POST['ilh'] ) && is_array( $_POST['ilh'] ) ? $_POST['ilh'] : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification -- cleaned field by field in ilh_clean().
+}
+
+/** Stops a save when the form did not arrive whole (the last field of the form is missing): nothing is saved then. */
+function ilh_check_whole() {
+	if ( empty( $_POST['ilh_end'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- checked by the caller.
+		wp_die( 'Форма дошла до сервера не полностью, поэтому ничего не сохранено. Вернитесь назад и нажмите «Сохранить» ещё раз. Если ошибка повторится, проверьте, что в браузере включён JavaScript.', 'Не сохранено', array( 'back_link' => true ) );
+	}
+}
+
 /* ---------- Form ---------- */
 
 /** One field. $name is the input name, $value the stored value, $depth the nesting of lists (for row templates). */
@@ -68,6 +87,15 @@ function ilh_field( $f, $name, $value, $depth = 0 ) {
 			return;
 		case 'rows':
 			ilh_rows( $f, $name, is_array( $value ) ? $value : array(), $depth );
+			return;
+		case 'checks':
+			// Several of the options: the first hidden value keeps the list in the form when every box is clear.
+			echo '<fieldset class="ilh-field ilh-checks"><legend>' . esc_html( $f['label'] ) . '</legend>';
+			printf( '<input type="hidden" name="%s[]" value="">', esc_attr( $name ) );
+			foreach ( $f['opts'] as $k => $label ) {
+				printf( '<label><input type="checkbox" name="%s[]" value="%s"%s> %s</label>', esc_attr( $name ), esc_attr( $k ), checked( in_array( (string) $k, array_map( 'strval', (array) $value ), true ), true, false ), esc_html( $label ) );
+			}
+			echo $help . '</fieldset>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			return;
 		case 'group':
 			echo '<fieldset class="ilh-group"><legend>' . esc_html( $f['label'] ) . '</legend>';
@@ -154,8 +182,8 @@ function ilh_list( $f, $name, $items, $depth ) {
 	}
 	echo '</div>';
 	if ( empty( $f['fixed'] ) ) {
-		$shape = array();
-		foreach ( (array) ( $items[0] ?? array() ) as $k => $v ) {
+		$shape = $f['shape'] ?? array();
+		foreach ( isset( $f['shape'] ) ? array() : (array) ( $items[0] ?? array() ) as $k => $v ) {
 			$shape[ $k ] = is_array( $v ) ? ( array_is_list( $v ) ? array() : $v ) : ( is_bool( $v ) ? false : ( is_numeric( $v ) ? null : '' ) );
 		}
 		echo '<template>';
@@ -217,6 +245,11 @@ function ilh_clean( $f, $posted, $old ) {
 				}
 			}
 			return $out;
+		case 'checks':
+			// Ticked options; those that were there before keep their order (a doctor's first address is the one the card shows).
+			$on  = array_intersect( array_map( static fn( $v ) => wp_unslash( (string) $v ), (array) $posted ), array_map( 'strval', array_keys( $f['opts'] ) ) );
+			$old = array_intersect( array_map( 'strval', (array) $old ), $on );
+			return array_values( array_unique( array_merge( $old, $on ) ) );
 		case 'group':
 			$out = is_array( $old ) ? $old : array();
 			foreach ( $f['fields'] as $sub ) {
@@ -246,7 +279,8 @@ function ilh_clean( $f, $posted, $old ) {
 			return 0 === strpos( $v, '@media/' ) ? sanitize_text_field( $v ) : esc_url_raw( $v );
 		case 'url':
 			$v = trim( $v );
-			return '' === $v || '#' === $v[0] || '/' === $v[0] || '?' === $v[0] ? sanitize_text_field( $v ) : esc_url_raw( $v );
+			// A link inside the site keeps its %-encoded letters (?spec=%D0%9E…): sanitize_text_field() would cut them out.
+			return '' === $v || '#' === $v[0] || '/' === $v[0] || '?' === $v[0] ? preg_replace( '/[\x00-\x20<>"\'`\\\\]/', '', $v ) : esc_url_raw( $v );
 		default:
 			return 'icon' === $f['key'] && preg_match( '/^[MmLlHhVvCcSsQqTtAaZz0-9.,\s-]*$/', $v ) ? trim( $v ) : sanitize_text_field( $v );
 	}
@@ -259,6 +293,7 @@ add_action(
 			wp_die( 'Недостаточно прав.' );
 		}
 		check_admin_referer( 'ilab_home_save' );
+		ilh_check_whole();
 		$tab    = sanitize_key( $_POST['tab'] ?? '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated
 		$schema = ilh_schema();
 		$note   = 'saved';
@@ -267,7 +302,7 @@ add_action(
 			update_option( 'ilab_home_settings', array_merge( ilh_settings(), array( 'mode' => 'all' === $mode ? 'all' : 'editors' ) ) );
 		} elseif ( isset( $schema[ $tab ] ) ) {
 			$data   = ilh_content();
-			$posted = isset( $_POST['ilh'] ) && is_array( $_POST['ilh'] ) ? $_POST['ilh'] : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- cleaned field by field in ilh_clean().
+			$posted = ilh_posted();
 			$reset  = ! empty( $_POST['reset'] );
 			foreach ( $schema[ $tab ]['fields'] as $f ) {
 				$value = $reset ? ilh_get( ilh_seed(), $f['key'] ) : ilh_clean( $f, ilh_get( $posted, $f['key'] ), ilh_get( $data, $f['key'] ) );
@@ -320,7 +355,7 @@ function ilh_admin_page() {
 			ilh_field( $f, ilh_name( $f['key'] ), ilh_get( $data, $f['key'] ) );
 		}
 	}
-	echo '<p class="submit ilh-submit"><button type="submit" class="button button-primary">Сохранить</button>';
+	echo '<input type="hidden" name="ilh_end" value="1"><p class="submit ilh-submit"><button type="submit" class="button button-primary">Сохранить</button>';
 	if ( 'show' !== $tab ) {
 		echo ' <button type="submit" name="reset" value="1" class="button" data-ilh-confirm="Вернуть этот раздел к тексту и картинкам макета? Ваши правки в нём пропадут.">Вернуть раздел к макету</button>';
 	}

@@ -27,11 +27,13 @@
 - SEO-переезд: `docs/seo/karta-adresov.xlsx` (все адреса старого сайта и что с ними делать) и `docs/seo/redirects.csv` (301 для сервера). Новые страницы и смена адресов — сверять с картой.
 - Файлы в CRLF: при правке скриптами сохранять `\r\n`.
 
-## WordPress: новая главная (`wordpress/`)
-- Плагин `wordpress/ilab-home` подменяет только главную WordPress-сайта. Разметка — `wordpress/app/HomeApp.svelte` (компоненты из `astro/src/site`); при правке главной в `index.astro` повторить её там.
-- Сборка из `repo/`: сначала `cd astro && npm run build` (даёт `dist/wp-home.json`), потом `node wordpress/build.mjs` → `ilab-home/assets`, `inc/templates.php`, `data/seed.json`. Сгенерированные файлы коммитятся.
-- Стенд: `bash wordpress/stand.sh` (Docker, копия из бэкапа) → http://localhost:8094, вход standadmin / stand-local-only. wp-cli: `MSYS_NO_PATHCONV=1 docker compose run --rm -T --entrypoint php cli -d memory_limit=1024M /usr/local/bin/wp --skip-plugins --skip-themes …` из `wordpress/`.
-- Проверка: `node wordpress/tools/parity.mjs http://localhost:8094/` → «same»; затем сравнить геометрию со сборкой Astro на 1440/390/320.
+## WordPress: новая главная и «Специалисты» (`wordpress/`)
+- Плагин `wordpress/ilab-home` (1.1.0) подменяет на WordPress-сайте две страницы: главную и `/specialisty.html`. Шапка и подвал — `wordpress/app/Shell.svelte` (повторяет `Layout.astro`), главная — `HomeApp.svelte`, каталог — `DoctorsApp.svelte` (внутри `DoctorsAsk.svelte` из `astro/src/site`). При правке `index.astro`, `specialisty.astro` или `Layout.astro` повторить её там.
+- Сборка из `repo/`: сначала `cd astro && npm run build` (даёт `dist/wp-home.json` и `dist/wp-doctors.json`), потом `node wordpress/build.mjs` → `ilab-home/assets` (`app.*` — главная, `doctors.*` — каталог), `inc/templates.php`, `data/seed.json`, `data/doctors.json`. Сгенерированные файлы коммитятся.
+- Админка: «Новая главная» (`inc/schema.php`, `inc/admin.php`), «Специалисты» (`inc/admin-doctors.php`, опция `ilab_doctors`). Показ каждой страницы отдельно: `ilab_home_settings` = `{"mode": …, "doctors": …}`, значения `editors` / `all`. Форма уходит на сервер одним полем `ilh_json` (иначе 169 врачей упираются в `max_input_vars`).
+- Стенд: `bash wordpress/stand.sh` (Docker, копия из бэкапа) → http://localhost:8094, вход standadmin / stand-local-only. wp-cli: `MSYS_NO_PATHCONV=1 docker compose run --rm -T --entrypoint php cli -d memory_limit=1024M /usr/local/bin/wp --skip-plugins --skip-themes …` из `wordpress/`. `stand.sh` чистит `wp-content/plugins`, не трогая смонтированную папку `ilab-home`; не возвращать там `rm -rf` всей папки — он стёр бы исходники плагина на диске.
+- Проверка: `node wordpress/tools/parity.mjs http://localhost:8094/` и `…/specialisty.html` → «same»; затем сравнить геометрию со сборкой Astro на 1440/390/320.
+- На сайте клиники `/specialisty.html` — страница 13 с плагином Page Links To (ведёт на специалистов поликлиники). Плагин снимает это перенаправление, только пока новая страница показывается.
 - Выдача: `python wordpress/package.py` → `wordpress/dist/ilab-home.zip`, копию и `ПРОЧТИ.md` положить в `ilab-clinic.ru/wordpress-gotovo/`.
 - В Svelte-компонентах, которые идут в PHP, нельзя `Intl.*` и `new` неизвестных классов: рантайм их не знает. Числа — `toLocaleString('ru-RU')`.
 - test.ilab-clinic.ru открывается и отсюда: проверять как посетитель (curl, встроенный браузер). Ставит, обновляет и настраивает плагин только пользователь, в админку не входить.

@@ -1,6 +1,7 @@
 // Compares the HTML the plugin prints with Svelte's own server renderer on the same content,
 // so the browser part can take over the page without rebuilding it.
 // Usage (after build.mjs, with the stand running): node wordpress/tools/parity.mjs http://localhost:8094/
+//   or http://localhost:8094/specialisty.html for «Специалисты» (the stand shows both pages to everybody, see stand.sh).
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -10,11 +11,12 @@ const html = await (await fetch(url)).text();
 const json = html.match(/<script type="application\/json" id="ilab-home-data">([\s\S]*?)<\/script>/)?.[1];
 const open = '<div id="ilab-home">';
 const start = html.indexOf(open);
-if (!json || start < 0) { console.log('no new home page at', url); process.exit(1); }
+if (!json || start < 0) { console.log('no new page at', url); process.exit(1); }
+const page = html.match(/<body[^>]*data-page="([a-z]+)"/)?.[1];
 const php = html.slice(start + open.length, html.indexOf('</div>\n<script type="application/json" id="ilab-home-data">'));
 const { render } = await import(pathToFileURL(path.join(here, '../node_modules/svelte/src/server/index.js')).href);
-const { HomeApp } = await import(pathToFileURL(path.join(here, '../dist/node/server.js')).href);
-const { body } = render(HomeApp, { props: JSON.parse(json) });
+const modules = await import(pathToFileURL(path.join(here, '../dist/node/server.js')).href);
+const { body } = render(page === 'doctors' ? modules.DoctorsApp : modules.HomeApp, { props: JSON.parse(json) });
 if (php === body) { console.log(`same: ${body.length} characters`); process.exit(0); }
 let i = 0;
 while (php[i] === body[i]) i++;

@@ -482,6 +482,7 @@ class BB_JS {
 				return array_fill( 0, count( $list ), $a[0] ?? null );
 			case 'keys':
 				return array_keys( $list );
+			case 'toSorted':
 			case 'sort':
 				// Stable on every PHP version, like in JavaScript.
 				$indexed = array();
@@ -555,6 +556,11 @@ class BB_JS {
 					return preg_match_all( $a[0]->pattern, $o, $found ) ? $found[0] : null;
 				}
 				return preg_match( $a[0]->pattern, $o, $found ) ? $found : null;
+			case 'localeCompare':
+				// Russian alphabetical order: ё sorts with е, case is ignored first.
+				$x = str_replace( 'ё', 'е', mb_strtolower( $o ) );
+				$y = str_replace( 'ё', 'е', mb_strtolower( self::str( $a[0] ) ) );
+				return $x === $y ? strcmp( $o, self::str( $a[0] ) ) <=> 0 : ( $x < $y ? -1 : 1 );
 			case 'toString':
 				return $o;
 		}

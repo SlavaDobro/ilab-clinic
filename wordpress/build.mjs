@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Builds the WordPress plugin "ИмиджЛаб: новая главная" (wordpress/ilab-home) from the Astro site,
-// so the home page in WordPress is the same as the demo:
-//   - the browser bundle (assets/app.js, assets/app.css) that takes over the printed page;
+// so the home page and «Специалисты» in WordPress are the same as the demo:
+//   - the browser bundles that take over the printed pages (assets/app.js and app.css: home; assets/doctors.js and doctors.css: «Специалисты»);
 //   - PHP templates (inc/templates.php), translated from Svelte's server build by tools/js2php.mjs;
-//   - the content seed (data/seed.json) from astro/dist/wp-home.json, and the pictures it uses (assets/media).
+//   - the content seeds (data/seed.json from astro/dist/wp-home.json, data/doctors.json from astro/dist/wp-doctors.json) and the pictures they use (assets/media).
 // Usage, after `npm run build` in astro/:  node wordpress/build.mjs   (from the repository root)
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -39,16 +39,18 @@ const bundle = (options) => build({
   ...options,
 });
 
-/* ---------- Browser bundle ---------- */
-await bundle({
-  build: {
-    outDir: path.join(plugin, 'assets'), emptyOutDir: false, cssCodeSplit: false, modulePreload: false, target: 'es2022',
-    rollupOptions: {
-      input: path.join(here, 'app/main.js'),
-      output: { format: 'es', inlineDynamicImports: true, entryFileNames: 'app.js', assetFileNames: (info) => /\.css$/.test(info.names?.[0] ?? info.name ?? '') ? 'app.css' : 'files/[name][extname]' },
+/* ---------- Browser bundles: one per page, so the home page does not load the catalogue ---------- */
+for (const [entry, name] of [['main.js', 'app'], ['doctors.js', 'doctors']]) {
+  await bundle({
+    build: {
+      outDir: path.join(plugin, 'assets'), emptyOutDir: false, cssCodeSplit: false, modulePreload: false, target: 'es2022',
+      rollupOptions: {
+        input: path.join(here, 'app', entry),
+        output: { format: 'es', inlineDynamicImports: true, entryFileNames: `${name}.js`, assetFileNames: (info) => /\.css$/.test(info.names?.[0] ?? info.name ?? '') ? `${name}.css` : 'files/[name][extname]' },
+      },
     },
-  },
-});
+  });
+}
 
 /* ---------- PHP templates ---------- */
 const server = (out) => bundle({
@@ -82,6 +84,9 @@ for (const f of ['/img/body.webp', '/img/body-mri.webp', '/img/body-ct.webp', '/
 // The chat widget at the end of every page of the old theme (imidj/footer.php), editable in the admin.
 seed.footerCode = read(path.join(here, 'app/footer-code.html')).trim();
 write(path.join(plugin, 'data/seed.json'), JSON.stringify(seed, null, 1) + '\n');
+// The doctors catalogue of «Специалисты»: photos become "@media/…" like the home page's pictures.
+const doctors = walk(JSON.parse(read(path.join(astro, 'dist/wp-doctors.json'))));
+write(path.join(plugin, 'data/doctors.json'), JSON.stringify(doctors, null, 1) + '\n');
 
 rmSync(path.join(plugin, 'assets/media'), { recursive: true, force: true });
 let bytes = 0;
@@ -94,6 +99,7 @@ for (const [rel, from] of media) {
 
 const kb = (f) => Math.round(readFileSync(path.join(plugin, f)).length / 1024);
 console.log(`templates ${kb('inc/templates.php')} KB; server code that never runs: ${warnings.join(', ') || 'none'}`);
-console.log(`app.js ${kb('assets/app.js')} KB, app.css ${kb('assets/app.css')} KB`);
+console.log(`app.js ${kb('assets/app.js')} KB, app.css ${kb('assets/app.css')} KB; doctors.js ${kb('assets/doctors.js')} KB, doctors.css ${kb('assets/doctors.css')} KB`);
+console.log(`catalogue: ${doctors.list.length} doctors, ${doctors.list.filter((d) => d.photo).length} with a photo`);
 console.log(`seed: ${seed.slides.length} slides, ${seed.stories.length} stories, ${seed.depts.length} departments, ${seed.doctors.list.length} doctors, ${seed.cases.length} cases`);
 console.log(`media: ${media.size} files, ${Math.round(bytes / 1024)} KB`);

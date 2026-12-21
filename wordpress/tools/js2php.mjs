@@ -171,6 +171,7 @@ export function translate(code) {
       case 'NewExpression':
         if (n.callee.name === 'Set') return `BB_JS::set(${args(n.arguments)})`
         if (n.callee.name === 'Date') return `new BB_JSDate(${args(n.arguments)})`
+        if (n.callee.name === 'RegExp' && !resolve('RegExp')) return `new BB_JSRegex(BB_JS::str(${expr(n.arguments[0])}), ${n.arguments[1] ? expr(n.arguments[1]) : "''"})`
         return unsupported(n, `new ${n.callee.name ?? '?'}`)
       case 'AssignmentExpression': {
         if (n.left.type !== 'Identifier' && n.left.type !== 'MemberExpression') return unsupported(n, 'assignment pattern')

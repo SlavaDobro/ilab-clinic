@@ -1,4 +1,4 @@
-/* Admin page «Новая главная». */
+/* Admin pages «Новая главная» and «Специалисты». */
 .ilh-wrap { max-width: 980px; }
 .ilh-intro { font-size: 14px; max-width: 70ch; }
 .ilh-form h3 { margin: 1.6em 0 .6em; font-size: 15px; }
@@ -24,3 +24,9 @@
 .ilh-tr { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)) 28px; gap: 6px; align-items: center; }
 .ilh-th span { font-weight: 600; }
 .ilh-submit { position: sticky; bottom: 0; z-index: 2; margin: 0; padding: 12px 0; background: #f0f0f1; border-top: 1px solid #dcdcde; }
+.ilh-checks { margin: 0 0 14px; padding: 0; border: 0; }
+.ilh-checks legend { padding: 0; margin-bottom: 4px; font-weight: 600; }
+.ilh-checks label { display: inline-flex; align-items: center; gap: 4px; margin: 0 16px 6px 0; }
+.ilh-find { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ilh-find label { font-weight: 600; }
+.ilh-row[hidden] { display: none; }

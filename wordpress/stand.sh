@@ -8,9 +8,10 @@ export MSYS_NO_PATHCONV=1
 docker compose up -d
 W=$(docker compose ps -q wordpress)
 until docker compose exec -T wordpress test -f /var/www/html/wp-settings.php; do sleep 2; done
+# ./ilab-home is mounted inside wp-content/plugins: never delete that folder as a whole, or the plugin's sources on disk go with it.
 for d in plugins themes mu-plugins languages; do
-  docker compose exec -T wordpress rm -rf "/var/www/html/wp-content/$d"
-  docker cp "$B/wp-content/$d" "$W:/var/www/html/wp-content/$d"
+  docker compose exec -T wordpress sh -c "mkdir -p /var/www/html/wp-content/$d && find /var/www/html/wp-content/$d -mindepth 1 -maxdepth 1 ! -name ilab-home -exec rm -rf {} +"
+  docker cp "$B/wp-content/$d/." "$W:/var/www/html/wp-content/$d/"
 done
 docker compose exec -T wordpress sh -c 'mkdir -p /var/www/html/wp-content/uploads && chown -R www-data:www-data /var/www/html/wp-content'
 # Database: schema first, then every table dump. Logs and security tables are skipped (not needed to render pages).
@@ -32,5 +33,5 @@ docker compose exec -T wordpress sh -c 'printf "%s\n" "# BEGIN WordPress" "Rewri
 # With the theme loaded: imidj adds the ".html" addresses of pages (functions.php, html_page_permalink).
 docker compose run --rm -T --entrypoint php cli -d memory_limit=1024M /usr/local/bin/wp --skip-plugins rewrite flush || true
 # The new home page plugin, mounted from ./ilab-home (built by build.mjs); shown to everybody on the stand.
-$WP plugin activate ilab-home --quiet && $WP option update ilab_home_settings '{"mode":"all"}' --format=json --quiet
+$WP plugin activate ilab-home --quiet && $WP option update ilab_home_settings '{"mode":"all","doctors":"all"}' --format=json --quiet
 echo "Stand ready: http://localhost:8094"
