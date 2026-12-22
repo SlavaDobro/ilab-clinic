@@ -62,7 +62,7 @@
 
   <button type="button" class="c-btn c-btn--primary c-btn--big bk-submit" onclick={submit}>{time ? `Записаться на ${time}` : 'Записаться'}</button>
   <p class="bk-msg" class:is-err={!done && message === 'Выберите удобное время'} role="status" aria-live="polite">{message}</p>
-  <p class="bk-note">Время в макете условное. Запись к врачу: {doctor}.</p>
+  <p class="bk-note">Время здесь показано для примера, настоящее расписание откроется по кнопке ниже. Врач: {doctor}.</p>
 </div>
 
 <style>
@@ -83,7 +83,8 @@
   .bk-addr { display: grid; margin: 0; font-weight: 600; }
   .bk-addr__l { font-size: 0.875rem; font-weight: 500; color: var(--c-muted); }
   .bk-submit { width: 100%; }
-  .bk-msg { margin: 0; min-height: 1.4em; font-size: 0.9375rem; font-weight: 500; }
+  .bk-msg { margin: 0; font-size: 0.9375rem; font-weight: 500; }
+  .bk-msg:empty { position: absolute; }
   .bk-msg.is-err { color: var(--c-danger); }
   .bk-note { margin: 0; font-size: 0.8125rem; color: var(--c-muted); }
 </style>

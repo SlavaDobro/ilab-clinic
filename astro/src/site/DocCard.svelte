@@ -1,6 +1,6 @@
 <script lang="ts">
   // Doctor card, one for the catalogue, the home page, departments and «Похожие врачи».
-  // Portrait on top with the rating plate on it and little tags (детский врач, учёная степень) in its corner. Below: name, specialty, the two figures
+  // Portrait on top with nothing over it. Below: rating and little tags (детский врач, учёная степень), name, specialty, the two figures
   // a patient compares between cards (стаж, приём), the address and «Записаться».
   // The whole card opens the doctor page (stretched name link); reviews and «Записаться» stay separate targets.
   import type { CDoc } from './data';
@@ -13,7 +13,7 @@
   const plural = (n: number, one: string, few: string, many: string) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many; };
   const fmt = (n: number) => n.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const rub = (n: number) => n.toLocaleString('ru-RU') + ' ₽'; // toLocaleString: the WordPress copy of this card (PHP) knows it
-  const ADDR: Record<string, string> = { kazanskoe: 'Казанское ш., 7 к1', novaya: 'Новая, 28', varvarskaya: 'Варварская, 13', piskunova: 'Пискунова, 21/2' };
+  const ADDR: Record<string, string> = { kazanskoe: 'Казанское ш., 7 к1', novaya: 'Новая, 28', 'kazanskoe-9': 'Казанское ш., 9', varvarskaya: 'Варварская, 13', dolgopolova: 'Долгополова, 17/38', piskunova: 'Пискунова, 21/2' };
 
   const exp = $derived(d.since ? 2026 - d.since : 0);
   const spec = $derived(d.specs[0] ?? d.role);
@@ -26,20 +26,23 @@
 <article class="dc" aria-labelledby={`dc-n-${d.id}`}>
   <div class="dc-photo">
     {#if d.photo}<img src={d.photo} alt="" loading={eager ? 'eager' : 'lazy'} width="360" height="400" />{:else}<span class="dc-initials" aria-hidden="true">{d.initials}</span>{/if}
-    {#if d.kids || d.degree}
-      <p class="dc-tags">
-        {#if d.kids}<span class="dc-tag dc-tag--kids">Детский врач</span>{/if}
-        {#if d.degree}<span class="dc-tag">{d.degree === 'dmn' ? 'Доктор наук' : 'Кандидат наук'}</span>{/if}
-      </p>
-    {/if}
+  </div>
+
+  <div class="dc-top">
     {#if d.rating}
       <a class="dc-rate" href={`${reviewsUrl}?doctor=${d.id}`}>
         <span class="dc-star" aria-hidden="true">★</span><b>{fmt(d.rating.avg)}</b><span class="c-sr"> из 5,</span>
         <span class="dc-rate__n">{d.rating.count} {plural(d.rating.count, 'отзыв', 'отзыва', 'отзывов')}</span>
       </a>
-    {:else}
-      <span class="dc-rate dc-rate--none">Отзывов пока нет</span>
+    {:else if d.clinicRating}
+      <!-- Nobody has written about this doctor yet: the clinic's own rating, and it says so. -->
+      <a class="dc-rate dc-rate--clinic" href={reviewsUrl}>
+        <span class="dc-star" aria-hidden="true">★</span><b>{fmt(d.clinicRating)}</b><span class="c-sr"> из 5,</span>
+        <span class="dc-rate__n">рейтинг клиники</span>
+      </a>
     {/if}
+    {#if d.kids}<span class="dc-tag dc-tag--kids">Детский врач</span>{/if}
+    {#if d.degree}<span class="dc-tag">{d.degree === 'dmn' ? 'Доктор наук' : 'Кандидат наук'}</span>{/if}
   </div>
 
   <div class="dc-body">
@@ -76,21 +79,20 @@
 </article>
 
 <style>
-  .dc { --pad: 8px; position: relative; container-type: inline-size; height: 100%; display: grid; grid-template-rows: auto 1fr auto auto; min-width: 0; padding: var(--pad); border-radius: var(--c-r-card); background: var(--c-surface); transition: box-shadow 0.2s ease-out; }
+  .dc { --pad: 8px; position: relative; container-type: inline-size; height: 100%; display: grid; grid-template-rows: auto auto 1fr auto auto; min-width: 0; padding: var(--pad); border-radius: var(--c-r-card); background: var(--c-surface); transition: box-shadow 0.2s ease-out; }
   .dc-photo { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1.06; overflow: hidden; border-radius: 12px; background: linear-gradient(170deg, #e3e9fb, #f3f5fc); }
   .dc-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
   .dc-initials { font-size: clamp(2rem, 14cqw, 3rem); font-weight: 600; letter-spacing: -0.03em; color: var(--c-deep); }
 
-  .dc-tags { position: absolute; z-index: 1; top: 8px; left: 8px; right: 8px; display: flex; flex-wrap: wrap; gap: 4px; margin: 0; pointer-events: none; }
-  .dc-tag { padding: 5px 9px; border-radius: 8px; background: rgba(255, 255, 255, 0.94); color: var(--c-deep); font-size: 0.75rem; font-weight: 600; line-height: 1.2; }
+  .dc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-height: 32px; padding: 10px 8px 0; }
+  .dc-tag { padding: 5px 9px; border-radius: 8px; background: var(--c-brand-soft); color: var(--c-deep); font-size: 0.75rem; font-weight: 600; line-height: 1.2; }
   .dc-tag--kids { background: var(--c-accent-soft); color: var(--c-accent-ink); }
-  .dc-rate { position: absolute; z-index: 2; left: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 5px; max-width: calc(100% - 16px); min-height: 32px; padding: 4px 10px 4px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.94); color: var(--c-ink); font-size: 0.875rem; line-height: 1.2; text-decoration: none; white-space: nowrap; }
+  .dc-rate { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 5px; max-width: 100%; min-height: 28px; margin-inline-end: 4px; color: var(--c-ink); font-size: 0.875rem; line-height: 1.2; text-decoration: none; white-space: nowrap; }
   .dc-rate b { font-weight: 600; font-variant-numeric: tabular-nums; }
   .dc-rate__n { color: var(--c-muted); overflow: hidden; text-overflow: ellipsis; }
-  .dc-rate--none { z-index: 1; color: var(--c-muted); pointer-events: none; }
   .dc-star { color: var(--c-accent); }
 
-  .dc-body { display: grid; align-content: start; gap: 4px; min-width: 0; padding: 14px 8px; }
+  .dc-body { display: grid; align-content: start; gap: 4px; min-width: 0; padding: 6px 8px 14px; }
   /* Name in two fixed lines: the surname set large, given names quieter beneath it. */
   .dc-name { display: grid; line-height: 1.25; }
   .dc-name__s, .dc-name__g { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -126,15 +128,14 @@
     .dc:hover { box-shadow: var(--c-shadow); }
     .dc:hover .dc-name a { color: var(--c-brand); }
     .dc-slot:hover { background: var(--c-brand); color: #fff; }
-    a.dc-rate:hover { background: #fff; } a.dc-rate:hover .dc-rate__n { color: var(--c-brand); text-decoration: underline; }
+    a.dc-rate:hover .dc-rate__n { color: var(--c-brand); text-decoration: underline; }
   }
 
   /* Narrow cards (two in a row on a phone). */
   @container (max-width: 200px) {
-    .dc-tags, .dc-rate { left: 6px; } .dc-tags { top: 6px; right: 6px; } .dc-rate { bottom: 6px; min-height: 28px; font-size: 0.8125rem; }
+    .dc-top { gap: 2px 4px; padding: 8px 4px 0; } .dc-rate { font-size: 0.8125rem; gap: 4px; }
     .dc-tag { padding: 4px 7px; font-size: 0.6875rem; }
-    .dc-rate__n, .dc-rate--none { display: none; }
-    .dc-body { padding: 10px 4px 12px; gap: 2px; }
+    .dc-body { padding: 4px 4px 12px; gap: 2px; }
     .dc-name__s { font-size: 1.0625rem; } .dc-name__g { font-size: 0.875rem; } .dc-spec { font-size: 0.8125rem; }
     .dc-facts { gap: 6px; margin-top: 6px; } .dc-facts dt { font-size: 0.75rem; } .dc-facts dd { font-size: 0.875rem; }
     .dc-addr { font-size: 0.8125rem; }

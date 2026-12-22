@@ -158,7 +158,7 @@
   let addrOpts = $derived<Opt[]>(pop !== 'address' ? [] : [{ v: '', l: 'Любая клиника', on: !address, n: apply({ ...current, address: '' }).length }, ...addresses.map((a) => ({ v: a.id, l: a.title, on: address === a.id, n: apply({ ...current, address: a.id }).length }))]);
   let dayOpts = $derived<Opt[]>(pop !== 'day' ? [] : [{ v: '', l: 'Любой день', on: !day, n: apply({ ...current, day: '' }).length }, ...days.map((d) => ({ v: d, l: d, on: day === d, n: apply({ ...current, day: d }).length }))]);
 
-  const addrTitle = (id: string) => addresses.find((a) => a.id === id)?.title ?? id;
+  const addrTitle = (id: string) => addresses.find((a) => a.id === id)?.title ?? (id === 'varvarskaya' ? 'ул. Варварская, 13' : id);
   const groupTitle = (id: string) => groups.find((g) => g.id === id)?.title ?? id;
   const PART: Record<Part, string> = { morning: 'Утром', day: 'Днём', evening: 'Вечером' };
   const PRICE: Record<PriceF, string> = { free: 'Бесплатная консультация', '2000': 'Приём до 2 000 ₽', '3000': 'Приём до 3 000 ₽' };

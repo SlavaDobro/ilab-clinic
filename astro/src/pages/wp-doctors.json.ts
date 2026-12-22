@@ -15,7 +15,7 @@ export const GET: APIRoute = async () => {
   const data = {
     list,
     groups,
-    addresses: addresses.filter((a) => a.hours || a.id === 'varvarskaya').map((a) => ({ id: a.id, title: a.title })),
+    addresses: addresses.filter((a) => a.main).map((a) => ({ id: a.id, title: a.title })),
     days: DAYS,
   };
   return new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } });

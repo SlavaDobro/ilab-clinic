@@ -1,13 +1,15 @@
 ---
 // Doctor page, one template for every doctor (rendered by src/pages/[slug].astro at /<doctor-id>.html).
 // Portrait, name and the facts a patient compares, a sticky booking card, reviews, bio, schedule, and «Похожие врачи».
+// Phones: a short head (small portrait, name, price), the booking right under it, everything else below.
+// A doctor without reviews shows the clinic's rating, named so; a rating is never made up for a person.
 import { Image } from 'astro:assets';
 import Layout from './Layout.astro';
 import CBooking from './CBooking.svelte';
 import DocPortrait from './DocPortrait.astro';
-import { pageHref, deptHref, yearsWord, topicCounts, initials, cVisitPrice, specList, compactDoctors, PHONE, PHONE_HREF } from './data';
+import { RESERVE, bookingHref, pageHref, deptHref, yearsWord, topicCounts, initials, cVisitPrice, specList, compactDoctors, PHONE, PHONE_HREF } from './data';
 import { doctorById, doctorPhoto, roleLine, deptName, addressById, demoSlots, doctorSince, rub } from '../lib/data';
-import { reviewsFor, ratingFor, reviewsWord, ratingText, formatDate } from '../lib/reviews';
+import { reviewsFor, ratingFor, reviewsWord, ratingText, formatDate, CLINIC_RATING } from '../lib/reviews';
 
 interface Props { id: string }
 const doctor = doctorById.get(Astro.props.id)!;
@@ -62,10 +64,10 @@ const sections = [
     <header class="cdp-hero">
       <div class="cdp-photo">
         {photo ? <Image src={photo} alt={`${doctor.name}, фото`} quality={92} widths={[360, 540, 720]} sizes="(min-width: 1100px) 340px, (min-width: 641px) 40vw, 90vw" loading="eager" /> : <span class="c-initials">{initials(doctor.name)}</span>}
-        {rating && <a class="cdp-photo__rating" href="#reviews"><span class="c-star" aria-hidden="true">★</span> <b>{ratingText(rating.avg)}</b><span class="c-sr"> из 5,</span> <span>{rating.count} {reviewsWord(rating.count)}</span></a>}
       </div>
       <div class="cdp-intro">
         <h1 class="cdp-name">{doctor.name}</h1>
+        <a class="cdp-rate" href={rating ? '#reviews' : pageHref('reviews')}><span class="c-star" aria-hidden="true">★</span> <b>{ratingText(rating ? rating.avg : CLINIC_RATING)}</b><span class="c-sr"> из 5,</span> <span>{rating ? `${rating.count} ${reviewsWord(rating.count)}` : 'рейтинг клиники'}</span></a>
         {specs.length > 0 && (
           <ul class="cdp-specs" aria-label="Специальности">
             {specs.map((s, i) => <li class:list={[i === 0 && 'is-main']}>{s}</li>)}
@@ -76,10 +78,6 @@ const sections = [
           {visit != null && <div><dt>Первичный приём</dt><dd class="c-num">{visit === 0 ? 'Бесплатно' : rub(visit)}</dd></div>}
           {doctor.degree && <div><dt>Степень</dt><dd>{doctor.degree.replace(/ медицинских наук/i, ' мед. наук')}</dd></div>}
         </dl>
-        <a class="c-btn c-btn--primary c-btn--big cdp-jump" href="#booking">Записаться</a>
-        {doctor.departments.length > 0 && (
-          <p class="cdp-where">Принимает в {doctor.departments.length > 1 ? 'отделениях' : 'отделении'} {doctor.departments.map((d, i) => <>{i > 0 && ', '}<a href={deptHref(d)}>{deptName(d)}</a></>)}{addrs.length > 0 && <>, {addrs.map((a) => a.title).join(' и ')}</>}</p>
-        )}
       </div>
     </header>
 
@@ -87,7 +85,10 @@ const sections = [
       <h2 id="cdp-book-t" class="cdp-book__t">Запись на приём</h2>
       <p class="cdp-book__lead">Выберите день и время. Администратор перезвонит и подтвердит запись.</p>
       <CBooking client:load doctor={doctor.name} days={days} addresses={addrs.map((a) => ({ id: a.id, title: a.title }))} />
-      <p class="cdp-book__alt">Удобнее по телефону? <a href={PHONE_HREF}>{PHONE}</a></p>
+      <div class="cdp-book__alt">
+        <a class="c-btn c-btn--soft" href={bookingHref(doctor.id) ?? RESERVE} data-reserve target="_blank" rel="noopener">{bookingHref(doctor.id) ? 'Свободное время врача' : 'Расписание всех врачей'}</a>
+        <p>Удобнее по телефону? <a class="c-num" href={PHONE_HREF}>{PHONE}</a></p>
+      </div>
     </aside>
 
     <div class="cdp-body">
@@ -107,14 +108,13 @@ const sections = [
           <ul class="cdp-reviews">
             {shownReviews.map((r) => (
               <li class="cdp-review">
-                <p class="cdp-review__by"><b>{r.name}</b> <time datetime={r.date}>{formatDate(r.date)}</time>, {r.source}</p>
+                <p class="cdp-review__by"><b>{r.name}</b> <time datetime={r.date}>{formatDate(r.date)}</time></p>
                   <p class="cdp-review__stars"><span class="c-stars" style={`--v:${r.rating / 5}`} aria-hidden="true" /><span class="c-sr">Оценка {r.rating} из 5</span></p>
                   <p>{r.text}</p>
               </li>
             ))}
           </ul>
           <a class="c-btn c-btn--line" href={reviewsHref}>Все {rating.count} {reviewsWord(rating.count)} о враче</a>
-          <p class="c-small c-muted">В макете отзывы — примеры.</p>
         </section>
       )}
 
@@ -130,6 +130,13 @@ const sections = [
         <section class="cdp-sec" aria-labelledby="schedule">
           <h2 id="schedule" class="c-h2">График приёма</h2>
           <ul class="cdp-list">{schedule.map((s) => <li>{s}</li>)}</ul>
+        </section>
+      )}
+
+      {doctor.departments.length > 0 && (
+        <section class="cdp-sec" aria-labelledby="where">
+          <h2 id="where" class="c-h2">Где принимает</h2>
+          <ul class="cdp-topics">{doctor.departments.map((d) => <li><a class="c-chip" href={d === 'laboratornye-issledovaniya' ? pageHref('labs') : deptHref(d)}>{deptName(d)}</a></li>)}</ul>
           {addrs.map((a) => <p class="c-muted">{a.full}</p>)}
         </section>
       )}
@@ -165,9 +172,9 @@ const sections = [
   .cdp-photo { position: relative; display: grid; place-items: center; aspect-ratio: 5 / 6; border-radius: 12px; overflow: hidden; background: linear-gradient(170deg, #e3e9fb, #f3f5fc); }
   .cdp-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
   .cdp-photo :global(.c-initials) { font-size: 3.5rem; }
-  .cdp-photo__rating { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: var(--c-r-chip); background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--c-ink); text-decoration: none; font-size: 0.9375rem; }
-  .cdp-photo__rating .c-star { color: var(--c-accent); }
-  .cdp-photo__rating span:last-child { color: var(--c-muted); text-decoration: underline; text-underline-offset: 0.2em; }
+  .cdp-rate { display: inline-flex; align-items: center; justify-self: start; gap: 6px; min-height: 28px; color: var(--c-ink); text-decoration: none; font-size: 0.9375rem; }
+  .cdp-rate b { font-weight: 600; }
+  .cdp-rate span:last-child { color: var(--c-muted); text-decoration: underline; text-underline-offset: 0.2em; }
   .cdp-intro { display: grid; gap: 18px; padding-bottom: 8px; min-width: 0; }
   .cdp-name { font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.375rem); line-height: 1.12; letter-spacing: -0.028em; padding-top: 8px; }
   .cdp-specs { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
@@ -176,14 +183,12 @@ const sections = [
   .cdp-keys { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 0; }
   .cdp-keys dt { font-size: 0.875rem; color: var(--c-muted); }
   .cdp-keys dd { margin: 0; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.01em; }
-  .cdp-jump { display: none; justify-self: start; }
-  .cdp-where { margin: 0; color: var(--c-muted); font-size: 0.9375rem; }
-  .cdp-where a { color: var(--c-ink); }
 
   .cdp-book { grid-area: book; position: sticky; top: calc(var(--c-header-h) + 20px); display: grid; gap: 14px; padding: 28px; border-radius: var(--c-r-card); background: var(--c-surface); scroll-margin-top: calc(var(--c-header-h) + 16px); }
   .cdp-book__t { font-size: 1.625rem; }
   .cdp-book__lead { margin: -4px 0 0; color: var(--c-muted); font-size: 0.9375rem; }
-  .cdp-book__alt { margin: 0; font-size: 0.9375rem; }
+  .cdp-book__alt { display: grid; gap: 12px; padding-top: 14px; border-top: 1px solid var(--c-line); font-size: 0.9375rem; }
+  .cdp-book__alt p { margin: 0; } .cdp-book__alt .c-num { white-space: nowrap; }
 
   .cdp-body { grid-area: body; display: grid; gap: 40px; min-width: 0; }
   .cdp-toc ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -215,13 +220,19 @@ const sections = [
   @media (max-width: 1100px) {
     .cdp { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'hero' 'book' 'body'; grid-template-rows: none; }
     .cdp-book { position: static; }
-    .cdp-jump { display: inline-flex; }
     .cdp-similar__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
-    .cdp-hero { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-    .cdp-photo { aspect-ratio: 5 / 4; }
-    .cdp-jump { justify-self: stretch; }
+    .cdp { padding-top: 10px; gap: 12px; }
+    .cdp-hero { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding: 12px; }
+    .cdp-photo :global(.c-initials) { font-size: 2rem; }
+    .cdp-intro { gap: 8px; padding: 0; }
+    .cdp-name { padding: 0; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.015em; }
+    .cdp-specs { gap: 4px; } .cdp-specs li { padding: 4px 9px; font-size: 0.8125rem; }
+    .cdp-keys { gap: 6px 18px; } .cdp-keys dt { font-size: 0.8125rem; } .cdp-keys dd { font-size: 1rem; }
+    .cdp-body { padding-top: 20px; }
+    /* The sections follow right under the booking: a list of links to them would only push them down. */
+    .cdp-toc { display: none; }
     .cdp-book { padding: 20px; border-radius: var(--c-r-card); }
     .cdp-details { padding: 4px 16px; }
     .cdp-similar__grid { gap: 12px 10px; }

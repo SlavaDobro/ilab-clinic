@@ -47,7 +47,7 @@ export const GET: APIRoute = async () => {
     cases: h.cases,
     reviews: {
       avg: h.avg, avgText: ratingText(h.avg), countText: `${reviews.length} ${reviewsWord(reviews.length)}`,
-      note: 'В макете отзывы и оценки условные. Настоящие появятся после модерации клиники.',
+      note: 'Отзывы с сайта клиники.',
       quotes: h.quotes.map((r) => {
         const doc = h.quoteDoc(r.doctorId);
         return { name: r.name, rating: r.rating, date: r.date, dateText: formatDate(r.date), text: r.text, doctor: doc ? { name: doc.name, href: doctorHref(doc.id) } : null };

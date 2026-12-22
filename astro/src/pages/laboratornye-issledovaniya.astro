@@ -7,7 +7,7 @@ import { labsCatalog } from '../site/labs-data';
 import { addresses } from '../lib/data';
 
 const { items, cats, sets } = labsCatalog();
-const labAddrs = addresses.filter((a) => a.hours);
+const labAddrs = addresses.filter((a) => ['kazanskoe', 'novaya'].includes(a.id));
 const tel = (p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
 ---
 <Layout page="labs" title="Анализы в клинике ИмиджЛаб: список и цены" description="Анализы в клинике ИмиджЛаб в Нижнем Новгороде: отметьте нужные и узнайте сумму. Подготовка, адреса и результаты в личном кабинете.">

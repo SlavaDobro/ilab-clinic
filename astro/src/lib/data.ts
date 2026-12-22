@@ -8,8 +8,9 @@ import doctorsJson from '../data/doctors.json';
 import servicesJson from '../data/services.json';
 import analysesJson from '../data/analyses.json';
 import promosJson from '../data/promos.json';
+import priceUpdates from '../data/price-updates.json';
 
-export interface Address { id: string; title: string; full: string; phone: string; hours: string; note?: string }
+export interface Address { id: string; title: string; full: string; phone: string; hours: string; note?: string; /** One of the three clinics in the top line and in booking. */ main?: boolean; /** «Имидж Стоматология»: dentistry only. */ dental?: boolean }
 export interface Group { id: string; title: string }
 export interface PriceItem { name: string; price: number | null; from?: boolean; promo?: boolean; priceText?: string | null }
 export interface PriceList { source: string; title: string; sections: { title: string; items: PriceItem[] }[] }
@@ -24,9 +25,51 @@ export interface Promo { id: string; title: string; section: string; price: numb
 
 export const addresses = addressesJson as Address[];
 export const groups = groupsJson as Group[];
-export const departments = departmentsJson as Department[];
-export const doctors = doctorsJson as Doctor[];
-export const services = servicesJson as Service[];
+
+// ---------- the clinic's directions (list approved by the client on 22.12.2026) ----------
+// The backup has 21 departments. The client's list also has ЭКО, gastroenterology, longevity and the dental laboratory:
+// the first two are put together from the clinic's own pages and prices, the other two have no texts or prices yet.
+const oldDepts = departmentsJson as Department[];
+const oldServices = servicesJson as Service[];
+const serviceHtml = (id: string) => oldServices.find((s) => s.id === id)?.html ?? '';
+/** ЭКО programmes, cryobank and egg banking stood in the gynaecology price list; now they belong to the ЭКО clinic. */
+const EKO_PRICES = /^(ВСПОМОГАТЕЛЬНЫЕ РЕПРОДУКТИВНЫЕ|КРИОБАНК|БАНКИНГ)/i;
+const EKO_SERVICES = ['analizy-pered-eko-po-oms', 'eko-po-oms-dlya-inogorodnih', 'inseminaciya', 'lazernyj-hetching', 'obsledovanie-pered-vrt', 'predimplantatsionnaya-geneticheskaya-diagnostika', 'prichiny-zhenskogo-besplodiya', 'reproduktologiyalechenie-besplodiya'];
+const GASTRO_SERVICES = ['endoskopicheskie-issledovaniya', 'fgds', 'kolonoskopiya'];
+
+/** Doctors stand in the departments they had on the old site, plus the direction their specialty names. */
+const BY_SPECIALTY: [string, RegExp][] = [
+  ['eko-v-imidzhlab', /репродуктолог|эмбриолог/i],
+  ['gastroehnterolog', /гастроэнтеролог|эндоскопист/i],
+  ['lor-otdelenie', /отоларинголог|оториноларинголог|(^|[^а-яё])лор([^а-яё]|$)/i],
+  ['tsentr-nejrohirurgii', /нейрохирург/i],
+  ['tsentr-kardiologii', /кардиолог|кардиохирург|эндоваскуляр/i],
+  ['flebologicheskoe-otdelenie', /флеболог/i],
+  ['ortodonticheskaya-klinika', /ортодонт/i],
+  ['travmatologiya-i-ortopediya', /травматолог/i],
+];
+export const doctors = (doctorsJson as Doctor[]).map((d) => {
+  const kidsOnly = d.departments.length > 0 && d.departments.every((x) => x === 'imagekroha');
+  const more = kidsOnly ? [] : BY_SPECIALTY.filter(([id, re]) => re.test(d.role) && !d.departments.includes(id)).map(([id]) => id);
+  return more.length ? { ...d, departments: [...d.departments, ...more] } : d;
+});
+export const services = oldServices
+  // These pages became the departments themselves or have a page of their own (/eko-po-oms.html).
+  .filter((s) => !['eko-v-imidzhlab', 'gastroehnterolog', 'eko-po-oms'].includes(s.id))
+  .map((s) => (EKO_SERVICES.includes(s.id) ? { ...s, department: 'eko-v-imidzhlab' } : GASTRO_SERVICES.includes(s.id) ? { ...s, department: 'gastroehnterolog' } : s));
+
+const priceLists = priceUpdates.departments as Record<string, PriceList[]>;
+const womanPrices = oldDepts.find((d) => d.id === 'woman')?.prices ?? [];
+const splitPrices = (eko: boolean) => womanPrices.map((pl) => ({ ...pl, sections: pl.sections.filter((s) => EKO_PRICES.test(s.title) === eko) }));
+const newDept = (id: string, title: string, group: string, html = '', prices: PriceList[] = []): Department => ({ id, title, group, html, prices, services: [], doctors: [], oldUrl: `/${id}.html` });
+const inDept = (id: string) => ({ services: services.filter((s) => s.department === id).map((s) => s.id), doctors: doctors.filter((d) => d.departments.includes(id)).map((d) => d.id) });
+export const departments: Department[] = [
+  ...oldDepts.map((d) => ({ ...d, prices: d.id === 'woman' ? splitPrices(false) : priceLists[d.id] ?? d.prices })),
+  newDept('eko-v-imidzhlab', 'Клиника ЭКО и генетической диагностики', 'vzroslym', serviceHtml('eko-v-imidzhlab'), splitPrices(true)),
+  newDept('gastroehnterolog', 'Гастроэнтерологический центр', 'vzroslym', serviceHtml('gastroehnterolog')),
+  newDept('klinika-zdorovya-i-dolgoletiya', 'Клиника здоровья и долголетия', 'vosstanovlenie'),
+  newDept('zubotehnicheskaya-laboratoriya', 'Зуботехническая лаборатория', 'stomatologiya'),
+].map((d) => ({ ...d, ...inDept(d.id) }));
 export const analyses = (analysesJson as { items: Analysis[] }).items;
 export const promos = (promosJson as { items: Promo[] }).items;
 
@@ -57,6 +100,10 @@ const SHORT: Record<string, string> = {
   fizioterapiya: 'Физиотерапия',
   'tsentr-reabilitatsii': 'Реабилитация',
   'tsentr-sportivnoj-meditsiny': 'Спортивная медицина',
+  'eko-v-imidzhlab': 'ЭКО и генетическая диагностика',
+  gastroehnterolog: 'Гастроэнтерология',
+  'klinika-zdorovya-i-dolgoletiya': 'Здоровье и долголетие',
+  'zubotehnicheskaya-laboratoriya': 'Зуботехническая лаборатория',
 };
 export const deptName = (id: string) => SHORT[id] ?? deptById.get(id)?.title ?? id;
 export const groupDepartments = (groupId: string) => departments.filter((d) => d.group === groupId);
@@ -100,8 +147,10 @@ export const isKidsDoctor = (d: Doctor) => d.departments.includes('imagekroha') 
 
 // Specialty stems used to match a doctor with the "first visit" line of the price lists.
 const SPEC_STEMS = ['ортодонт', 'стоматолог', 'гинеколог-репродуктолог', 'гинеколог', 'андролог', 'уролог', 'терапевт-кардиолог', 'кардиолог', 'терапевт', 'невролог', 'нейрохирург', 'эндокринолог', 'ревматолог', 'пульмонолог', 'инфекционист', 'гематолог', 'гастроэнтеролог', 'офтальмолог', 'педиатр', 'косметолог', 'пластическ', 'хирург', 'рефлексотерапевт', 'фтизиатр'];
+/** «Первичный приём…» everywhere; the new dental price list says «Консультация…» instead. */
+export const isVisitItem = (name: string, deptId: string) => /первичн/i.test(name) || (['stomatologiya', 'ortodonticheskaya-klinika'].includes(deptId) && /^консультац/i.test(name));
 const firstVisitItems = departments.flatMap((dep) =>
-  dep.prices.flatMap((pl) => pl.sections.flatMap((s) => s.items.filter((i) => i.price && /первичн/i.test(i.name)).map((i) => ({ ...i, dept: dep.id })))),
+  dep.prices.flatMap((pl) => pl.sections.flatMap((s) => s.items.filter((i) => i.price && isVisitItem(i.name, dep.id)).map((i) => ({ ...i, dept: dep.id })))),
 );
 
 /** Price of the first visit to this doctor, from the clinic's price lists (by surname, then by specialty). */

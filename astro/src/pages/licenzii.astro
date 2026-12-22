@@ -1,9 +1,10 @@
 ---
-// «Лицензии» (old address). Scans lived on the old server and were not in the backup: the page lists the licensees and offers the phone.
+// «Лицензии» (old address). The scans are not in the backup: the page lists the licensees and links to the scans on the live site.
+// Before the new site replaces the old one, the scans have to be copied here.
 import InfoPage from '../site/InfoPage.astro';
 import { PHONE, PHONE_HREF } from '../site/data';
 import pages from '../data/pages.json';
 const html = (pages as { id: string; html: string }[]).find((p) => p.id === 'licenzii')!.html;
 const items = [...html.matchAll(/<li>(Лицензи[^<]*)<\/li>/g)].map((m) => m[1]);
 ---
-<InfoPage id="licenzii" title="Лицензии"><div><ul>{items.map((t) => <li>{t}</li>)}</ul><p>Копии лицензий покажет администратор клиники. Телефон: <a href={PHONE_HREF}>{PHONE}</a>.</p></div></InfoPage>
+<InfoPage id="licenzii" title="Лицензии" description="Лицензии на медицинскую деятельность клиники ИмиджЛаб в Нижнем Новгороде: на кого выданы и где посмотреть сканы."><div><ul>{items.map((t) => <li>{t}</li>)}</ul><p>Сканы лицензий открыты на <a href="https://ilab-clinic.ru/licenzii.html" target="_blank" rel="noopener">действующем сайте клиники</a>, копии покажет администратор. Телефон: <a href={PHONE_HREF}>{PHONE}</a>.</p></div></InfoPage>

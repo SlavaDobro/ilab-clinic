@@ -1,0 +1,23 @@
+---
+// Doctors of a programme paid by compulsory insurance (src/data/oms.json, from the live site): name, speciality, hours, papers.
+import { doctors } from '../lib/data';
+import { doctorHref } from './data';
+interface Props { list: { name: string; slug: string | null; role: string; papers: string; hours: string }[] }
+const { list } = Astro.props;
+const ids = new Set(doctors.map((d) => d.id));
+---
+<ul class="oms">
+  {list.map((p) => (
+    <li>
+      <b>{p.slug && ids.has(p.slug) ? <a href={doctorHref(p.slug)}>{p.name}</a> : p.name}</b>
+      <span>{p.role}</span>
+      {p.hours && <span class="oms__h">Приём: {p.hours}</span>}
+      <small>{p.papers}</small>
+    </li>
+  ))}
+</ul>
+<style>
+  .oms { list-style: none; max-width: none !important; padding: 0 !important; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+  .oms li { display: grid; align-content: start; gap: 4px; margin: 0; padding: 16px; border-radius: var(--c-r-s); background: var(--c-bg); }
+  .oms b { font-weight: 600; } .oms__h { color: var(--c-ink); } .oms span { font-size: 0.9375rem; } .oms small { color: var(--c-muted); font-size: 0.8125rem; line-height: 1.45; }
+</style>

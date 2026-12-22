@@ -1,0 +1,483 @@
+{
+ "checked": "2026-12-22",
+ "doctors": {
+  "aladyshev-nikolaj-aleksandrovich": {
+   "code": "10000670",
+   "department": "10013283"
+  },
+  "alejnik-aleksandr-yakovlevich": {
+   "code": "10000751",
+   "department": "10059392"
+  },
+  "alekseeva-viktoriya-aleksandrovna": {
+   "code": "10000795",
+   "department": "10044512"
+  },
+  "amoev-zurab-vladimirovich": {
+   "code": "10000714",
+   "department": "40000005"
+  },
+  "arenkova-lyudmila-borisovna": {
+   "code": "10000698",
+   "department": "118"
+  },
+  "asadchikova-olga-nikolaevna": {
+   "code": "10000915",
+   "department": "118"
+  },
+  "bahtiyarova-adel-fyaritovna": {
+   "code": "10000736",
+   "department": "10013279"
+  },
+  "bedretdinova-zuhra-salimullovna": {
+   "code": "10000601",
+   "department": "10076433"
+  },
+  "bessonova-lyubov-alekseevna": {
+   "code": "10000499",
+   "department": "10013280"
+  },
+  "blatova-oksana-lvovna": {
+   "code": "10000174",
+   "department": "10044512"
+  },
+  "bobrovskaya-olesya-leonidovna": {
+   "code": "10000813",
+   "department": "10076436"
+  },
+  "budaragin-artem-vadimovich": {
+   "code": "10000793",
+   "department": "10013283"
+  },
+  "bushueva-svetlana-sergeevna": {
+   "code": "10000148",
+   "department": "10044512"
+  },
+  "bystranova-darya-vladimirovna": {
+   "code": "10000389",
+   "department": "10016146"
+  },
+  "chernogubova-kseniya-valerevna": {
+   "code": "10000470",
+   "department": "10008504"
+  },
+  "chernyx-yuliya-vladimirovna": {
+   "code": "10000043",
+   "department": "40000005"
+  },
+  "churkin-dmitrij-yurevich": {
+   "code": "10000851",
+   "department": "10013281"
+  },
+  "dmitrieva-natalya-vitalevna": {
+   "code": "10000220",
+   "department": "123"
+  },
+  "drobysheva-olga-viktorovna": {
+   "code": "10000328",
+   "department": "10056888"
+  },
+  "egorshina-anastasiya-aleksandrovna": {
+   "code": "10000654",
+   "department": "123"
+  },
+  "farafonova-svetlana-nikolaevna": {
+   "code": "10000836",
+   "department": "10076437"
+  },
+  "filimonov-nikolaj-evgenevich": {
+   "code": "10000614",
+   "department": "10079648"
+  },
+  "frolova-ekaterina-viktorovna": {
+   "code": "10000762",
+   "department": "991250576"
+  },
+  "furmenkova-yuliya-viktorovna": {
+   "code": "10000845",
+   "department": "122"
+  },
+  "gadzhiev-ramazan-sulajmanovich": {
+   "code": "10000724",
+   "department": "10076445"
+  },
+  "golubeva-yuliya-borisovna": {
+   "code": "10000658",
+   "department": "118"
+  },
+  "goryacheva-oksana-evgenevna": {
+   "code": "10000749",
+   "department": "117"
+  },
+  "gutakovskaya-nataliya-vyacheslavovna": {
+   "code": "10000213",
+   "department": "10016145"
+  },
+  "horyaeva-oksana-mihajlovna": {
+   "code": "10000648",
+   "department": "16214"
+  },
+  "igoshina-yuliya-nikolaevna": {
+   "code": "10000169",
+   "department": "40000017"
+  },
+  "illarionova-natalya-aleksandrovna": {
+   "code": "10000833",
+   "department": "118"
+  },
+  "kalashnikov-aleksej-viktorovich": {
+   "code": "10000902",
+   "department": "994222987"
+  },
+  "karataeva-olga-vyacheslavovna": {
+   "code": "10000458",
+   "department": "10013279"
+  },
+  "karmanova-olesya-valerevna": {
+   "code": "10000119",
+   "department": "118"
+  },
+  "kazakova-anna-viktorovna": {
+   "code": "10000609",
+   "department": "991250576"
+  },
+  "kiseleva-vita-vladimirovna": {
+   "code": "10000302",
+   "department": "10013285"
+  },
+  "klenin-andrej-anatolevich": {
+   "code": "10000570",
+   "department": "10013283"
+  },
+  "komarova-nataliya-valentinovna": {
+   "code": "10000448",
+   "department": "40001402"
+  },
+  "kondratev-aleksej-anatolevich": {
+   "code": "10000301",
+   "department": "10008183"
+  },
+  "korneeva-darya-vitalevna": {
+   "code": "10000819",
+   "department": "40000017"
+  },
+  "korotkova-nadezhda-lenoktovna": {
+   "code": "10000050",
+   "department": "10013284"
+  },
+  "korotkova-yuliya-alekseevna": {
+   "code": "10000496",
+   "department": "994222987"
+  },
+  "krupko-aleksej-vladimirovich": {
+   "code": "10000666",
+   "department": "10013283"
+  },
+  "kukosh-valentin-mihajlovich": {
+   "code": "10000957",
+   "department": "40000002"
+  },
+  "kulikova-svetlana-yurevna": {
+   "code": "10000450",
+   "department": "117"
+  },
+  "kuzin-mihail-nikolaevich": {
+   "code": "10000706",
+   "department": "10056888"
+  },
+  "levahina-irina-viktorovna": {
+   "code": "10000519",
+   "department": "10013285"
+  },
+  "lyubavkina-margarita-vyacheslavovna": {
+   "code": "10000853",
+   "department": "40000005"
+  },
+  "makarycheva-darya-aleksandrovna": {
+   "code": "10000014",
+   "department": "991250576"
+  },
+  "maksimov-sergej-vladimirovich": {
+   "code": "10000028",
+   "department": "10010870"
+  },
+  "mamaeva-marina-evgenevna": {
+   "code": "10000628",
+   "department": "118"
+  },
+  "matisova-natalya-mixajlovna": {
+   "code": "10000231",
+   "department": "117"
+  },
+  "mokina-aleksandra-pavlovna": {
+   "code": "10000673",
+   "department": "16216"
+  },
+  "morovov-mihail-sergeevich": {
+   "code": "10000323",
+   "department": "40000002"
+  },
+  "morozova-angelina-maratovna": {
+   "code": "10000948",
+   "department": "40001405"
+  },
+  "musina-guliya-rafaelevna": {
+   "code": "10000912",
+   "department": "16216"
+  },
+  "nemirova-svetlana-vladimirovna": {
+   "code": "10000180",
+   "department": "10013281"
+  },
+  "nesteruk-svetlana-mihajlovna": {
+   "code": "10000529",
+   "department": "40000017"
+  },
+  "nikiforov-vyacheslav-fedorovich": {
+   "code": "10000312",
+   "department": "40000002"
+  },
+  "nizamieva-guzel-rustamovna": {
+   "code": "10000911",
+   "department": "16216"
+  },
+  "obuhov-leonid-rafailovich": {
+   "code": "10000583",
+   "department": "118"
+  },
+  "ozerov-mihail-viktorovich": {
+   "code": "10000538",
+   "department": "122"
+  },
+  "panina-natalya-vladimirovna": {
+   "code": "10000820",
+   "department": "116"
+  },
+  "pavlovskaya-irina-vladimirovna": {
+   "code": "10000540",
+   "department": "122"
+  },
+  "pervushkina-viktoriya-eduardovna": {
+   "code": "10000959",
+   "department": "117"
+  },
+  "peshexonova-elena-nikolaevna": {
+   "code": "10000203",
+   "department": "10008504"
+  },
+  "petrova-kseniya-sergeevna": {
+   "code": "10000504",
+   "department": "10044512"
+  },
+  "polyakova-nataliya-vyacheslavovna": {
+   "code": "10000742",
+   "department": "122"
+  },
+  "rogozhkina-darya-sergeevna": {
+   "code": "10000720",
+   "department": "10076437"
+  },
+  "rozhdestvenskaya-nadezhda-konstantinovna": {
+   "code": "10000530",
+   "department": "10013284"
+  },
+  "rukavishnikova-marina-aleksandrovna": {
+   "code": "10000399",
+   "department": "10076446"
+  },
+  "ruppo-natalya-viktorovna": {
+   "code": "10000828",
+   "department": "10008183"
+  },
+  "sajfullin-aleksandr-petrovich": {
+   "code": "10000660",
+   "department": "10059392"
+  },
+  "salnikova-varvara-andreevna": {
+   "code": "10000428",
+   "department": "16214"
+  },
+  "sedova-ekaterina-valerevna": {
+   "code": "10000650",
+   "department": "40001402"
+  },
+  "sergeev-pavel-evgenevich": {
+   "code": "10000168",
+   "department": "123"
+  },
+  "sheremeteva-svetlana-nikolaevna": {
+   "code": "10000473",
+   "department": "10016146"
+  },
+  "shestakova-kseniya-vladimirovna": {
+   "code": "10000841",
+   "department": "10008183"
+  },
+  "shulyndin-aleksej-vadimovich": {
+   "code": "10000818",
+   "department": "16214"
+  },
+  "shumakov-ilya-vladimirovich": {
+   "code": "10000279",
+   "department": "116"
+  },
+  "sidorova-natalya-andreevna": {
+   "code": "10000334",
+   "department": "991903517"
+  },
+  "sirotkina-yuliya-aleksandrovana": {
+   "code": "10000167",
+   "department": "991250576"
+  },
+  "slesareva-oksana-aleksandrovna": {
+   "code": "10000823",
+   "department": "10008597"
+  },
+  "slyunyaev-aleksandr-sergeevich": {
+   "code": "10000687",
+   "department": "991250577"
+  },
+  "smirnova-irina-sergeevna": {
+   "code": "10000030",
+   "department": "118"
+  },
+  "smirnova-olesya-vyacheslavovna": {
+   "code": "10000326",
+   "department": "10008504"
+  },
+  "sokolov-mihail-anatolevich": {
+   "code": "10000393",
+   "department": "10013284"
+  },
+  "sorokina-olga-viktorovna": {
+   "code": "10000259",
+   "department": "10076433"
+  },
+  "stenin-aleksandr-vladimirovich": {
+   "code": "10000069",
+   "department": "10008597"
+  },
+  "stepanova-ekaterina-vladimirovna": {
+   "code": "10000052",
+   "department": "122"
+  },
+  "sukasyan-evgeniya-robertovna": {
+   "code": "10000027",
+   "department": "118"
+  },
+  "sulejmanova-mariyat-mekkeevna": {
+   "code": "10000952",
+   "department": "10076443"
+  },
+  "tataurova-irina-anatolevna": {
+   "code": "10000154",
+   "department": "10076434"
+  },
+  "terentev-igor-georgievich": {
+   "code": "10000978",
+   "department": "10030428"
+  },
+  "tomilov-vyacheslav-olegovich": {
+   "code": "10000977",
+   "department": "10044512"
+  },
+  "tsarev-evgenij-eduardovich": {
+   "code": "10000511",
+   "department": "10008597"
+  },
+  "tsareva-ulyana-pavlovna": {
+   "code": "10000672",
+   "department": "16216"
+  },
+  "tseretyan-emma-vazgenovna": {
+   "code": "10000624",
+   "department": "991250577"
+  },
+  "varlakova-ekaterina-vladimirovna": {
+   "code": "10000846",
+   "department": "10013281"
+  },
+  "vilkova-olga-evgenevna": {
+   "code": "10000967",
+   "department": "122"
+  },
+  "voronina-olga-olegovna": {
+   "code": "10000786",
+   "department": "10067393"
+  },
+  "zaharova-lyudmila-sergeevna": {
+   "code": "10000864",
+   "department": "10013279"
+  },
+  "zastelo-elena-sergeevna": {
+   "code": "10000879",
+   "department": "10008504"
+  },
+  "zhdanov-sergej-evgenevich": {
+   "code": "10000013",
+   "department": "994222987"
+  },
+  "zhichina-tatyana-alekseevna": {
+   "code": "10000067",
+   "department": "40000017"
+  }
+ },
+ "notOnSite": [
+  {
+   "name": "Замотаева Оксана Владимировна",
+   "departments": [
+    "Гастроэнтеролог",
+    "Педиатрия"
+   ]
+  },
+  {
+   "name": "Кваскова Олеся Юрьевна",
+   "departments": [
+    "Инфекциология"
+   ]
+  },
+  {
+   "name": "Щербакова Светлана Владимировна",
+   "departments": [
+    "Кардиология",
+    "Узи"
+   ]
+  },
+  {
+   "name": "Окунева Наталья Алексеевна",
+   "departments": [
+    "Педиатрия"
+   ]
+  },
+  {
+   "name": "Мамедов Хаям Мамедович",
+   "departments": [
+    "Урология"
+   ]
+  },
+  {
+   "name": "Володина Алена Николаевна",
+   "departments": [
+    "Эндоскопия"
+   ]
+  },
+  {
+   "name": "Цаплин Михаил Алексеевич",
+   "departments": [
+    "Эндоскопия"
+   ]
+  },
+  {
+   "name": "Клюева Марина Михайловна",
+   "departments": [
+    "Узи"
+   ]
+  },
+  {
+   "name": "Окова Ирина Сергеевна",
+   "departments": [
+    "Узи"
+   ]
+  }
+ ]
+}

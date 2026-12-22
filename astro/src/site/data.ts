@@ -2,9 +2,9 @@
 // Everything here only reads src/lib/*.
 import { getImage } from 'astro:assets';
 import {
-  doctors, analyses, deptById, addresses, groups, doctorPhoto, roleLine, demoSlots, doctorSince, firstVisitPrice, isKidsDoctor, type Doctor,
-} from '../lib/data';
-import { ratingFor } from '../lib/reviews';
+  doctors, analyses, deptById, addresses, groups, doctorPhoto, roleLine, demoSlots, doctorSince, firstVisitPrice, isKidsDoctor, type Doctor, isVisitItem } from '../lib/data';
+import { ratingFor, CLINIC_RATING } from '../lib/reviews';
+import booking from '../data/booking.json';
 
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 /** Page addresses repeat the old WordPress ones (/kontakty.html, /urologiya.html, /<doctor>.html),
@@ -23,6 +23,14 @@ export const DEPT_HREF_TEMPLATE = `${base}/__ID__.html`;
 /** The laboratory department's address is the analyses page, so it has no department page of its own. */
 export const LABS_DEPT = 'laboratornye-issledovaniya';
 export const DAYS = ['Сегодня', 'Завтра', 'Послезавтра'];
+/** The clinic's own booking window (Инфоклиника), the same address the old site opens by «Записаться на прием».
+ *  Links with data-reserve open it in a dialog on ilab-clinic.ru and in a new tab anywhere else (Layout.astro). */
+export const RESERVE = 'https://lk.ilab-clinic.ru/reservation?step=doc&initial=doc&embedded=1';
+/** The doctor's own schedule in the same window (codes: scripts/booking-codes.mjs); null for doctors who are not in it. */
+export const bookingHref = (id: string) => {
+  const b = (booking.doctors as Record<string, { code: string; department: string }>)[id];
+  return b ? `https://lk.ilab-clinic.ru/reservation?step=datetime&initial=doc&embedded=1&dcode=${b.code}&department=${b.department}` : null;
+};
 export const PHONE = '+7 (831) 420-55-55';
 export const PHONE_HREF = 'tel:+78314205555';
 
@@ -36,8 +44,7 @@ export function cVisitPrice(d: Doctor): number | null {
   const p = firstVisitPrice(d);
   if (p != null) return p;
   const role = d.role.toLowerCase();
-  const items = d.departments.flatMap((id) => deptById.get(id)?.prices ?? []).flatMap((pl) => pl.sections.flatMap((s) => s.items))
-    .filter((i) => i.price === 0 && /первичн/i.test(i.name) && !/детск/i.test(i.name));
+  const items = d.departments.flatMap((id) => (deptById.get(id)?.prices ?? []).flatMap((pl) => pl.sections.flatMap((s) => s.items)).filter((i) => i.price === 0 && isVisitItem(i.name, id) && !/детск/i.test(i.name)));
   const words = role.split(/[^а-яё]+/).filter((w) => w.length > 5).map((w) => w.slice(0, -1));
   const hit = items.find((i) => words.some((w) => i.name.toLowerCase().includes(w) && w !== 'стоматолог')) ?? items.find((i) => words.some((w) => i.name.toLowerCase().includes(w)));
   return hit ? 0 : null;
@@ -64,6 +71,8 @@ export interface CDoc {
   id: string; name: string; role: string; href: string; photo: string | null; initials: string;
   groups: string[]; addresses: string[]; kids: boolean; price: number | null; since: number | null;
   day: string; times: string[]; rating: { avg: number; count: number } | null;
+  /** The clinic's own average, shown (and named so) on the cards of doctors who have no reviews yet. */
+  clinicRating?: number;
   degree: 'kmn' | 'dmn' | null; gender: 'f' | 'm' | null; specs: string[];
 }
 
@@ -83,7 +92,7 @@ export function compactDoctors(width = 360): Promise<CDoc[]> {
           return {
             id: d.id, name: d.name, role: roleLine(d), href: doctorHref(d.id), photo, initials: initials(d.name),
             groups: groupsOf(d), addresses: d.addresses, kids: isKidsDoctor(d), price: cVisitPrice(d), since: doctorSince(d),
-            day: s.day, times: s.times, rating: ratingFor(d.id),
+            day: s.day, times: s.times, rating: ratingFor(d.id), ...(ratingFor(d.id) ? {} : { clinicRating: CLINIC_RATING }),
             degree: /^доктор/i.test(d.degree) ? 'dmn' : /^кандидат/i.test(d.degree) ? 'kmn' : null, gender: genderOf(d.name), specs: specList(roleLine(d)),
           };
         }),
@@ -103,7 +112,7 @@ export const popularLabs = () =>
     [/железа сыворотки/i, 'Железо сыворотки'],
   ] as [RegExp, string][]).map(([re, name]) => ({ name, price: analyses.find((a) => re.test(a.name))?.price ?? null })).filter((x) => x.price);
 
-// ---------- review topics: what patients mention most (keyword counting over the demo texts) ----------
+// ---------- review topics: what patients mention most (keyword counting over the texts) ----------
 export const TOPICS: { id: string; title: string; re: string }[] = [
   { id: 'attentive', title: 'Внимательный врач', re: 'внимательн|выслушал|вдумчив|подробн' },
   { id: 'explain', title: 'Всё объяснили', re: 'объясни|объясня|рассказ|простыми словами|понятн' },

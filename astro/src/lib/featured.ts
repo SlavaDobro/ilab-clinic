@@ -27,19 +27,21 @@ export const shortPriceName = (n: string) =>
 export const diagnosticsTop = () =>
   findPrices('diagnosticheskoe-otdelenie', [/МРТ головного мозга, 1/i, /пояснично-крестцового/i, /коленного сустава/i, /шейного отдела позвоночника/i, /органов брюшной полости, 1/i, /малого таза/i]);
 
-// Real prices from the dental price list, with patient-friendly labels.
-const DENTAL: [RegExp, string][] = [
-  [/стоматолога-ортодонта .* первичный/i, 'Консультация ортодонта'],
-  [/Air-Flow \(пескоструем\) с 1-й челюсти/i, 'Профессиональная гигиена Air-Flow, 1 челюсть'],
-  [/пломбой светового отверждения/i, 'Пломба светового отверждения'],
-  [/брекет-системы металлической США, 1 челюсть/i, 'Брекеты металлические, 1 челюсть'],
-  [/имплантация системы «IMPLANTIUM»/i, 'Имплантация, система Implantium'],
-  [/безметалловой коронкой из диоксида циркония/i, 'Коронка из диоксида циркония'],
+// Real prices from the dental and orthodontic price lists (December 2026), with patient-friendly labels.
+const DENTAL: [string, RegExp, string][] = [
+  ['ortodonticheskaya-klinika', /^Консультация стоматолога-ортодонта/i, 'Консультация ортодонта'],
+  ['stomatologiya', /^Чистка зубов Air Flow/i, 'Чистка зубов Air Flow и ультразвуком'],
+  ['stomatologiya', /^Лечение кариеса$/i, 'Лечение кариеса'],
+  ['ortodonticheskaya-klinika', /^Металлические брекеты/i, 'Металлические брекеты'],
+  ['stomatologiya', /^Имплантация одного зуба/i, 'Имплантация одного зуба'],
+  ['stomatologiya', /^Керамические виниры/i, 'Керамические виниры'],
 ];
-export const dentalTop = () => {
-  const items = findPrices('stomatologiya', DENTAL.map(([re]) => re));
-  return items.map((i) => ({ ...i, name: DENTAL.find(([re]) => re.test(i.name))![1] }));
-};
+export const dentalTop = () => DENTAL.flatMap(([dept, re, name]) => {
+  const hit = deptById.get(dept)?.prices.flatMap((pl) => pl.sections.flatMap((s) => s.items)).find((i) => i.price != null && re.test(i.name));
+  return hit ? [{ ...hit, name }] : [];
+});
+/** One line of a department's price list by its name, for banners and stories. */
+export const priceOf = (dept: string, re: RegExp) => deptById.get(dept)?.prices.flatMap((pl) => pl.sections.flatMap((s) => s.items)).filter((i) => i.price && re.test(i.name)).toSorted((x, y) => x.price! - y.price!)[0]?.price ?? null;
 
 // ---------- MRI / CT body map ----------
 // Studies are matched in the diagnostics price list; texts are general and are checked by the clinic's doctors.
@@ -80,15 +82,15 @@ export function scanZones(): ScanZone[] {
 export const pickDoctors = (ids: string[]): Doctor[] => ids.map((id) => doctorById.get(id)).filter((d): d is Doctor => !!d);
 
 export const HOME_DOCTORS = [
-  'zhdanov-sergej-evgenevich',
-  'kazakova-anna-viktorovna',
-  'makarycheva-darya-aleksandrovna',
-  'sedova-ekaterina-valerevna',
+  // On the page: four different fields, the clinic is not only dentistry and diagnostics.
   'krupko-aleksej-vladimirovich',
-  'illarionova-natalya-aleksandrovna',
-  'peshexonova-elena-nikolaevna',
+  'karmanova-olesya-valerevna',
   'polyakova-nataliya-vyacheslavovna',
+  'maksimov-sergej-vladimirovich',
+  // In the story «Наши врачи».
+  'amoev-zurab-vladimirovich',
+  'sokolov-mihail-anatolevich',
+  'alejnik-aleksandr-yakovlevich',
+  'sedova-ekaterina-valerevna',
 ];
 
-export const HINTS = ['МРТ', 'Стоматолог', 'Анализ крови', 'Болит спина'];
-export const FEATURED_DOCTOR = 'zhdanov-sergej-evgenevich';

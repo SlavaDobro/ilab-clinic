@@ -1,0 +1,57 @@
+---
+// Version for visually impaired visitors: a panel under the top line with text size, colours, spacing and pictures.
+// The choice is kept in localStorage and set on <html> before the first paint (VISION_BOOT in Layout.astro).
+// Buttons with [data-vi-open] open the panel; styles are in vision.css.
+import './vision.css';
+const rows = [
+  { key: 'size', label: 'Размер текста', opts: [['1', 'А', 'обычный'], ['2', 'А', 'крупный'], ['3', 'А', 'очень крупный']] },
+  { key: 'color', label: 'Цвета', opts: [['wb', 'Ц', 'чёрный текст на белом'], ['bw', 'Ц', 'белый текст на чёрном'], ['blue', 'Ц', 'тёмно-синий текст на голубом']] },
+  { key: 'gap', label: 'Интервалы', opts: [['1', 'Обычные', ''], ['2', 'Большие', '']] },
+  { key: 'img', label: 'Картинки', opts: [['on', 'Есть', ''], ['off', 'Скрыть', '']] },
+] as const;
+---
+<section class="vi" id="vi-panel" aria-label="Версия для слабовидящих" hidden>
+  <div class="vi__in c-wrap">
+    {rows.map((r) => (
+      <div class="vi__row" role="group" aria-label={r.label}>
+        <span class="vi__l" aria-hidden="true">{r.label}</span>
+        {r.opts.map(([v, t, hint]) => <button type="button" class={`vi__b vi__b--${r.key}-${v}`} data-vi-key={r.key} data-vi-val={v} aria-pressed="false" aria-label={hint ? `${r.label}: ${hint}` : undefined}>{t}</button>)}
+      </div>
+    ))}
+    <button type="button" class="vi__b vi__off" data-vi-off>Обычная версия</button>
+  </div>
+</section>
+
+<script>
+  type State = { size: string; color: string; gap: string; img: string };
+  const KEY = 'ilab-vision';
+  const DEF: State = { size: '2', color: 'wb', gap: '1', img: 'on' };
+  const root = document.documentElement;
+  const panel = document.getElementById('vi-panel');
+  const openers = [...document.querySelectorAll<HTMLButtonElement>('[data-vi-open]')];
+  const read = (): State | null => { try { const s = localStorage.getItem(KEY); return s ? { ...DEF, ...JSON.parse(s) } : null; } catch { return null; } };
+  const save = (s: State | null) => { try { if (s) localStorage.setItem(KEY, JSON.stringify(s)); else localStorage.removeItem(KEY); } catch { /* private mode: the choice lives until the page is left */ } };
+  let state = read();
+  function apply() {
+    if (state) { root.dataset.vi = 'on'; for (const k of Object.keys(DEF) as (keyof State)[]) root.setAttribute(`data-vi-${k}`, state[k]); }
+    else { delete root.dataset.vi; for (const k of Object.keys(DEF)) root.removeAttribute(`data-vi-${k}`); }
+    if (panel) panel.hidden = !state;
+    openers.forEach((b) => b.setAttribute('aria-pressed', String(!!state)));
+    panel?.querySelectorAll<HTMLButtonElement>('[data-vi-key]').forEach((b) => b.setAttribute('aria-pressed', String(!!state && state[b.dataset.viKey as keyof State] === b.dataset.viVal)));
+    dispatchEvent(new Event('resize'));
+  }
+  const set = (s: State | null) => { state = s; save(s); apply(); };
+  openers.forEach((b) => b.addEventListener('click', () => {
+    if (state) { set(null); return; }
+    set({ ...DEF });
+    scrollTo({ top: 0, behavior: 'instant' });
+    panel?.querySelector<HTMLButtonElement>('[data-vi-key="size"][aria-pressed="true"]')?.focus();
+  }));
+  panel?.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    if (b.hasAttribute('data-vi-off')) { set(null); openers.find((x) => x.offsetParent !== null)?.focus(); return; }
+    if (state && b.dataset.viKey) set({ ...state, [b.dataset.viKey]: b.dataset.viVal! });
+  });
+  apply();
+</script>

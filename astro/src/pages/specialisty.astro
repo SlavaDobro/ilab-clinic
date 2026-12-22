@@ -6,9 +6,9 @@ import { pageHref, compactDoctors, doctorsWord, DAYS } from '../site/data';
 import { groups, addresses } from '../lib/data';
 
 const list = await compactDoctors(360);
-const addrs = addresses.filter((a) => a.hours || a.id === 'varvarskaya').map((a) => ({ id: a.id, title: a.title }));
+const addrs = addresses.filter((a) => a.main).map((a) => ({ id: a.id, title: a.title }));
 ---
-<Layout page="doctors" title="Специалисты клиники ИмиджЛаб: подбор и запись на приём">
+<Layout page="doctors" title="Специалисты клиники ИмиджЛаб: подбор и запись на приём" description="Врачи клиники ИмиджЛаб в Нижнем Новгороде: поиск по фамилии и специальности, стаж, стоимость приёма, отзывы и запись. Взрослые и детские специалисты.">
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
     <ol>
       <li><a href={pageHref('home')}>Главная</a></li>

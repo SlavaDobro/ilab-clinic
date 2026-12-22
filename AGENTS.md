@@ -13,17 +13,22 @@
 
 ## Где что
 - Оболочка (шапка, меню, нижняя панель на телефоне, подвал): `src/site/Layout.astro`, общие стили и токены: `src/site/c.css`. Маскота и умного помощника на сайте нет и возвращать их нельзя (решение заказчика, 2026-12-14).
-- Главная: `src/pages/index.astro` + `Stories.svelte` (истории), `HeroSlides.svelte`, `BodyScan.svelte` (модель тела МРТ/КТ), `Compare.astro`, `BeforeAfter.svelte`.
+- Главная: `src/pages/index.astro` + `Stories.svelte` (истории), `HeroSlides.svelte`, `BeforeAfter.svelte`. Схема тела МРТ/КТ (`BodyScan.svelte`) и `Compare.astro` — только на `diagnostika.astro` (просьба клиента 22.12.2026), на главную не возвращать.
 - Картинки `public/img/`: `node scripts/site-images.mjs ../../assets/redesign` (из `astro/`).
 - Фото в шапке отделений `public/dept/photo/`: `node scripts/dept-photos.mjs ../../assets/dept-photos` (из `astro/`). Нет файла для отделения — шапка без фото, только иконка.
 - Запись: `specialisty.html?who=adult|kids&spec=…&address=…` (фильтры каталога), `kontakty.html?service=…#callback` (тема звонка).
 - Текстовые страницы старого сайта (пациентам, политика, лицензии, онлайн-консультация): `src/site/InfoPage.astro` + `src/data/pages.json`.
 - Каталог врачей и фильтры: `src/site/DoctorsAsk.svelte`.
-- Отделения клиники: ровно 15, как в блоке «Выберите отделение клиники» на главной старого сайта (бэкап, wp_posts) — `CLINIC_DEPTS` в `src/site/services-data.ts`. Названия и состав сверять с бэкапом, не выдумывать группы.
-- «Отделения» = `/otdeleniya.html` (15 карточек), «Услуги и цены» = `/ceny.html` (поиск и прайс, `src/site/PricesAsk.svelte`, `?q=`, `?dept=`) — как адреса на старом сайте. Пересылки со старых адресов: `src/site/Forward.astro` (`ginekologiya.html`, `detskoe-otdelenie.html`).
+- Отделения клиники: 19 направлений по списку клиента от 22.12.2026 — `CLINIC_DEPTS` в `src/site/services-data.ts`; остальные отделения старого сайта — `OTHER_DEPTS` («Ещё в клинике»). Названия и состав не выдумывать.
+- «Отделения» = `/otdeleniya.html` (19 карточек), «Услуги и цены» = `/ceny.html` (поиск и прайс, `src/site/PricesAsk.svelte`, `?q=`, `?dept=`) — как адреса на старом сайте. Пересылки со старых адресов: `src/site/Forward.astro` (`ginekologiya.html`, `detskoe-otdelenie.html`).
 - Страница отделения (`src/site/DeptPage.astro`): описание из бэкапа, врачи, «До и после», «Предложения отделения» (`src/data/offers.json` — страница «Акции» старого сайта), виды услуг, цены со ссылкой в «Услуги и цены».
 - Иконки отделений: `public/dept/<id>.webp` (сгенерированы через ChatGPT), исходники в `ilab-clinic.ru/assets/dept-icons/`, конвертация `node scripts/dept-icons.mjs ../../assets/dept-icons` (из `astro/`). Краткое описание отделения — `lead` в `CLINIC_DEPTS`, только по тексту из бэкапа.
 - «До и после» — только сгенерированные через ChatGPT иллюстрации с подписью, что это не фото пациентов клиники. Чужие фото из интернета не брать (авторские права и персональные данные). Исходники: `ilab-clinic.ru/assets/before-after/`, в сайт: `node scripts/ba-webp.mjs ../../assets/before-after` (из `astro/`) → `public/ba/*.webp`; список по отделениям — `BEFORE_AFTER` в `services-data.ts`.
+- Отзывы: `src/data/reviews.json`, только с сайта клиники (`scripts/reviews-import.mjs`, без почты, IP и фамилий). Ссылок на ПроДокторов и 2ГИС на сайте нет. Врачу без отзывов показывается рейтинг клиники с этой подписью, личную оценку не выдумывать.
+- Запись: `src/data/booking.json` — коды врачей в Инфоклинике (`node scripts/booking-codes.mjs [файл]`, обновлять при смене врачей), `bookingHref()` в `src/site/data.ts`. Окно встраивается только на https://ilab-clinic.ru.
+- Сверка с действующим сайтом: `scripts/live-update.mjs` (цены, акции), `scripts/live-pages.mjs` (ОМС, конференц-зал).
+- Адреса `src/data/addresses.json`: `main` — три клиники для шапки и записи, `dental` — стоматологии (только подвал и контакты).
+- Версия для слабовидящих: `src/site/Vision.astro` + `vision.css` (атрибуты `data-vi*` на `<html>`). Новые блоки проверять и в ней, размер «очень крупный».
 - SEO-переезд: `docs/seo/karta-adresov.xlsx` (все адреса старого сайта и что с ними делать) и `docs/seo/redirects.csv` (301 для сервера). Новые страницы и смена адресов — сверять с картой.
 - Файлы в CRLF: при правке скриптами сохранять `\r\n`.
 
@@ -43,7 +48,7 @@
 - Пушить в `main`: пуш сразу публикует сайт на https://slavadobro.github.io/ilab-clinic/ (`.github/workflows/pages.yml`).
 - Трогать WordPress/хостинг старого сайта.
 - Скачивать файлы.
-- Брать персональные данные из дампа старого сайта (отзывы с почтой/IP, заявки, пользователи). Отзывы на сайте — демо-заглушки.
+- Брать персональные данные из дампа старого сайта (отзывы с почтой/IP, заявки, пользователи). Отзывы брать только очищенными, как в `reviews-import.mjs`.
 - Выдумывать цены, отзывы, врачей и слоты записи.
 
 ## Всегда

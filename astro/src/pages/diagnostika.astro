@@ -68,7 +68,7 @@ const telOf =(p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
 const NOTE_PRICES = 'Цены справочные, точную стоимость уточняйте у администратора.';
 const NOTE_CONTRA = 'Имеются противопоказания, необходима консультация специалиста.';
 ---
-<Layout page="scan" title="МРТ, КТ и УЗИ в ИмиджЛаб: цены и подготовка">
+<Layout page="scan" title="МРТ, КТ и УЗИ в ИмиджЛаб: цены и подготовка" description="МРТ 1,5 Тл, КТ, рентген и УЗИ в клинике ИмиджЛаб, Нижний Новгород: что покажет исследование, цены, подготовка, адреса и врачи-рентгенологи.">
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
     <ol>
       <li><a href={pageHref('home')}>Главная</a></li>
@@ -177,7 +177,7 @@ const NOTE_CONTRA = 'Имеются противопоказания, необх
       </div>
       <div class="cs-split__answer">
         <ul class="cs-addrs">
-          {addresses.map((a) => (
+          {addresses.filter((a) => !a.dental).map((a) => (
             <li>
               <h3 class="c-h3">{a.title}</h3>
               <p class="c-muted c-small">{a.full}</p>

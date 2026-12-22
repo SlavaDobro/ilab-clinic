@@ -1,19 +1,29 @@
 ---
 // Site shell: utility line, sticky header with the sections, menu, bottom bar on phones, footer.
 import './c.css';
+import Vision from './Vision.astro';
 import { addresses } from '../lib/data';
-import { pageHref, base, PHONE, PHONE_HREF } from './data';
+import { RESERVE, pageHref, deptHref, base, PHONE, PHONE_HREF } from './data';
+import { CLINIC_DEPTS, OTHER_DEPTS } from './services-data';
 
 interface Props { title: string; description?: string; page: 'home' | 'doctors' | 'doctor' | 'reviews' | 'services' | 'prices' | 'labs' | 'scan' | 'contacts' | 'info' }
-const { title, description = 'Медицинский центр ИмиджЛаб в Нижнем Новгороде: врачи 15 отделений, МРТ и КТ, анализы. Запись на приём и цены.', page } = Astro.props;
+const { title, description = 'Медицинский центр ИмиджЛаб в Нижнем Новгороде: хирургия, стационар, кардиохирургия, стоматология, ЭКО, МРТ и КТ, детская клиника. Запись на приём и цены.', page } = Astro.props;
 const nav = [
   { href: pageHref('doctors'), label: 'Специалисты', key: 'doctors' },
   { href: pageHref('services'), label: 'Отделения', key: 'services' },
-  { href: pageHref('prices'), label: 'Услуги и цены', key: 'prices' },
+  { href: pageHref('prices'), label: 'Цены', key: 'prices' },
   { href: pageHref('labs'), label: 'Анализы', key: 'labs' },
   { href: pageHref('reviews'), label: 'Отзывы', key: 'reviews' },
   { href: pageHref('contacts'), label: 'Контакты', key: 'contacts' },
 ];
+// «Услуги по ОМС» stood in the old site's menu with these two pages.
+const oms = [
+  { href: `${base}/eko-po-oms.html`, label: 'ЭКО по ОМС' },
+  { href: `${base}/kompyuternaya-tomografiya-po-oms.html`, label: 'Томография по ОМС' },
+];
+const path = Astro.url.pathname.replace(/\/$/, '');
+const here = (href: string) => (path.replace(/\.html$/, '') === href.replace(/\.html$/, '') ? 'page' : undefined);
+const onOms = oms.some((x) => here(x.href));
 // Links that help a patient but don't compete with the sections: the top line on desktop, the lower half of the menu.
 const extra = [
   { href: pageHref('scan'), label: 'МРТ и КТ', key: 'scan' },
@@ -21,8 +31,46 @@ const extra = [
   { href: `${base}/patsientam.html`, label: 'Пациентам', key: '' },
   { href: 'https://lk.ilab-clinic.ru/', label: 'Результаты анализов', key: '' },
 ];
-const footAddrs = addresses.filter((a) => a.phone);
-const openAddrs = addresses.filter((a) => a.hours);
+const topAddrs = addresses.filter((a) => a.main);
+const footAddrs = [
+  { title: 'ИмиджЛаб', list: addresses.filter((a) => !a.dental) },
+  { title: 'Имидж Стоматология', list: addresses.filter((a) => a.dental) },
+];
+const LIVE = 'https://ilab-clinic.ru';
+// The old footer's menu in full; «Новости» and payment are still served by the current site.
+const footMenu = [
+  { href: pageHref('doctors'), label: 'Специалисты' },
+  { href: pageHref('prices'), label: 'Услуги и цены' },
+  { href: pageHref('labs'), label: 'Анализы' },
+  { href: `${base}/specialnye-predlogeniya.html`, label: 'Акции' },
+  { href: pageHref('reviews'), label: 'Отзывы' },
+  { href: `${LIVE}/novosti.html`, label: 'Новости' },
+  { href: `${base}/patsientam.html`, label: 'Полезная информация' },
+  { href: `${base}/partnery.html`, label: 'Партнёры' },
+  { href: `${base}/licenzii.html`, label: 'Лицензии' },
+  { href: `${base}/konferenc-zal.html`, label: 'Конференц-зал' },
+  { href: `${base}/vakansii.html`, label: 'Вакансии' },
+  { href: pageHref('contacts'), label: 'Контакты' },
+  { href: `${base}/policy.html`, label: 'Политика конфиденциальности' },
+];
+const footHelp = [
+  ...oms,
+  { href: pageHref('scan'), label: 'МРТ и КТ' },
+  { href: `${pageHref('scan')}#prep`, label: 'Как подготовиться к МРТ и КТ' },
+  { href: `${base}/online-consult.html`, label: 'Онлайн-консультация' },
+  { href: `${LIVE}/oplata.html`, label: 'Онлайн-оплата' },
+  { href: 'https://lk.ilab-clinic.ru/', label: 'Результаты анализов в личном кабинете' },
+];
+const footSites = [
+  { href: 'https://vk.com/ilab_clinic', label: 'ВКонтакте' },
+  { href: 'https://istom.ru', label: 'Имидж Стоматология' },
+  { href: 'https://ikroha.ru', label: 'ИмиджКроха' },
+  { href: 'https://dental-ilab.ru', label: 'Галерея 32' },
+];
+const telOf = (p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
+// Set before the first paint, so a visitor who chose the version for the visually impaired never sees the usual one flash.
+const VISION_BOOT = "try{var s=JSON.parse(localStorage.getItem('ilab-vision')||'null');if(s){var r=document.documentElement;r.dataset.vi='on';for(var k in s)r.setAttribute('data-vi-'+k,s[k])}}catch(e){}";
+const EYE = 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z';
 const cur = (k: string) => (k && k === page ? 'page' : undefined);
 ---
 <!doctype html>
@@ -32,6 +80,7 @@ const cur = (k: string) => (k && k === page ? 'page' : undefined);
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="theme-color" content="#ffffff" />
     <meta name="robots" content="noindex, nofollow" />
+    <script is:inline set:html={VISION_BOOT}></script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,19 +91,31 @@ const cur = (k: string) => (k && k === page ? 'page' : undefined);
     <a class="c-skip" href="#main">Перейти к содержимому</a>
     <div class="c-top">
       <div class="c-wrap c-top__in">
-        <ul>{openAddrs.map((a) => <li><a href={`${pageHref('contacts')}#addr-${a.id}`}>{a.title}</a></li>)}</ul>
-        <ul>{extra.map((x) => <li><a href={x.href} aria-current={cur(x.key)}>{x.label}</a></li>)}</ul>
+        <ul>{topAddrs.map((a) => <li><a href={`${pageHref('contacts')}#addr-${a.id}`}>{a.title}</a></li>)}</ul>
+        <ul class="c-top__more">
+          {extra.map((x) => <li><a href={x.href} aria-current={cur(x.key)}>{x.label}</a></li>)}
+          <li class="c-top__vi"><button type="button" data-vi-open aria-pressed="false" aria-controls="vi-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={EYE} /><circle cx="12" cy="12" r="3" /></svg>Версия для слабовидящих</button></li>
+        </ul>
       </div>
     </div>
+    <Vision />
     <header class="c-header" data-header>
       <div class="c-wrap c-header__row">
         <a class="c-logo" href={pageHref('home')}>
           <img src={`${base}/brand/logo-imidzhlab.png`} width="480" height="107" alt="ИмиджЛаб, медицинский центр, на главную" />
         </a>
         <nav class="c-nav" aria-label="Основные разделы">
-          <ul>{nav.map((n) => <li><a href={n.href} aria-current={cur(n.key)}>{n.label}</a></li>)}</ul>
+          <ul>
+            {nav.slice(0, 2).map((n) => <li><a href={n.href} aria-current={cur(n.key)}>{n.label}</a></li>)}
+            <li class="c-sub">
+              <button type="button" class:list={['c-sub__b', onOms && 'is-here']} data-sub aria-expanded="false" aria-controls="c-sub-oms">Услуги по ОМС<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg></button>
+              <ul class="c-sub__list" id="c-sub-oms" data-open="false">{oms.map((x) => <li><a href={x.href} aria-current={here(x.href)}>{x.label}</a></li>)}</ul>
+            </li>
+            {nav.slice(2).map((n) => <li><a href={n.href} aria-current={cur(n.key)}>{n.label}</a></li>)}
+          </ul>
         </nav>
         <div class="c-header__actions">
+          <button class="c-eye" type="button" data-vi-open aria-pressed="false" aria-controls="vi-panel" aria-label="Версия для слабовидящих"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={EYE} /><circle cx="12" cy="12" r="3" /></svg></button>
           <a class="c-call" href={PHONE_HREF} data-hours><b>{PHONE}</b><span class="c-call__st">Ежедневно 8:00–20:00</span></a>
           <a class="c-btn c-btn--primary" href={pageHref('doctors')}>Записаться</a>
           <button class="c-burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="c-menu" aria-label="Открыть меню"><i></i><i></i></button>
@@ -62,7 +123,11 @@ const cur = (k: string) => (k && k === page ? 'page' : undefined);
       </div>
       <div class="c-menu" id="c-menu" data-open="false" inert>
         <nav aria-label="Меню">
-          <ul>{nav.map((n) => <li><a href={n.href} aria-current={cur(n.key)}>{n.label}</a></li>)}</ul>
+          <ul>
+            {nav.slice(0, 3).map((n) => <li><a href={n.href} aria-current={cur(n.key)}>{n.label}</a></li>)}
+            {oms.map((x) => <li><a href={x.href} aria-current={here(x.href)}>{x.label}</a></li>)}
+            {nav.slice(3).map((n) => <li><a href={n.href} aria-current={cur(n.key)}>{n.label}</a></li>)}
+          </ul>
           <ul class="c-menu__more">{extra.map((x) => <li><a href={x.href} aria-current={cur(x.key)}>{x.label}</a></li>)}</ul>
         </nav>
         <div class="c-menu__foot">
@@ -78,41 +143,34 @@ const cur = (k: string) => (k && k === page ? 'page' : undefined);
     <footer class="c-footer">
       <div class="c-wrap">
         <div class="c-footer__grid">
-          <section aria-labelledby="cf-addr">
-            <h2 id="cf-addr">Адреса</h2>
-            <ul>{footAddrs.map((a) => <li class="c-footer__addr"><b>{a.title}</b><a href={`tel:${a.phone.replace(/[^+\d]/g, '')}`}>{a.phone}</a>{a.hours && <span>{a.hours}</span>}</li>)}</ul>
-          </section>
-          <nav aria-labelledby="cf-pat">
-            <h2 id="cf-pat">Пациентам</h2>
-            <ul>
-              <li><a href={pageHref('services')}>Отделения</a></li>
-              <li><a href={pageHref('prices')}>Услуги и цены</a></li>
-              <li><a href={pageHref('labs')}>Анализы</a></li>
-              <li><a href={pageHref('scan')}>МРТ и КТ</a></li>
-              <li><a href="https://lk.ilab-clinic.ru/">Результаты анализов в личном кабинете</a></li>
-              <li><a href={`${base}/online-consult.html`}>Онлайн-консультация</a></li>
-              <li><a href={`${pageHref('scan')}#prep`}>Как подготовиться к МРТ и КТ</a></li>
-              <li><a href={`${base}/specialnye-predlogeniya.html`}>Акции</a></li>
-            </ul>
+          {footAddrs.map((g, i) => (
+            <section aria-labelledby={`cf-addr${i}`}>
+              <h2 id={`cf-addr${i}`}>{g.title}</h2>
+              <ul>{g.list.map((a) => <li class="c-footer__addr"><a href={`${pageHref('contacts')}#addr-${a.id}`}><b>{a.title}</b></a><a class="c-num" href={telOf(a.phone)}>{a.phone}</a></li>)}</ul>
+              <p class="c-footer__hours">Ежедневно, 8:00–20:00</p>
+            </section>
+          ))}
+          <nav aria-labelledby="cf-menu">
+            <h2 id="cf-menu">Меню</h2>
+            <ul>{footMenu.map((x) => <li><a href={x.href}>{x.label}</a></li>)}</ul>
           </nav>
-          <nav aria-labelledby="cf-doc">
-            <h2 id="cf-doc">Документы</h2>
-            <ul>
-              <li><a href={`${base}/patsientam.html`}>Сведения о медицинской организации</a></li>
-              <li><a href={`${base}/licenzii.html`}>Лицензии</a></li>
-              <li><a href={`${base}/policy.html`}>Политика конфиденциальности</a></li>
-            </ul>
-          </nav>
-          <section aria-labelledby="cf-msg">
-            <h2 id="cf-msg">Написать нам</h2>
-            <ul>
-              <li><a href="#" data-todo="ссылка клиники">Telegram</a></li>
-              <li><a href="#" data-todo="ссылка клиники">MAX</a></li>
-              <li><a href="#" data-todo="ссылка клиники">ВКонтакте</a></li>
-            </ul>
-          </section>
+          <div class="c-footer__stack">
+            <nav aria-labelledby="cf-help">
+              <h2 id="cf-help">Пациентам</h2>
+              <ul>{footHelp.map((x) => <li><a href={x.href}>{x.label}</a></li>)}</ul>
+            </nav>
+            <nav aria-labelledby="cf-sites">
+              <h2 id="cf-sites">Наши сайты и соцсети</h2>
+              <ul>{footSites.map((x) => <li><a href={x.href} target="_blank" rel="noopener">{x.label}</a></li>)}</ul>
+            </nav>
+          </div>
         </div>
+        <nav class="c-footer__deps" aria-labelledby="cf-dep">
+          <h2 id="cf-dep"><a href={pageHref('services')}>Отделения</a></h2>
+          <ul>{[...CLINIC_DEPTS, ...OTHER_DEPTS].map((d) => <li><a href={d.id === 'laboratornye-issledovaniya' ? pageHref('labs') : deptHref(d.id)}>{d.name}</a></li>)}</ul>
+        </nav>
         <div class="c-footer__legal">
+          <button type="button" class="c-footer__vi" data-vi-open aria-pressed="false" aria-controls="vi-panel">Версия для слабовидящих</button>
           <p class="c-footer__warn">Имеются противопоказания, необходима консультация специалиста.</p>
           <p>ООО «ИмиджЛаб», Нижний Новгород. Цены на сайте справочные, точную стоимость уточняйте у администратора.</p>
         </div>
@@ -127,10 +185,32 @@ const cur = (k: string) => (k && k === page ? 'page' : undefined);
       <a href={PHONE_HREF} aria-label={`Позвонить: ${PHONE}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 4H5a1 1 0 0 0-1 1.1A16 16 0 0 0 18.9 20a1 1 0 0 0 1.1-1v-3.2l-4.2-1.4-1.9 1.9a12 12 0 0 1-6.2-6.2l1.9-1.9z" /></svg><span>Позвонить</span></a>
       <button type="button" data-menu-toggle aria-expanded="false" aria-controls="c-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg><span>Меню</span></button>
     </nav>
+    <dialog class="c-res" id="c-res" aria-labelledby="c-res-t">
+      <div class="c-res__head"><h2 id="c-res-t">Онлайн-запись</h2><button type="button" class="c-res__x" data-res-close aria-label="Закрыть запись"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></div>
+      <div class="c-res__body" data-res-body></div>
+      <p class="c-res__foot">Расписание не открылось? <a href={RESERVE} target="_blank" rel="noopener">Откройте в новой вкладке</a> или позвоните: <a class="c-num" href={PHONE_HREF}>{PHONE}</a></p>
+    </dialog>
   </body>
 </html>
 
 <script>
+  // Booking window of the clinic: the frame loads only when somebody opens it.
+  const res = document.getElementById('c-res') as HTMLDialogElement | null;
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-reserve]');
+    // Инфоклиника lets only https://ilab-clinic.ru frame it (CSP frame-ancestors); on the demo and the test site the link opens a new tab.
+    if (!a || !res || location.hostname !== 'ilab-clinic.ru' || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const body = res.querySelector('[data-res-body]')!;
+    if ((body.firstChild as HTMLIFrameElement | null)?.src !== a.href) {
+      const f = document.createElement('iframe');
+      f.src = a.href; f.title = 'Онлайн-запись на приём в клинику ИмиджЛаб'; f.allow = 'camera; microphone';
+      body.replaceChildren(f);
+    }
+    res.showModal();
+  });
+  res?.addEventListener('click', (e) => { if (e.target === res || (e.target as Element).closest('[data-res-close]')) res.close(); });
+
   // Menu: the burger (tablet) and «Меню» in the bottom bar (phone) share one panel.
   const toggles = [...document.querySelectorAll<HTMLButtonElement>('[data-menu-toggle]')];
   const menu = document.getElementById('c-menu');
@@ -146,6 +226,16 @@ const cur = (k: string) => (k && k === page ? 'page' : undefined);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { set(false); visible()?.focus(); } });
     document.addEventListener('pointerdown', (e) => { const t = e.target as Node; if (isOpen() && !menu.contains(t) && !toggles.some((b) => b.contains(t))) set(false); });
     matchMedia('(min-width: 1141px)').addEventListener('change', () => set(false));
+  }
+
+  // «Услуги по ОМС»: a click opens the two links, Escape or a click elsewhere closes them (a mouse also opens them on hover, in CSS).
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-sub]')) {
+    const list = document.getElementById(b.getAttribute('aria-controls')!)!;
+    const open = (on: boolean) => { b.setAttribute('aria-expanded', String(on)); list.dataset.open = String(on); };
+    b.addEventListener('click', () => open(b.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { open(false); b.focus(); } });
+    document.addEventListener('pointerdown', (e) => { if (!b.parentElement!.contains(e.target as Node)) open(false); });
+    b.parentElement!.addEventListener('focusout', (e) => { if (!b.parentElement!.contains((e as FocusEvent).relatedTarget as Node)) open(false); });
   }
 
   const header = document.querySelector<HTMLElement>('[data-header]');

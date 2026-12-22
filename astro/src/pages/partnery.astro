@@ -1,0 +1,11 @@
+---
+// «Партнёры» (old address): on the live site it is a list of names with photos that did not survive in the backup.
+import InfoPage from '../site/InfoPage.astro';
+import { doctors } from '../lib/data';
+import { doctorHref } from '../site/data';
+const NAMES = ['Максимов Сергей Владимирович', 'Шалаев Владимир Иванович', 'Соколов Михаил Анатольевич', 'Столбов Игорь Анатольевич', 'Винокурова Кристина Вячеславовна', 'Визгалова Валентина Владимировна', 'Жданов Сергей Евгеньевич'];
+const list = NAMES.map((name) => ({ name, doc: doctors.find((d) => d.name === name) }));
+---
+<InfoPage id="partnery" title="Партнёры" description="Партнёры медицинского центра ИмиджЛаб в Нижнем Новгороде.">
+  <div><ul>{list.map((p) => <li>{p.doc ? <a href={doctorHref(p.doc.id)}>{p.name}</a> : p.name}</li>)}</ul></div>
+</InfoPage>

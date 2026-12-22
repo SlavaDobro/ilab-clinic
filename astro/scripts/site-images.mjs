@@ -45,7 +45,7 @@ for (let i = 0; i < info.width * info.height; i++) {
 }
 await save(sharp(rgb, { raw: { width: info.width, height: info.height, channels: 3 } }), 'body-ct', 78);
 
-for (const n of ['mri', 'dental', 'kids']) {
+for (const n of ['mri', 'dental', 'kids', 'clinic', 'surgery', 'cardio']) {
   if (!fs.existsSync(file(n))) continue;
   await save(sharp(file(n)).resize(1536, 1024), n, 78);
   // Phones get the right part only: that is where the subject is.

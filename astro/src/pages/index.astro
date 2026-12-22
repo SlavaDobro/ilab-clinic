@@ -1,15 +1,14 @@
 ---
 // Home page: what the clinic offers and how to book, in the order people need it.
-// Stories → banner + booking form → quick links → MRI/CT body model → MRI vs CT → departments → doctors → before/after → reviews → addresses.
-// Every price, doctor and department comes from the clinic's data; reviews are demo texts and labelled so.
+// Stories → banner + booking form → departments → quick links → doctors → before/after → reviews → addresses.
+// The MRI/CT body model and «Чем отличаются МРТ и КТ» live on /diagnostika.html#mri-ct (the client's request of 22.12.2026).
+// Every price, doctor, department and review comes from the clinic's data.
 import Layout from '../site/Layout.astro';
 import Stories, { type Story } from '../site/Stories.svelte';
 import HeroSlides from '../site/HeroSlides.svelte';
-import BodyScan from '../site/BodyScan.svelte';
 import BeforeAfter from '../site/BeforeAfter.svelte';
-import Compare from '../site/Compare.astro';
 import DocPortrait from '../site/DocPortrait.astro';
-import { pageHref, doctorHref, deptHref, compactDoctors, popularLabs, base, doctorsWord, yearsWord, PHONE, PHONE_HREF, type CDoc } from '../site/data';
+import { RESERVE, pageHref, doctorHref, deptHref, compactDoctors, popularLabs, base, doctorsWord, yearsWord, PHONE, PHONE_HREF, type CDoc } from '../site/data';
 import { CLINIC_DEPTS, BEFORE_AFTER, bookingQuery, clinicDeptName, deptOffers, DEPT_ICON_FILE, deptIconHref } from '../site/services-data';
 import { addresses, deptById, doctors, rub } from '../lib/data';
 import { reviews, ratingText, reviewsWord, formatDate } from '../lib/reviews';
@@ -17,14 +16,14 @@ import { homeData } from '../site/home-data';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices, pediatr, dental, braces, labs, slides, price, docSlide, storyDocs, z, offerItems, stories, quick, depts, cases, avg, quotes, quoteDoc, tel } = await homeData((rel) => fs.existsSync(path.join(process.cwd(), rel)));
+const { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices, pediatr, dental, braces, labs, slides, price, docSlide, storyDocs, z, offerItems, stories, quick, bookMap, depts, cases, avg, quotes, quoteDoc, tel } = await homeData((rel) => fs.existsSync(path.join(process.cwd(), rel)));
 ---
-<Layout page="home" title="ИмиджЛаб: врачи, МРТ, КТ и анализы в Нижнем Новгороде">
+<Layout page="home" title="ИмиджЛаб: многопрофильная клиника в Нижнем Новгороде" description="Многопрофильный медицинский центр ИмиджЛаб в Нижнем Новгороде: хирургия и стационар, кардиохирургия, стоматология, ЭКО, гинекология, урология, МРТ и КТ, детская клиника. Запись к врачу и цены.">
   <section class="c-wrap h-top" aria-label="Главное">
     <Stories client:idle stories={stories} />
     <div class="h-hero">
       <HeroSlides client:load slides={slides} imgBase={img} />
-      <form class="h-book c-card" action={pageHref('doctors')} method="get" aria-labelledby="h-book-t">
+      <form class="h-book c-card" data-book={JSON.stringify(bookMap)} action={pageHref('doctors')} method="get" aria-labelledby="h-book-t">
         <h2 id="h-book-t" class="h-book__t">Запись на приём</h2>
         <fieldset class="h-seg">
           <legend class="c-sr">Кому нужен врач</legend>
@@ -34,43 +33,29 @@ const { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices
         <label class="h-f"><span>Специальность</span>
           <select name="spec"><option value="">Любая</option>{specs.map((s) => <option value={s.label}>{s.label}</option>)}</select></label>
         <label class="h-f"><span>Клиника</span>
-          <select name="address"><option value="">Любая</option>{addresses.filter((a) => all.some((d) => d.addresses.includes(a.id))).map((a) => <option value={a.id}>{a.title}</option>)}</select></label>
+          <select name="address"><option value="">Любая</option>{mainAddrs.map((a) => { const has = all.some((d) => d.addresses.includes(a.id)); return <option value={a.id} disabled={!has} data-title={a.title}>{has ? a.title : `${a.title} (запись по телефону)`}</option>; })}</select></label>
         <button class="c-btn c-btn--primary c-btn--big" type="submit">Показать врачей</button>
+        <a class="c-btn c-btn--soft" href={RESERVE} data-reserve target="_blank" rel="noopener">Расписание всех врачей</a>
         <p class="h-book__tel">Или по телефону <a class="c-num" href={PHONE_HREF}>{PHONE}</a></p>
       </form>
     </div>
+  </section>
+
+  <section class="h-sec h-sec--dep" aria-labelledby="h-dep-t">
+    <div class="c-wrap">
+      <div class="c-sechead"><h2 id="h-dep-t" class="c-h2">Отделения клиники</h2><a href={pageHref('services')}>Чем занимается каждое</a></div>
+      <ul class="h-deps" id="h-deps">
+        {depts.map((d) => <li><a href={d.id === 'laboratornye-issledovaniya' ? pageHref('labs') : deptHref(d.id)}>{d.icon && <img src={d.icon} width="72" height="72" alt="" loading="lazy" decoding="async" />}<span>{d.name}</span></a></li>)}
+        <li class="h-deps__more"><a href={`${pageHref('services')}#more`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg><span>Анализы, справки, реабилитация и другое</span></a></li>
+      </ul>
+      <button type="button" class="c-btn c-btn--soft h-deps__all" data-deps-all aria-controls="h-deps">Показать все {depts.length} отделений</button>
+    </div>
+  </section>
+
+  <section class="c-wrap h-qwrap" aria-label="Быстрые ссылки">
     <ul class="h-quick">
       {quick.map((q) => <li><a href={q.href}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={q.icon} /></svg><span><b>{q.t}</b><small>{q.s}</small></span></a></li>)}
     </ul>
-  </section>
-
-  <section class="h-sec h-scan" id="mri-ct" aria-labelledby="h-scan-t">
-    <div class="c-wrap">
-      <div class="h-center">
-        <h2 id="h-scan-t" class="c-h1">Что нужно обследовать?</h2>
-      </div>
-      <BodyScan client:visible={{ rootMargin: '500px' }} zones={zones} moreHref={pageHref('scan')} bookHref={pageHref('contacts')} imgBase={img} />
-    </div>
-  </section>
-
-  <section class="h-sec" aria-labelledby="h-cmp-t">
-    <div class="c-wrap h-cmp">
-      <div class="h-cmp__l">
-        <h2 id="h-cmp-t" class="c-h2">Чем отличаются МРТ и КТ</h2>
-        <p class="c-muted">Оба метода показывают тело послойно, но видят разное. Если направления нет, начните с приёма врача.</p>
-        <a class="c-btn c-btn--line" href={pageHref('scan')}>Цены и подготовка</a>
-      </div>
-      <Compare />
-    </div>
-  </section>
-
-  <section class="h-sec" aria-labelledby="h-dep-t">
-    <div class="c-wrap">
-      <div class="c-sechead"><h2 id="h-dep-t" class="c-h2">Отделения клиники</h2><a href={pageHref('services')}>Чем занимается каждое</a></div>
-      <ul class="h-deps">
-        {depts.map((d) => <li><a href={d.id === 'laboratornye-issledovaniya' ? pageHref('labs') : deptHref(d.id)}>{d.icon && <img src={d.icon} width="72" height="72" alt="" loading="lazy" decoding="async" />}<span>{d.name}</span></a></li>)}
-      </ul>
-    </div>
   </section>
 
   <section class="h-sec" aria-labelledby="h-doc-t">
@@ -95,7 +80,7 @@ const { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices
           <p class="h-rate__n c-num">{ratingText(avg)}</p>
           <span class="c-stars" style={`--size:22px;--v:${avg / 5}`} role="img" aria-label={`${ratingText(avg)} из 5`}></span>
           <p>{reviews.length} {reviewsWord(reviews.length)}</p>
-          <p class="c-note">В макете отзывы и оценки условные. Настоящие появятся после модерации клиники.</p>
+          <p class="c-small c-muted">Средняя оценка по отзывам на сайте клиники.</p>
         </div>
         {quotes.map((r) => { const doc = quoteDoc(r.doctorId); return (
           <figure class="h-q">
@@ -127,6 +112,37 @@ const { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices
   </section>
 </Layout>
 
+<script>
+  // Phones: the long list of departments is shortened only when the script can open it again.
+  const deps = document.getElementById('h-deps'), allBtn = document.querySelector<HTMLButtonElement>('[data-deps-all]');
+  if (deps && allBtn) {
+    deps.dataset.short = '';
+    allBtn.addEventListener('click', () => { delete deps.dataset.short; deps.querySelectorAll<HTMLElement>('li a')[8]?.focus({ preventScroll: true }); });
+  }
+  // Booking form: a clinic without the chosen specialist cannot be picked, and neither can a specialty nobody has there.
+  const form = document.querySelector<HTMLFormElement>('[data-book]');
+  if (form) {
+    const map = JSON.parse(form.dataset.book!) as Record<string, Record<string, string[] | null>>;
+    const spec = form.elements.namedItem('spec') as HTMLSelectElement, addr = form.elements.namedItem('address') as HTMLSelectElement;
+    const update = () => {
+      const by = map[new FormData(form).get('who') as string] ?? map.adults;
+      for (const o of spec.options) o.disabled = !by[o.value];
+      if (spec.selectedOptions[0]?.disabled) spec.value = '';
+      const ids = by[spec.value] ?? [], anywhere = map.adults[''] ?? [];
+      for (const o of addr.options) {
+        if (!o.value) continue;
+        const known = anywhere.includes(o.value);
+        o.disabled = !ids.includes(o.value);
+        o.textContent = !o.disabled ? o.dataset.title! : known ? `${o.dataset.title} (этого врача нет)` : `${o.dataset.title} (запись по телефону)`;
+      }
+      if (addr.selectedOptions[0]?.disabled) addr.value = '';
+    };
+    form.addEventListener('change', update);
+    addEventListener('pageshow', update);
+    update();
+  }
+</script>
+
 <style>
   .h-top { display: grid; gap: 20px; padding-top: 20px; grid-template-columns: minmax(0, 1fr); }
   .h-hero { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; }
@@ -141,7 +157,7 @@ const { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices
   .h-f { display: grid; gap: 6px; }
   .h-f span { font-size: 0.9375rem; font-weight: 500; color: var(--c-muted); }
   .h-f select { appearance: none; width: 100%; min-height: 52px; padding: 0 44px 0 16px; border: 1.5px solid var(--c-line-strong); border-radius: var(--c-r-field); background: var(--c-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2350587a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center / 22px no-repeat; font-size: 1rem; font-weight: 500; text-overflow: ellipsis; cursor: pointer; }
-  .h-book .c-btn { margin-top: auto; }
+  .h-book .c-btn--primary { margin-top: auto; }
   .h-book__tel { margin: 0; font-size: 0.9375rem; color: var(--c-muted); text-align: center; }
   .h-book__tel a { font-weight: 600; white-space: nowrap; }
 
@@ -152,14 +168,16 @@ const { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices
   .h-quick b { font-weight: 600; } .h-quick small { color: var(--c-muted); font-size: 0.875rem; }
 
   .h-sec { padding-top: var(--c-sec); }
-  .h-center { display: grid; justify-items: center; gap: 10px; text-align: center; margin-bottom: clamp(20px, 3vw, 40px); }
-  .h-center p { margin: 0; } .h-center b { color: var(--c-ink); font-weight: 600; }
-  .h-cmp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 48px; align-items: start; }
-  .h-cmp__l { display: grid; gap: 12px; justify-items: start; } .h-cmp__l p { margin: 0 0 8px; }
+  .h-sec--dep { padding-top: clamp(32px, 4vw, 56px); }
+  .h-qwrap { padding-top: 16px; }
 
   .h-deps { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
   .h-deps a { display: grid; align-content: space-between; gap: 14px; height: 100%; min-height: 156px; padding: 16px; border-radius: 16px; background: var(--c-surface); color: var(--c-ink); font-weight: 600; line-height: 1.3; text-decoration: none; hyphens: auto; overflow-wrap: break-word; transition: box-shadow 0.15s ease-out; }
   .h-deps img { width: 64px; height: 64px; object-fit: contain; }
+  /* The twentieth cell closes the grid: departments that are not in the main list. */
+  .h-deps__more a { background: var(--c-brand-soft); color: var(--c-deep); }
+  .h-deps__more svg { width: 28px; height: 28px; margin: 4px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .h-deps__all { display: none; }
   @media (hover: hover) { .h-deps a:hover, .h-quick a:hover { color: var(--c-brand); box-shadow: inset 0 0 0 1.5px var(--c-brand); } }
 
   .h-docs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -171,7 +189,7 @@ const { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices
   .h-q b { font-weight: 600; } .h-q time { grid-column: 1 / -1; font-size: 0.875rem; color: var(--c-muted); }
   .h-q blockquote { margin: 0; line-height: 1.5; } .h-q a { margin-top: auto; font-size: 0.9375rem; font-weight: 500; }
 
-  .h-addr { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .h-addr { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
   .h-addr li { display: grid; gap: 8px; align-content: start; padding: 24px; border-radius: var(--c-r-card); background: var(--c-surface); }
   .h-addr p { margin: 0; } .h-addr h3 { font-size: 1.375rem; }
   .h-addr__a { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
@@ -180,19 +198,21 @@ const { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices
     .h-hero { grid-template-columns: minmax(0, 1fr); }
     .h-book { display: grid; grid-template-columns: 1fr 1fr; } .h-book > * { min-width: 0; }
     .h-book__t { grid-column: 1; align-self: center; } .h-seg { grid-column: 2; }
-    .h-book .c-btn { margin: 0; } .h-book__tel { align-self: center; }
+    .h-book .c-btn--primary { margin: 0; } .h-book__tel { align-self: center; }
     .h-quick { grid-template-columns: 1fr 1fr; } .h-deps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .h-docs, .h-rev { grid-template-columns: 1fr 1fr; } .h-cmp { grid-template-columns: minmax(0, 1fr); }
+    .h-docs, .h-rev { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 760px) {
     .h-top { gap: 12px; padding-top: 10px; }
     .h-book { display: flex; padding: 20px; }
     .h-quick { gap: 8px; } .h-quick a { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; }
-    .h-center { justify-items: start; text-align: start; }
-    /* Fifteen departments as a compact list, so the block stays within about two screens. */
+    /* Departments as a compact list: the first eight at once, the rest by the button under it. */
     .h-deps { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 4px 0 !important; border-radius: var(--c-r-card); background: var(--c-surface); overflow: hidden; }
     .h-deps a { grid-template-columns: 44px minmax(0, 1fr); align-items: center; align-content: center; min-height: 60px; padding: 6px 16px; border-radius: 0; font-weight: 500; }
     .h-deps img { width: 44px; height: 44px; }
+    .h-deps__more svg { margin: 8px; }
+    .h-deps[data-short] li:nth-child(n + 9) { display: none; }
+    .h-deps[data-short] + .h-deps__all { display: flex; width: 100%; margin-top: 10px; background: var(--c-surface); }
     .h-addr { grid-template-columns: minmax(0, 1fr); } .h-addr li { padding: 20px; }
   }
 </style>

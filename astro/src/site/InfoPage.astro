@@ -7,9 +7,9 @@ import { departments, doctors } from '../lib/data';
 import pages from '../data/pages.json';
 interface Props { id: string; title?: string; description?: string; lead?: string }
 const { id, description, lead } = Astro.props;
-const page = (pages as { id: string; title: string; html: string }[]).find((p) => p.id === id)!;
+const page = (pages as { id: string; title: string; html: string }[]).find((p) => p.id === id) ?? { id, title: '', html: '' };
 const title = Astro.props.title ?? page.title;
-const known = new Set([...departments, ...doctors].map((x) => x.id).concat('patsientam', 'policy', 'licenzii', 'online-consult', 'specialnye-predlogeniya', 'kontakty', 'ceny', 'specialisty', 'reviews', 'vakansii', 'laboratornye-issledovaniya'));
+const known = new Set([...departments, ...doctors].map((x) => x.id).concat('patsientam', 'policy', 'licenzii', 'online-consult', 'specialnye-predlogeniya', 'kontakty', 'ceny', 'specialisty', 'reviews', 'vakansii', 'laboratornye-issledovaniya', 'konferenc-zal', 'partnery', 'eko-po-oms', 'kompyuternaya-tomografiya-po-oms'));
 const html = page.html
   .replace(/<\/?(table|tbody|thead|tr|td|th|div|span|em|script|style)[^>]*>/gi, ' ')
   .replace(/<h[1-6][^>]*>/gi, '<h2>').replace(/<\/h[1-6]>/gi, '</h2>')

@@ -12,7 +12,7 @@ import { addresses } from '../lib/data';
 const telOf = (p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
 const routeOf = (full: string) => `https://yandex.ru/maps/?text=${encodeURIComponent(full)}`;
 const list = addresses;
-const messengers = ['Telegram', 'MAX', 'ВКонтакте'];
+const messengers = ['Telegram', 'MAX'];
 
 // Pin coordinates [lat, lon] from OpenStreetMap geocoding, December 2026.
 const PINS: Record<string, [number, number]> = {
@@ -21,6 +21,8 @@ const PINS: Record<string, [number, number]> = {
 // Yandex Maps organisation ids (checked against the clinic's cards: name, address, phone). Варварская and Пискунова have none yet.
 const ORG: Record<string, string> = { kazanskoe: '1652043740', novaya: '1014608644' };
 const mapSrc = (id: string) => {
+  // No exact point yet: Yandex finds the building by its address.
+  if (!PINS[id]) return `https://yandex.ru/map-widget/v1/?text=${encodeURIComponent(list.find((a) => a.id === id)!.full)}&z=16`;
   const [lat, lon] = PINS[id];
   return ORG[id]
     ? `https://yandex.ru/map-widget/v1/?oid=${ORG[id]}&ol=biz&z=16`
@@ -39,7 +41,7 @@ const atAddress = (id: string) => {
 const doctorsWord = (n: number) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? 'врач' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'врача' : 'врачей'; };
 const hoursOf = (h: string) => { const m = h.match(/(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/); return m ? `${m[1]}:${m[2]}-${m[3]}:${m[4]}` : ''; };
 ---
-<Layout page="contacts" title="Контакты клиники ИмиджЛаб: адреса, телефоны, маршрут">
+<Layout page="contacts" title="Контакты клиники ИмиджЛаб: адреса, телефоны, маршрут" description="Адреса и телефоны клиники ИмиджЛаб в Нижнем Новгороде: Казанское шоссе, 7 к1 и 9, ул. Новая, 28, стоматология на Долгополова и Пискунова. Часы работы и карта.">
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
     <ol>
       <li><a href={pageHref('home')}>Главная</a></li>
@@ -73,13 +75,14 @@ const hoursOf = (h: string) => { const m = h.match(/(\d{1,2}):(\d{2})\s*[–-]\s
                 </div>
               </div>
               {a.hours && <p class="cc-now" data-hours={hoursOf(a.hours)}><span class="cc-now__dot" aria-hidden="true"></span><span class="cc-now__t">{a.hours}</span></p>}
+              {a.dental && <p class="cc-addr__note">Здесь только стоматология. Сайт: <a href="https://istom.ru" target="_blank" rel="noopener">istom.ru</a></p>}
               {a.note && <p class="cc-addr__note">{a.note}</p>}
               {at.docs > 0 && (
-                <p class="cc-addr__who"><a href={`${pageHref('doctors')}?address=${a.id}`}>{at.docs} {doctorsWord(at.docs)}</a>: {at.groups.slice(0, 4).join(', ').toLowerCase()}</p>
+                <p class="cc-addr__who">{a.main ? <a href={`${pageHref('doctors')}?address=${a.id}`}>{at.docs} {doctorsWord(at.docs)}</a> : <>{at.docs} {doctorsWord(at.docs)}</>}: {at.groups.slice(0, 4).join(', ').toLowerCase()}</p>
               )}
               <div class="cc-addr__acts">
                 {a.phone ? <a class="cc-tel c-num" href={telOf(a.phone)}>{a.phone}</a> : <p class="cc-addr__ask c-small">Телефон уточните по номеру <a class="c-num" href={PHONE_HREF}>{PHONE}</a></p>}
-                {PINS[a.id] && <button type="button" class="c-btn c-btn--line cc-onmap" data-src={mapSrc(a.id)} data-title={a.title} aria-controls="cc-map">На карте</button>}
+                {<button type="button" class="c-btn c-btn--line cc-onmap" data-src={mapSrc(a.id)} data-title={a.title} aria-controls="cc-map">На карте</button>}
                 <a class="c-btn c-btn--soft cc-route" href={routeTo(a.id, a.full)} target="_blank" rel="noopener noreferrer" aria-label={`Маршрут: ${a.title}. Откроется Яндекс Карты в новой вкладке`}>Маршрут</a>
               </div>
               {a.phone && !a.hours && <p class="cc-addr__ask c-small">Часы работы уточните по основному номеру <a class="c-num" href={PHONE_HREF}>{PHONE}</a>.</p>}
@@ -97,9 +100,10 @@ const hoursOf = (h: string) => { const m = h.match(/(\d{1,2}):(\d{2})\s*[–-]\s
         <h2 class="cc-card__t" id="cc-write-t">Позвонить или написать</h2>
         <a class="cc-main__tel cc-main__tel--card c-num" href={PHONE_HREF}>{PHONE}</a>
         <ul class="cc-msg" aria-labelledby="cc-write-t">
+          <li><a class="c-btn c-btn--line" href="https://vk.com/ilab_clinic" target="_blank" rel="noopener">ВКонтакте</a></li>
           {messengers.map((m) => <li><a class="c-btn c-btn--line" href="#" data-todo="ссылка клиники">{m}</a></li>)}
         </ul>
-        <p class="c-small c-muted">В макете ссылки на мессенджеры условные: клиника добавит свои.</p>
+        <p class="c-small c-muted">Адреса клиники в Telegram и MAX добавим, когда их пришлёт клиника.</p>
       </div>
       <section class="cc-card cc-legal" aria-labelledby="cc-legal-t">
         <h2 id="cc-legal-t" class="cc-card__t">Документы клиники</h2>

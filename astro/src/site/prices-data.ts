@@ -2,9 +2,9 @@
 // Format, one record per line: "#id\tname" starts a department, "§title" a section, "name\tprice\tflags[\tpriceText]" an item.
 // flags: 1 = «от», 2 = акция. Price is empty when the list gives only text.
 import { departments, analyses } from '../lib/data';
-import { CLINIC_DEPTS, clinicDeptName } from './services-data';
+import { CLINIC_DEPTS, OTHER_DEPTS, clinicDeptName } from './services-data';
 
-const KEEP = new Set(['УЗИ', 'МРТ', 'КТ', 'МСКТ', 'ЭКГ', 'ЛОР', 'ЧЛХ', 'АРТ', 'ЭКО', 'ИКСИ', 'ВРТ']);
+const KEEP = new Set(['ФГДС', 'ЭФГДС', 'ФВД', 'СКТ', 'АД', 'УЗИ', 'МРТ', 'КТ', 'МСКТ', 'ЭКГ', 'ЛОР', 'ЧЛХ', 'АРТ', 'ЭКО', 'ИКСИ', 'ВРТ']);
 /** "ОПЕРАЦИИ на ОРГАНАХ МОШОНКИ" → "Операции на органах мошонки"; brand names in Latin stay as they are. */
 export function niceTitle(t: string) {
   const s = t.replace(/КОМПЬТЕРН/g, 'КОМПЬЮТЕРН').replace(/\s+/g, ' ').trim()
@@ -16,12 +16,13 @@ const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
 export const LABS_ID = 'laboratornye-issledovaniya';
 
 export function priceCatalog() {
-  // Only the clinic's own 15 departments (CLINIC_DEPTS), in their order. Price lists of the other department pages
-  // in the backup (cardiology, physiotherapy, phlebology) are left out, as they are not in the clinic's list.
-  const order = new Map(CLINIC_DEPTS.map((d, i) => [d.id, i]));
+  // Every direction of the client's list in its order, also those without a price list yet (their row says to call),
+  // then the other departments that do have prices (analyses, physiotherapy).
+  const order = new Map([...CLINIC_DEPTS, ...OTHER_DEPTS].map((d, i) => [d.id, i]));
+  const listed = new Set(CLINIC_DEPTS.map((d) => d.id));
   const depts = departments
     .filter((d) => order.has(d.id))
-    .filter((d) => d.id === LABS_ID || d.prices.some((pl) => pl.sections.some((s) => s.items.length)))
+    .filter((d) => listed.has(d.id) || d.id === LABS_ID || d.prices.some((pl) => pl.sections.some((s) => s.items.length)))
     .map((d, i) => ({ d, i }))
     .sort((a, b) => (order.get(a.d.id) ?? 99) - (order.get(b.d.id) ?? 99) || a.i - b.i)
     .map(({ d }) => d);
@@ -50,7 +51,7 @@ export function priceCatalog() {
         }
     }
     const count = [...sections.values()].reduce((n, l) => n + l.length, 0);
-    if (!count) continue;
+    if (!count) { lines.push(`#${d.id}\t${clinicDeptName(d.id)}`); continue; }
     summary.push({ id: d.id, name: clinicDeptName(d.id), count });
     lines.push(`#${d.id}\t${clinicDeptName(d.id)}`);
     const named = [...sections.keys()].some((k) => k);

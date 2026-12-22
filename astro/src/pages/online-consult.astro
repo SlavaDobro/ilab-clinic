@@ -11,7 +11,7 @@ const list = [...html.matchAll(/<h3>(.*?)<\/h3>\s*<p>\s*<em>(.*?)<\/em>.*?href="
   return { name, role: m[2].trim(), href: m[3].replace(/&amp;/g, '&'), page: d ? doctorHref(d.id) : null };
 });
 ---
-<InfoPage id="online-consult" title="Онлайн-консультация" lead="Врач консультирует по видеосвязи. Запись открывается на сайте сервиса телемедицины.">
+<InfoPage id="online-consult" title="Онлайн-консультация" description="Онлайн-консультация врача клиники ИмиджЛаб по видеосвязи: список врачей и запись к каждому." lead="Врач консультирует по видеосвязи. Запись открывается на сайте сервиса телемедицины.">
   <ul class="oc">
     {list.map((d) => <li><div><b>{d.page ? <a href={d.page}>{d.name}</a> : d.name}</b><span>{d.role}</span></div><a class="c-btn c-btn--soft" href={d.href} target="_blank" rel="noopener">Записаться<span class="c-sr"> на онлайн-консультацию: {d.name}, откроется в новой вкладке</span></a></li>)}
   </ul>

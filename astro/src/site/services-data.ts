@@ -1,6 +1,6 @@
 // Data shaping for «Услуги и отделения» (otdeleniya.astro) and the department pages (DeptPage.astro).
 // Reads src/lib/* only. Everything shown is taken from the clinic's data; nothing is invented.
-import { departments, services, deptName, deptFromPrice, type Department, type PriceItem } from '../lib/data';
+import { departments, services, deptName, deptFromPrice, isVisitItem, type Department, type PriceItem } from '../lib/data';
 import { pageHref, base } from './data';
 import offersData from '../data/offers.json';
 
@@ -58,7 +58,7 @@ export function priceSections(d: Department): PriceSection[] {
 
 /** First-visit prices in the department's price list: the lowest paid one and whether some first visits are free. */
 export function firstVisit(d: Department): { min: number | null; free: boolean } {
-  const items = d.prices.flatMap((pl) => pl.sections.flatMap((s) => s.items)).filter((i) => i.price != null && /первичн/i.test(i.name));
+  const items = d.prices.flatMap((pl) => pl.sections.flatMap((s) => s.items)).filter((i) => i.price != null && isVisitItem(i.name, d.id));
   const paid = items.filter((i) => i.price! > 0).map((i) => i.price!);
   return { min: paid.length ? Math.min(...paid) : null, free: items.some((i) => i.price === 0) };
 }
@@ -184,6 +184,8 @@ const BOOK_QUERY: Record<string, string> = {
   'flebologicheskoe-otdelenie': 'Флеболог',
   'travmatologiya-i-ortopediya': 'Травматолог',
   kosmetologiya: 'Косметолог',
+  'eko-v-imidzhlab': 'Репродуктолог',
+  gastroehnterolog: 'Гастроэнтеролог',
 };
 export function bookingQuery(id: string, hasDoctors = true): string | null {
   if (id === 'imagekroha') return '?kids=1';
@@ -194,30 +196,43 @@ export function bookingQuery(id: string, hasDoctors = true): string | null {
   return hasDoctors ? '?q=' + encodeURIComponent(deptName(id)) : null;
 }
 
-/** The clinic's own list of departments: the block «Выберите отделение клиники» on the old home page
- *  (backup, wp_posts), same order and names. «Услуги и цены» shows exactly these. The other department pages in the
- *  backup (cardiology, phlebology, physiotherapy, rehabilitation, sports medicine, orthodontics) are not in that block. */
-/** lead: one plain sentence for the card, condensed from the department's own text on the old site (backup). */
+/** The clinic's directions, same order and names as in the list the client sent on 22.12.2026 (19 names: «ИмиджБрекетЛаб»
+ *  stood in it twice). The home page, «Отделения» and «Услуги и цены» show exactly these.
+ *  lead: one plain sentence for the card, condensed from the department's own text or price list; empty when the clinic
+ *  has not sent anything about the department yet. */
 export const CLINIC_DEPTS: { id: string; name: string; lead: string }[] = [
-  { id: 'stomatologiya', name: 'Стоматология и ЧЛХ', lead: 'Все виды стоматологической помощи: лечение, протезирование, имплантация, на современном оборудовании.' },
-  { id: 'woman', name: 'Женское здоровье', lead: 'Гинекология: консультация, осмотр, диагностика и лечение, ЭКО.' },
-  { id: 'urologiya', name: 'Мужское здоровье', lead: 'Уролог: диагностика и лечение болезней мочеполовой системы, конфиденциально.' },
-  { id: 'xirurgiya', name: 'Центр хирургии', lead: 'Оперативное лечение: хирург подбирает метод под каждого пациента.' },
-  { id: 'lor-otdelenie', name: 'ЛОР отделение', lead: 'ЛОР-врач: болезни уха, горла и носа.' },
-  { id: 'poliklinicheskoe-otdelenie', name: 'Поликлиническое отделение', lead: 'Терапевт и узкие специалисты: осмотр, обследование и лечение.' },
-  { id: 'imagekroha', name: 'Детская клиника «ИмиджКроха»', lead: 'Детская стоматология: лечение зубов, брекеты, чистка, всё в одном месте.' },
-  { id: 'plasticheskaya-xirurgiya', name: 'Пластическая хирургия', lead: 'Коррекция внешности, возрастных изменений и последствий травм.' },
-  { id: 'kosmetologiya', name: 'Эстетическая косметология', lead: 'Врачебная косметология для лица и тела, для женщин и мужчин.' },
-  { id: 'meditsinskie-spravki', name: 'Медицинские справки', lead: 'Справки о состоянии здоровья для взрослых и детей, с обследованием в клинике.' },
-  { id: 'diagnosticheskoe-otdelenie', name: 'Отделение диагностики', lead: 'МРТ, КТ, УЗИ и другие обследования, чтобы точно поставить диагноз.' },
-  { id: 'laboratornye-issledovaniya', name: 'Клинико-диагностическая лаборатория', lead: 'Своя лаборатория, сдать анализы можно на Казанском шоссе и ул. Новой.' },
-  { id: 'tsentr-onkologii', name: 'Центр онкологии', lead: 'Диагностика и лечение доброкачественных и злокачественных новообразований.' },
-  { id: 'travmatologiya-i-ortopediya', name: 'Центр травматологии', lead: 'Травмы и болезни костей и суставов, плановые операции и эндопротезирование.' },
+  { id: 'stomatologiya', name: 'Центр стоматологии и ЧЛХ', lead: 'Лечение, удаление, протезирование и имплантация зубов, челюстно-лицевая хирургия.' },
+  { id: 'ortodonticheskaya-klinika', name: 'Ортодонтическая клиника «ИмиджБрекетЛаб»', lead: 'Исправление прикуса взрослым и детям: металлические и керамические брекеты, элайнеры, пластинки.' },
+  { id: 'woman', name: 'Клиника женского здоровья', lead: 'Гинекология: консультация, осмотр, диагностика и лечение, ведение беременности.' },
+  { id: 'urologiya', name: 'Клиника мужского здоровья', lead: 'Уролог: диагностика и лечение болезней мочеполовой системы, конфиденциально.' },
+  { id: 'eko-v-imidzhlab', name: 'Клиника ЭКО и генетической диагностики', lead: 'Лечение бесплодия, программы ЭКО, генетическая диагностика эмбрионов, криобанк.' },
+  { id: 'xirurgiya', name: 'Центр хирургии', lead: 'Операционный блок: абдоминальная хирургия, гинекология, урология, флебология.' },
+  { id: 'diagnosticheskoe-otdelenie', name: 'Отделение томографии', lead: 'МРТ 1,5 Тл и КТ, а также УЗИ, рентген и функциональная диагностика.' },
+  { id: 'travmatologiya-i-ortopediya', name: 'Центр травматологии и ортопедии', lead: 'Эндопротезирование тазобедренного, коленного и плечевого суставов, артроскопия, лечение травм.' },
+  { id: 'plasticheskaya-xirurgiya', name: 'Клиника пластической хирургии', lead: 'Коррекция внешности, возрастных изменений и последствий травм.' },
+  { id: 'kosmetologiya', name: 'Центр лазерной косметологии', lead: 'Врачебная косметология для лица и тела, для женщин и мужчин.' },
+  { id: 'gastroehnterolog', name: 'Гастроэнтерологический центр', lead: 'Болезни желудка и кишечника: приём гастроэнтеролога, ФГДС, колоноскопия.' },
+  { id: 'lor-otdelenie', name: 'ЛОР-отделение', lead: 'Болезни уха, горла и носа: приём, эндоскопия, операции.' },
+  { id: 'tsentr-kardiologii', name: 'Центр кардиохирургии', lead: 'Коронарография, стентирование артерий сердца и сосудов, ЭКГ и холтер.' },
+  { id: 'flebologicheskoe-otdelenie', name: 'Центр флебологии', lead: 'Лечение варикоза: лазерная коагуляция вен, склеротерапия, удаление вен.' },
+  { id: 'poliklinicheskoe-otdelenie', name: 'Поликлиника', lead: 'Терапевт и узкие специалисты: осмотр, обследование и лечение.' },
+  { id: 'imagekroha', name: 'Детская клиника «ИмиджКроха»', lead: 'Педиатр, детские специалисты и детская стоматология.' },
   { id: 'tsentr-nejrohirurgii', name: 'Центр нейрохирургии', lead: 'Грыжи дисков, стеноз, остеохондроз и другие болезни позвоночника.' },
+  { id: 'klinika-zdorovya-i-dolgoletiya', name: 'Клиника здоровья и долголетия', lead: '' },
+  { id: 'zubotehnicheskaya-laboratoriya', name: 'Зуботехническая лаборатория', lead: '' },
 ];
-export const clinicDeptName = (id: string) => CLINIC_DEPTS.find((d) => d.id === id)?.name ?? deptName(id);
+/** Departments with a page on the old site that are not in the client's list: linked under the list, so nothing is lost. */
+export const OTHER_DEPTS: { id: string; name: string }[] = [
+  { id: 'laboratornye-issledovaniya', name: 'Клинико-диагностическая лаборатория' },
+  { id: 'meditsinskie-spravki', name: 'Медицинские справки' },
+  { id: 'tsentr-onkologii', name: 'Центр онкологии' },
+  { id: 'fizioterapiya', name: 'Физиотерапия' },
+  { id: 'tsentr-sportivnoj-meditsiny', name: 'Центр спортивной медицины' },
+  { id: 'tsentr-reabilitatsii', name: 'Центр реабилитации' },
+];
+export const clinicDeptName = (id: string) => [...CLINIC_DEPTS, ...OTHER_DEPTS].find((d) => d.id === id)?.name ?? deptName(id);
 
-/** Cards for «Услуги и цены»: the clinic's 15 departments with what is done there, doctors, price «от» and booking. */
+/** Cards for «Услуги и цены»: the clinic's departments with what is done there, doctors, price «от» and booking. */
 export function clinicCards(doctorCount: (id: string) => number) {
   return CLINIC_DEPTS.flatMap(({ id, name, lead }) => {
     const d = departments.find((x) => x.id === id);

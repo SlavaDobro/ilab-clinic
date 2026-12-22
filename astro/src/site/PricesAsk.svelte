@@ -8,8 +8,8 @@
   import { tokenize, prepare, score, markRe, marks, rub, plural, norm } from './prices-search';
 
   let {
-    raw, deptHref, labsHref, labsId, phone, phoneHref,
-  }: { raw: string; deptHref: string; labsHref: string; labsId: string; phone: string; phoneHref: string } = $props();
+    raw, deptHref, labsHref, labsId, phone, phoneHref, icons = {},
+  }: { icons?: Record<string, string>; raw: string; deptHref: string; labsHref: string; labsId: string; phone: string; phoneHref: string } = $props();
 
   type Item = { i: number; n: string; p: number | null; f: number; t: string; s: number };
   type Section = { title: string };
@@ -103,7 +103,7 @@
   type Answer = { text: string; range?: string; after?: string; widen?: boolean; call?: boolean };
   let answer = $derived.by((): Answer => {
     const dName = dept ? (depts.find((d) => d.id === dept)?.name ?? '') : '';
-    if (!hits) return { text: `В прайсе ${flat.length} ${plural(flat.length, 'позиция', 'позиции', 'позиций')} в ${depts.length} отделениях. Найдите услугу или откройте отделение.` };
+    if (!hits) return { text: `В прайсе ${flat.length} ${plural(flat.length, 'позиция', 'позиции', 'позиций')} в ${depts.filter((d) => d.items.length).length} отделениях. Найдите услугу или откройте отделение.` };
     const scope = view.flatMap((g) => (hits ? g.d.items.filter((it) => hits!.has(it.i)) : g.d.items));
     const n = scope.length;
     if (!n) {
@@ -158,6 +158,9 @@
     { label: 'ЭКГ' },
     { label: 'Анализ крови', dept: labsId },
     { label: 'Приём гинеколога', dept: 'woman' },
+    { label: 'Металлические брекеты', dept: 'ortodonticheskaya-klinika' },
+    { label: 'Имплантация одного зуба', dept: 'stomatologiya' },
+    { label: 'Коронарография', dept: 'tsentr-kardiologii' },
   ];
   const tags = POPULAR.filter((t) => !t.dept || depts.some((d) => d.id === t.dept)).map((t) => {
     const tok = tokenize(t.label);
@@ -231,8 +234,16 @@
       {#each depts as d (d.id)}
         {@const m = meta.get(d.id)!}
         <li>
+          {#if !d.items.length}
+            <div class="pa-dep pa-dep--none" id={`pa-d-${d.id}`}>
+              {#if icons[d.id]}<img class="pa-dep__ico" src={icons[d.id]} width="48" height="48" alt="" loading="lazy" decoding="async" />{/if}
+              <h2 class="pa-dep__name"><a href={href(d.id)}>{d.name}</a></h2>
+              <p class="pa-dep__meta">Цены подскажет администратор: <a class="c-num" href={phoneHref}>{phone}</a></p>
+            </div>
+          {:else}
           <details class="pa-dep" id={`pa-d-${d.id}`} open={opened.includes(d.id)} ontoggle={(e) => toggleOpen(d.id, (e.currentTarget as HTMLDetailsElement).open)}>
             <summary class="pa-dep__sum">
+              {#if icons[d.id]}<img class="pa-dep__ico" src={icons[d.id]} width="48" height="48" alt="" loading="lazy" decoding="async" />{/if}
               <h2 class="pa-dep__name">{d.name}</h2>
               <span class="pa-dep__meta"><span class="c-num">{m.n} {plural(m.n, 'услуга', 'услуги', 'услуг')}</span>{#if m.min}<span class="pa-dep__min c-num">от {rub(m.min)}</span>{/if}</span>
               <svg class="pa-dep__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -250,6 +261,7 @@
               </p>
             </div>
           </details>
+          {/if}
         </li>
       {/each}
     </ul>
@@ -312,7 +324,12 @@
   /* ---- the accordion ---- */
   .pa-acc { list-style: none; display: grid; gap: 8px; }
   .pa-dep { border-radius: var(--c-r-card); background: var(--c-surface); }
-  .pa-dep__sum { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 20px; min-height: 72px; padding: 14px clamp(16px, 2.4vw, 28px); border-radius: var(--c-r-card); cursor: pointer; list-style: none; scroll-margin-top: calc(var(--c-header-h) + 16px); }
+  /* The same pictures as on the home page, so a department is recognised in both places. */
+  .pa-dep__ico { flex: none; width: 48px; height: 48px; object-fit: contain; }
+  .pa-dep--none { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; min-height: 72px; padding: 12px clamp(16px, 2.4vw, 28px) 12px 16px; }
+  .pa-dep--none .pa-dep__meta { margin: 0; white-space: normal; }
+  .pa-dep--none .pa-dep__name a { color: var(--c-ink); }
+  .pa-dep__sum { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto auto; align-items: center; gap: 4px 16px; min-height: 72px; padding: 12px clamp(16px, 2.4vw, 28px) 12px 16px; border-radius: var(--c-r-card); cursor: pointer; list-style: none; scroll-margin-top: calc(var(--c-header-h) + 16px); }
   .pa-dep__sum::-webkit-details-marker { display: none; }
   .pa-dep__sum:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
   @media (hover: hover) and (pointer: fine) { .pa-dep__sum:hover .pa-dep__chev { background: var(--c-brand-soft); color: var(--c-brand); } }
@@ -354,9 +371,11 @@
     .pa-tags__list { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 0 16px 4px; scrollbar-width: none; }
     .pa-tags__list::-webkit-scrollbar { display: none; }
     .pa-tags__list li { flex: none; }
-    .pa-dep__sum { grid-template-columns: minmax(0, 1fr) auto; min-height: 64px; padding: 12px 16px; }
-    .pa-dep__meta { grid-row: 2; justify-content: flex-start; font-size: 0.875rem; }
-    .pa-dep__chev { grid-row: 1 / span 2; grid-column: 2; }
+    .pa-dep__sum { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 2px 12px; min-height: 64px; padding: 10px 12px; }
+    .pa-dep--none { grid-template-columns: 44px minmax(0, 1fr); gap: 2px 12px; padding: 10px 12px; }
+    .pa-dep__ico { grid-row: 1 / span 2; width: 44px; height: 44px; }
+    .pa-dep__meta { grid-row: 2; grid-column: 2; justify-content: flex-start; font-size: 0.875rem; }
+    .pa-dep__chev { grid-row: 1 / span 2; grid-column: 3; }
     .pa-dep__body, .pa-group { padding-inline: 16px; }
     .pa-row { gap: 12px; padding: 10px 0; }
     .pa-name, .pa-price { font-size: 0.9375rem; }

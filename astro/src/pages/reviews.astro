@@ -1,13 +1,12 @@
 ---
-// Reviews: platform ratings (real numbers, see src/lib/ratings.ts), then a board of text, audio and video reviews.
-// The reviews themselves are DEMO placeholders (src/lib/reviews.ts) until the clinic sends real ones.
+// Reviews: the clinic's rating on Яндекс Карты (the official widget, as the client asked) and the reviews from the clinic's own site.
+// No links to ПроДокторов or 2ГИС (the client's request of 22.12.2026).
 import { getImage } from 'astro:assets';
 import Layout from '../site/Layout.astro';
 import ReviewsBoard from '../site/ReviewsBoard.svelte';
-import { base, pageHref, doctorHref, groupsOf, initials } from '../site/data';
+import { pageHref, doctorHref, groupsOf, initials } from '../site/data';
 import { doctors, groups, doctorPhoto } from '../lib/data';
-import { reviews, formatDate, ratingText } from '../lib/reviews';
-import { PLATFORMS, overall, RATINGS_CHECKED } from '../lib/ratings';
+import { reviews, formatDate, ratingText, reviewsWord, CLINIC_RATING } from '../lib/reviews';
 
 const byId = new Map(doctors.map((d) => [d.id, d]));
 const photos = new Map<string, string | null>();
@@ -15,32 +14,19 @@ for (const id of new Set(reviews.map((r) => r.doctorId).filter((x): x is string 
   const img = doctorPhoto(byId.get(id)!);
   photos.set(id, img ? (await getImage({ src: img, width: 80, height: 80, fit: 'cover', format: 'webp' })).src : null);
 }
-const hash = (s: string) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
-// A waveform that looks like speech: uneven bars, quieter at the edges. Decorative only.
-const bars = (id: string) => {
-  let h = hash(id);
-  return Array.from({ length: 40 }, (_, i) => {
-    h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0;
-    const edge = Math.min(1, (Math.min(i, 39 - i) + 2) / 7);
-    return Math.round((0.22 + (h % 1000) / 1000 * 0.78) * edge * 100) / 100;
-  });
-};
-// The first sentence of a text review is set bolder, so the card reads like a short headline and its story.
+// The first sentence is set bolder, so the card reads like a short headline and its story.
 const split = (t: string) => { const m = t.match(/^(.{12,140}?[.!?…])\s+(\S[\s\S]*)$/); return m ? { lead: m[1], rest: m[2] } : { lead: t, rest: '' }; };
-const clock = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 const list = reviews.map((r) => {
   const d = r.doctorId ? byId.get(r.doctorId) : null;
   return {
-    id: r.id, name: r.name, date: r.date, dateText: formatDate(r.date), rating: r.rating, text: r.text, source: r.source,
-    ...split(r.text), kind: r.kind, duration: r.duration ? clock(r.duration) : null, bars: r.kind === 'audio' ? bars(r.id) : [],
-    video: r.video ? { title: r.video.title, cover: `${base}/reviews/${r.video.cover}.webp` } : null,
+    id: r.id, name: r.name, date: r.date, dateText: formatDate(r.date), rating: r.rating, text: r.text, ...split(r.text),
     doctor: d ? { id: d.id, name: d.name, href: doctorHref(d.id), photo: photos.get(d.id) ?? null, initials: initials(d.name), groups: groupsOf(d) } : null,
   };
 });
-const plural = (n: number, [one, few, many]: [string, string, string]) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many; };
-const known = PLATFORMS.filter((p) => p.rating != null).map((p) => p.name).join(' и ');
+// Яндекс Карты, Казанское шоссе, 7 к1. The widget draws the live number itself; this text is for those who cannot load it.
+const YANDEX = { rating: 5.0, ratings: 2928, checked: '22 декабря 2026', widget: 'https://yandex.ru/maps-reviews-widget/1652043740?comments' };
 ---
-<Layout page="reviews" title="Отзывы пациентов о врачах ИмиджЛаб" description="Рейтинг клиники ИмиджЛаб на Яндекс Картах, ПроДокторов и 2ГИС, отзывы пациентов о врачах: текст, аудио и видео.">
+<Layout page="reviews" title="Отзывы о клинике ИмиджЛаб и её врачах" description="Отзывы пациентов о врачах клиники ИмиджЛаб в Нижнем Новгороде и рейтинг клиники на Яндекс Картах. Можно выбрать направление и врача.">
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
     <ol>
       <li><a href={pageHref('home')}>Главная</a></li>
@@ -53,84 +39,41 @@ const known = PLATFORMS.filter((p) => p.rating != null).map((p) => p.name).join(
     </div>
 
     <div class="rv-board">
-      <div class="rv-score">
-        <p class="rv-score__num"><b>{ratingText(overall.rating)}</b><span>из 5</span></p>
-        <span class="c-stars" style={`--v:${overall.rating / 5}`} aria-hidden="true"></span>
-        <p class="rv-score__cap">Средняя оценка по {overall.count.toLocaleString('ru-RU')} {plural(overall.count, ['оценке', 'оценкам', 'оценкам'])} на площадках {known}, {RATINGS_CHECKED}</p>
-        <p class="rv-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 4.5 5.6v6.1c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V5.6z" /><path class="tick" d="m8.6 12.2 2.4 2.4 4.6-4.8" /></svg><span><b>Отзывы проверены.</b> Публикуем только отзывы пациентов, которые были на приёме.</span></p>
+      <div class="rv-sums">
+        <div class="rv-score">
+          <p class="rv-score__num"><b>{ratingText(YANDEX.rating)}</b><span>из 5</span></p>
+          <span class="c-stars" style={`--v:${YANDEX.rating / 5}`} aria-hidden="true"></span>
+          <p>На Яндекс Картах, {YANDEX.ratings.toLocaleString('ru-RU')} оценок. Казанское шоссе, 7 к1, на {YANDEX.checked}.</p>
+        </div>
+        <div class="rv-score">
+          <p class="rv-score__num"><b>{ratingText(CLINIC_RATING)}</b><span>из 5</span></p>
+          <span class="c-stars" style={`--v:${CLINIC_RATING / 5}`} aria-hidden="true"></span>
+          <p>На сайте клиники, {reviews.length} {reviewsWord(reviews.length)}.</p>
+        </div>
       </div>
-      <ul class="rv-rows" aria-label="Рейтинг на площадках">
-        {PLATFORMS.map((p) => (
-          <li>
-            <a class="rv-row" href={p.href} target="_blank" rel="noopener">
-              <span class={`rv-logo rv-logo--${p.id}`}>{p.id === 'prodoctorov' ? <><span>про</span>докторов</> : p.name}</span>
-              {p.rating != null ? (
-                <span class="rv-row__rate"><b>{ratingText(p.rating)}</b><span class="c-stars" style={`--v:${p.rating / 5}`} aria-hidden="true"></span></span>
-              ) : <span class="rv-row__rate rv-row__rate--none">Рейтинг появится позже</span>}
-              <span class="rv-row__count">{p.count != null ? `${p.count.toLocaleString('ru-RU')} ${plural(p.count, p.countWord)}` : 'Смотреть отзывы'}</span>
-              <span class="rv-row__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6h9v9M18 6 6 18" /></svg></span>
-              <span class="c-sr">{p.rating != null ? `. ${p.detail}` : ''}. Откроется на сайте {p.name}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <iframe class="rv-ya" src={YANDEX.widget} title="Отзывы о клинике на Яндекс Картах" loading="lazy"></iframe>
     </div>
 
-    <ReviewsBoard client:load reviews={list} groups={groups} platforms={PLATFORMS.map((p) => ({ name: p.name, href: p.href }))} />
+    <h2 class="c-h2 rv-own">Отзывы на сайте клиники</h2>
+    <ReviewsBoard client:load reviews={list} groups={groups} addHref="https://ilab-clinic.ru/reviews.html" />
   </section>
 </Layout>
 
 <style>
-  .rv { display: grid; gap: 20px; padding-bottom: var(--c-sec); }
+  .rv { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding-bottom: var(--c-sec); }
   .rv .c-pagehead { padding-bottom: 4px; }
-
-  /* Rating board: one big average on a blue panel, the platforms as rows next to it. */
-  .rv-board { display: grid; grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.6fr); border-radius: var(--c-r-card); background: var(--c-surface); box-shadow: var(--c-shadow); overflow: hidden; }
-  .rv-score { display: grid; align-content: start; justify-items: start; gap: 8px; padding: clamp(20px, 2.4vw, 32px); background: var(--c-brand-soft); color: var(--c-deep); }
-  .rv-score p { margin: 0; }
-  .rv-score__num { display: flex; align-items: baseline; gap: 10px; line-height: 1; }
-  .rv-score__num b { font-size: clamp(3.5rem, 2.6rem + 3vw, 5.25rem); font-weight: 700; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+  /* Two averages on the left, the live Яндекс widget on the right. */
+  .rv-board { display: grid; grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.6fr); gap: 16px; }
+  .rv-sums { display: grid; gap: 16px; }
+  .rv-score { display: grid; align-content: center; justify-items: start; gap: 8px; padding: clamp(20px, 2.4vw, 32px); border-radius: var(--c-r-card); background: var(--c-surface); }
+  .rv-score:first-child { background: var(--c-brand-soft); color: var(--c-deep); }
+  .rv-score p { margin: 0; max-width: 36ch; font-size: 0.9375rem; line-height: 1.45; color: var(--c-ink); }
+  .rv-score .rv-score__num { display: flex; align-items: baseline; gap: 10px; line-height: 1; color: inherit; }
+  .rv-score__num b { font-size: clamp(3rem, 2.4rem + 2vw, 4.25rem); font-weight: 700; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
   .rv-score__num span { font-size: 1.125rem; font-weight: 600; }
   .rv-score .c-stars { --size: 20px; }
-  .rv-score__cap { max-width: 34ch; font-size: 0.875rem; line-height: 1.45; color: var(--c-ink); }
-  .rv-ok { display: grid !important; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: start; margin-top: 10px !important; padding: 12px 14px; border-radius: var(--c-r-s); background: var(--c-surface); color: var(--c-ink); font-size: 0.875rem; line-height: 1.45; }
-  .rv-ok b { color: var(--c-ok-ink); }
-  .rv-ok svg { width: 22px; height: 22px; fill: var(--c-ok-ink); }
-  .rv-ok svg .tick { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-  .rv-rows { list-style: none; margin: 0; padding: 8px clamp(12px, 1.6vw, 20px); display: grid; align-content: center; }
-  .rv-rows li + li { border-top: 1px solid var(--c-line); }
-  .rv-row { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 1.3fr) minmax(0, 1fr) 36px; align-items: center; gap: 16px; min-height: 76px; padding: 10px 12px; border-radius: var(--c-r-s); color: var(--c-ink); text-decoration: none; transition: background-color 0.15s ease-out; }
-  @media (hover: hover) and (pointer: fine) { .rv-row:hover { background: var(--c-bg); } .rv-row:hover .rv-row__go { background: var(--c-brand); border-color: var(--c-brand); color: #fff; } }
-  .rv-logo { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
-  .rv-logo--yandex { color: #d41200; }
-  .rv-logo--prodoctorov { color: #1a5dd0; }
-  .rv-logo--prodoctorov span { color: #d41200; }
-  .rv-logo--2gis { color: #0f7a14; }
-  .rv-row__rate { display: flex; align-items: center; gap: 12px; }
-  .rv-row__rate b { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; min-width: 2.2ch; }
-  .rv-row__rate .c-stars { --size: 16px; }
-  .rv-row__rate--none { color: var(--c-muted); font-size: 0.9375rem; }
-  .rv-row__count { color: var(--c-muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
-  .rv-row__go { display: grid; place-items: center; width: 36px; height: 36px; border: 1.5px solid var(--c-line); border-radius: 50%; color: var(--c-muted); transition: background-color 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out; }
-  .rv-row__go svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-
-  @media (max-width: 1023px) {
-    .rv-board { grid-template-columns: minmax(0, 1fr); }
-    .rv-score { grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; align-items: center; }
-    .rv-score__num { grid-row: span 2; }
-    .rv-ok { grid-column: 1 / -1; }
-  }
-  @media (max-width: 640px) {
-    .rv-score { grid-template-columns: minmax(0, 1fr); }
-    .rv-score__num { grid-row: auto; }
-    .rv-rows { padding: 4px 8px; }
-    .rv-row { grid-template-columns: minmax(0, 1fr) 36px; grid-template-areas: 'logo go' 'rate go' 'count go'; gap: 4px 12px; padding: 14px 8px; }
-    .rv-logo { grid-area: logo; font-size: 1.125rem; }
-    .rv-row__rate { grid-area: rate; }
-    .rv-row__rate b { font-size: 1.5rem; }
-    .rv-row__count { grid-area: count; font-size: 0.875rem; }
-    .rv-row__go { grid-area: go; }
-  }
-  @media (prefers-reduced-motion: reduce) { .rv-row, .rv-row__go { transition: none; } }
+  .rv-ya { display: block; width: 100%; height: 520px; border: 0; border-radius: var(--c-r-card); background: var(--c-surface); }
+  .rv-own { margin-top: clamp(20px, 3vw, 40px) !important; }
+  @media (max-width: 900px) { .rv-board { grid-template-columns: minmax(0, 1fr); gap: 12px; } .rv-sums { grid-template-columns: 1fr 1fr; gap: 12px; } }
+  @media (max-width: 640px) { .rv-score { align-content: start; padding: 16px; } .rv-score p { font-size: 0.875rem; } .rv-score__num b { font-size: 2.5rem; } .rv-score .c-stars { --size: 16px; } .rv-ya { height: 460px; } }
 </style>

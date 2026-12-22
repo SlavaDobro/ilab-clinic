@@ -1,0 +1,445 @@
+{
+ "checked": "2026-12-22",
+ "departments": {
+  "stomatologiya": [
+   {
+    "source": "/stomatologicheskoe-otdelenie.html",
+    "title": "Стоматология",
+    "sections": [
+     {
+      "title": "",
+      "items": [
+       {
+        "name": "Компьютерная томография зубов — КТ",
+        "price": 0,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Консультация стоматолога-хирурга",
+        "price": 0,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Консультация стоматолога-терапевта",
+        "price": 0,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Консультация стоматолога-ортопеда",
+        "price": 0,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Консультация стоматолога-имплантолога",
+        "price": 0,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Консультация врача детского стоматолога-ортопеда",
+        "price": 0,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Консультация врача-стоматолога-ортопеда",
+        "price": 0,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Консультация врача-челюстно-лицевого хирурга",
+        "price": 0,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Консультация врача-стоматолога-хирурга",
+        "price": 0,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Консультация врача-стоматолога",
+        "price": 0,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Консультация врача-стоматолога терапевта",
+        "price": 0,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Консультация детского стоматолога",
+        "price": 1700,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Лазерная физиотерапия челюстно-лицевой области",
+        "price": 300,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Снятие пломбы",
+        "price": 500,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Установка пломбы",
+        "price": 700,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Сошлифовывание твёрдых тканей зуба. Кариес",
+        "price": 700,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Лечение пульпита",
+        "price": 950,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Восстановление зуба: реставрация зуба",
+        "price": 1250,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Художественная реставрация зубов",
+        "price": 1400,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Ортопантомография",
+        "price": 1400,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Перелечивание корневых каналов зуба",
+        "price": 1700,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Удаление молочного зуба",
+        "price": 2100,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Удаление зуба с пародонтозным/пародонтитным поражением",
+        "price": 2100,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Удаление постоянного зуба",
+        "price": 2200,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Удаление зуба",
+        "price": 2300,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Восстановление зуба пломбой",
+        "price": 2300,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Восстановление зуба пломбировочными материалами",
+        "price": 2600,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Профессиональное отбеливание зубов",
+        "price": 2700,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Цифровое сканирование зубов",
+        "price": 3300,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Ультразвуковая чистка зубов",
+        "price": 3500,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Изготовление трёхмерной модели на 3D-принтере",
+        "price": 3500,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Лечение пародонтита",
+        "price": 3500,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Лечение кариеса зубов",
+        "price": 4000,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Сложное удаление зуба",
+        "price": 4600,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Удаление зуба мудрости",
+        "price": 5000,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Протезирование зубов",
+        "price": 5000,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Костная пластика при имплантации зубов",
+        "price": 5000,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Лечение кариеса",
+        "price": 5100,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Чистка зубов Air Flow + ультразвук",
+        "price": 5500,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Профессиональная гигиена полости рта и зубов",
+        "price": 5500,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Синус-лифтинг",
+        "price": 14500,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Лечение зубов под микроскопом",
+        "price": 16500,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Коронка на имплант",
+        "price": 16500,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Несъёмное протезирование зубов",
+        "price": 19900,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Восстановление зуба металлокерамической коронкой",
+        "price": 20000,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Замена зубной коронки",
+        "price": 25000,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Имплантация одного зуба",
+        "price": 25000,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Имплантация Super Line (имплантат + работа)",
+        "price": 25000,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Восстановление зуба безметалловой коронкой из диоксида циркония",
+        "price": 28000,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Керамические виниры",
+        "price": 29900,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Одномоментная имплантация зубов",
+        "price": 30000,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Восстановление тканей пародонта",
+        "price": 31500,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Имплантация Implantium (ортопедический этап)",
+        "price": 42000,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Мостовидный зубной протез",
+        "price": 49900,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Внутрикостная дентальная имплантация системы «MIS»",
+        "price": 51000,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Керамическая коронка на зуб",
+        "price": 65000,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Циркониевая коронка на зуб",
+        "price": 115000,
+        "from": false,
+        "promo": false
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "ortodonticheskaya-klinika": [
+   {
+    "source": "/stomatologicheskoe-otdelenie.html",
+    "title": "Ортодонтия",
+    "sections": [
+     {
+      "title": "",
+      "items": [
+       {
+        "name": "Ортодонтическая диагностика перед установкой брекетов",
+        "price": 0,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Консультация стоматолога-ортодонта",
+        "price": 0,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Консультация врача стоматолога-ортодонта",
+        "price": 0,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Консультация врача детского стоматолога-ортодонта",
+        "price": 0,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Снятие брекетов",
+        "price": 5900,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Установка ретейнера после брекетов",
+        "price": 13900,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Металлические брекеты",
+        "price": 19900,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Установка брекетов",
+        "price": 19900,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Исправление прикуса у взрослых",
+        "price": 19900,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Самолигирующие брекеты",
+        "price": 74000,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Керамические брекеты",
+        "price": 99000,
+        "from": false,
+        "promo": false
+       },
+       {
+        "name": "Элайнеры — прозрачные капы для выравнивания зубов",
+        "price": 260000,
+        "from": false,
+        "promo": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

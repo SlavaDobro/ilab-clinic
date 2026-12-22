@@ -5,8 +5,12 @@ import Layout from '../site/Layout.astro';
 import PricesAsk from '../site/PricesAsk.svelte';
 import { pageHref, DEPT_HREF_TEMPLATE, PHONE, PHONE_HREF } from '../site/data';
 import { priceCatalog, LABS_ID } from '../site/prices-data';
+import { CLINIC_DEPTS, OTHER_DEPTS, DEPT_ICON_FILE, deptIconHref } from '../site/services-data';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const { raw, total } = priceCatalog();
+const icons = Object.fromEntries([...CLINIC_DEPTS, ...OTHER_DEPTS].filter((d) => fs.existsSync(path.join(process.cwd(), DEPT_ICON_FILE(d.id)))).map((d) => [d.id, deptIconHref(d.id)]));
 ---
 <Layout page="prices" title="Услуги и цены клиники ИмиджЛаб" description="Услуги и цены клиники ИмиджЛаб в Нижнем Новгороде: приёмы врачей, диагностика, анализы и процедуры. Найдите услугу и цену.">
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
@@ -17,7 +21,7 @@ const { raw, total } = priceCatalog();
   </nav>
   <section class="c-wrap" aria-labelledby="cp-title">
     <div class="c-pagehead"><h1 id="cp-title" class="c-h1 c-sr">Услуги и цены</h1></div>
-    <PricesAsk client:load raw={raw} deptHref={DEPT_HREF_TEMPLATE} labsHref={pageHref('labs')} labsId={LABS_ID} phone={PHONE} phoneHref={PHONE_HREF} />
+    <PricesAsk client:load icons={icons} raw={raw} deptHref={DEPT_HREF_TEMPLATE} labsHref={pageHref('labs')} labsId={LABS_ID} phone={PHONE} phoneHref={PHONE_HREF} />
   </section>
 </Layout>
 
