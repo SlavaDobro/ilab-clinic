@@ -15,6 +15,7 @@
 - Оболочка (шапка, меню, нижняя панель на телефоне, подвал): `src/site/Layout.astro`, общие стили и токены: `src/site/c.css`. Маскота и умного помощника на сайте нет и возвращать их нельзя (решение заказчика, 2026-12-14).
 - Главная: `src/pages/index.astro` + `Stories.svelte` (истории), `HeroSlides.svelte`, `BeforeAfter.svelte`. Схема тела МРТ/КТ (`BodyScan.svelte`) и `Compare.astro` — только на `diagnostika.astro` (просьба клиента 22.12.2026), на главную не возвращать.
 - Картинки `public/img/`: `node scripts/site-images.mjs ../../assets/redesign` (из `astro/`).
+- Баннеры главной (`b-*.webp`): `node scripts/banners.mjs ../../assets/banners`; у каждой картинки свой кадр для телефона (`CROP`).
 - Фото в шапке отделений `public/dept/photo/`: `node scripts/dept-photos.mjs ../../assets/dept-photos` (из `astro/`). Нет файла для отделения — шапка без фото, только иконка.
 - Запись: `specialisty.html?who=adult|kids&spec=…&address=…` (фильтры каталога), `kontakty.html?service=…#callback` (тема звонка).
 - Текстовые страницы старого сайта (пациентам, политика, лицензии, онлайн-консультация): `src/site/InfoPage.astro` + `src/data/pages.json`.

@@ -16,13 +16,14 @@ import { homeData } from '../site/home-data';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices, pediatr, dental, braces, labs, slides, price, docSlide, storyDocs, z, offerItems, stories, quick, bookMap, depts, cases, avg, quotes, quoteDoc, tel } = await homeData((rel) => fs.existsSync(path.join(process.cwd(), rel)));
+const { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices, pediatr, dental, braces, labs, slides, price, z, stories, quick, bookMap, depts, cases, avg, quotes, quoteDoc, tel } = await homeData((rel) => fs.existsSync(path.join(process.cwd(), rel)));
 ---
 <Layout page="home" title="ИмиджЛаб: многопрофильная клиника в Нижнем Новгороде" description="Многопрофильный медицинский центр ИмиджЛаб в Нижнем Новгороде: хирургия и стационар, кардиохирургия, стоматология, ЭКО, гинекология, урология, МРТ и КТ, детская клиника. Запись к врачу и цены.">
   <section class="c-wrap h-top" aria-label="Главное">
+    <div class="h-intro"><h1>Многопрофильная клиника в Нижнем Новгороде</h1><p>{CLINIC_DEPTS.length} направлений, операционный блок и стационар. Принимаем каждый день с 8:00 до 20:00.</p></div>
     <Stories client:idle stories={stories} />
     <div class="h-hero">
-      <HeroSlides client:load slides={slides} imgBase={img} />
+      <HeroSlides client:load slides={slides} imgBase={img} h1={false} />
       <form class="h-book c-card" data-book={JSON.stringify(bookMap)} action={pageHref('doctors')} method="get" aria-labelledby="h-book-t">
         <h2 id="h-book-t" class="h-book__t">Запись на приём</h2>
         <fieldset class="h-seg">
@@ -145,6 +146,9 @@ const { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices
 
 <style>
   .h-top { display: grid; gap: 20px; padding-top: 20px; grid-template-columns: minmax(0, 1fr); }
+  .h-intro { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 32px; }
+  .h-intro h1 { font-size: clamp(1.375rem, 1rem + 1.4vw, 2rem); line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+  .h-intro p { margin: 0; color: var(--c-muted); }
   .h-hero { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; }
   .h-book { display: flex; flex-direction: column; gap: 14px; padding: 24px; box-shadow: none; }
   .h-book__t { font-size: 1.5rem; }

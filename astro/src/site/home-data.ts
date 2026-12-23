@@ -33,62 +33,82 @@ export async function homeData(hasFile: (rel: string) => boolean) {
   const angio = priceOf('tsentr-kardiologii', /коронарограф/i);
   const stent = priceOf('tsentr-kardiologii', /стентирован.*коронарн/i);
 
-  // ---------- banner: the clinic as a whole first, then its main directions ----------
+  // ---------- banner ----------
   const scanTop = `${pageHref('scan')}#mri-ct`;
+  // The ten banners, their order and services come from the clinic's list of 23.12.2026. Prices are shown only where the clinic named them:
+  // ЭКО and МРТ are read from the price list, the yearly patronage (35 000 ₽) is not in the price list yet and stands as in that letter.
+  const eko = deptOffers('eko-v-imidzhlab').find((o) => /^ЭКО под ключ/i.test(o.name))?.price ?? 140000;
+  const brain = priceOf('diagnosticheskoe-otdelenie', /томография МРТ головного мозга/i) ?? 5500;
   const slides = [
-    { id: 'clinic', tab: 'Все направления', img: 'clinic', title: 'Многопрофильная клиника в Нижнем Новгороде', text: `${CLINIC_DEPTS.length} направлений для взрослых и детей: операции и стационар, кардиохирургия, стоматология, ЭКО, томография. Принимаем каждый день с 8:00 до 20:00.`, cta: 'Выбрать врача', href: pageHref('doctors'), cta2: 'Все отделения', href2: pageHref('services') },
-    joint && { id: 'surgery', tab: 'Хирургия', img: 'surgery', title: 'Операционный блок и стационар', text: `Абдоминальная хирургия, гинекология, урология, флебология, травматология. Замена тазобедренного сустава ${rub(joint)} без стоимости протеза.`, cta: 'Центр хирургии', href: deptHref('xirurgiya'), cta2: 'Замена суставов', href2: deptHref('travmatologiya-i-ortopediya') },
-    angio && stent && { id: 'cardio', tab: 'Кардиохирургия', img: 'cardio', title: 'Диагностика и стентирование сосудов сердца', text: `Коронарография ${rub(angio)}. Стентирование коронарной артерии ${rub(stent)} без стоимости стента.`, cta: 'Центр кардиохирургии', href: deptHref('tsentr-kardiologii'), cta2: 'Врачи-кардиологи', href2: book('Кардиолог') },
-    braces?.price && { id: 'braces', tab: 'ИмиджБрекетЛаб', img: 'dental', title: `Брекеты за ${rub(braces.price)}`, text: 'Установка металлической брекет-системы. План лечения и полную стоимость врач назовёт после осмотра.', cta: 'Выбрать ортодонта', href: book('Ортодонт'), cta2: 'Об ИмиджБрекетЛаб', href2: deptHref('ortodonticheskaya-klinika') },
-    pediatr && { id: 'kids', tab: 'ИмиджКроха', img: 'kids', title: 'Детская клиника «ИмиджКроха»', text: `Первичный приём педиатра ${rub(pediatr.price)}. Невролог, ЛОР, офтальмолог и стоматолог принимают здесь же.`, cta: 'Детские врачи', href: `${pageHref('doctors')}?kids=1`, cta2: 'Об отделении', href2: deptHref('imagekroha') },
-    { id: 'scan', tab: 'МРТ и КТ', img: 'mri', title: 'МРТ и КТ каждый день', text: `МРТ от ${rub(min('mri'))}, КТ от ${rub(min('ct'))}. Покажите на схеме тела, что нужно обследовать, и узнайте цену.`, cta: 'Выбрать исследование', href: scanTop, cta2: 'Как подготовиться', href2: `${pageHref('scan')}#prep` },
-  ].filter(Boolean) as any[];
+    { id: 'neuro', tab: 'Нейрохирургия', kicker: 'Центр нейрохирургии', title: 'Удаление грыжи позвоночника', text: 'Под контролем С-дуги', cta: 'О центре', href: deptHref('tsentr-nejrohirurgii'), cta2: 'Нейрохирурги', href2: book('Нейрохирург') },
+    { id: 'trauma', tab: 'Ортопедия', kicker: 'Центр травматологии и ортопедии', title: 'Диагностическая артроскопия', cta: 'О центре', href: deptHref('travmatologiya-i-ortopediya'), cta2: 'Травматологи', href2: book('Травматолог-ортопед') },
+    { id: 'cardio', tab: 'Кардиохирургия', kicker: 'Центр кардиохирургии', lines: ['Коронарография', 'Стентирование сосудов'], cta: 'О центре', href: deptHref('tsentr-kardiologii'), cta2: 'Кардиологи', href2: book('Кардиолог') },
+    { id: 'eko', tab: 'ЭКО', kicker: 'Центр ЭКО и генетической диагностики', title: 'ЭКО под ключ', price: rub(eko), cta: 'О центре', href: deptHref('eko-v-imidzhlab'), cta2: 'Репродуктологи', href2: book('Репродуктолог') },
+    { id: 'kosmo', tab: 'Косметология', kicker: 'Центр аппаратной косметологии', lines: ['Фотоомоложение', 'SMAS-лифтинг', 'Игольчатый RF-лифтинг'], cta: 'О центре', href: deptHref('kosmetologiya'), cta2: 'Косметологи', href2: book('Косметолог') },
+    { id: 'tomo', tab: 'Томография', kicker: 'Центр томографии', title: 'МРТ головного мозга', text: 'Аппарат 1,5 Тл', price: rub(brain), cta: 'Выбрать исследование', href: scanTop, cta2: 'Как подготовиться', href2: `${pageHref('scan')}#prep` },
+    { id: 'patronage', tab: 'ИмиджКроха', kicker: 'Детская клиника «ИмиджКроха»', title: 'Годовой патронаж новорождённых', price: rub(35000), cta: 'О клинике', href: deptHref('imagekroha'), cta2: 'Детские врачи', href2: `${pageHref('doctors')}?kids=1` },
+    { id: 'plastic', tab: 'Пластика', kicker: 'Клиника пластической хирургии', lines: ['Увеличение груди', 'Ринопластика', 'Блефаропластика'], cta: 'О клинике', href: deptHref('plasticheskaya-xirurgiya'), cta2: 'Пластические хирурги', href2: `${pageHref('doctors')}?q=${encodeURIComponent('Пластический хирург')}` },
+    { id: 'phleb', tab: 'Флебология', kicker: 'Центр флебологии', title: 'Лазерное лечение варикоза', cta: 'О центре', href: deptHref('flebologicheskoe-otdelenie'), cta2: 'Флебологи', href2: book('Флеболог') },
+    { id: 'gastro', tab: 'Гастроэнтерология', kicker: 'Гастроэнтерологический центр', title: 'ФГДС и колоноскопия во сне', text: 'Комфортная диагностика', cta: 'О центре', href: deptHref('gastroehnterolog'), cta2: 'Гастроэнтерологи', href2: book('Гастроэнтеролог') },
+  ].map((s) => ({ ...s, title: s.title ?? s.lines!.join(', '), img: `b-${s.id}` }));
 
   // ---------- stories ----------
   const price = (p: number | null) => (p == null ? '' : p === 0 ? 'бесплатно' : `от ${rub(p)}`);
-  const docSlide = (d: CDoc) => ({
-    kind: 'doctor' as const, img: d.photo, title: d.name, text: d.specs.slice(0, 2).join(', '),
-    facts: [d.since ? ['Стаж', `${2026 - d.since} ${yearsWord(2026 - d.since)}`] : null, d.price != null ? ['Приём врача', price(d.price)] : null].filter(Boolean) as [string, string][],
-    cta: 'Записаться', href: `${d.href}#booking`, cta2: 'О враче', href2: d.href,
-  });
-  const storyDocs = HOME_DOCTORS.slice(4).map((id) => byId.get(id)!).filter((d) => d?.photo);
   const z = (id: string) => zones.find((x) => x.id === id)!;
-  const offerItems = ['stomatologiya', 'diagnosticheskoe-otdelenie', 'kosmetologiya'].flatMap((id) => deptOffers(id).filter((o) => (o.price ?? 0) > 0).slice(0, 2)).slice(0, 5);
+  // The clinic's list of 23.12.2026: these eight directions, in this order, and nothing else. «Томография» is МРТ and КТ together.
+  const lead = (id: string) => CLINIC_DEPTS.find((d) => d.id === id)!.lead;
+  const priced = (rows: [string, number | null | undefined][]) => rows.flatMap(([name, p]) => (p ? [{ name, price: rub(p) }] : []));
+  const allPrices = (id: string) => ({ cta: 'Все цены', href: `${pageHref('prices')}?dept=${id}` });
+  const trauma = 'travmatologiya-i-ortopediya', plastic = 'plasticheskaya-xirurgiya', cosm = 'kosmetologiya';
   const stories = [
-    storyDocs.length && { id: 'doctors', title: 'Наши врачи', cover: storyDocs[0].photo, slides: storyDocs.map(docSlide) },
-    joint && angio && stent && { id: 'surgery', title: 'Хирургия', cover: `${img}/st-surgery.webp`, slides: [
-      { kind: 'photo', img: `${img}/surgery-m.webp`, title: 'Операционный блок и стационар', text: 'Плановые операции: хирургия, гинекология, урология, флебология, травматология.', cta: 'Центр хирургии', href: deptHref('xirurgiya'), cta2: 'Хирурги', href2: book('Хирург') },
-      { kind: 'prices', title: 'Цены на операции', items: [
-        { name: 'Замена тазобедренного сустава, без протеза', price: rub(joint) },
-        { name: 'Коронарография', price: rub(angio) },
-        { name: 'Стентирование коронарной артерии, без стента', price: rub(stent) },
-      ], cta: 'Все цены', href: pageHref('prices') },
+    { id: 'trauma', title: 'Травматология', cover: `${img}/st-trauma.webp`, slides: [
+      { kind: 'photo', img: `${img}/s-trauma.webp`, title: 'Травматология и ортопедия', text: lead(trauma), cta: 'О центре', href: deptHref(trauma), cta2: 'Травматологи', href2: book('Травматолог-ортопед') },
+      { kind: 'prices', title: 'Цены на операции', items: priced([
+        ['Артроскопия коленного сустава', priceOf(trauma, /диагностическая артроскопия коленного/i)],
+        ['Эндопротезирование коленного сустава', priceOf(trauma, /эндопротезирован.*коленн/i)],
+        ['Эндопротезирование тазобедренного, без протеза', joint],
+      ]), ...allPrices(trauma) },
     ] },
-    { id: 'mri', title: 'МРТ', cover: `${img}/st-mri.webp`, slides: [
-      { kind: 'photo', img: `${img}/mri-m.webp`, title: 'МРТ: 20–40 минут без облучения', text: 'Хорошо видны мозг, связки, хрящи, диски и внутренние органы.', cta: 'Выбрать область', href: scanTop, cta2: 'Все цены', href2: `${pageHref('scan')}#prices` },
+    { id: 'plastic', title: 'Пластическая хирургия', cover: `${img}/st-plastic.webp`, slides: [
+      { kind: 'photo', img: `${img}/s-plastic.webp`, title: 'Клиника пластической хирургии', text: lead(plastic), cta: 'О клинике', href: deptHref(plastic), cta2: 'Хирурги', href2: `${pageHref('doctors')}?q=${encodeURIComponent('Пластический хирург')}` },
+      { kind: 'prices', title: 'Цены на операции', items: priced([
+        ['Ринопластика', priceOf(plastic, /^ринопластика/i)],
+        ['Маммопластика подгрудным доступом', priceOf(plastic, /^маммопластика подгрудным/i)],
+        ['Блефаропластика верхнего века, одна сторона', priceOf(plastic, /^блефаропластика верхнего/i)],
+      ]), ...allPrices(plastic) },
+    ] },
+    { id: 'neuro', title: 'Нейрохирургия', cover: `${img}/st-neuro.webp`, slides: [
+      { kind: 'photo', img: `${img}/s-neuro.webp`, title: 'Центр нейрохирургии', text: lead('tsentr-nejrohirurgii'), cta: 'О центре', href: deptHref('tsentr-nejrohirurgii'), cta2: 'Нейрохирурги', href2: book('Нейрохирург') },
+      { kind: 'photo', img: `${img}/surgery-m.webp`, title: 'Эндоскопическое удаление грыжи диска', text: 'Разрез меньше 1 см, инструмент ведут под контролем рентгена. Большинство пациентов могут выписать в течение суток.', cta: 'Подробнее об операции', href: deptHref('tsentr-nejrohirurgii') },
+    ] },
+    { id: 'cardio', title: 'Кардиохирургия', cover: `${img}/st-cardio.webp`, slides: [
+      { kind: 'photo', img: `${img}/s-cardio.webp`, title: 'Центр кардиохирургии', text: lead('tsentr-kardiologii'), cta: 'О центре', href: deptHref('tsentr-kardiologii'), cta2: 'Кардиологи', href2: book('Кардиолог') },
+      { kind: 'prices', title: 'Цены в кардиохирургии', items: priced([['Коронарография', angio], ['Стентирование коронарной артерии, без стента', stent]]), ...allPrices('tsentr-kardiologii') },
+    ] },
+    { id: 'tomo', title: 'Томография', cover: `${img}/st-mri.webp`, slides: [
+      { kind: 'photo', img: `${img}/s-tomo.webp`, title: 'МРТ: 20–40 минут без облучения', text: 'Хорошо видны мозг, связки, хрящи, диски и внутренние органы.', cta: 'Выбрать область', href: scanTop, cta2: 'Все цены', href2: `${pageHref('scan')}#prices` },
       { kind: 'prices', title: 'Цены на МРТ', items: [z('head').mri[0], z('spine').mri[0], z('joints').mri[0]].filter(Boolean).map((s) => ({ name: s.name, price: rub(s.price) })), cta: 'Записаться', href: `${pageHref('contacts')}?service=${encodeURIComponent('МРТ')}#callback` },
+      { kind: 'photo', img: `${img}/body-ct.webp`, pos: '50% 0', title: 'КТ занимает 5–15 минут', text: 'Хорошо видны кости, лёгкие, камни и свежие травмы. Есть небольшая доза облучения.', cta: 'Цены и подготовка', href: pageHref('scan') },
+      { kind: 'prices', bg: `${img}/body-ct.webp`, pos: '50% 0', title: 'Цены на КТ', items: [z('chest').ct[0], z('head').ct[0], z('abdomen').ct[0]].filter(Boolean).map((s) => ({ name: s.name, price: rub(s.price) })), cta: 'Записаться', href: `${pageHref('contacts')}?service=${encodeURIComponent('КТ')}#callback` },
       { kind: 'photo', img: `${img}/body-mri.webp`, pos: '50% 0', title: 'Как подготовиться к МРТ', text: 'Снимите всё металлическое. Обязательно предупредите о кардиостимуляторе и имплантах.', cta: 'Подробнее о подготовке', href: `${pageHref('scan')}#prep` },
     ] },
-    { id: 'ct', title: 'КТ', cover: `${img}/st-ct.webp`, slides: [
-      { kind: 'photo', img: `${img}/body-ct.webp`, pos: '50% 0', title: 'КТ занимает 5–15 минут', text: 'Хорошо видны кости, лёгкие, камни и свежие травмы. Есть небольшая доза облучения.', cta: 'Цены и подготовка', href: pageHref('scan') },
-      { kind: 'prices', title: 'Цены на КТ', items: [z('chest').ct[0], z('head').ct[0], z('abdomen').ct[0]].filter(Boolean).map((s) => ({ name: s.name, price: rub(s.price) })), cta: 'Записаться', href: `${pageHref('contacts')}?service=${encodeURIComponent('КТ')}#callback` },
-    ] },
-    { id: 'dental', title: 'Стоматология', cover: `${img}/st-dental.webp`, slides: [
-      { kind: 'photo', img: `${img}/dental-m.webp`, title: 'Брекеты и лечение зубов', text: 'Ортодонты, терапевты, хирурги и ортопеды в одном отделении.', cta: 'Врачи-стоматологи', href: book('Стоматолог'), cta2: 'Об отделении', href2: deptHref('stomatologiya') },
-      { kind: 'prices', title: 'Цены в стоматологии', items: dental.slice(0, 4).map((i) => ({ name: i.name, price: rub(i.price) })), cta: 'Все цены', href: `${pageHref('prices')}?dept=stomatologiya` },
+    { id: 'kosmo', title: 'Косметология', cover: `${img}/st-kosmo.webp`, slides: [
+      { kind: 'photo', img: `${img}/s-kosmo.webp`, title: 'Аппаратная косметология', text: 'Фотоомоложение, SMAS-лифтинг, игольчатый RF-лифтинг.', cta: 'О центре', href: deptHref(cosm), cta2: 'Косметологи', href2: book('Косметолог') },
+      { kind: 'prices', title: 'Цены в косметологии', items: priced([
+        ['Фотоомоложение IPL, всё лицо', deptOffers(cosm).find((o) => /^фотоомоложение ipl/i.test(o.name))?.price],
+        ['Игольчатый RF-лифтинг лица', priceOf(cosm, /^микроигольчатый rf-лифтинг \(лицо\)/i)],
+        ['RF-лифтинг без игл, лицо и шея', priceOf(cosm, /^неинвазивный rf-лифтинг/i)],
+      ]), ...allPrices(cosm) },
     ] },
     { id: 'kids', title: 'ИмиджКроха', cover: `${img}/st-kids.webp`, slides: [
-      { kind: 'photo', img: `${img}/kids-m.webp`, pos: '50% 20%', title: 'Детская клиника «ИмиджКроха»', text: 'Педиатр и узкие детские специалисты.', cta: 'Детские врачи', href: `${pageHref('doctors')}?kids=1`, cta2: 'Об отделении', href2: deptHref('imagekroha') },
+      { kind: 'photo', img: `${img}/kids-m.webp`, pos: '50% 20%', title: 'Детская клиника «ИмиджКроха»', text: 'Педиатр и узкие детские специалисты.', cta: 'Детские врачи', href: `${pageHref('doctors')}?kids=1`, cta2: 'О клинике', href2: deptHref('imagekroha') },
       kidsPrices.length > 1 && { kind: 'prices', title: 'Первичный приём детских врачей', items: kidsPrices.slice(0, 4).map((i) => ({ name: i.name, price: rub(i.price) })), cta: 'Выбрать врача', href: `${pageHref('doctors')}?kids=1` },
     ].filter(Boolean) },
-    { id: 'labs', title: 'Анализы', cover: `${img}/st-lab.webp`, slides: [
-      { kind: 'photo', img: `${img}/lab.webp`, pos: '50% 20%', title: 'Собственная лаборатория', text: 'Сдать анализы можно на Казанском шоссе и на улице Новой.', cta: 'Найти анализ', href: pageHref('labs'), cta2: 'Результаты', href2: 'https://lk.ilab-clinic.ru/' },
-      { kind: 'prices', title: 'Частые анализы', items: labs.slice(0, 5).map((i) => ({ name: i.name, price: rub(i.price) })), cta: 'Все анализы', href: pageHref('labs') },
+    { id: 'dental', title: 'Имидж стоматология', cover: `${img}/st-dental.webp`, slides: [
+      { kind: 'photo', img: `${img}/dental-m.webp`, title: 'Брекеты и лечение зубов', text: 'Ортодонты, терапевты, хирурги и ортопеды в одном отделении.', cta: 'Врачи-стоматологи', href: book('Стоматолог'), cta2: 'Об отделении', href2: deptHref('stomatologiya') },
+      { kind: 'prices', title: 'Цены в стоматологии', items: dental.slice(0, 4).map((i) => ({ name: i.name, price: rub(i.price) })), ...allPrices('stomatologiya') },
     ] },
-    offerItems.length && { id: 'offers', title: 'Акции', cover: deptIconHref('kosmetologiya'), slides: [
-      { kind: 'prices', title: 'Специальные предложения', items: offerItems.map((o) => ({ name: o.name, price: rub(o.price) })), cta: 'Все предложения', href: `${base}/specialnye-predlogeniya.html` },
-    ] },
-  ].filter(Boolean) as Story[];
+  ] as Story[];
 
   const quick = [
     { href: pageHref('prices'), t: 'Услуги и цены', s: 'Поиск по прайсу', icon: 'M9 20V4h4.8a4.2 4.2 0 0 1 0 8.4H7M7 16h7.5' },
@@ -113,5 +133,5 @@ export async function homeData(hasFile: (rel: string) => boolean) {
   const quotes = reviews.filter((r) => r.rating === 5 && r.doctorId && r.text.length < 190).filter((r, i, arr) => arr.findIndex((x) => x.text === r.text || x.name === r.name || x.doctorId === r.doctorId) === i).slice(0, 3);
   const quoteDoc = (id: string | null) => (id ? doctors.find((d) => d.id === id) : null);
   const tel = (p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
-  return { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices, pediatr, dental, braces, labs, slides, price, docSlide, storyDocs, z, offerItems, stories, quick, bookMap, depts, cases, avg, quotes, quoteDoc, tel };
+  return { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices, pediatr, dental, braces, labs, slides, price, z, stories, quick, bookMap, depts, cases, avg, quotes, quoteDoc, tel };
 }

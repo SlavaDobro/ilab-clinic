@@ -3,13 +3,13 @@
   // Nothing plays or advances by itself. Groups are a native scroll-snap track (swipe), slides change by tap, buttons or arrow keys.
   // A slide can later carry a `video` instead of a picture: the clinic has no recordings yet.
   import { onMount, tick } from 'svelte';
-  export interface Slide { kind: 'photo' | 'doctor' | 'prices'; img?: string | null; pos?: string; title: string; text?: string; facts?: [string, string][]; items?: { name: string; price: string }[]; cta: string; href: string; cta2?: string; href2?: string }
+  export interface Slide { kind: 'photo' | 'doctor' | 'prices'; img?: string | null; bg?: string; pos?: string; title: string; text?: string; facts?: [string, string][]; items?: { name: string; price: string }[]; cta: string; href: string; cta2?: string; href2?: string }
   export interface Story { id: string; title: string; cover: string; slides: Slide[] }
   let { stories }: { stories: Story[] } = $props();
 
   let dlg: HTMLDialogElement;
   let track: HTMLElement;
-  let open = $state(false);
+  let open = $state(false);  // follows dlg.open: the close event is late on a slow phone and must not empty a story opened again
   let g = $state(0);
   // svelte-ignore state_referenced_locally
   let at = $state(stories.map(() => 0));
@@ -72,12 +72,12 @@
 </ul>
 
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<dialog class="sv" bind:this={dlg} aria-label="Истории клиники" {onkeydown} onclose={() => (open = false)} onclick={(e) => { if (e.target === dlg || e.target === track) dlg.close(); }}>
+<dialog class="sv" bind:this={dlg} aria-label="Истории клиники" {onkeydown} onclose={() => (open = dlg.open)} onclick={(e) => { if (e.target === dlg || e.target === track) dlg.close(); }}>
   {#if open}
     <div class="sv-track" bind:this={track} {onscroll}>
       {#each stories as s, i (s.id)}
         {@const sl = s.slides[at[i]]}
-        {@const bg = sl.kind === 'photo' ? sl.img : sl.kind === 'prices' ? s.slides.find((x) => x.kind === 'photo')?.img : null}
+        {@const bg = sl.kind === 'photo' ? sl.img : sl.kind === 'prices' ? (sl.bg ?? s.slides.find((x) => x.kind === 'photo')?.img) : null}
         <section class="sv-card" class:is-cur={i === g} inert={i !== g} aria-label={s.title} data-kind={sl.kind}>
           {#if bg}<img class="sv-bg" src={bg} alt="" style:object-position={sl.pos ?? '50% 50%'} />{/if}
           {#if sl.kind === 'doctor'}<div class="sv-doc">{#if sl.img}<img src={sl.img} alt="" />{/if}</div>{/if}
@@ -107,10 +107,10 @@
 </dialog>
 
 <style>
-  .st { list-style: none; display: flex; gap: clamp(8px, 1.4vw, 20px); margin-inline: calc(-1 * var(--c-gutter)); padding: 4px var(--c-gutter) !important; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: var(--c-gutter); }
+  .st { list-style: none; display: flex; gap: clamp(4px, 0.8vw, 12px); margin-inline: calc(-1 * var(--c-gutter)); padding: 4px var(--c-gutter) !important; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: var(--c-gutter); }
   .st::-webkit-scrollbar { display: none; }
   .st li { flex: none; }
-  .st-b { display: grid; justify-items: center; gap: 8px; width: 92px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .st-b { display: grid; justify-items: center; gap: 8px; width: 112px; padding: 0; border: 0; background: none; cursor: pointer; }
   .st-b:focus-visible { outline-offset: 2px; border-radius: 16px; }
   .st-c { position: relative; display: block; width: 76px; height: 76px; padding: 6px; }
   .st-c svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-86deg); }
@@ -121,7 +121,7 @@
   .st-b:active .st-c { transform: scale(0.96); }
   .st-c { transition: transform 0.15s ease-out; }
   @media (hover: hover) { .st-b:hover .st-t { color: var(--c-brand); } }
-  @media (max-width: 760px) { .st-b { width: 78px; } .st-c { width: 68px; height: 68px; } .st-t { font-size: 0.8125rem; } }
+  @media (max-width: 760px) { .st-b { width: 110px; } .st-c { width: 68px; height: 68px; } .st-t { font-size: 0.8125rem; } }
 
   :global(html:has(dialog.sv[open])) { overflow: hidden; scrollbar-gutter: stable; }
   .sv { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; color: var(--c-ink); }
