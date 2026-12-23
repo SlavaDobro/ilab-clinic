@@ -33,40 +33,48 @@ const extra = [
 ];
 const topAddrs = addresses.filter((a) => a.main);
 const footAddrs = [
-  { title: 'ИмиджЛаб', list: addresses.filter((a) => !a.dental) },
-  { title: 'Имидж Стоматология', list: addresses.filter((a) => a.dental) },
+  { id: 'lab', title: 'Клиники ИмиджЛаб', list: addresses.filter((a) => !a.dental) },
+  { id: 'dent', title: 'Имидж Стоматология', list: addresses.filter((a) => a.dental) },
 ];
 const LIVE = 'https://ilab-clinic.ru';
-// The old footer's menu in full; «Новости» and payment are still served by the current site.
-const footMenu = [
-  { href: pageHref('doctors'), label: 'Специалисты' },
-  { href: pageHref('prices'), label: 'Услуги и цены' },
-  { href: pageHref('labs'), label: 'Анализы' },
-  { href: `${base}/specialnye-predlogeniya.html`, label: 'Акции' },
-  { href: pageHref('reviews'), label: 'Отзывы' },
-  { href: `${LIVE}/novosti.html`, label: 'Новости' },
-  { href: `${base}/patsientam.html`, label: 'Полезная информация' },
-  { href: `${base}/partnery.html`, label: 'Партнёры' },
-  { href: `${base}/licenzii.html`, label: 'Лицензии' },
-  { href: `${base}/konferenc-zal.html`, label: 'Конференц-зал' },
-  { href: `${base}/vakansii.html`, label: 'Вакансии' },
-  { href: pageHref('contacts'), label: 'Контакты' },
-  { href: `${base}/policy.html`, label: 'Политика конфиденциальности' },
+// The old footer's menu in full, sorted by what people look for; «Новости» and payment are still served by the current site.
+const footLists = [
+  { id: 'menu', title: 'Разделы', list: [
+    { href: pageHref('doctors'), label: 'Специалисты' },
+    { href: pageHref('services'), label: 'Все отделения' },
+    { href: pageHref('prices'), label: 'Услуги и цены' },
+    { href: pageHref('labs'), label: 'Анализы' },
+    { href: pageHref('scan'), label: 'МРТ и КТ' },
+    { href: `${base}/specialnye-predlogeniya.html`, label: 'Акции' },
+    { href: pageHref('reviews'), label: 'Отзывы' },
+    { href: pageHref('contacts'), label: 'Контакты' },
+  ] },
+  { id: 'help', title: 'Пациентам', list: [
+    ...oms,
+    { href: `${pageHref('scan')}#prep`, label: 'Подготовка к МРТ и КТ' },
+    { href: `${base}/online-consult.html`, label: 'Онлайн-консультация' },
+    { href: `${LIVE}/oplata.html`, label: 'Онлайн-оплата' },
+    { href: `${base}/patsientam.html`, label: 'Полезная информация' },
+  ] },
+  { id: 'about', title: 'О клинике', list: [
+    { href: `${LIVE}/novosti.html`, label: 'Новости' },
+    { href: `${base}/licenzii.html`, label: 'Лицензии' },
+    { href: `${base}/partnery.html`, label: 'Партнёры' },
+    { href: `${base}/vakansii.html`, label: 'Вакансии' },
+    { href: `${base}/konferenc-zal.html`, label: 'Конференц-зал' },
+  ] },
 ];
-const footHelp = [
-  ...oms,
-  { href: pageHref('scan'), label: 'МРТ и КТ' },
-  { href: `${pageHref('scan')}#prep`, label: 'Как подготовиться к МРТ и КТ' },
-  { href: `${base}/online-consult.html`, label: 'Онлайн-консультация' },
-  { href: `${LIVE}/oplata.html`, label: 'Онлайн-оплата' },
-  { href: 'https://lk.ilab-clinic.ru/', label: 'Результаты анализов в личном кабинете' },
-];
+const footDepts = [...CLINIC_DEPTS, ...OTHER_DEPTS].map((d) => ({ href: d.id === 'laboratornye-issledovaniya' ? pageHref('labs') : deptHref(d.id), label: d.name }));
+// The clinic's own sites, named after their page titles.
 const footSites = [
-  { href: 'https://vk.com/ilab_clinic', label: 'ВКонтакте' },
-  { href: 'https://istom.ru', label: 'Имидж Стоматология' },
-  { href: 'https://ikroha.ru', label: 'ИмиджКроха' },
-  { href: 'https://dental-ilab.ru', label: 'Галерея 32' },
+  { host: 'istom.ru', label: 'Имидж Стоматология' },
+  { host: 'ikroha.ru', label: 'ИмиджКроха' },
+  { host: 'eko-ilab.ru', label: 'Женское здоровье и ЭКО' },
+  { host: 'plastica-ilab.ru', label: 'Пластическая хирургия' },
+  { host: 'gastro-ilab.ru', label: 'Гастроэнтерология' },
+  { host: 'dental-ilab.ru', label: 'Галерея 32' },
 ];
+const CHEVRON = 'm7 10 5 5 5-5';
 const telOf = (p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
 // Set before the first paint, so a visitor who chose the version for the visually impaired never sees the usual one flash.
 const VISION_BOOT = "try{var s=JSON.parse(localStorage.getItem('ilab-vision')||'null');if(s){var r=document.documentElement;r.dataset.vi='on';for(var k in s)r.setAttribute('data-vi-'+k,s[k])}}catch(e){}";
@@ -86,6 +94,7 @@ const cur = (k: string) => (k && k === page ? 'page' : undefined);
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap" />
+    <noscript><style is:inline>.c-body .c-fold .c-fold__in { grid-template-rows: 1fr !important; visibility: visible !important; }</style></noscript>
   </head>
   <body class="c-body" data-page={page}>
     <a class="c-skip" href="#main">Перейти к содержимому</a>
@@ -142,37 +151,53 @@ const cur = (k: string) => (k && k === page ? 'page' : undefined);
 
     <footer class="c-footer">
       <div class="c-wrap">
-        <div class="c-footer__grid">
-          {footAddrs.map((g, i) => (
-            <section aria-labelledby={`cf-addr${i}`}>
-              <h2 id={`cf-addr${i}`}>{g.title}</h2>
-              <ul>{g.list.map((a) => <li class="c-footer__addr"><a href={`${pageHref('contacts')}#addr-${a.id}`}><b>{a.title}</b></a><a class="c-num" href={telOf(a.phone)}>{a.phone}</a></li>)}</ul>
-              <p class="c-footer__hours">Ежедневно, 8:00–20:00</p>
-            </section>
-          ))}
-          <nav aria-labelledby="cf-menu">
-            <h2 id="cf-menu">Меню</h2>
-            <ul>{footMenu.map((x) => <li><a href={x.href}>{x.label}</a></li>)}</ul>
-          </nav>
-          <div class="c-footer__stack">
-            <nav aria-labelledby="cf-help">
-              <h2 id="cf-help">Пациентам</h2>
-              <ul>{footHelp.map((x) => <li><a href={x.href}>{x.label}</a></li>)}</ul>
-            </nav>
-            <nav aria-labelledby="cf-sites">
-              <h2 id="cf-sites">Наши сайты и соцсети</h2>
-              <ul>{footSites.map((x) => <li><a href={x.href} target="_blank" rel="noopener">{x.label}</a></li>)}</ul>
-            </nav>
+        <div class="c-footer__top">
+          <div class="c-footer__card">
+            <img src={`${base}/brand/logo-imidzhlab.png`} width="480" height="107" alt="ИмиджЛаб" loading="lazy" />
+            <p>Многопрофильная клиника в Нижнем Новгороде. Принимаем каждый день с 8:00 до 20:00.</p>
+            <a class="c-call c-footer__tel" href={PHONE_HREF} data-hours><b>{PHONE}</b><span class="c-call__st">Ежедневно 8:00–20:00</span></a>
+            <div class="c-footer__do">
+              <a class="c-btn c-btn--primary" href={pageHref('doctors')}>Записаться к врачу</a>
+              <a class="c-btn c-btn--soft" href="https://lk.ilab-clinic.ru/">Результаты анализов</a>
+            </div>
+          </div>
+          <div class="c-footer__main">
+            <div class="c-footer__addrs">
+              {footAddrs.map((g) => (
+                <section class={`c-footer__place c-footer__place--${g.id}`} aria-labelledby={`cf-${g.id}`}>
+                  <h2 id={`cf-${g.id}`}>{g.title}</h2>
+                  <ul>{g.list.map((a) => <li><a class="c-footer__where" href={`${pageHref('contacts')}#addr-${a.id}`}>{a.title}</a><a class="c-num" href={telOf(a.phone)}>{a.phone}</a></li>)}</ul>
+                </section>
+              ))}
+            </div>
+            <div class="c-footer__lists">
+              {footLists.map((g) => (
+                <nav class="c-fold" data-open="false" aria-labelledby={`cf-${g.id}`}>
+                  <h2 id={`cf-${g.id}`}><span>{g.title}</span><button type="button" data-fold aria-expanded="false" aria-controls={`cf-${g.id}-l`}>{g.title}<svg viewBox="0 0 24 24" aria-hidden="true"><path d={CHEVRON} /></svg></button></h2>
+                  <div class="c-fold__in" id={`cf-${g.id}-l`}><ul>{g.list.map((x) => <li><a href={x.href}>{x.label}</a></li>)}</ul></div>
+                </nav>
+              ))}
+            </div>
           </div>
         </div>
-        <nav class="c-footer__deps" aria-labelledby="cf-dep">
-          <h2 id="cf-dep"><a href={pageHref('services')}>Отделения</a></h2>
-          <ul>{[...CLINIC_DEPTS, ...OTHER_DEPTS].map((d) => <li><a href={d.id === 'laboratornye-issledovaniya' ? pageHref('labs') : deptHref(d.id)}>{d.name}</a></li>)}</ul>
+        <nav class="c-fold c-footer__deps" data-open="false" aria-labelledby="cf-dep">
+          <h2 id="cf-dep"><span>Отделения</span><button type="button" data-fold aria-expanded="false" aria-controls="cf-dep-l">Отделения<svg viewBox="0 0 24 24" aria-hidden="true"><path d={CHEVRON} /></svg></button></h2>
+          <div class="c-fold__in" id="cf-dep-l"><ul>{footDepts.map((x) => <li><a href={x.href}>{x.label}</a></li>)}</ul></div>
+        </nav>
+        <nav class="c-fold c-footer__sites" data-open="false" aria-labelledby="cf-sites">
+          <h2 id="cf-sites"><span>Сайты наших клиник</span><button type="button" data-fold aria-expanded="false" aria-controls="cf-sites-l">Сайты наших клиник<svg viewBox="0 0 24 24" aria-hidden="true"><path d={CHEVRON} /></svg></button></h2>
+          <div class="c-fold__in" id="cf-sites-l"><ul>{footSites.map((x) => <li><a href={`https://${x.host}`} target="_blank" rel="noopener"><b>{x.label}</b><span>{x.host}</span></a></li>)}</ul></div>
         </nav>
         <div class="c-footer__legal">
-          <button type="button" class="c-footer__vi" data-vi-open aria-pressed="false" aria-controls="vi-panel">Версия для слабовидящих</button>
-          <p class="c-footer__warn">Имеются противопоказания, необходима консультация специалиста.</p>
-          <p>ООО «ИмиджЛаб», Нижний Новгород. Цены на сайте справочные, точную стоимость уточняйте у администратора.</p>
+          <div class="c-footer__note">
+            <p class="c-footer__warn">Имеются противопоказания, необходима консультация специалиста.</p>
+            <p>ООО «ИмиджЛаб», Нижний Новгород. Цены на сайте справочные, точную стоимость уточняйте у администратора.</p>
+            <p><a href={`${base}/policy.html`}>Политика конфиденциальности</a></p>
+          </div>
+          <div class="c-footer__tools">
+            <a class="c-footer__tool" href="https://vk.com/ilab_clinic" target="_blank" rel="noopener">Мы во ВКонтакте</a>
+            <button type="button" class="c-footer__tool" data-vi-open aria-pressed="false" aria-controls="vi-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={EYE} /><circle cx="12" cy="12" r="3" /></svg>Версия для слабовидящих</button>
+          </div>
         </div>
       </div>
     </footer>
@@ -244,6 +269,12 @@ const cur = (k: string) => (k && k === page ? 'page' : undefined);
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
+
+  // Footer lists fold on phones (c.css shows the buttons only there); without scripts <noscript> in the head keeps them open.
+  document.querySelectorAll<HTMLButtonElement>('[data-fold]').forEach((b) => {
+    const set = (on: boolean) => { b.setAttribute('aria-expanded', String(on)); b.closest<HTMLElement>('.c-fold')!.dataset.open = String(on); };
+    b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
+  });
 
   // Open now? The clinics work daily 8:00–20:00 (Nizhny Novgorod, Moscow time).
   const clock = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' });
