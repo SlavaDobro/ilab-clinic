@@ -43,6 +43,8 @@ const minutesWord = plural(about.minutes, 'минуту', 'минуты', 'ми�
 const offers = deptOffers(d.id);
 const icon = fs.existsSync(path.join(process.cwd(), DEPT_ICON_FILE(d.id))) ? deptIconHref(d.id) : null;
 const photo = fs.existsSync(path.join(process.cwd(), DEPT_PHOTO_FILE(d.id)));
+// Which part of the photo stays in view when the panel is narrow; the default (62% 50%) is in the styles.
+const PHOTO_POS: Record<string, string> = { urologiya: '88% 50%' };
 const lead = CLINIC_DEPTS.find((x) => x.id === d.id)?.lead;
 const ba = (BEFORE_AFTER[d.id] ?? []).filter((x) => fs.existsSync(path.join(process.cwd(), 'public', 'ba', x.file + '.webp')));
 const others = CLINIC_DEPTS.filter((x) => x.id !== d.id);
@@ -89,7 +91,7 @@ const SHOW_DOCS = 8;
       <div class="cd-hero__media" aria-hidden="true">
         <picture class="cd-hero__photo">
           <source media="(max-width: 640px)" srcset={deptPhotoHref(d.id, true)} width="760" height="420" />
-          <img src={deptPhotoHref(d.id)} width="1200" height="800" alt="" fetchpriority="high" />
+          <img src={deptPhotoHref(d.id)} width="1200" height="800" alt="" fetchpriority="high" style={PHOTO_POS[d.id] && `object-position: ${PHOTO_POS[d.id]}`} />
         </picture>
         {icon && <div class="cd-hero__art"><img src={icon} width="160" height="160" alt="" /></div>}
       </div>
