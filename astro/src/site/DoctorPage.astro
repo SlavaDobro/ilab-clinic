@@ -1,6 +1,7 @@
 ---
 // Doctor page, one template for every doctor (rendered by src/pages/[slug].astro at /<doctor-id>.html).
-// Portrait, name, facts, the week and the place of work in the head; then the wide «Онлайн-запись» block, reviews, bio and «Похожие врачи».
+// Portrait, name, facts, the week and the place of work in the head; then the wide «Онлайн-запись» block, bio,
+// education, accreditation, reviews and «Похожие врачи» (the order the client asked for on 24.12.2026).
 // The booking block (#booking) is where the clinic's widget goes, each doctor has their own code: src/data/booking-widgets.json,
 //   "doctors": { "<doctor id>": "<widget html>" }. A doctor with a code shows the widget. Without one, "mode" decides:
 //   "demo" shows sample times (marked as a sample), anything else shows the phone and the link to the clinic's schedule.
@@ -51,10 +52,10 @@ const similar = [
 ].filter((d, i, arr) => arr.findIndex((x) => x.id === d.id) === i).toSorted((a, b) => Number(!!b.photo) - Number(!!a.photo)).slice(0, 4);
 
 const sections = [
-  shownReviews.length ? { id: 'reviews', label: 'Отзывы' } : null,
   bio.length ? { id: 'about', label: 'О враче' } : null,
   education.length ? { id: 'education', label: 'Образование' } : null,
   doctor.accreditation.length ? { id: 'accreditation', label: 'Аккредитация' } : null,
+  shownReviews.length ? { id: 'reviews', label: 'Отзывы' } : null,
   similar.length ? { id: 'similar', label: 'Похожие врачи' } : null,
 ].filter(Boolean) as { id: string; label: string }[];
 ---
@@ -141,26 +142,6 @@ const sections = [
         </nav>
       )}
 
-      {shownReviews.length > 0 && rating && (
-        <section class="cdp-sec" aria-labelledby="reviews">
-          <div class="cdp-sec__head">
-            <h2 id="reviews" class="c-h2">Отзывы</h2>
-            <p class="cdp-score"><b class="c-num">{ratingText(rating.avg)}</b> из 5, {rating.count} {reviewsWord(rating.count)}</p>
-          </div>
-          {topics.length > 0 && <ul class="cdp-topics" aria-label="Что отмечают пациенты">{topics.map((t) => <li><a class="c-chip" href={`${reviewsHref}&topic=${t.id}`}>{t.title}<span class="cdp-topics__n c-num">{t.count}</span></a></li>)}</ul>}
-          <ul class="cdp-reviews">
-            {shownReviews.map((r) => (
-              <li class="cdp-review">
-                <p class="cdp-review__by"><b>{r.name}</b> <time datetime={r.date}>{formatDate(r.date)}</time></p>
-                  <p class="cdp-review__stars"><span class="c-stars" style={`--v:${r.rating / 5}`} aria-hidden="true" /><span class="c-sr">Оценка {r.rating} из 5</span></p>
-                  <p>{r.text}</p>
-              </li>
-            ))}
-          </ul>
-          <a class="c-btn c-btn--line" href={reviewsHref}>Все {rating.count} {reviewsWord(rating.count)} о враче</a>
-        </section>
-      )}
-
       {bio.length > 0 && (
         <section class="cdp-sec" aria-labelledby="about">
           <h2 id="about" class="c-h2">О враче</h2>
@@ -181,6 +162,26 @@ const sections = [
           <ul class="cdp-list">{doctor.accreditation.map((s) => <li>{s}</li>)}</ul>
         </details>
       )}
+      {shownReviews.length > 0 && rating && (
+        <section class="cdp-sec" aria-labelledby="reviews">
+          <div class="cdp-sec__head">
+            <h2 id="reviews" class="c-h2">Отзывы</h2>
+            <p class="cdp-score"><b class="c-num">{ratingText(rating.avg)}</b> из 5, {rating.count} {reviewsWord(rating.count)}</p>
+          </div>
+          {topics.length > 0 && <ul class="cdp-topics" aria-label="Что отмечают пациенты">{topics.map((t) => <li><a class="c-chip" href={`${reviewsHref}&topic=${t.id}`}>{t.title}<span class="cdp-topics__n c-num">{t.count}</span></a></li>)}</ul>}
+          <ul class="cdp-reviews">
+            {shownReviews.map((r) => (
+              <li class="cdp-review">
+                <p class="cdp-review__by"><b>{r.name}</b> <time datetime={r.date}>{formatDate(r.date)}</time></p>
+                  <p class="cdp-review__stars"><span class="c-stars" style={`--v:${r.rating / 5}`} aria-hidden="true" /><span class="c-sr">Оценка {r.rating} из 5</span></p>
+                  <p>{r.text}</p>
+              </li>
+            ))}
+          </ul>
+          <a class="c-btn c-btn--line" href={reviewsHref}>Все {rating.count} {reviewsWord(rating.count)} о враче</a>
+        </section>
+      )}
+
       <p class="c-warn">Имеются противопоказания, необходима консультация специалиста.</p>
     </div>
   </div>
@@ -259,7 +260,12 @@ const sections = [
   .cdp-list li { padding-left: 18px; position: relative; }
   .cdp-list li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 7px; height: 7px; border-radius: 50%; background: var(--c-brand-soft-2); }
   .cdp-details { padding: 4px 24px; border-radius: var(--c-r-card); background: var(--c-surface); scroll-margin-top: calc(var(--c-header-h) + 16px); }
-  .cdp-details summary { min-height: 60px; display: flex; align-items: center; font-weight: 600; font-size: 1.125rem; cursor: pointer; }
+  .cdp-details + .cdp-details { margin-top: -28px; }
+  .cdp-details summary { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 600; font-size: 1.125rem; cursor: pointer; }
+  .cdp-details summary::-webkit-details-marker { display: none; }
+  .cdp-details summary::after { content: ''; flex: none; width: 9px; height: 9px; margin: -5px 6px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .cdp-details[open] summary::after { margin-top: 5px; transform: rotate(225deg); }
+  @media (hover: hover) { .cdp-details summary:hover { color: var(--c-brand); } }
   .cdp-details[open] { padding-bottom: 20px; }
   .cdp-details .cdp-list { font-size: 0.9375rem; }
 
