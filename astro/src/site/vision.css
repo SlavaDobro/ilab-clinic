@@ -82,3 +82,6 @@ html[data-vi='on'] body.c-body .st-t { white-space: nowrap; font-size: 1rem !imp
 }
 html[data-vi='on'] body.c-body.c-body input[type='checkbox'] { border: 2px solid var(--vi-fg) !important; }
 html[data-vi='on'] body.c-body.c-body input[type='checkbox']:checked { background-color: var(--vi-fg) !important; }
+html[data-vi='on'] body.c-body.c-body .cdp-week__bar { border: 1px solid var(--vi-fg) !important; }
+html[data-vi='on'] body.c-body.c-body .cdp-week__bar i { background-color: var(--vi-fg) !important; }
+html[data-vi='on'] .cdp-week { grid-template-columns: repeat(auto-fit, minmax(3rem, 1fr)); }

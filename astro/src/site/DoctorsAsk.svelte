@@ -79,7 +79,7 @@
   type Part = 'morning' | 'day' | 'evening';
   type PriceF = 'free' | '2000' | '3000';
   type Manual = { who?: Who; group?: string; address?: string; day?: string; spec?: string; gender?: 'f' | 'm'; part?: Part; exp?: number; price?: PriceF; rated?: boolean; degree?: boolean };
-  type Sort = 'soon' | 'rating' | 'exp' | 'price';
+  type Sort = 'name' | 'soon' | 'rating' | 'exp' | 'price';
 
   // The page is built once and opened on any day: nearest days and times are counted again from the visitor's clock.
   let now = $state(0);
@@ -89,7 +89,7 @@
   const free = (d: CDoc, picked: string) => { const i = days.indexOf(picked); return i < 0 ? { at: d.at, times: d.times } : { at: i, times: d.near[i] ?? [] }; };
   let phrase = $state('');
   let manual = $state<Manual>({});
-  let sort = $state<Sort>('soon');
+  let sort = $state<Sort>('name');
   let shown = $state(pageSize);
   let reduce = $state(false);
   let specQ = $state('');
@@ -135,6 +135,8 @@
   // «Ближайшее время» first; doctors with a photo go ahead of those without.
   const when = (d: CDoc) => d.at * 10000 + Number((d.times[0] ?? '23:59').replace(':', '')) + (d.photo ? 0 : 5000);
   const SORTS: Record<Sort, { label: string; fn: (a: CDoc, b: CDoc) => number }> = {
+    // The clinic's choice (24.12.2026): the same alphabetical order every day; the rest is picked by hand.
+    name: { label: 'По алфавиту', fn: (a, b) => a.name.localeCompare(b.name, 'ru') },
     soon: { label: 'Ближайшее время', fn: (a, b) => when(a) - when(b) },
     rating: { label: 'Высокий рейтинг', fn: (a, b) => (b.rating?.avg ?? 0) - (a.rating?.avg ?? 0) || (b.rating?.count ?? 0) - (a.rating?.count ?? 0) || when(a) - when(b) },
     exp: { label: 'Больше опыта', fn: (a, b) => years(b) - years(a) || when(a) - when(b) },
@@ -391,7 +393,7 @@
           {#if chips.length}<button type="button" class="dk-reset" onclick={resetAll}>Сбросить всё</button>{/if}
           <div class="dk-pick dk-pick--sort">
             <button type="button" class="dk-sortbtn" aria-expanded={pop === 'sort'} aria-controls="dk-pop-sort" onclick={(e) => togglePop('sort', e.currentTarget)}>
-              <span>Сначала <b>{SORTS[sort].label.toLowerCase()}</b></span>{@render chev()}
+              <span>Порядок: <b>{SORTS[sort].label.toLowerCase()}</b></span>{@render chev()}
             </button>
             {#if pop === 'sort'}
               <div class="dk-pop dk-pop--end" id="dk-pop-sort" role="dialog" aria-label="Порядок врачей" in:fly={{ y: -6, duration: reduce ? 0 : 180, easing: cubicOut }}>

@@ -9,6 +9,9 @@ export interface DemoDay { state: 'free' | 'full' | 'off'; hours: string; times:
 const DOW = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
 const LINE = /^((?:(?:пн|вт|ср|чт|пт|сб|вс)[\s.,:]*)+)(?:[сc]\s*)?(\d{1,2})[-:](\d{2})\s*до\s*(\d{1,2})[-:](\d{2})/i;
 
+/** The old site sometimes keeps education under the schedule: such lines are not hours. */
+export const isHours = (line: string) => LINE.test(line.trim());
+
 /** null: the clinic gives no schedule for this doctor, so nothing may be called a day off. */
 export function weekOf(schedule: string[]): Week | null {
   const week: Week = Array(7).fill(null);
@@ -29,7 +32,7 @@ export const clockOf = (now: number) => new Date(now + MSK).toISOString().slice(
 export const dayDate = (n: number) => new Date(n * 86_400_000);
 export const dayId = (n: number) => dayDate(n).toISOString().slice(0, 10);
 
-const short = (t: number) => `${Math.floor(t / 60)}:${pad(t % 60)}`;
+export const short = (t: number) => `${Math.floor(t / 60)}:${pad(t % 60)}`;
 function hash(s: string) { let h = 7; for (const c of s) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0; return (h ^ (h >>> 13)) >>> 0; }
 
 /** DEMO ONLY: made-up free times of one day. The clinic's booking widget replaces them. */

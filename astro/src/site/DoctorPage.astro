@@ -1,6 +1,6 @@
 ---
 // Doctor page, one template for every doctor (rendered by src/pages/[slug].astro at /<doctor-id>.html).
-// Portrait, name and the facts a patient compares, the wide «Онлайн-запись» block, reviews, bio, schedule, and «Похожие врачи».
+// Portrait, name, facts, the week and the place of work in the head; then the wide «Онлайн-запись» block, reviews, bio and «Похожие врачи».
 // The booking block (#booking) is where the clinic's widget goes, each doctor has their own code: src/data/booking-widgets.json,
 //   "doctors": { "<doctor id>": "<widget html>" }. A doctor with a code shows the widget. Without one, "mode" decides:
 //   "demo" shows sample times (marked as a sample), anything else shows the phone and the link to the clinic's schedule.
@@ -11,7 +11,7 @@ import CBooking from './CBooking.svelte';
 import DocPortrait from './DocPortrait.astro';
 import { RESERVE, bookingHref, pageHref, deptHref, yearsWord, topicCounts, initials, cVisitPrice, specList, compactDoctors, PHONE, PHONE_HREF } from './data';
 import { doctorById, doctorPhoto, roleLine, deptName, addressById, doctorSince, rub } from '../lib/data';
-import { weekOf } from '../lib/schedule';
+import { weekOf, isHours, short } from '../lib/schedule';
 import widgets from '../data/booking-widgets.json';
 import { reviewsFor, ratingFor, reviewsWord, ratingText, formatDate, CLINIC_RATING } from '../lib/reviews';
 
@@ -37,7 +37,11 @@ const week = weekOf(doctor.schedule);
 const demo = !widget && widgets.mode === 'demo';
 const ownSchedule = bookingHref(doctor.id);
 
-const schedule = doctor.schedule.map((s) => s.replace(/(\d{2})-(\d{2})/g, (_, h, m) => `${+h}:${m}`).replace(/\bc\b/g, 'с'));
+// The week in the head: a column per day, the bar shows the hours on the clinic's day (every doctor works between 8:00 and 20:00).
+const OPEN = 8 * 60, CLOSE = 20 * 60;
+const pct = (t: number) => `${((t - OPEN) / (CLOSE - OPEN)) * 100}%`;
+const days = week && [['Пн', 1], ['Вт', 2], ['Ср', 3], ['Чт', 4], ['Пт', 5], ['Сб', 6], ['Вс', 0]].map(([name, i]) => ({ name, hours: week[i as number] }));
+const education = [...doctor.education, ...doctor.schedule.filter((s) => !isHours(s))];
 // «Похожие врачи»: same first specialty word, then same department; doctors with photos first.
 const pool = await compactDoctors(360);
 const key = (specs[0] ?? '').toLowerCase().split(/[-\s]/).find((w) => w.length > 4) ?? '';
@@ -49,8 +53,7 @@ const similar = [
 const sections = [
   shownReviews.length ? { id: 'reviews', label: 'Отзывы' } : null,
   bio.length ? { id: 'about', label: 'О враче' } : null,
-  doctor.schedule.length ? { id: 'schedule', label: 'График' } : null,
-  doctor.education.length ? { id: 'education', label: 'Образование' } : null,
+  education.length ? { id: 'education', label: 'Образование' } : null,
   doctor.accreditation.length ? { id: 'accreditation', label: 'Аккредитация' } : null,
   similar.length ? { id: 'similar', label: 'Похожие врачи' } : null,
 ].filter(Boolean) as { id: string; label: string }[];
@@ -86,6 +89,27 @@ const sections = [
           <a class="cdp-tel c-num" href={PHONE_HREF}>{PHONE}</a>
         </div>
       </div>
+        <div class="cdp-side">
+            <section aria-labelledby="schedule">
+              <h2 id="schedule" class="cdp-side__t">График приёма</h2>
+              {days ? <ul class="cdp-week">
+                {days.map(({ name, hours }) => (
+                  <li class:list={[!hours && 'is-off']}>
+                    <b>{name}</b>
+                    <span class="cdp-week__bar" aria-hidden="true">{hours && <i style={`top: ${pct(hours[0])}; bottom: calc(100% - ${pct(hours[1])})`} />}</span>
+                    {hours ? <span class="cdp-week__h c-num">{short(hours[0])}<span class="c-sr"> до </span><br />{short(hours[1])}</span> : <span class="cdp-week__h"><span aria-hidden="true">вых.</span><span class="c-sr">выходной</span></span>}
+                  </li>
+                ))}
+              </ul> : <p class="cdp-side__none">Дни и часы уточнит администратор</p>}
+            </section>
+          {(addrs.length > 0 || doctor.departments.length > 0) && (
+            <section aria-labelledby="where">
+              <h2 id="where" class="cdp-side__t">Где принимает</h2>
+              {addrs.map((a) => <a class="cdp-addr" href={`${pageHref('contacts')}#addr-${a.id}`}>{a.title}</a>)}
+              {doctor.departments.length > 0 && <ul class="cdp-deps" aria-label="Отделения">{doctor.departments.map((d) => <li><a href={d === 'laboratornye-issledovaniya' ? pageHref('labs') : deptHref(d)}>{deptName(d)}</a></li>)}</ul>}
+            </section>
+          )}
+        </div>
     </header>
 
     <section class="cdp-book" id="booking" aria-labelledby="cdp-book-t">
@@ -93,8 +117,6 @@ const sections = [
         <h2 id="cdp-book-t" class="c-h2"><span style="white-space: nowrap">Онлайн-запись</span> к врачу</h2>
         <dl class="cdp-book__facts">
           <div><dt>Первичный приём</dt><dd class="c-num">{visit == null ? 'Цену уточнит администратор' : visit === 0 ? 'Бесплатно' : rub(visit)}</dd></div>
-          {/* Several addresses in the sample are the first question of the form. */}
-          {(addrs.length === 1 || (addrs.length > 1 && !demo)) && <div><dt>{addrs.length > 1 ? 'Адреса приёма' : 'Адрес приёма'}</dt><dd>{addrs.map((a) => <span>{a.title}</span>)}</dd></div>}
         </dl>
       </div>
       {demo && (
@@ -147,25 +169,10 @@ const sections = [
         </section>
       )}
 
-      {doctor.schedule.length > 0 && (
-        <section class="cdp-sec" aria-labelledby="schedule">
-          <h2 id="schedule" class="c-h2">График приёма</h2>
-          <ul class="cdp-list">{schedule.map((s) => <li>{s}</li>)}</ul>
-        </section>
-      )}
-
-      {doctor.departments.length > 0 && (
-        <section class="cdp-sec" aria-labelledby="where">
-          <h2 id="where" class="c-h2">Где принимает</h2>
-          <ul class="cdp-topics">{doctor.departments.map((d) => <li><a class="c-chip" href={d === 'laboratornye-issledovaniya' ? pageHref('labs') : deptHref(d)}>{deptName(d)}</a></li>)}</ul>
-          {addrs.map((a) => <p class="c-muted">{a.full}</p>)}
-        </section>
-      )}
-
-      {doctor.education.length > 0 && (
+      {education.length > 0 && (
         <details class="cdp-details" id="education">
           <summary>Образование и повышение квалификации</summary>
-          <ul class="cdp-list">{doctor.education.map((s) => <li>{s}</li>)}</ul>
+          <ul class="cdp-list">{education.map((s) => <li>{s}</li>)}</ul>
         </details>
       )}
       {doctor.accreditation.length > 0 && (
@@ -189,7 +196,21 @@ const sections = [
 
 <style>
   .cdp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: clamp(16px, 2vw, 28px); }
-  .cdp-hero { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: center; padding: 16px; border-radius: var(--c-r-card); background: var(--c-surface); }
+  .cdp-hero { display: grid; grid-template-columns: 250px minmax(0, 1fr) 372px; gap: clamp(20px, 3vw, 40px); align-items: center; padding: 16px; border-radius: var(--c-r-card); background: var(--c-surface); }
+  .cdp-side { align-self: stretch; display: grid; align-content: start; gap: 20px; min-width: 0; padding: 18px 20px; border-radius: 12px; background: var(--c-bg); }
+  .cdp-side__t { margin: 0 0 10px; font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+  .cdp-side__none { margin: 0; color: var(--c-muted); font-size: 0.9375rem; }
+  .cdp-week { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(2.25rem, 1fr)); gap: 6px; margin: 0; padding: 0; }
+  .cdp-week li { display: grid; justify-items: center; align-content: start; gap: 6px; font-size: 0.875rem; }
+  .cdp-week b { font-weight: 600; }
+  .cdp-week__bar { position: relative; width: 100%; height: 72px; border-radius: 8px; background: var(--c-line); overflow: hidden; }
+  .cdp-week__bar i { position: absolute; inset-inline: 0; border-radius: 8px; background: var(--c-brand); }
+  .cdp-week__h { font-size: 0.8125rem; line-height: 1.3; text-align: center; white-space: nowrap; }
+  .cdp-week .is-off b { font-weight: 500; } .cdp-week .is-off { color: var(--c-muted); }
+  .cdp-addr { display: flex; align-items: center; min-height: 32px; width: fit-content; color: var(--c-ink); font-weight: 600; text-decoration: none; }
+  .cdp-deps { list-style: none; display: flex; flex-wrap: wrap; gap: 0 16px; margin: 0; padding: 0; }
+  .cdp-deps a { display: inline-flex; align-items: center; min-height: 32px; color: var(--c-brand); font-size: 0.9375rem; text-underline-offset: 0.2em; }
+  @media (hover: hover) { .cdp-addr:hover { color: var(--c-brand); } .cdp-deps a:hover { color: var(--c-deep); } }
   .cdp-photo { position: relative; display: grid; place-items: center; aspect-ratio: 5 / 6; border-radius: 12px; overflow: hidden; background: linear-gradient(170deg, #e3e9fb, #f3f5fc); }
   .cdp-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
   .cdp-photo :global(.c-initials) { font-size: 3.5rem; }
@@ -213,7 +234,6 @@ const sections = [
   .cdp-book__facts { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 0; }
   .cdp-book__facts dt { font-size: 0.875rem; color: var(--c-muted); }
   .cdp-book__facts dd { margin: 0; font-weight: 600; }
-  .cdp-book__facts dd span { display: block; }
   .cdp-book__demo { margin: -8px 0 0; font-size: 0.9375rem; color: var(--c-muted); }
   .cdp-book__widget { min-width: 0; overflow-x: auto; }
   .cdp-book__alt { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
@@ -246,7 +266,14 @@ const sections = [
   .cdp-similar { display: grid; gap: 24px; justify-items: start; padding-block: clamp(48px, 6vw, 80px) 0; scroll-margin-top: calc(var(--c-header-h) + 16px); }
   .cdp-similar__grid { list-style: none; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 
+  /* The photo is as tall as the head, however long the list of departments is. */
+  @media (min-width: 1101px) {
+    .cdp-photo { align-self: stretch; aspect-ratio: auto; min-height: 300px; }
+    .cdp-photo :global(img) { position: absolute; inset: 0; }
+  }
   @media (max-width: 1100px) {
+    .cdp-hero { grid-template-columns: 250px minmax(0, 1fr); }
+    .cdp-side { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-content: start; gap: 20px 40px; }
     .cdp-similar__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
@@ -254,6 +281,8 @@ const sections = [
     .cdp-hero { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: start; padding: 12px; }
     /* The booking starts right under the head and the bottom bar has the phone. */
     .cdp-act { display: none; }
+    .cdp-side { padding: 14px; gap: 16px; } .cdp-week { gap: 5px; } .cdp-week__bar { height: 44px; }
+    .cdp-addr, .cdp-deps a { min-height: 40px; }
     .cdp-photo :global(.c-initials) { font-size: 2rem; }
     .cdp-intro { gap: 8px; padding: 0; }
     .cdp-name { padding: 0; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.015em; }
@@ -267,5 +296,7 @@ const sections = [
     .cdp-details { padding: 4px 16px; }
     .cdp-similar__grid { gap: 12px 10px; }
   }
+  /* All seven days stay in one row on the narrowest phones. */
+  @media (max-width: 359px) { .cdp-side { padding: 12px 10px; } .cdp-week { grid-template-columns: repeat(auto-fit, minmax(1.75rem, 1fr)); gap: 3px; } .cdp-week__h { font-size: 0.6875rem; } }
   @media (max-width: 359px) { .cdp-similar__grid { grid-template-columns: 1fr; } }
 </style>
