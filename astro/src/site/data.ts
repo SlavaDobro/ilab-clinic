@@ -2,7 +2,8 @@
 // Everything here only reads src/lib/*.
 import { getImage } from 'astro:assets';
 import {
-  doctors, analyses, deptById, addresses, groups, doctorPhoto, roleLine, demoSlots, doctorSince, firstVisitPrice, isKidsDoctor, type Doctor, isVisitItem } from '../lib/data';
+  doctors, analyses, deptById, addresses, groups, doctorPhoto, roleLine, doctorSince, firstVisitPrice, isKidsDoctor, type Doctor, isVisitItem } from '../lib/data';
+import { weekOf, nearest, type Week } from '../lib/schedule';
 import { ratingFor, CLINIC_RATING } from '../lib/reviews';
 import booking from '../data/booking.json';
 
@@ -70,7 +71,12 @@ export function specList(role: string): string[] {
 export interface CDoc {
   id: string; name: string; role: string; href: string; photo: string | null; initials: string;
   groups: string[]; addresses: string[]; kids: boolean; price: number | null; since: number | null;
-  day: string; times: string[]; rating: { avg: number; count: number } | null;
+  /** Working hours by weekday, null when the clinic gives no schedule. */
+  week: Week | null;
+  /** The day «at» counts from (dayNumber). */
+  today: number;
+  /** Nearest free day (0 is today) with its times, and the times of the first three days. DEMO, see lib/schedule.ts. */
+  at: number; times: string[]; near: string[][]; rating: { avg: number; count: number } | null;
   /** The clinic's own average, shown (and named so) on the cards of doctors who have no reviews yet. */
   clinicRating?: number;
   degree: 'kmn' | 'dmn' | null; gender: 'f' | 'm' | null; specs: string[];
@@ -88,11 +94,11 @@ export function compactDoctors(width = 360): Promise<CDoc[]> {
         .map(async (d) => {
           const img = doctorPhoto(d);
           const photo = img ? (await getImage({ src: img, width, format: 'webp', quality: 92 })).src : null;
-          const s = demoSlots(d.id);
+          const week = weekOf(d.schedule);
           return {
             id: d.id, name: d.name, role: roleLine(d), href: doctorHref(d.id), photo, initials: initials(d.name),
             groups: groupsOf(d), addresses: d.addresses, kids: isKidsDoctor(d), price: cVisitPrice(d), since: doctorSince(d),
-            day: s.day, times: s.times, rating: ratingFor(d.id), ...(ratingFor(d.id) ? {} : { clinicRating: CLINIC_RATING }),
+            week, ...nearest(d.id, week, Date.now()), rating: ratingFor(d.id), ...(ratingFor(d.id) ? {} : { clinicRating: CLINIC_RATING }),
             degree: /^доктор/i.test(d.degree) ? 'dmn' : /^кандидат/i.test(d.degree) ? 'kmn' : null, gender: genderOf(d.name), specs: specList(roleLine(d)),
           };
         }),

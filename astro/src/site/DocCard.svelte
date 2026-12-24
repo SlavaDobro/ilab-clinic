@@ -92,7 +92,7 @@
   .dc-rate__n { color: var(--c-muted); overflow: hidden; text-overflow: ellipsis; }
   .dc-star { color: var(--c-accent); }
 
-  .dc-body { display: grid; align-content: start; gap: 4px; min-width: 0; padding: 6px 8px 14px; }
+  .dc-body { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 4px; min-width: 0; padding: 6px 8px 14px; }
   /* Name in two fixed lines: the surname set large, given names quieter beneath it. */
   .dc-name { display: grid; line-height: 1.25; }
   .dc-name__s, .dc-name__g { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

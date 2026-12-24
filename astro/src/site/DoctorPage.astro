@@ -10,7 +10,8 @@ import Layout from './Layout.astro';
 import CBooking from './CBooking.svelte';
 import DocPortrait from './DocPortrait.astro';
 import { RESERVE, bookingHref, pageHref, deptHref, yearsWord, topicCounts, initials, cVisitPrice, specList, compactDoctors, PHONE, PHONE_HREF } from './data';
-import { doctorById, doctorPhoto, roleLine, deptName, addressById, demoTimes, DEMO_DAYS, doctorSince, rub } from '../lib/data';
+import { doctorById, doctorPhoto, roleLine, deptName, addressById, doctorSince, rub } from '../lib/data';
+import { weekOf } from '../lib/schedule';
 import widgets from '../data/booking-widgets.json';
 import { reviewsFor, ratingFor, reviewsWord, ratingText, formatDate, CLINIC_RATING } from '../lib/reviews';
 
@@ -32,6 +33,7 @@ const bio = doctor.bio.filter((p) => !/^[«"“]/.test(p)).slice(0, 6);
 const dept = doctor.departments[0];
 
 const widget = (widgets.doctors as Record<string, string>)[doctor.id];
+const week = weekOf(doctor.schedule);
 const demo = !widget && widgets.mode === 'demo';
 const ownSchedule = bookingHref(doctor.id);
 
@@ -96,12 +98,12 @@ const sections = [
         </dl>
       </div>
       {demo && (
-        <p class="cdp-book__demo">Время показано для примера. Настоящее расписание: <a href={ownSchedule ?? RESERVE} data-reserve target="_blank" rel="noopener">{ownSchedule ? 'свободное время врача' : 'все врачи клиники'}</a></p>
+        <p class="cdp-book__demo">{week ? 'Дни и часы приёма взяты из графика врача, свободное время показано для примера.' : 'Дни и время показаны для примера.'} Настоящее расписание: <a href={ownSchedule ?? RESERVE} data-reserve target="_blank" rel="noopener">{ownSchedule ? 'свободное время врача' : 'все врачи клиники'}</a></p>
       )}
       {widget ? (
         <div class="cdp-book__widget" data-doctor={doctor.id} set:html={widget} />
       ) : demo ? (
-        <CBooking client:load days={demoTimes(doctor.id)} dayNames={DEMO_DAYS} addresses={addrs.map((a) => ({ id: a.id, title: a.title }))} callHref={`${pageHref('contacts')}#callback`} />
+        <CBooking client:load id={doctor.id} week={week} addresses={addrs.map((a) => ({ id: a.id, title: a.title }))} callHref={`${pageHref('contacts')}#callback`} />
       ) : (
         <div class="cdp-book__alt">
           <a class="c-btn c-btn--primary c-btn--big" href={ownSchedule ?? RESERVE} data-reserve target="_blank" rel="noopener">{ownSchedule ? 'Свободное время врача' : 'Расписание всех врачей'}</a>

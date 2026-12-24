@@ -171,35 +171,6 @@ export function firstVisitPrice(d: Doctor): number | null {
   return pick?.price ?? null;
 }
 
-export const DEMO_DAYS = ['Сегодня', 'Завтра', 'Послезавтра', 'Через 3 дня'];
-/**
- * DEMO ONLY: deterministic "nearest free slots" so the design can show the booking flow.
- * The clinic's backend replaces this with real Infoclinica schedule data.
- */
-export function demoSlots(seed: string, count = 3) {
-  let h = 0;
-  for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  const day = DEMO_DAYS[h % 3];
-  const out: string[] = [];
-  let t = 9 * 60 + (h % 18) * 30;
-  // The clinics close at 20:00: the last visit starts at 19:30.
-  for (let i = 0; i < count && t <= 19 * 60 + 30; i++) {
-    out.push(`${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`);
-    t += 30 + ((h >>> (i + 2)) % 3) * 30;
-  }
-  return { day, times: out };
-}
-
-/** DEMO ONLY: two weeks of times for the doctor page. The day shown in the catalogue keeps the same times; some days are full.
- *  A doctor free today has the same times tomorrow: when today's times have passed, the catalogue offers tomorrow. */
-export function demoTimes(seed: string, count = 14): string[][] {
-  const first = demoSlots(seed);
-  return Array.from({ length: count }, (_, i) => {
-    if (DEMO_DAYS[i] === first.day || (i === 1 && first.day === DEMO_DAYS[0])) return demoSlots(seed, 6).times;
-    return (seed.length + i) % 4 === 0 ? [] : demoSlots(seed + i, 6).times;
-  });
-}
-
 // ---------- search index ----------
 export interface SearchItem { k: 'svc' | 'doc' | 'dept' | 'price' | 'lab'; t: string; s?: string; h: string; p?: number | null }
 

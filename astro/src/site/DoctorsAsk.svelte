@@ -8,6 +8,7 @@
   import { cubicOut } from 'svelte/easing';
   import type { CDoc } from './data';
   import DocCard from './DocCard.svelte';
+  import { nearest, dayId, dateShort, weekdayShort } from '../lib/schedule';
 
   let {
     doctors: all, groups, addresses, days, reviewsUrl, pageSize = 12,
@@ -80,13 +81,12 @@
   type Manual = { who?: Who; group?: string; address?: string; day?: string; spec?: string; gender?: 'f' | 'm'; part?: Part; exp?: number; price?: PriceF; rated?: boolean; degree?: boolean };
   type Sort = 'soon' | 'rating' | 'exp' | 'price';
 
-  // Today's times that have passed are not offered; with none left the doctor's nearest day is tomorrow (demoTimes in lib/data.ts agrees).
-  let clock = $state('');
-  let doctors = $derived(!clock ? all : all.map((d) => {
-    if (d.day !== days[0]) return d;
-    const left = d.times.filter((t) => t > clock);
-    return left.length ? { ...d, times: left } : { ...d, day: days[1] };
-  }));
+  // The page is built once and opened on any day: nearest days and times are counted again from the visitor's clock.
+  let now = $state(0);
+  // Data saved by the WordPress plugin has no «near», so it is counted before the first render too.
+  let doctors = $derived(all.map((d) => (now || !d.near ? { ...d, ...nearest(d.id, d.week, now || Date.now()) } : d)));
+  /** Times on a card: the day picked in the filter, otherwise the nearest one. */
+  const free = (d: CDoc, picked: string) => { const i = days.indexOf(picked); return i < 0 ? { at: d.at, times: d.times } : { at: i, times: d.near[i] ?? [] }; };
   let phrase = $state('');
   let manual = $state<Manual>({});
   let sort = $state<Sort>('soon');
@@ -117,9 +117,9 @@
       if (f.who === 'adults' && d.kids && !d.groups.some((g) => g !== 'detyam')) return false;
       if (f.group && !d.groups.includes(f.group)) return false;
       if (f.address && !d.addresses.includes(f.address)) return false;
-      if (f.day && d.day !== f.day) return false;
+      if (f.day && !free(d, f.day).times.length) return false;
       if (f.gender && d.gender !== f.gender) return false;
-      if (f.part && !d.times.some((t) => partOf(t) === f.part)) return false;
+      if (f.part && !free(d, f.day).times.some((t) => partOf(t) === f.part)) return false;
       if (f.exp && years(d) < f.exp) return false;
       if (f.price === 'free' && d.price !== 0) return false;
       if ((f.price === '2000' || f.price === '3000') && (d.price == null || d.price > Number(f.price))) return false;
@@ -133,7 +133,7 @@
   }
   let current = $derived<F>({ who, group, address, day, spec, text: parsed.text, gender: manual.gender, part: manual.part, exp: manual.exp, price: manual.price, rated: manual.rated, degree: manual.degree });
   // «Ближайшее время» first; doctors with a photo go ahead of those without.
-  const when = (d: CDoc) => days.indexOf(d.day) * 10000 + Number((d.times[0] ?? '23:59').replace(':', '')) + (d.photo ? 0 : 5000);
+  const when = (d: CDoc) => d.at * 10000 + Number((d.times[0] ?? '23:59').replace(':', '')) + (d.photo ? 0 : 5000);
   const SORTS: Record<Sort, { label: string; fn: (a: CDoc, b: CDoc) => number }> = {
     soon: { label: 'Ближайшее время', fn: (a, b) => when(a) - when(b) },
     rating: { label: 'Высокий рейтинг', fn: (a, b) => (b.rating?.avg ?? 0) - (a.rating?.avg ?? 0) || (b.rating?.count ?? 0) - (a.rating?.count ?? 0) || when(a) - when(b) },
@@ -253,7 +253,11 @@
   function resetAll() { phrase = ''; manual = {}; shown = pageSize; prevParsed = { frags: {} }; }
 
   const plural = (n: number, one: string, few: string, many: string) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many; };
-  const slot = (d: CDoc, t: string) => `${d.href}?day=${encodeURIComponent(d.day)}&time=${encodeURIComponent(t)}#booking`;
+  const cardSlots = (d: CDoc) => {
+    const { at, times } = free(d, day), n = d.today + at;
+    const label = at < days.length ? days[at] : `${weekdayShort(n)}, ${dateShort(n)}`;
+    return { day: label.toLowerCase(), times: times.slice(0, 3).map((t) => ({ t, href: `${d.href}?day=${dayId(n)}&time=${encodeURIComponent(t)}#booking` })) };
+  };
   let summary = $derived(
     filtered.length === 0 ? 'Таких врачей нет.'
       : `${filtered.length} ${plural(filtered.length, 'врач', 'врача', 'врачей')}${chips.length ? '' : ' в клинике'}`
@@ -261,7 +265,7 @@
 
 
   onMount(() => {
-    clock = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
+    now = Date.now();
     reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const p = new URLSearchParams(location.search);
     const q = p.get('q');
@@ -419,7 +423,7 @@
     {:else}
       <ul class="dk-grid">
         {#each visible as d (d.id)}
-          <li class="dk-card"><DocCard {d} {reviewsUrl} slots={{ day: d.day, times: d.times.slice(0, 3).map((t) => ({ t, href: slot(d, t) })) }} /></li>
+          <li class="dk-card"><DocCard {d} {reviewsUrl} slots={cardSlots(d)} /></li>
         {/each}
       </ul>
       {#if filtered.length > shown}
@@ -565,13 +569,13 @@
     .dk-ticks { mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); padding-right: 40px; }
     .dk-tick { flex: none; }
     .dk-foot { display: grid; grid-template-columns: minmax(0, 1fr); }
-    .dk-foot__end { margin-left: 0; }
-    .dk-pick--sort { flex: 1; min-width: 0; }
+    .dk-foot__end { flex-wrap: wrap; margin-left: 0; }
+    .dk-pick--sort { flex: 1 0 auto; max-width: 100%; }
     .dk-sortbtn { width: 100%; justify-content: space-between; }
     .dk-xtra { padding: 16px; }
     .dk-xtra__grid { gap: 16px; }
-    .dk-grid { grid-template-columns: 1fr 1fr; gap: 14px 10px; }
+    .dk-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 10px; }
   }
   @media (max-width: 420px) { .dk-pop__grid { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 359px) { .dk-grid { grid-template-columns: 1fr; } .dk-fields { grid-template-columns: minmax(0, 1fr); } .dk-who__opt { padding: 0 2px; font-size: 0.8125rem; } }
+  @media (max-width: 359px) { .dk-grid { grid-template-columns: minmax(0, 1fr); } .dk-fields { grid-template-columns: minmax(0, 1fr); } .dk-who__opt { padding: 0 2px; font-size: 0.8125rem; } }
 </style>
