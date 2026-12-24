@@ -151,13 +151,13 @@ const sections = [
       )}
 
       {education.length > 0 && (
-        <details class="cdp-details" id="education">
+        <details class="cdp-details" id="education" open>
           <summary>Образование и повышение квалификации</summary>
           <ul class="cdp-list">{education.map((s) => <li>{s}</li>)}</ul>
         </details>
       )}
       {doctor.accreditation.length > 0 && (
-        <details class="cdp-details" id="accreditation">
+        <details class="cdp-details" id="accreditation" open>
           <summary>Сведения об аккредитации</summary>
           <ul class="cdp-list">{doctor.accreditation.map((s) => <li>{s}</li>)}</ul>
         </details>
@@ -261,7 +261,7 @@ const sections = [
   .cdp-list li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 7px; height: 7px; border-radius: 50%; background: var(--c-brand-soft-2); }
   .cdp-details { padding: 4px 24px; border-radius: var(--c-r-card); background: var(--c-surface); scroll-margin-top: calc(var(--c-header-h) + 16px); }
   .cdp-details + .cdp-details { margin-top: -28px; }
-  .cdp-details summary { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 600; font-size: 1.125rem; cursor: pointer; }
+  .cdp-details summary { min-height: 60px; padding-block: 12px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 600; font-size: 1.125rem; cursor: pointer; }
   .cdp-details summary::-webkit-details-marker { display: none; }
   .cdp-details summary::after { content: ''; flex: none; width: 9px; height: 9px; margin: -5px 6px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
   .cdp-details[open] summary::after { margin-top: 5px; transform: rotate(225deg); }
