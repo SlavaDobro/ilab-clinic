@@ -42,6 +42,12 @@ const { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices
     </div>
   </section>
 
+  <section class="c-wrap h-qwrap" aria-label="Быстрые ссылки">
+    <ul class="h-quick">
+      {quick.map((q) => <li><a href={q.href}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={q.icon} /></svg><span><b>{q.t}</b><small>{q.s}</small></span></a></li>)}
+    </ul>
+  </section>
+
   <section class="h-sec h-sec--dep" aria-labelledby="h-dep-t">
     <div class="c-wrap">
       <div class="c-sechead"><h2 id="h-dep-t" class="c-h2">Отделения клиники</h2><a href={pageHref('services')}>Чем занимается каждое</a></div>
@@ -51,12 +57,6 @@ const { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices
       </ul>
       <button type="button" class="c-btn c-btn--soft h-deps__all" data-deps-all aria-controls="h-deps">Показать все {depts.length} отделений</button>
     </div>
-  </section>
-
-  <section class="c-wrap h-qwrap" aria-label="Быстрые ссылки">
-    <ul class="h-quick">
-      {quick.map((q) => <li><a href={q.href}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={q.icon} /></svg><span><b>{q.t}</b><small>{q.s}</small></span></a></li>)}
-    </ul>
   </section>
 
   <section class="h-sec" aria-labelledby="h-doc-t">

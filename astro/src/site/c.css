@@ -23,6 +23,9 @@
   --c-ok-bg: #e2f4e9;
   --c-ok-ink: #17663a;
   --c-danger: #b3261e;
+  /* «Версия для слабовидящих»: red as on the clinic's current site, a shade darker so that white text passes 4.5:1. */
+  --c-vi: #d32f2f;
+  --c-vi-hover: #b71c1c;
   --c-focus: #001a8b;
   --c-font: 'Onest', 'Onest Fallback', system-ui, sans-serif;
   --c-wrap: 1240px;
@@ -114,7 +117,7 @@ button.c-btn { font-weight: 600; }
 /* Desktop: a quiet line with addresses and patient links, then the sticky bar: logo, sections, phone, «Записаться». */
 .c-top { background: var(--c-surface); border-bottom: 1px solid var(--c-line); font-size: 0.875rem; }
 .c-top__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 40px; }
-.c-top ul { list-style: none; display: flex; gap: 24px; }
+.c-top ul { list-style: none; display: flex; align-items: center; gap: 24px; }
 .c-top a { display: inline-flex; align-items: center; min-height: 40px; color: var(--c-muted); text-decoration: none; }
 .c-top b { font-weight: 500; color: var(--c-ink); }
 .c-header { position: sticky; top: 0; z-index: 40; background: var(--c-surface); transition: box-shadow 0.2s ease-out; }
@@ -138,8 +141,13 @@ button.c-btn { font-weight: 600; }
 @media (hover: hover) and (pointer: fine) { .c-sub__b:hover { color: var(--c-brand); background: var(--c-brand-soft); } .c-sub:hover .c-sub__list { opacity: 1; visibility: visible; transform: none; transition: opacity 0.15s ease-out, transform 0.15s ease-out, visibility 0s; } }
 @media (prefers-reduced-motion: reduce) { .c-sub__list[data-open] { transform: none; } }
 .c-top button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0; border: 0; background: none; color: var(--c-ink); font-weight: 500; cursor: pointer; }
+.c-body .c-top__vi button { min-height: 32px; padding: 0 12px; border-radius: 8px; background: var(--c-vi); color: #fff; white-space: nowrap; }
+@media (max-width: 359px) { .c-body .c-btn--vi { padding-inline: 6px; font-size: 0.875rem; } }
+.c-body .c-btn--vi { gap: 8px; background: var(--c-vi); color: #fff; }
+.c-btn--vi svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+@media (hover: hover) { .c-body .c-top__vi button:hover, .c-body .c-btn--vi:hover, .c-body .c-eye:hover { background: var(--c-vi-hover); } }
 .c-top button svg, .c-eye svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
-.c-eye { display: none; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--c-r-btn); background: var(--c-brand-soft); color: var(--c-deep) !important; cursor: pointer; }
+.c-eye { display: none; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--c-r-btn); background: var(--c-vi); color: #fff !important; cursor: pointer; }
 .c-eye svg { width: 24px; height: 24px; }
 @media (hover: hover) { .c-nav a:hover { color: var(--c-brand); background: var(--c-brand-soft); } .c-top a:hover { color: var(--c-brand); } }
 .c-header__actions { display: flex; align-items: center; gap: 16px; flex: none; }
@@ -171,7 +179,7 @@ body:has(.c-menu[data-open='true']) .c-scrim { opacity: 1; }
 
 @media (max-width: 1300px) { .c-header__row { gap: 16px; } .c-header__actions > .c-call .c-call__st { display: none; } .c-nav a { padding: 0 10px; } }
 /* Narrow desktops: the patient links stay in the menu, the top line keeps the addresses and the version for the visually impaired. */
-@media (max-width: 1140px) { .c-top__more li:not(.c-top__vi) { display: none; } .c-nav { display: none; } .c-header__actions { margin-left: auto; } .c-burger { display: block; } }
+@media (max-width: 1259px) { .c-top__more li:not(.c-top__vi) { display: none; } .c-nav { display: none; } .c-header__actions { margin-left: auto; } .c-burger { display: block; } }
 
 /* ---------- phones: a plain bottom bar with the five things people come for ---------- */
 .c-bar { display: none; }

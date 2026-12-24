@@ -159,6 +159,7 @@ const cur = (k: string) => (k && k === page ? 'page' : undefined);
             <div class="c-footer__do">
               <a class="c-btn c-btn--primary" href={pageHref('doctors')}>Записаться к врачу</a>
               <a class="c-btn c-btn--soft" href="https://lk.ilab-clinic.ru/">Результаты анализов</a>
+              <button type="button" class="c-btn c-btn--vi" data-vi-open aria-pressed="false" aria-controls="vi-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={EYE} /><circle cx="12" cy="12" r="3" /></svg>Версия для слабовидящих</button>
             </div>
           </div>
           <div class="c-footer__main">
@@ -196,7 +197,6 @@ const cur = (k: string) => (k && k === page ? 'page' : undefined);
           </div>
           <div class="c-footer__tools">
             <a class="c-footer__tool" href="https://vk.com/ilab_clinic" target="_blank" rel="noopener">Мы во ВКонтакте</a>
-            <button type="button" class="c-footer__tool" data-vi-open aria-pressed="false" aria-controls="vi-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={EYE} /><circle cx="12" cy="12" r="3" /></svg>Версия для слабовидящих</button>
           </div>
         </div>
       </div>
@@ -250,7 +250,7 @@ const cur = (k: string) => (k && k === page ? 'page' : undefined);
     toggles.forEach((b) => b.addEventListener('click', () => set(!isOpen())));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { set(false); visible()?.focus(); } });
     document.addEventListener('pointerdown', (e) => { const t = e.target as Node; if (isOpen() && !menu.contains(t) && !toggles.some((b) => b.contains(t))) set(false); });
-    matchMedia('(min-width: 1141px)').addEventListener('change', () => set(false));
+    matchMedia('(min-width: 1260px)').addEventListener('change', () => set(false));
   }
 
   // «Услуги по ОМС»: a click opens the two links, Escape or a click elsewhere closes them (a mouse also opens them on hover, in CSS).
