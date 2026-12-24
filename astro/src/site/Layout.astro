@@ -126,7 +126,7 @@ const cur = (k: string) => (k && k === page ? 'page' : undefined);
         <div class="c-header__actions">
           <button class="c-eye" type="button" data-vi-open aria-pressed="false" aria-controls="vi-panel" aria-label="Версия для слабовидящих"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={EYE} /><circle cx="12" cy="12" r="3" /></svg></button>
           <a class="c-call" href={PHONE_HREF} data-hours><b>{PHONE}</b><span class="c-call__st">Ежедневно 8:00–20:00</span></a>
-          <a class="c-btn c-btn--primary" href={pageHref('doctors')}>Записаться</a>
+          <a class="c-btn c-btn--primary" href={page === 'doctor' ? '#booking' : pageHref('doctors')}>Записаться</a>
           <button class="c-burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="c-menu" aria-label="Открыть меню"><i></i><i></i></button>
         </div>
       </div>

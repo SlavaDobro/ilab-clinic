@@ -27,6 +27,7 @@
 - «До и после» — только сгенерированные через ChatGPT иллюстрации с подписью, что это не фото пациентов клиники. Чужие фото из интернета не брать (авторские права и персональные данные). Исходники: `ilab-clinic.ru/assets/before-after/`, в сайт: `node scripts/ba-webp.mjs ../../assets/before-after` (из `astro/`) → `public/ba/*.webp`; список по отделениям — `BEFORE_AFTER` в `services-data.ts`.
 - Отзывы: `src/data/reviews.json`, только с сайта клиники (`scripts/reviews-import.mjs`, без почты, IP и фамилий). Ссылок на ПроДокторов и 2ГИС на сайте нет. Врачу без отзывов показывается рейтинг клиники с этой подписью, личную оценку не выдумывать.
 - Запись: `src/data/booking.json` — коды врачей в Инфоклинике (`node scripts/booking-codes.mjs [файл]`, обновлять при смене врачей), `bookingHref()` в `src/site/data.ts`. Окно встраивается только на https://ilab-clinic.ru.
+- Код виджета онлайн-записи у каждого врача свой: `src/data/booking-widgets.json` (`doctors`: id врача → html). При переносе страниц эти блоки и ссылки кнопок на `#booking` не терять.
 - Сверка с действующим сайтом: `scripts/live-update.mjs` (цены, акции), `scripts/live-pages.mjs` (ОМС, конференц-зал).
 - Адреса `src/data/addresses.json`: `main` — три клиники для шапки и записи, `dental` — стоматологии (только подвал и контакты).
 - Версия для слабовидящих: `src/site/Vision.astro` + `vision.css` (атрибуты `data-vi*` на `<html>`). Новые блоки проверять и в ней, размер «очень крупный».

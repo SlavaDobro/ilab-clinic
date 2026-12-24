@@ -10,7 +10,7 @@
   import DocCard from './DocCard.svelte';
 
   let {
-    doctors, groups, addresses, days, reviewsUrl, pageSize = 12,
+    doctors: all, groups, addresses, days, reviewsUrl, pageSize = 12,
   }: {
     doctors: CDoc[]; groups: { id: string; title: string }[]; addresses: { id: string; title: string }[]; days: string[]; reviewsUrl: string; pageSize?: number;
   } = $props();
@@ -80,6 +80,13 @@
   type Manual = { who?: Who; group?: string; address?: string; day?: string; spec?: string; gender?: 'f' | 'm'; part?: Part; exp?: number; price?: PriceF; rated?: boolean; degree?: boolean };
   type Sort = 'soon' | 'rating' | 'exp' | 'price';
 
+  // Today's times that have passed are not offered; with none left the doctor's nearest day is tomorrow (demoTimes in lib/data.ts agrees).
+  let clock = $state('');
+  let doctors = $derived(!clock ? all : all.map((d) => {
+    if (d.day !== days[0]) return d;
+    const left = d.times.filter((t) => t > clock);
+    return left.length ? { ...d, times: left } : { ...d, day: days[1] };
+  }));
   let phrase = $state('');
   let manual = $state<Manual>({});
   let sort = $state<Sort>('soon');
@@ -254,6 +261,7 @@
 
 
   onMount(() => {
+    clock = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
     reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const p = new URLSearchParams(location.search);
     const q = p.get('q');

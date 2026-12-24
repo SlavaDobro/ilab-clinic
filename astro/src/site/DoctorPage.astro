@@ -1,14 +1,17 @@
 ---
 // Doctor page, one template for every doctor (rendered by src/pages/[slug].astro at /<doctor-id>.html).
-// Portrait, name and the facts a patient compares, a sticky booking card, reviews, bio, schedule, and «Похожие врачи».
-// Phones: a short head (small portrait, name, price), the booking right under it, everything else below.
+// Portrait, name and the facts a patient compares, the wide «Онлайн-запись» block, reviews, bio, schedule, and «Похожие врачи».
+// The booking block (#booking) is where the clinic's widget goes, each doctor has their own code: src/data/booking-widgets.json,
+//   "doctors": { "<doctor id>": "<widget html>" }. A doctor with a code shows the widget. Without one, "mode" decides:
+//   "demo" shows sample times (marked as a sample), anything else shows the phone and the link to the clinic's schedule.
 // A doctor without reviews shows the clinic's rating, named so; a rating is never made up for a person.
 import { Image } from 'astro:assets';
 import Layout from './Layout.astro';
 import CBooking from './CBooking.svelte';
 import DocPortrait from './DocPortrait.astro';
 import { RESERVE, bookingHref, pageHref, deptHref, yearsWord, topicCounts, initials, cVisitPrice, specList, compactDoctors, PHONE, PHONE_HREF } from './data';
-import { doctorById, doctorPhoto, roleLine, deptName, addressById, demoSlots, doctorSince, rub } from '../lib/data';
+import { doctorById, doctorPhoto, roleLine, deptName, addressById, demoTimes, DEMO_DAYS, doctorSince, rub } from '../lib/data';
+import widgets from '../data/booking-widgets.json';
 import { reviewsFor, ratingFor, reviewsWord, ratingText, formatDate, CLINIC_RATING } from '../lib/reviews';
 
 interface Props { id: string }
@@ -28,10 +31,9 @@ const reviewsHref = `${pageHref('reviews')}?doctor=${doctor.id}`;
 const bio = doctor.bio.filter((p) => !/^[«"“]/.test(p)).slice(0, 6);
 const dept = doctor.departments[0];
 
-// Booking days: the day shown in the catalogue keeps the same times.
-const first = demoSlots(doctor.id);
-const dayLabels = ['Сегодня', 'Завтра', 'Послезавтра', 'Через 3 дня'];
-const days = dayLabels.map((label, i) => ({ id: `d${i}`, label, times: label === first.day ? demoSlots(doctor.id, 6).times : demoSlots(doctor.id + i, 6).times }));
+const widget = (widgets.doctors as Record<string, string>)[doctor.id];
+const demo = !widget && widgets.mode === 'demo';
+const ownSchedule = bookingHref(doctor.id);
 
 const schedule = doctor.schedule.map((s) => s.replace(/(\d{2})-(\d{2})/g, (_, h, m) => `${+h}:${m}`).replace(/\bc\b/g, 'с'));
 // «Похожие врачи»: same first specialty word, then same department; doctors with photos first.
@@ -75,21 +77,38 @@ const sections = [
         )}
         <dl class="cdp-keys">
           {exp && <div><dt>Опыт</dt><dd>{exp} {yearsWord(exp)}</dd></div>}
-          {visit != null && <div><dt>Первичный приём</dt><dd class="c-num">{visit === 0 ? 'Бесплатно' : rub(visit)}</dd></div>}
           {doctor.degree && <div><dt>Степень</dt><dd>{doctor.degree.replace(/ медицинских наук/i, ' мед. наук')}</dd></div>}
         </dl>
+        <div class="cdp-act">
+          <a class="c-btn c-btn--primary c-btn--big" href="#booking">Выбрать время</a>
+          <a class="cdp-tel c-num" href={PHONE_HREF}>{PHONE}</a>
+        </div>
       </div>
     </header>
 
-    <aside class="cdp-book" id="booking" aria-labelledby="cdp-book-t">
-      <h2 id="cdp-book-t" class="cdp-book__t">Запись на приём</h2>
-      <p class="cdp-book__lead">Выберите день и время. Администратор перезвонит и подтвердит запись.</p>
-      <CBooking client:load doctor={doctor.name} days={days} addresses={addrs.map((a) => ({ id: a.id, title: a.title }))} />
-      <div class="cdp-book__alt">
-        <a class="c-btn c-btn--soft" href={bookingHref(doctor.id) ?? RESERVE} data-reserve target="_blank" rel="noopener">{bookingHref(doctor.id) ? 'Свободное время врача' : 'Расписание всех врачей'}</a>
-        <p>Удобнее по телефону? <a class="c-num" href={PHONE_HREF}>{PHONE}</a></p>
+    <section class="cdp-book" id="booking" aria-labelledby="cdp-book-t">
+      <div class="cdp-book__head">
+        <h2 id="cdp-book-t" class="c-h2"><span style="white-space: nowrap">Онлайн-запись</span> к врачу</h2>
+        <dl class="cdp-book__facts">
+          <div><dt>Первичный приём</dt><dd class="c-num">{visit == null ? 'Цену уточнит администратор' : visit === 0 ? 'Бесплатно' : rub(visit)}</dd></div>
+          {/* Several addresses in the sample are the first question of the form. */}
+          {(addrs.length === 1 || (addrs.length > 1 && !demo)) && <div><dt>{addrs.length > 1 ? 'Адреса приёма' : 'Адрес приёма'}</dt><dd>{addrs.map((a) => <span>{a.title}</span>)}</dd></div>}
+        </dl>
       </div>
-    </aside>
+      {demo && (
+        <p class="cdp-book__demo">Время показано для примера. Настоящее расписание: <a href={ownSchedule ?? RESERVE} data-reserve target="_blank" rel="noopener">{ownSchedule ? 'свободное время врача' : 'все врачи клиники'}</a></p>
+      )}
+      {widget ? (
+        <div class="cdp-book__widget" data-doctor={doctor.id} set:html={widget} />
+      ) : demo ? (
+        <CBooking client:load days={demoTimes(doctor.id)} dayNames={DEMO_DAYS} addresses={addrs.map((a) => ({ id: a.id, title: a.title }))} callHref={`${pageHref('contacts')}#callback`} />
+      ) : (
+        <div class="cdp-book__alt">
+          <a class="c-btn c-btn--primary c-btn--big" href={ownSchedule ?? RESERVE} data-reserve target="_blank" rel="noopener">{ownSchedule ? 'Свободное время врача' : 'Расписание всех врачей'}</a>
+          <p>Удобнее по телефону? <a class="c-num" href={PHONE_HREF}>{PHONE}</a></p>
+        </div>
+      )}
+    </section>
 
     <div class="cdp-body">
       {sections.length > 1 && (
@@ -167,16 +186,19 @@ const sections = [
 </Layout>
 
 <style>
-  .cdp { display: grid; grid-template-columns: minmax(0, 1fr) 400px; grid-template-areas: 'hero book' 'body book'; grid-template-rows: auto 1fr; gap: 28px clamp(28px, 4vw, 56px); align-items: start; padding-top: clamp(16px, 2vw, 28px); }
-  .cdp-hero { grid-area: hero; display: grid; grid-template-columns: minmax(200px, 270px) minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: start; padding: 16px; border-radius: var(--c-r-card); background: var(--c-surface); }
+  .cdp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: clamp(16px, 2vw, 28px); }
+  .cdp-hero { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: center; padding: 16px; border-radius: var(--c-r-card); background: var(--c-surface); }
   .cdp-photo { position: relative; display: grid; place-items: center; aspect-ratio: 5 / 6; border-radius: 12px; overflow: hidden; background: linear-gradient(170deg, #e3e9fb, #f3f5fc); }
   .cdp-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
   .cdp-photo :global(.c-initials) { font-size: 3.5rem; }
   .cdp-rate { display: inline-flex; align-items: center; justify-self: start; gap: 6px; min-height: 28px; color: var(--c-ink); text-decoration: none; font-size: 0.9375rem; }
   .cdp-rate b { font-weight: 600; }
   .cdp-rate span:last-child { color: var(--c-muted); text-decoration: underline; text-underline-offset: 0.2em; }
-  .cdp-intro { display: grid; gap: 18px; padding-bottom: 8px; min-width: 0; }
-  .cdp-name { font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.375rem); line-height: 1.12; letter-spacing: -0.028em; padding-top: 8px; }
+  .cdp-intro { display: grid; gap: 16px; min-width: 0; }
+  .cdp-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 4px; }
+  .cdp-tel { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.125rem; font-weight: 600; color: var(--c-ink); text-decoration: none; }
+  @media (hover: hover) { .cdp-tel:hover { color: var(--c-brand); } }
+  .cdp-name { font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.375rem); line-height: 1.12; letter-spacing: -0.028em; }
   .cdp-specs { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
   .cdp-specs li { padding: 7px 14px; border-radius: var(--c-r-chip); background: var(--c-surface); box-shadow: inset 0 0 0 1px var(--c-line); font-size: 0.9375rem; font-weight: 500; }
   .cdp-specs li.is-main { background: var(--c-brand-soft); color: var(--c-deep); box-shadow: none; font-weight: 600; }
@@ -184,13 +206,18 @@ const sections = [
   .cdp-keys dt { font-size: 0.875rem; color: var(--c-muted); }
   .cdp-keys dd { margin: 0; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.01em; }
 
-  .cdp-book { grid-area: book; position: sticky; top: calc(var(--c-header-h) + 20px); display: grid; gap: 14px; padding: 28px; border-radius: var(--c-r-card); background: var(--c-surface); scroll-margin-top: calc(var(--c-header-h) + 16px); }
-  .cdp-book__t { font-size: 1.625rem; }
-  .cdp-book__lead { margin: -4px 0 0; color: var(--c-muted); font-size: 0.9375rem; }
-  .cdp-book__alt { display: grid; gap: 12px; padding-top: 14px; border-top: 1px solid var(--c-line); font-size: 0.9375rem; }
+  .cdp-book { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding: clamp(20px, 2.6vw, 36px); border-radius: var(--c-r-card); background: var(--c-surface); scroll-margin-top: calc(var(--c-header-h) + 16px); }
+  .cdp-book__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px 40px; }
+  .cdp-book__facts { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 0; }
+  .cdp-book__facts dt { font-size: 0.875rem; color: var(--c-muted); }
+  .cdp-book__facts dd { margin: 0; font-weight: 600; }
+  .cdp-book__facts dd span { display: block; }
+  .cdp-book__demo { margin: -8px 0 0; font-size: 0.9375rem; color: var(--c-muted); }
+  .cdp-book__widget { min-width: 0; overflow-x: auto; }
+  .cdp-book__alt { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
   .cdp-book__alt p { margin: 0; } .cdp-book__alt .c-num { white-space: nowrap; }
 
-  .cdp-body { grid-area: body; display: grid; gap: 40px; min-width: 0; }
+  .cdp-body { display: grid; gap: 40px; min-width: 0; padding-top: 20px; }
   .cdp-toc ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
   .cdp-sec { display: grid; gap: 18px; justify-items: start; scroll-margin-top: calc(var(--c-header-h) + 16px); }
   .cdp-sec > * { max-width: 100%; }
@@ -199,8 +226,8 @@ const sections = [
   .cdp-score b { font-size: 1.5rem; }
   .cdp-topics { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
   .cdp-topics__n { padding: 2px 8px; border-radius: var(--c-r-chip); background: var(--c-brand-soft); color: var(--c-brand); font-size: 0.8125rem; font-weight: 700; }
-  .cdp-reviews { list-style: none; display: grid; gap: 18px; width: 100%; }
-  .cdp-review { display: grid; gap: 8px; padding: 18px 20px; border-radius: 16px; background: var(--c-surface); }
+  .cdp-reviews { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; width: 100%; }
+  .cdp-review { display: grid; align-content: start; gap: 8px; height: 100%; max-width: 80ch; padding: 18px 20px; border-radius: 16px; background: var(--c-surface); }
   .cdp-review__stars { line-height: 0; }
   .cdp-review__by { font-size: 0.875rem; color: var(--c-muted); }
   .cdp-review__by b { color: var(--c-ink); margin-right: 6px; }
@@ -218,13 +245,13 @@ const sections = [
   .cdp-similar__grid { list-style: none; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 
   @media (max-width: 1100px) {
-    .cdp { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'hero' 'book' 'body'; grid-template-rows: none; }
-    .cdp-book { position: static; }
     .cdp-similar__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
     .cdp { padding-top: 10px; gap: 12px; }
-    .cdp-hero { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding: 12px; }
+    .cdp-hero { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: start; padding: 12px; }
+    /* The booking starts right under the head and the bottom bar has the phone. */
+    .cdp-act { display: none; }
     .cdp-photo :global(.c-initials) { font-size: 2rem; }
     .cdp-intro { gap: 8px; padding: 0; }
     .cdp-name { padding: 0; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.015em; }
@@ -233,7 +260,8 @@ const sections = [
     .cdp-body { padding-top: 20px; }
     /* The sections follow right under the booking: a list of links to them would only push them down. */
     .cdp-toc { display: none; }
-    .cdp-book { padding: 20px; border-radius: var(--c-r-card); }
+    .cdp-book { padding: 20px; gap: 20px; }
+    .cdp-book__facts { gap: 12px 28px; }
     .cdp-details { padding: 4px 16px; }
     .cdp-similar__grid { gap: 12px 10px; }
   }
