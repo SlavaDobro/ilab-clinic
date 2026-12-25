@@ -1,6 +1,6 @@
 // Price tables for MRI / CT / X-ray / ultrasound from the diagnostics price lists (read-only shaping).
-import { deptById, doctors, type PriceItem } from '../lib/data';
-import { shortPriceName } from '../lib/featured';
+import { deptById, doctors, rub, type PriceItem } from '../lib/data';
+import { shortPriceName, scanZones } from '../lib/featured';
 import type { CDoc } from './data';
 
 export interface ScanRow { name: string; price: number }
@@ -88,5 +88,71 @@ export function scanDoctors(all: CDoc[], n = 4): CDoc[] {
   }
   return out;
 }
+
+/** «Все цены»: the three price tables of the page. */
+export const priceTables = () => {
+  const { mri, ct, xray } = scanTables();
+  return [
+    { id: 'mri', title: 'МРТ', sub: 'Томограф 1,5 Тл', rows: mri, open: true },
+    { id: 'ct', title: 'КТ', sub: 'Без контраста и с контрастом', rows: ct, open: false },
+    { id: 'xray', title: 'Рентген', sub: '', rows: xray, open: false },
+  ].filter((t) => t.rows.length);
+};
+
+/** «Чем отличаются МРТ и КТ»; the prices come from the areas of the body model. */
+export function compareRows(): [string, string, string][] {
+  const zones = scanZones();
+  const min = (k: 'mri' | 'ct') => Math.min(...zones.flatMap((z) => z[k].map((s) => s.price)));
+  return [
+    ['Как работает', 'Магнитное поле и радиоволны', 'Рентгеновское излучение'],
+    ['Облучение', 'Нет', 'Есть, небольшая доза'],
+    ['Лучше видно', 'Мозг, связки, хрящи, диски, органы', 'Кости, лёгкие, камни, свежие травмы'],
+    ['Длительность', '20–40 минут', '5–15 минут'],
+    ['Ограничения', 'Кардиостимулятор и металл в теле', 'Беременность'],
+    ['Стоимость', `от ${rub(min('mri'))}`, `от ${rub(min('ct'))}`],
+  ];
+}
+
+// ---------- texts of the page, shared by diagnostika.astro and the WordPress version ----------
+export const prep = [
+  {
+    id: 'mri', title: 'МРТ', time: '20–40 минут',
+    items: [
+      'Снимите всё металлическое: украшения, часы, заколки, ремень. Телефон и банковские карты оставьте вне кабинета.',
+      'Обязательно сообщите, если у вас кардиостимулятор, металлические импланты, протезы, инсулиновая помпа или осколки металла в теле.',
+      'Если тяжело в закрытом пространстве, скажите об этом при записи.',
+      'Во время исследования нужно лежать неподвижно.',
+    ],
+  },
+  {
+    id: 'ct', title: 'КТ', time: '5–15 минут',
+    items: [
+      'Сообщите, если вы беременны или беременность возможна.',
+      'Снимите металлические предметы в области исследования.',
+      'Если исследование с контрастом, скажите об аллергии и болезнях почек: врач решит, можно ли вводить контраст.',
+    ],
+  },
+  {
+    id: 'uzi', title: 'УЗИ', time: '',
+    items: [
+      'УЗИ брюшной полости делают натощак.',
+      'Для некоторых исследований, например УЗИ малого таза, может понадобиться наполненный мочевой пузырь: уточните при записи.',
+      'Для УЗИ сердца, сосудов и суставов специальная подготовка обычно не нужна.',
+    ],
+  },
+];
+export const always = 'Возьмите направление, если оно есть, и результаты прошлых исследований: снимки, диски, заключения.';
+
+
+export const jumps = [
+  { href: '#mri-ct', label: 'МРТ и КТ' },
+  { href: '#uzi', label: 'УЗИ' },
+  { href: '#prices', label: 'Все цены' },
+  { href: '#prep', label: 'Как подготовиться' },
+  { href: '#doctors', label: 'Врачи' },
+  { href: '#where', label: 'Где сделать' },
+];
+export const NOTE_PRICES = 'Цены справочные, точную стоимость уточняйте у администратора.';
+export const NOTE_CONTRA = 'Имеются противопоказания, необходима консультация специалиста.';
 
 export const minPrice = (r: ScanRow[]) => (r.length ? Math.min(...r.map((x) => x.price)) : null);

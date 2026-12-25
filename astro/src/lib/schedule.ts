@@ -52,11 +52,12 @@ export function demoDay(id: string, week: Week | null | undefined, n: number, no
   return { state: times.length ? 'free' : 'full', hours, times };
 }
 
-const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('ru-RU', { timeZone: 'UTC', ...o });
-const wd = fmt({ weekday: 'short' }), dm = fmt({ day: 'numeric', month: 'short' }), dmLong = fmt({ day: 'numeric', month: 'long' });
-export const weekdayShort = (n: number) => wd.format(dayDate(n));
-export const dateShort = (n: number) => dm.format(dayDate(n)).replace('.', '');
-export const dateLong = (n: number) => dmLong.format(dayDate(n));
+// Names are written out, not taken from Intl: the WordPress copy of these pages runs this file as PHP, where there is no Intl.
+const MON = ['янв', 'февр', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сент', 'окт', 'нояб', 'дек'];
+const MONTH = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+export const weekdayShort = (n: number) => DOW[dayDate(n).getUTCDay()];
+export const dateShort = (n: number) => `${dayDate(n).getUTCDate()} ${MON[dayDate(n).getUTCMonth()]}`;
+export const dateLong = (n: number) => `${dayDate(n).getUTCDate()} ${MONTH[dayDate(n).getUTCMonth()]}`;
 /** «Сегодня», «Завтра» or «Пн». */
 export const dayName = (n: number, today: number) => n === today ? 'Сегодня' : n === today + 1 ? 'Завтра' : weekdayShort(n).replace(/^./, (c) => c.toUpperCase());
 

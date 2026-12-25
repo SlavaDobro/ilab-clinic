@@ -30,7 +30,7 @@
 
   <div class="dc-top">
     {#if d.rating}
-      <a class="dc-rate" href={`${reviewsUrl}?doctor=${d.id}`}>
+      <a class="dc-rate" href={d.reviewsHref ?? `${reviewsUrl}?doctor=${d.id}`}>
         <span class="dc-star" aria-hidden="true">★</span><b>{fmt(d.rating.avg)}</b><span class="c-sr"> из 5,</span>
         <span class="dc-rate__n">{d.rating.count} {plural(d.rating.count, 'отзыв', 'отзыва', 'отзывов')}</span>
       </a>
@@ -59,7 +59,7 @@
     {#if d.addresses[0]}
       <p class="dc-addr">
         <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><circle cx="8" cy="6.5" r="1.8" fill="currentColor" /></svg>
-        <span>{ADDR[d.addresses[0]] ?? d.addresses[0]}{#if d.addresses.length > 1}{' '}и ещё {d.addresses.length - 1}{/if}</span>
+        <span>{d.addressName ?? ADDR[d.addresses[0]] ?? d.addresses[0]}{#if d.addresses.length > 1}{' '}и ещё {d.addresses.length - 1}{/if}</span>
       </p>
     {/if}
   </div>

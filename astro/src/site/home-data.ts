@@ -2,7 +2,7 @@
 import type { Story } from './Stories.svelte';
 import { SPECIALTIES } from './specialties';
 import { pageHref, doctorHref, deptHref, compactDoctors, popularLabs, base, doctorsWord, yearsWord, PHONE, PHONE_HREF, type CDoc } from './data';
-import { CLINIC_DEPTS, BEFORE_AFTER, bookingQuery, clinicDeptName, deptOffers, DEPT_ICON_FILE, deptIconHref } from './services-data';
+import { CLINIC_DEPTS, BEFORE_AFTER, caseQuery, clinicDeptName, deptOffers, DEPT_ICON_FILE, deptIconHref } from './services-data';
 import { addresses, deptById, doctors, rub } from '../lib/data';
 import { HOME_DOCTORS, scanZones, dentalTop, priceOf } from '../lib/featured';
 import { reviews, CLINIC_RATING } from '../lib/reviews';
@@ -125,7 +125,7 @@ export async function homeData(hasFile: (rel: string) => boolean) {
     return [s.label, list.length ? mainAddrs.filter((a) => list.some((d) => d.addresses.includes(a.id))).map((a) => a.id) : null];
   }))]));
   const cases = ['stomatologiya', 'plasticheskaya-xirurgiya', 'kosmetologiya', 'travmatologiya-i-ortopediya'].flatMap((id) => (BEFORE_AFTER[id] ?? []).map((c) => {
-    const q = bookingQuery(id);
+    const q = caseQuery(c.file, id);
     return { ...c, dept: clinicDeptName(id), deptHref: deptHref(id), bookHref: q ? pageHref('doctors') + q : null };
   }));
 

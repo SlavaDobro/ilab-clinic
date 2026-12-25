@@ -1,6 +1,7 @@
 // Data shaping for «Услуги и отделения» (otdeleniya.astro) and the department pages (DeptPage.astro).
 // Reads src/lib/* only. Everything shown is taken from the clinic's data; nothing is invented.
 import { departments, services, deptName, deptFromPrice, isVisitItem, type Department, type PriceItem } from '../lib/data';
+import { SERVICES } from './specialties';
 import { pageHref, base } from './data';
 import offersData from '../data/offers.json';
 
@@ -184,14 +185,20 @@ const BOOK_QUERY: Record<string, string> = {
   'flebologicheskoe-otdelenie': 'Флеболог',
   'travmatologiya-i-ortopediya': 'Травматолог',
   kosmetologiya: 'Косметолог',
+  'plasticheskaya-xirurgiya': 'Пластический хирург',
   'eko-v-imidzhlab': 'Репродуктолог',
   gastroehnterolog: 'Гастроэнтеролог',
 };
+/** The same for one case of «До и после»: only the doctors who do this service. */
+export function caseQuery(file: string, id: string): string | null {
+  if (SERVICES.some((s) => s.id === file)) return `?service=${file}`;
+  return file === 'brekety' ? bookingQuery('ortodonticheskaya-klinika') : bookingQuery(id);
+}
 export function bookingQuery(id: string, hasDoctors = true): string | null {
   if (id === 'imagekroha') return '?kids=1';
   if (BOOK_QUERY[id]) return '?q=' + encodeURIComponent(BOOK_QUERY[id]);
   const d = departments.find((x) => x.id === id);
-  if (id === 'poliklinicheskoe-otdelenie' || id === 'diagnosticheskoe-otdelenie' || id === 'plasticheskaya-xirurgiya' || id === 'tsentr-onkologii') return `?group=${d?.group}`;
+  if (id === 'poliklinicheskoe-otdelenie' || id === 'diagnosticheskoe-otdelenie' || id === 'tsentr-onkologii') return `?group=${d?.group}`;
   // No doctors in the catalogue and no specialty word: booking goes through the administrator.
   return hasDoctors ? '?q=' + encodeURIComponent(deptName(id)) : null;
 }

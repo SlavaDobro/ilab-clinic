@@ -9,7 +9,7 @@ import HeroSlides from '../site/HeroSlides.svelte';
 import BeforeAfter from '../site/BeforeAfter.svelte';
 import DocPortrait from '../site/DocPortrait.astro';
 import { RESERVE, pageHref, doctorHref, deptHref, compactDoctors, popularLabs, base, doctorsWord, yearsWord, PHONE, PHONE_HREF, type CDoc } from '../site/data';
-import { CLINIC_DEPTS, BEFORE_AFTER, bookingQuery, clinicDeptName, deptOffers, DEPT_ICON_FILE, deptIconHref } from '../site/services-data';
+import { BEFORE_AFTER, bookingQuery, clinicDeptName, deptOffers, DEPT_ICON_FILE, deptIconHref } from '../site/services-data';
 import { addresses, deptById, doctors, rub } from '../lib/data';
 import { reviews, ratingText, reviewsWord, formatDate } from '../lib/reviews';
 import { homeData } from '../site/home-data';
@@ -20,7 +20,8 @@ const { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices
 ---
 <Layout page="home" title="ИмиджЛаб: многопрофильная клиника в Нижнем Новгороде" description="Многопрофильный медицинский центр ИмиджЛаб в Нижнем Новгороде: хирургия и стационар, кардиохирургия, стоматология, ЭКО, гинекология, урология, МРТ и КТ, детская клиника. Запись к врачу и цены.">
   <section class="c-wrap h-top" aria-label="Главное">
-    <div class="h-intro"><h1>Многопрофильная клиника в Нижнем Новгороде</h1><p>{CLINIC_DEPTS.length} направлений, операционный блок и стационар. Принимаем каждый день с 8:00 до 20:00.</p></div>
+    {/* The client asked to start with the stories (25.12.2026): the heading stays for search and screen readers only. */}
+    <h1 class="c-sr">Многопрофильная клиника в Нижнем Новгороде</h1>
     <Stories client:idle stories={stories} />
     <div class="h-hero">
       <HeroSlides client:load slides={slides} imgBase={img} h1={false} />
@@ -146,9 +147,6 @@ const { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices
 
 <style>
   .h-top { display: grid; gap: 20px; padding-top: 20px; grid-template-columns: minmax(0, 1fr); }
-  .h-intro { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 32px; }
-  .h-intro h1 { font-size: clamp(1.375rem, 1rem + 1.4vw, 2rem); line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
-  .h-intro p { margin: 0; color: var(--c-muted); }
   .h-hero { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; }
   .h-book { display: flex; flex-direction: column; gap: 14px; padding: 24px; box-shadow: none; }
   .h-book__t { font-size: 1.5rem; }

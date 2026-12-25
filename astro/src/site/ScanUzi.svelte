@@ -5,7 +5,7 @@
 
   let q = $state('');
   let open = $state<Record<string, boolean>>({ [groups[0]?.id ?? '']: true });
-  const rub = (n: number) => new Intl.NumberFormat('ru-RU').format(n) + ' ₽';
+  const rub = (n: number) => n.toLocaleString('ru-RU') + ' ₽'; // toLocaleString: the WordPress copy of this list (PHP) knows it
   const norm = (s: string) => s.toLowerCase().replace(/ё/g, 'е');
   // Rough stems so «почки» finds «почек» and «сердце» finds «сердца».
   const stem = (w: string) => (w.length >= 5 ? w.slice(0, -2) : w.length === 4 ? w.slice(0, -1) : w);

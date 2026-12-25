@@ -8,7 +8,7 @@ import DocPortrait from './DocPortrait.astro';
 import BeforeAfter from './BeforeAfter.svelte';
 import AboutSection from './AboutSection.astro';
 import { base, pageHref, deptHref, compactDoctors, doctorsWord, PHONE, PHONE_HREF } from './data';
-import { serviceTree, deptServices, priceSections, firstVisit, aboutDoc, bookingQuery, servicesWord, plural, clinicDeptName, CLINIC_DEPTS, deptOffers, BEFORE_AFTER, DEPT_ICON_FILE, deptIconHref, DEPT_PHOTO_FILE, deptPhotoHref } from './services-data';
+import { serviceTree, deptServices, priceSections, firstVisit, aboutDoc, bookingQuery, caseQuery, servicesWord, plural, clinicDeptName, CLINIC_DEPTS, deptOffers, BEFORE_AFTER, DEPT_ICON_FILE, deptIconHref, DEPT_PHOTO_FILE, deptPhotoHref } from './services-data';
 import { doctors, deptFromPrice, rub, type Department } from '../lib/data';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -159,7 +159,7 @@ const SHOW_DOCS = 8;
           <h2 id="cd-ba-t" class="cd-block__t">До и после</h2>
           <p class="c-muted cd-block__n">Двигайте границу, чтобы сравнить.</p>
         </div>
-        <BeforeAfter client:visible={{ rootMargin: '500px' }} base={base} cases={ba.map((x) => ({ ...x, bookHref }))} />
+        <BeforeAfter client:visible={{ rootMargin: '500px' }} base={base} cases={ba.map((x) => { const q = caseQuery(x.file, d.id); return { ...x, bookHref: q ? pageHref('doctors') + q : null }; })} />
       </section>
     )}
 

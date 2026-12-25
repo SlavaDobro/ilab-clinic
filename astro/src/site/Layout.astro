@@ -219,6 +219,9 @@ const cur = (k: string) => (k && k === page ? 'page' : undefined);
 </html>
 
 <script>
+  import { rails } from './rail';
+  rails();
+
   // Booking window of the clinic: the frame loads only when somebody opens it.
   const res = document.getElementById('c-res') as HTMLDialogElement | null;
   document.addEventListener('click', (e) => {

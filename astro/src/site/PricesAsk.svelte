@@ -103,7 +103,7 @@
   type Answer = { text: string; range?: string; after?: string; widen?: boolean; call?: boolean };
   let answer = $derived.by((): Answer => {
     const dName = dept ? (depts.find((d) => d.id === dept)?.name ?? '') : '';
-    if (!hits) return { text: `В прайсе ${flat.length} ${plural(flat.length, 'позиция', 'позиции', 'позиций')} в ${depts.filter((d) => d.items.length).length} отделениях. Найдите услугу или откройте отделение.` };
+    if (!hits) return { text: 'Найдите услугу или откройте отделение.' };
     const scope = view.flatMap((g) => (hits ? g.d.items.filter((it) => hits!.has(it.i)) : g.d.items));
     const n = scope.length;
     if (!n) {

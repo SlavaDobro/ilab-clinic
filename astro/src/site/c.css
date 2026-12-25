@@ -333,6 +333,16 @@ body:has(.c-menu[data-open='true']) .c-scrim { opacity: 1; }
   .c-rail::-webkit-scrollbar { display: none; }
   .c-rail > * { scroll-snap-align: start; }
 }
+/* Arrows above such a row (rail.ts). */
+.c-railnav { display: none; }
+@media (max-width: 760px) {
+  .c-railnav:not([hidden]) { display: flex; align-items: center; gap: 8px; width: 100%; margin-bottom: 12px; }
+  .c-railnav button { display: grid; place-items: center; flex: none; width: 56px; height: 48px; padding: 0; border: 1px solid transparent; border-radius: var(--c-r-btn); background: var(--c-brand); color: #fff; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: background-color 0.15s ease-out, color 0.15s ease-out, transform 0.15s ease-out; }
+  .c-railnav button:not([aria-disabled='true']):active { transform: scale(0.96); }
+  .c-railnav button[aria-disabled='true'] { background: var(--c-brand-soft); color: var(--c-muted); cursor: default; }
+  .c-railnav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+  .c-railnav p { margin: 0; margin-inline-end: auto; font-weight: 600; }
+}
 @media (max-width: 420px) { .c-btn { white-space: normal; text-align: center; padding-block: 8px; } }
 @media (forced-colors: active) { .c-btn, .c-chip, .c-card { border: 1px solid transparent; } }
 

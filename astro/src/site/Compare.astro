@@ -1,17 +1,7 @@
 ---
 // «МРТ или КТ»: two methods side by side, in the two colours of the body model. Prices come from the price list.
-import { scanZones } from '../lib/featured';
-import { rub } from '../lib/data';
-const zones = scanZones();
-const min = (k: 'mri' | 'ct') => Math.min(...zones.flatMap((z) => z[k].map((s) => s.price)));
-const rows: [string, string, string][] = [
-  ['Как работает', 'Магнитное поле и радиоволны', 'Рентгеновское излучение'],
-  ['Облучение', 'Нет', 'Есть, небольшая доза'],
-  ['Лучше видно', 'Мозг, связки, хрящи, диски, органы', 'Кости, лёгкие, камни, свежие травмы'],
-  ['Длительность', '20–40 минут', '5–15 минут'],
-  ['Ограничения', 'Кардиостимулятор и металл в теле', 'Беременность'],
-  ['Стоимость', `от ${rub(min('mri'))}`, `от ${rub(min('ct'))}`],
-];
+import { compareRows } from './scan-data';
+const rows = compareRows();
 ---
 <div class="cmp c-card">
   <table>

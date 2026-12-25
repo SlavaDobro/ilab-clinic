@@ -8,12 +8,15 @@
   import { cubicOut } from 'svelte/easing';
   import type { CDoc } from './data';
   import DocCard from './DocCard.svelte';
+  import { SERVICES } from './specialties';
   import { nearest, dayId, dateShort, weekdayShort } from '../lib/schedule';
 
   let {
-    doctors: all, groups, addresses, days, reviewsUrl, pageSize = 12,
+    doctors: all, groups, addresses, days, reviewsUrl, pageSize = 12, times = true,
   }: {
     doctors: CDoc[]; groups: { id: string; title: string }[]; addresses: { id: string; title: string }[]; days: string[]; reviewsUrl: string; pageSize?: number;
+    /** false (WordPress, while there is no real schedule): no free times on the cards, and no filters or order that need them. */
+    times?: boolean;
   } = $props();
 
   type Who = 'all' | 'adults' | 'kids';
@@ -34,7 +37,7 @@
     { re: new RegExp(`(уролог|андролог)${W}`), stems: ['уролог', 'андролог'], label: 'Уролог' },
     { re: new RegExp(`(ортодонт|брекет)${W}`), stems: ['ортодонт'], label: 'Ортодонт' },
     { re: new RegExp(`(стоматолог|зуб|зубн)${W}`), stems: ['стоматолог'], label: 'Стоматолог' },
-    { re: new RegExp(`(травматолог|ортопед)${W}`), stems: ['травматолог', 'ортопед'], label: 'Травматолог-ортопед' },
+    { re: new RegExp(`(травматолог|ортопед)${W}`), stems: ['травматолог'], label: 'Травматолог-ортопед' },
     { re: new RegExp(`эндокринолог${W}`), stems: ['эндокринолог'], label: 'Эндокринолог' },
     { re: new RegExp(`(офтальмолог|окулист|глазн)${W}`), stems: ['офтальмолог'], label: 'Офтальмолог' },
     { re: new RegExp(`(дерматолог|дерматовенеролог|дерматоонколог)${W}`), stems: ['дермат'], label: 'Дерматолог' },
@@ -47,6 +50,7 @@
     { re: new RegExp(`ревматолог${W}`), stems: ['ревматолог'], label: 'Ревматолог' },
     { re: new RegExp(`(^|\\s)(узи|узд|ультразвук${W})`), stems: ['узи', 'узд', 'ультразвук'], label: 'Врач УЗИ' },
     { re: new RegExp(`массаж${W}`), stems: ['массаж'], label: 'Массажист' },
+    { re: new RegExp(`пластическ${W}(\\s+хирург${W})?`), stems: ['пластическ'], label: 'Пластический хирург' },
     { re: new RegExp(`(^|\\s)хирург${W}`), stems: ['хирург'], label: 'Хирург' },
   ];
   const WHO_KIDS = new RegExp(`(^|\\s)(дет${W}|ребен${W}|малыш${W}|сын${W}|доч${W}|подрост${W})`);
@@ -78,13 +82,12 @@
   // ---------- state ----------
   type Part = 'morning' | 'day' | 'evening';
   type PriceF = 'free' | '2000' | '3000';
-  type Manual = { who?: Who; group?: string; address?: string; day?: string; spec?: string; gender?: 'f' | 'm'; part?: Part; exp?: number; price?: PriceF; rated?: boolean; degree?: boolean };
+  type Manual = { service?: string; who?: Who; group?: string; address?: string; day?: string; spec?: string; gender?: 'f' | 'm'; part?: Part; exp?: number; price?: PriceF; rated?: boolean; degree?: boolean };
   type Sort = 'name' | 'soon' | 'rating' | 'exp' | 'price';
 
   // The page is built once and opened on any day: nearest days and times are counted again from the visitor's clock.
   let now = $state(0);
-  // Data saved by the WordPress plugin has no «near», so it is counted before the first render too.
-  let doctors = $derived(all.map((d) => (now || !d.near ? { ...d, ...nearest(d.id, d.week, now || Date.now()) } : d)));
+  let doctors = $derived(now ? all.map((d) => ({ ...d, ...nearest(d.id, d.week, now) })) : all);
   /** Times on a card: the day picked in the filter, otherwise the nearest one. */
   const free = (d: CDoc, picked: string) => { const i = days.indexOf(picked); return i < 0 ? { at: d.at, times: d.times } : { at: i, times: d.near[i] ?? [] }; };
   let phrase = $state('');
@@ -107,7 +110,7 @@
   const specByLabel = (l: string): Spec | undefined => { const s = SPECS.find((x) => x.label === l); return s ? { stems: s.stems, label: s.label } : undefined; };
   let spec = $derived<Spec | undefined>(manual.spec !== undefined ? (manual.spec ? specByLabel(manual.spec) : undefined) : parsed.spec);
 
-  type F = { who: Who; group: string; address: string; day: string; spec?: Spec; text?: string; gender?: 'f' | 'm'; part?: Part; exp?: number; price?: PriceF; rated?: boolean; degree?: boolean };
+  type F = { service?: string; who: Who; group: string; address: string; day: string; spec?: Spec; text?: string; gender?: 'f' | 'm'; part?: Part; exp?: number; price?: PriceF; rated?: boolean; degree?: boolean };
   const partOf = (t: string): Part => { const h = Number(t.slice(0, 2)); return h < 12 ? 'morning' : h < 17 ? 'day' : 'evening'; };
   const years = (d: CDoc) => (d.since ? 2026 - d.since : 0);
   function apply(f: F, list = doctors) {
@@ -126,12 +129,14 @@
       if (f.rated && !(d.rating && d.rating.avg >= 4.5)) return false;
       if (f.degree && !d.degree) return false;
       const role = norm(d.role);
+      const sv = f.service && SERVICES.find((s) => s.id === f.service);
+      if (sv && !(sv.doctors ? sv.doctors.includes(d.id) : sv.stems!.every((x) => role.includes(x)))) return false;
       if (f.spec && !f.spec.stems.some((s) => role.includes(s))) return false;
       if (words.length) { const hay = norm(d.name + ' ' + d.role); if (!words.every((w) => hay.includes(w.length > 4 ? w.slice(0, -1) : w))) return false; }
       return true;
     });
   }
-  let current = $derived<F>({ who, group, address, day, spec, text: parsed.text, gender: manual.gender, part: manual.part, exp: manual.exp, price: manual.price, rated: manual.rated, degree: manual.degree });
+  let current = $derived<F>({ service: manual.service, who, group, address, day, spec, text: parsed.text, gender: manual.gender, part: manual.part, exp: manual.exp, price: manual.price, rated: manual.rated, degree: manual.degree });
   // «Ближайшее время» first; doctors with a photo go ahead of those without.
   const when = (d: CDoc) => d.at * 10000 + Number((d.times[0] ?? '23:59').replace(':', '')) + (d.photo ? 0 : 5000);
   const SORTS: Record<Sort, { label: string; fn: (a: CDoc, b: CDoc) => number }> = {
@@ -171,11 +176,13 @@
   const groupTitle = (id: string) => groups.find((g) => g.id === id)?.title ?? id;
   const PART: Record<Part, string> = { morning: 'Утром', day: 'Днём', evening: 'Вечером' };
   const PRICE: Record<PriceF, string> = { free: 'Бесплатная консультация', '2000': 'Приём до 2 000 ₽', '3000': 'Приём до 3 000 ₽' };
-  type Key = 'who' | 'group' | 'address' | 'day' | 'spec' | 'text' | 'gender' | 'part' | 'exp' | 'price' | 'rated' | 'degree';
+  type Key = 'service' | 'who' | 'group' | 'address' | 'day' | 'spec' | 'text' | 'gender' | 'part' | 'exp' | 'price' | 'rated' | 'degree';
   type Chip = { key: Key; label: string; from: 'parsed' | 'manual' };
+  let service = $derived(SERVICES.find((s) => s.id === manual.service)?.label ?? '');
   let chips = $derived.by(() => {
     const c: Chip[] = [];
     const src = (k: keyof Manual) => (manual[k] !== undefined ? 'manual' : 'parsed') as Chip['from'];
+    if (service) c.push({ key: 'service', label: service, from: 'manual' });
     if (spec) c.push({ key: 'spec', label: spec.label, from: src('spec') });
     if (who !== 'all') c.push({ key: 'who', label: who === 'kids' ? 'Детям' : 'Взрослым', from: src('who') });
     if (group) c.push({ key: 'group', label: groupTitle(group), from: src('group') });
@@ -214,7 +221,7 @@
   });
   function dropAll(list: Chip[]) { for (const ch of list) removeChip(chips.find((c) => c.key === ch.key) ?? ch); }
 
-  const MANUAL_ONLY: Key[] = ['gender', 'part', 'exp', 'price', 'rated', 'degree'];
+  const MANUAL_ONLY: Key[] = ['service', 'gender', 'part', 'exp', 'price', 'rated', 'degree'];
   function removeChip(ch: Chip) {
     shown = pageSize;
     if (MANUAL_ONLY.includes(ch.key)) { const m = { ...manual }; delete m[ch.key as keyof Manual]; manual = m; return; }
@@ -272,6 +279,8 @@
     const p = new URLSearchParams(location.search);
     const q = p.get('q');
     if (q) { phrase = q; prevParsed = parse(q); }
+    // One service from «До и после»: only the doctors who do it.
+    if (SERVICES.some((s) => s.id === p.get('service'))) manual = { ...manual, service: p.get('service')! };
     if (p.get('kids') === '1') manual = { ...manual, who: 'kids' };
     // The booking form on the home page: ?who=&spec=&address=
     const w = p.get('who'), sp = p.get('spec'), ad = p.get('address');
@@ -358,7 +367,7 @@
         </div>
 
         {@render pickField('address', 'Клиника', address ? addrTitle(address) : 'Любая', !!address, addrOpts, (v) => setManual('address', v), false)}
-        {@render pickField('day', 'Дата приёма', day || 'Любая', !!day, dayOpts, (v) => setManual('day', v), true)}
+        {#if times}{@render pickField('day', 'Дата приёма', day || 'Любая', !!day, dayOpts, (v) => setManual('day', v), true)}{/if}
 
         <button type="button" class="dk-fld dk-fld--more" class:is-set={moreCount > 0} aria-expanded={more} aria-controls="dk-more" onclick={() => { more = !more; pop = null; }}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2" /></svg>
@@ -371,7 +380,7 @@
       {#if more}
         <div class="dk-xtra" id="dk-more" role="group" aria-label="Ещё фильтры" transition:slide={{ duration: reduce ? 0 : 280, easing: cubicOut }}>
           <div class="dk-xtra__grid">
-            {@render seg('m', 'part', 'Удобное время', [['morning', 'Утром'], ['day', 'Днём'], ['evening', 'Вечером']], (v) => manual.part === v, (v) => toggle('part', v as Part))}
+            {#if times}{@render seg('m', 'part', 'Удобное время', [['morning', 'Утром'], ['day', 'Днём'], ['evening', 'Вечером']], (v) => manual.part === v, (v) => toggle('part', v as Part))}{/if}
             {@render seg('m', 'gender', 'Врач', [['f', 'Женщина'], ['m', 'Мужчина']], (v) => manual.gender === v, (v) => toggle('gender', v as 'f' | 'm'))}
             {@render seg('m', 'exp', 'Опыт', [['5', 'от 5 лет'], ['10', 'от 10 лет'], ['20', 'от 20 лет']], (v) => manual.exp === Number(v), (v) => toggle('exp', Number(v)))}
             {@render seg('m', 'price', 'Первичный приём', [['free', 'Бесплатно'], ['2000', 'до 2 000 ₽'], ['3000', 'до 3 000 ₽']], (v) => manual.price === v, (v) => toggle('price', v as PriceF))}
@@ -398,7 +407,7 @@
             {#if pop === 'sort'}
               <div class="dk-pop dk-pop--end" id="dk-pop-sort" role="dialog" aria-label="Порядок врачей" in:fly={{ y: -6, duration: reduce ? 0 : 180, easing: cubicOut }}>
                 <ul class="dk-pop__list">
-                  {#each Object.entries(SORTS) as [k, s] (k)}
+                  {#each Object.entries(SORTS).filter(([k]) => times || k !== 'soon') as [k, s] (k)}
                     <li><button type="button" class="dk-opt" aria-pressed={sort === k} onclick={() => choose(() => { sort = k as Sort; shown = pageSize; })}><span>{s.label}</span></button></li>
                   {/each}
                 </ul>
@@ -413,6 +422,7 @@
   <div class="dk-results">
     <!-- The count is for screen readers only; on screen the grid itself shows the result. -->
     <p class="c-sr" role="status" aria-live="polite">{summary}</p>
+    {#if service}<p class="dk-for"><span>Врачи по услуге «{service}»</span><button type="button" class="dk-reset" onclick={resetAll}>Показать всех врачей</button></p>{/if}
 
     {#if filtered.length === 0}
       <div class="dk-empty">
@@ -425,7 +435,7 @@
     {:else}
       <ul class="dk-grid">
         {#each visible as d (d.id)}
-          <li class="dk-card"><DocCard {d} {reviewsUrl} slots={cardSlots(d)} /></li>
+          <li class="dk-card"><DocCard {d} {reviewsUrl} slots={times ? cardSlots(d) : undefined} /></li>
         {/each}
       </ul>
       {#if filtered.length > shown}
@@ -503,6 +513,8 @@
   .dk-opt[aria-pressed='true'] .dk-opt__n { color: rgba(255, 255, 255, 0.8); }
 
   /* Sort: a quiet pill at the end of the bottom row. */
+  .dk-for { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin: 0 0 12px; font-size: 1.125rem; font-weight: 600; }
+  .dk-for .dk-reset { padding: 0; font-size: 1rem; }
   .dk-foot__end { display: flex; align-items: center; gap: 8px 16px; margin-left: auto; }
   .dk-sortbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 18px; border: 0; border-radius: var(--c-r-chip); background: var(--c-bg); color: var(--c-muted); font: inherit; font-size: 0.9375rem; white-space: nowrap; cursor: pointer; transition: box-shadow 0.15s ease; }
   .dk-sortbtn b { color: var(--c-ink); font-weight: 600; }

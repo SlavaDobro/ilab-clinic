@@ -79,6 +79,10 @@ export interface CDoc {
   at: number; times: string[]; near: string[][]; rating: { avg: number; count: number } | null;
   /** The clinic's own average, shown (and named so) on the cards of doctors who have no reviews yet. */
   clinicRating?: number;
+  /** Where the rating leads, when it is not the common reviews page (WordPress: the reviews on the doctor's page). */
+  reviewsHref?: string;
+  /** Name of the first address, when it is not one the card knows (WordPress: addresses are edited there). */
+  addressName?: string;
   degree: 'kmn' | 'dmn' | null; gender: 'f' | 'm' | null; specs: string[];
 }
 
@@ -118,18 +122,5 @@ export const popularLabs = () =>
     [/железа сыворотки/i, 'Железо сыворотки'],
   ] as [RegExp, string][]).map(([re, name]) => ({ name, price: analyses.find((a) => re.test(a.name))?.price ?? null })).filter((x) => x.price);
 
-// ---------- review topics: what patients mention most (keyword counting over the texts) ----------
-export const TOPICS: { id: string; title: string; re: string }[] = [
-  { id: 'attentive', title: 'Внимательный врач', re: 'внимательн|выслушал|вдумчив|подробн' },
-  { id: 'explain', title: 'Всё объяснили', re: 'объясни|объясня|рассказ|простыми словами|понятн' },
-  { id: 'painless', title: 'Без боли', re: 'без боли|не почувствова|анестези|не беспокоит' },
-  { id: 'noqueue', title: 'Без очереди', re: 'без очеред|вовремя|в назначенное время|не надо долго ждать|удобное время' },
-  { id: 'kids', title: 'Подход к детям', re: 'ребён|ребен|сын|дочк|подрост|прививк|игров' },
-  { id: 'fast', title: 'Быстрые результаты', re: 'в тот же день|на следующий день|результаты пришли|прислали' },
-];
-export function topicCounts(texts: string[]) {
-  return TOPICS.map((t) => { const re = new RegExp(t.re, 'i'); return { ...t, count: texts.filter((x) => re.test(x)).length }; })
-    .filter((t) => t.count > 0).sort((a, b) => b.count - a.count);
-}
-
+export { TOPICS, topicCounts } from './topics';
 export { addresses, groups };

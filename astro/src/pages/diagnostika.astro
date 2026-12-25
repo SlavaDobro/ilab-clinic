@@ -7,66 +7,22 @@ import Compare from '../site/Compare.astro';
 import ScanUzi from '../site/ScanUzi.svelte';
 import DocPortrait from '../site/DocPortrait.astro';
 import { base, pageHref, compactDoctors, PHONE, PHONE_HREF } from '../site/data';
-import { scanTables, uziGroups, scanDoctors, minPrice } from '../site/scan-data';
+import { priceTables, uziGroups, scanDoctors, minPrice, prep, always, jumps, NOTE_PRICES } from '../site/scan-data';
 import { addresses, rub } from '../lib/data';
 import { scanZones } from '../lib/featured';
 
 const zones = scanZones();
 const min = (k: 'mri' | 'ct') => Math.min(...zones.flatMap((z) => z[k].map((s) => s.price)));
-const { mri, ct, xray } = scanTables();
 const uzi = uziGroups();
 const uziAll = uzi.flatMap((g) => g.items);
 const docs = scanDoctors(await compactDoctors(360), 4);
 
-const tables = [
-  { id: 'mri', title: 'МРТ', sub: 'Томограф 1,5 Тл', rows: mri, open: true },
-  { id: 'ct', title: 'КТ', sub: 'Без контраста и с контрастом', rows: ct, open: false },
-  { id: 'xray', title: 'Рентген', sub: '', rows: xray, open: false },
-].filter((t) => t.rows.length);
+const tables = priceTables();
 
-const prep = [
-  {
-    id: 'mri', title: 'МРТ', time: '20–40 минут',
-    items: [
-      'Снимите всё металлическое: украшения, часы, заколки, ремень. Телефон и банковские карты оставьте вне кабинета.',
-      'Обязательно сообщите, если у вас кардиостимулятор, металлические импланты, протезы, инсулиновая помпа или осколки металла в теле.',
-      'Если тяжело в закрытом пространстве, скажите об этом при записи.',
-      'Во время исследования нужно лежать неподвижно.',
-    ],
-  },
-  {
-    id: 'ct', title: 'КТ', time: '5–15 минут',
-    items: [
-      'Сообщите, если вы беременны или беременность возможна.',
-      'Снимите металлические предметы в области исследования.',
-      'Если исследование с контрастом, скажите об аллергии и болезнях почек: врач решит, можно ли вводить контраст.',
-    ],
-  },
-  {
-    id: 'uzi', title: 'УЗИ', time: '',
-    items: [
-      'УЗИ брюшной полости делают натощак.',
-      'Для некоторых исследований, например УЗИ малого таза, может понадобиться наполненный мочевой пузырь: уточните при записи.',
-      'Для УЗИ сердца, сосудов и суставов специальная подготовка обычно не нужна.',
-    ],
-  },
-];
-const always = 'Возьмите направление, если оно есть, и результаты прошлых исследований: снимки, диски, заключения.';
-
-const jumps = [
-  { href: '#mri-ct', label: 'МРТ и КТ' },
-  { href: '#uzi', label: 'УЗИ' },
-  { href: '#prices', label: 'Все цены' },
-  { href: '#prep', label: 'Как подготовиться' },
-  { href: '#doctors', label: 'Врачи' },
-  { href: '#where', label: 'Где сделать' },
-];
 const plural = (n: number, [one, few, many]: [string, string, string]) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many; };
 const studiesWord = (n: number) => plural(n, ['исследование', 'исследования', 'исследований']);
 const posWord = (n: number) => plural(n, ['позиция', 'позиции', 'позиций']);
 const telOf =(p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
-const NOTE_PRICES = 'Цены справочные, точную стоимость уточняйте у администратора.';
-const NOTE_CONTRA = 'Имеются противопоказания, необходима консультация специалиста.';
 ---
 <Layout page="scan" title="МРТ, КТ и УЗИ в ИмиджЛаб: цены и подготовка" description="МРТ 1,5 Тл, КТ, рентген и УЗИ в клинике ИмиджЛаб, Нижний Новгород: что покажет исследование, цены, подготовка, адреса и врачи-рентгенологи.">
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
@@ -130,7 +86,6 @@ const NOTE_CONTRA = 'Имеются противопоказания, необх
             </table>
           </details>
         ))}
-        <p class="c-warn">{NOTE_CONTRA}</p>
       </div>
     </div>
   </section>
@@ -229,7 +184,6 @@ const NOTE_CONTRA = 'Имеются противопоказания, необх
   .cs-table th:last-child, .cs-table td:last-child { text-align: right; padding-left: 16px; white-space: nowrap; }
   .cs-table td { padding: 12px 0; border-top: 1px dashed var(--c-line-strong); vertical-align: baseline; }
   .cs-table td:last-child { font-weight: 600; }
-  .cs-tables .c-warn { margin-top: 4px; }
 
   .cs-prep { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .cs-prep__card { display: grid; align-content: start; gap: 16px; padding: clamp(20px, 2.5vw, 28px); border-radius: var(--c-r-card); background: var(--c-surface); }
