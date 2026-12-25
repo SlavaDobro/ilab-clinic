@@ -5,7 +5,7 @@
 ## Команды
 - Установка: `npm ci`
 - Дев-сервер: `npm run dev` (http://localhost:4321)
-- Сборка: `npm run build` → `astro/dist` (сейчас 205 страниц; страницы вида `/slug.html`, как на старом сайте)
+- Сборка: `npm run build` → `astro/dist` (сейчас 212 страниц; страницы вида `/slug.html`, как на старом сайте)
 - Проверка типов: `npx svelte-check --threshold error` (должно быть 0 ошибок); `npm run check` (astro check)
 - Тестов нет. Проверка = сборка + svelte-check + скриншоты на ~1440 и 390/375/320 px.
 - Сборка под подпапку GitHub Pages: переменная `BASE_PATH=/ilab-clinic` (в Git Bash путь портится, запускать из PowerShell). Все ссылки строятся через `base` из `src/site/data.ts`.
@@ -19,7 +19,8 @@
 - Фото в шапке отделений `public/dept/photo/`: `node scripts/dept-photos.mjs ../../assets/dept-photos` (из `astro/`). Нет файла для отделения — шапка без фото, только иконка.
 - Запись: `specialisty.html?who=adult|kids&spec=…&address=…` (фильтры каталога), `kontakty.html?service=…#callback` (тема звонка).
 - Текстовые страницы старого сайта (пациентам, политика, лицензии, онлайн-консультация): `src/site/InfoPage.astro` + `src/data/pages.json`.
-- Каталог врачей и фильтры: `src/site/DoctorsAsk.svelte`.
+- Каталог врачей и фильтры: `src/site/DoctorsAsk.svelte`. Врачи по одной услуге (`?service=`, кнопки «До и после»): `SERVICES` в `src/site/specialties.ts`, список подтверждает клиника.
+- Ряды карточек на телефоне (`.c-rail`): стрелки и счётчик добавляет `src/site/rail.ts`.
 - Отделения клиники: 19 направлений по списку клиента от 22.12.2026 — `CLINIC_DEPTS` в `src/site/services-data.ts`; остальные отделения старого сайта — `OTHER_DEPTS` («Ещё в клинике»). Названия и состав не выдумывать.
 - «Отделения» = `/otdeleniya.html` (19 карточек), «Услуги и цены» = `/ceny.html` (поиск и прайс, `src/site/PricesAsk.svelte`, `?q=`, `?dept=`) — как адреса на старом сайте. Пересылки со старых адресов: `src/site/Forward.astro` (`ginekologiya.html`, `detskoe-otdelenie.html`).
 - Страница отделения (`src/site/DeptPage.astro`): описание из бэкапа, врачи, «До и после», «Предложения отделения» (`src/data/offers.json` — страница «Акции» старого сайта), виды услуг, цены со ссылкой в «Услуги и цены».
@@ -34,12 +35,13 @@
 - SEO-переезд: `docs/seo/karta-adresov.xlsx` (все адреса старого сайта и что с ними делать) и `docs/seo/redirects.csv` (301 для сервера). Новые страницы и смена адресов — сверять с картой.
 - Файлы в CRLF: при правке скриптами сохранять `\r\n`.
 
-## WordPress: новая главная и «Специалисты» (`wordpress/`)
-- Плагин `wordpress/ilab-home` (1.1.0) подменяет на WordPress-сайте две страницы: главную и `/specialisty.html`. Шапка и подвал — `wordpress/app/Shell.svelte` (повторяет `Layout.astro`), главная — `HomeApp.svelte`, каталог — `DoctorsApp.svelte` (внутри `DoctorsAsk.svelte` из `astro/src/site`). При правке `index.astro`, `specialisty.astro` или `Layout.astro` повторить её там.
-- Сборка из `repo/`: сначала `cd astro && npm run build` (даёт `dist/wp-home.json` и `dist/wp-doctors.json`), потом `node wordpress/build.mjs` → `ilab-home/assets` (`app.*` — главная, `doctors.*` — каталог), `inc/templates.php`, `data/seed.json`, `data/doctors.json`. Сгенерированные файлы коммитятся.
-- Админка: «Новая главная» (`inc/schema.php`, `inc/admin.php`), «Специалисты» (`inc/admin-doctors.php`, опция `ilab_doctors`). Показ каждой страницы отдельно: `ilab_home_settings` = `{"mode": …, "doctors": …}`, значения `editors` / `all`. Форма уходит на сервер одним полем `ilh_json` (иначе 169 врачей упираются в `max_input_vars`).
+## WordPress: главная, «Специалисты», врачи, «МРТ и КТ» (`wordpress/`)
+- Плагин `wordpress/ilab-home` (1.2.1) подменяет на WordPress-сайте главную, `/specialisty.html`, страницы врачей и `/diagnostika.html`. Компоненты в `wordpress/app`: `Shell.svelte` (повторяет `Layout.astro`), `HomeApp`, `DoctorsApp`, `DoctorApp` (повторяет `DoctorPage.astro`), `ScanApp` (повторяет `diagnostika.astro`). Острова и данные общие с `astro/src/site`, стили `.astro` подставляет сборка (`<style from="…astro …">`). Правку разметки в `.astro` повторить в `wordpress/app`.
+- Сборка из `repo/`: сначала `cd astro && npm run build` (даёт `dist/wp-home.json` и `dist/wp-doctors.json`), потом `node wordpress/build.mjs` → `ilab-home/assets` (`app.*` — главная, `doctors.*` — каталог, `doctor.*` — врач, `scan.*` — МРТ), `inc/templates.php`, `data/seed.json`, `data/doctors.json`, `data/doctor-pages.json`. Сгенерированные файлы коммитятся.
+- Админка: «Новая главная» и «МРТ и КТ» (`inc/schema.php`, `inc/admin.php`), «Специалисты» (`inc/admin-doctors.php`). В опциях `ilab_home_content` и `ilab_doctors` лежит только изменённое. Показ: `ilab_home_settings` = `mode`, `doctors`, `doctor`, `scan` со значениями `editors` / `all` и `demo` (пример времени). Форма уходит на сервер одним полем `ilh_json`.
+- Новая версия плагина: поменять версию в `ilab-home.php`. `data/previous.json` — отметки текстов 1.1.0, делается `tools/previous.php`, при сборке не меняется.
 - Стенд: `bash wordpress/stand.sh` (Docker, копия из бэкапа) → http://localhost:8094, вход standadmin / stand-local-only. wp-cli: `MSYS_NO_PATHCONV=1 docker compose run --rm -T --entrypoint php cli -d memory_limit=1024M /usr/local/bin/wp --skip-plugins --skip-themes …` из `wordpress/`. `stand.sh` чистит `wp-content/plugins`, не трогая смонтированную папку `ilab-home`; не возвращать там `rm -rf` всей папки — он стёр бы исходники плагина на диске.
-- Проверка: `node wordpress/tools/parity.mjs http://localhost:8094/` и `…/specialisty.html` → «same»; затем сравнить геометрию со сборкой Astro на 1440/390/320.
+- Проверка: `node wordpress/tools/parity.mjs http://localhost:8094/<страница>` → «same»; `node wordpress/tools/schedule-check.mjs` (графики в PHP как на сайте) → «same»; затем сравнить со сборкой Astro геометрию на 1440/390/320 и текст: пробел на краю `{#if}` и `<span>` Svelte отбрасывает, размеры этого не показывают, писать `{' '}`.
 - На сайте клиники `/specialisty.html` — страница 13 с плагином Page Links To (ведёт на специалистов поликлиники). Плагин снимает это перенаправление, только пока новая страница показывается.
 - Выдача: `python wordpress/package.py` → `wordpress/dist/ilab-home.zip`, копию и `ПРОЧТИ.md` положить в `ilab-clinic.ru/wordpress-gotovo/`.
 - В Svelte-компонентах, которые идут в PHP, нельзя `Intl.*` и `new` неизвестных классов: рантайм их не знает. Числа — `toLocaleString('ru-RU')`.

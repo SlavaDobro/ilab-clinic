@@ -17,20 +17,19 @@
    "kids": false,
    "price": null,
    "since": 2007,
-   "day": "Завтра",
-   "times": [
-    "15:30",
-    "16:00",
-    "17:00"
-   ],
    "rating": {
-    "avg": 4.2,
-    "count": 9
+    "avg": 5,
+    "count": 4
    },
    "degree": "kmn",
    "gender": "m",
    "specs": [
     "Травматолог-ортопед"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн, ср.: с 8-00 до 14-00",
+    "пт.: с 8-00 до 12-00"
    ]
   },
   {
@@ -50,21 +49,19 @@
    "kids": false,
    "price": 5000,
    "since": 2006,
-   "day": "Послезавтра",
-   "times": [
-    "10:00",
-    "10:30",
-    "11:30"
-   ],
    "rating": {
     "avg": 5,
-    "count": 6
+    "count": 1
    },
    "degree": "kmn",
    "gender": "m",
    "specs": [
     "Нейрохирург",
     "Вертебролог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "ср.: с 16-00 до 19-00"
    ]
   },
   {
@@ -83,18 +80,16 @@
    "kids": false,
    "price": 3300,
    "since": 1996,
-   "day": "Завтра",
-   "times": [
-    "11:00",
-    "12:30",
-    "13:30"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Акушер-гинеколог",
     "Врач УЗИ"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт., чт.: с 17-00 до 20-00"
    ]
   },
   {
@@ -113,20 +108,16 @@
    "kids": false,
    "price": 3300,
    "since": 1993,
-   "day": "Завтра",
-   "times": [
-    "15:30",
-    "16:30",
-    "17:00"
-   ],
-   "rating": {
-    "avg": 4.7,
-    "count": 3
-   },
+   "rating": null,
    "degree": "kmn",
    "gender": "f",
    "specs": [
     "Невролог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн., вт., ср., чт.: с 08-00 до 14-00",
+    "пт.: с 8-00 до 12-00"
    ]
   },
   {
@@ -146,15 +137,9 @@
    "kids": false,
    "price": 3900,
    "since": 2000,
-   "day": "Завтра",
-   "times": [
-    "15:30",
-    "16:30",
-    "18:00"
-   ],
    "rating": {
     "avg": 5,
-    "count": 9
+    "count": 2
    },
    "degree": "kmn",
    "gender": "m",
@@ -162,6 +147,10 @@
     "Уролог",
     "Онколог",
     "Андролог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт., чт.: с 17-00 до 20-00"
    ]
   },
   {
@@ -180,22 +169,15 @@
    "kids": false,
    "price": 3800,
    "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "11:30",
-    "13:00",
-    "14:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 2
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Хирург",
     "Дерматоонколог"
-   ]
+   ],
+   "hasPage": false,
+   "schedule": []
   },
   {
    "id": "arenkova-lyudmila-borisovna",
@@ -214,12 +196,6 @@
    "kids": false,
    "price": 3300,
    "since": 2003,
-   "day": "Сегодня",
-   "times": [
-    "10:30",
-    "12:00",
-    "13:30"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
@@ -227,6 +203,11 @@
     "Акушер-гинеколог",
     "Врач УЗИ",
     "Сексолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт., чт.: с 14-00 до 20-00",
+    "Ср., пт., сб.: с 08-00 до 14-00"
    ]
   },
   {
@@ -246,17 +227,16 @@
    "kids": false,
    "price": 3300,
    "since": 1996,
-   "day": "Сегодня",
-   "times": [
-    "10:30",
-    "12:00",
-    "13:30"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Эндокринолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пт.: с 14-00 до 20-00",
+    "сб.: с 8-00 до 14-00"
    ]
   },
   {
@@ -275,20 +255,15 @@
    "kids": false,
    "price": 3500,
    "since": 1995,
-   "day": "Сегодня",
-   "times": [
-    "12:00",
-    "13:00",
-    "14:30"
-   ],
-   "rating": {
-    "avg": 4.3,
-    "count": 6
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Ревматолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт.: с 17-00 до 20-00"
    ]
   },
   {
@@ -307,20 +282,18 @@
    "kids": false,
    "price": null,
    "since": 2001,
-   "day": "Сегодня",
-   "times": [
-    "09:00",
-    "10:00",
-    "10:30"
-   ],
    "rating": {
-    "avg": 4.2,
-    "count": 6
+    "avg": 5,
+    "count": 1
    },
    "degree": null,
    "gender": "f",
    "specs": [
     "Офтальмолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "чт.: с 8-00 до 18-00"
    ]
   },
   {
@@ -339,18 +312,19 @@
    "kids": false,
    "price": 3900,
    "since": 1996,
-   "day": "Завтра",
-   "times": [
-    "14:00",
-    "15:00",
-    "15:30"
-   ],
-   "rating": null,
+   "rating": {
+    "avg": 5,
+    "count": 3
+   },
    "degree": null,
    "gender": "f",
    "specs": [
     "Дерматовенеролог",
     "Андролог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "вт. с 8-00 до 12-00"
    ]
   },
   {
@@ -369,20 +343,16 @@
    "kids": true,
    "price": 3000,
    "since": 2011,
-   "day": "Сегодня",
-   "times": [
-    "10:30",
-    "11:00",
-    "12:00"
-   ],
-   "rating": {
-    "avg": 4.2,
-    "count": 9
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Педиатр-эндокринолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт., ср.: с 15-00 до 20-00",
+    "Сб.: с 08-00 до 16-00"
    ]
   },
   {
@@ -403,20 +373,19 @@
    "kids": true,
    "price": null,
    "since": 2005,
-   "day": "Завтра",
-   "times": [
-    "15:30",
-    "16:00",
-    "16:30"
-   ],
    "rating": {
     "avg": 5,
-    "count": 8
+    "count": 3
    },
    "degree": null,
    "gender": "f",
    "specs": [
     "Дерматовенеролог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн., пт.: с 14-00 до 20-00",
+    "сб.: с 8-00 до 14-00"
    ]
   },
   {
@@ -436,21 +405,14 @@
    "kids": true,
    "price": null,
    "since": null,
-   "day": "Сегодня",
-   "times": [
-    "12:00",
-    "13:00",
-    "14:30"
-   ],
-   "rating": {
-    "avg": 4.7,
-    "count": 6
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Гастроэнтеролог"
-   ]
+   ],
+   "hasPage": false,
+   "schedule": []
   },
   {
    "id": "bychkov-aleksandr-nikolaevich",
@@ -468,21 +430,17 @@
    "kids": false,
    "price": 3800,
    "since": null,
-   "day": "Завтра",
-   "times": [
-    "11:00",
-    "12:30",
-    "13:30"
-   ],
    "rating": {
-    "avg": 4.3,
-    "count": 9
+    "avg": 5,
+    "count": 2
    },
    "degree": null,
    "gender": "m",
    "specs": [
     "Хирург"
-   ]
+   ],
+   "hasPage": false,
+   "schedule": []
   },
   {
    "id": "salnikova-varvara-andreevna",
@@ -500,17 +458,15 @@
    "kids": false,
    "price": 3800,
    "since": 2014,
-   "day": "Послезавтра",
-   "times": [
-    "11:30",
-    "12:30",
-    "13:00"
-   ],
    "rating": null,
    "degree": "kmn",
    "gender": "f",
    "specs": [
     "Невролог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Чт.: с 17-00 до 20-00"
    ]
   },
   {
@@ -529,21 +485,20 @@
    "kids": false,
    "price": 3800,
    "since": 2013,
-   "day": "Сегодня",
-   "times": [
-    "12:00",
-    "12:30",
-    "13:30"
-   ],
    "rating": {
-    "avg": 4.6,
-    "count": 9
+    "avg": 5,
+    "count": 1
    },
    "degree": null,
    "gender": "m",
    "specs": [
     "Хирург",
     "Колонопроктолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн., вт., вт., пт.: с 08-00 до 20-00",
+    "сб.: с 8-00 до 14-00"
    ]
   },
   {
@@ -565,21 +520,18 @@
    "kids": true,
    "price": 3000,
    "since": 1997,
-   "day": "Послезавтра",
-   "times": [
-    "14:30",
-    "16:00",
-    "17:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 5
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Акушер-гинеколог",
     "Врач УЗИ"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн.: c 08:00 до 20:00",
+    "вт.:с 14-00 до 20-00",
+    "чт., пт.: с 08-00 до 14-00"
    ]
   },
   {
@@ -599,20 +551,16 @@
    "kids": false,
    "price": 3300,
    "since": 1990,
-   "day": "Послезавтра",
-   "times": [
-    "17:30",
-    "19:00",
-    "20:30"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 8
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Косметолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Ср.: c 14-00 до 20-00",
+    "Чт.: c 08-00 до 14-00"
    ]
   },
   {
@@ -632,21 +580,14 @@
    "kids": false,
    "price": null,
    "since": null,
-   "day": "Завтра",
-   "times": [
-    "09:30",
-    "10:30",
-    "11:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 9
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Маммолог-онколог"
-   ]
+   ],
+   "hasPage": false,
+   "schedule": []
   },
   {
    "id": "dmitrieva-natalya-vitalevna",
@@ -664,12 +605,6 @@
    "kids": true,
    "price": 3000,
    "since": 2006,
-   "day": "Послезавтра",
-   "times": [
-    "14:30",
-    "16:00",
-    "17:30"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
@@ -678,6 +613,10 @@
     "Ревматолог",
     "Врач функциональной диагностики",
     "Врач УЗИ"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "вт с 14-00 до 20-00"
    ]
   },
   {
@@ -696,26 +635,24 @@
    "kids": false,
    "price": 0,
    "since": 2006,
-   "day": "Сегодня",
-   "times": [
-    "12:00",
-    "12:30",
-    "13:30"
-   ],
    "rating": {
     "avg": 5,
-    "count": 7
+    "count": 4
    },
    "degree": "kmn",
    "gender": "m",
    "specs": [
     "Стоматолог-ортопед"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн., вт., чт.: c 08-00 до 20-00"
    ]
   },
   {
    "id": "zhichina-tatyana-alekseevna",
    "name": "Жичина Татьяна Алексеевна",
-   "role": "Cтоматолог-терапевт",
+   "role": "Стоматолог-терапевт",
    "href": "/zhichina-tatyana-alekseevna.html",
    "photo": "@media/_astro/zhichina-tatyana-alekseevna.KFfxZpH3_fDTkf.webp",
    "initials": "ЖТ",
@@ -726,25 +663,28 @@
     "kazanskoe"
    ],
    "kids": false,
-   "price": 1700,
+   "price": 0,
    "since": 1993,
-   "day": "Послезавтра",
-   "times": [
-    "17:30",
-    "19:00",
-    "20:00"
-   ],
-   "rating": null,
+   "rating": {
+    "avg": 5,
+    "count": 3
+   },
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-терапевт"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн, ср., вс.: с 8-00 до 20-00",
+    "вт.: с 14-00 до 20-00",
+    "чт.: с 08-00 до 14-00"
    ]
   },
   {
    "id": "igoshina-yuliya-nikolaevna",
    "name": "Игошина Юлия Николаевна",
-   "role": "Cтоматолог-терапевт",
+   "role": "Стоматолог-терапевт",
    "href": "/igoshina-yuliya-nikolaevna.html",
    "photo": "@media/_astro/igoshina-yuliya-nikolaevna.0NIxrL-2_ZPgDwF.webp",
    "initials": "ИЮ",
@@ -755,22 +695,22 @@
     "kazanskoe"
    ],
    "kids": false,
-   "price": 1700,
+   "price": 0,
    "since": 2003,
-   "day": "Сегодня",
-   "times": [
-    "13:30",
-    "15:00",
-    "16:30"
-   ],
    "rating": {
     "avg": 5,
-    "count": 2
+    "count": 1
    },
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-терапевт"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн..: с 9-00 до 18-00",
+    "вт., ср., пт..: с 8-00 до 14-00",
+    "чт.: с 14-00 до 20-00"
    ]
   },
   {
@@ -789,21 +729,17 @@
    "kids": false,
    "price": 3300,
    "since": 1995,
-   "day": "Завтра",
-   "times": [
-    "12:30",
-    "13:00",
-    "14:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 5
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Гинеколог",
     "Онколог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн., чт.: с 14-00 до 20-00",
+    "Вт., ср., пт.: с 08-00 до 14-00"
    ]
   },
   {
@@ -822,20 +758,15 @@
    "kids": false,
    "price": 0,
    "since": 2014,
-   "day": "Завтра",
-   "times": [
-    "09:30",
-    "10:00",
-    "11:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 2
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-ортодонт"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "ср., сб., вс.: с 14-00 до 18-00"
    ]
   },
   {
@@ -854,21 +785,16 @@
    "kids": false,
    "price": 3800,
    "since": 2009,
-   "day": "Завтра",
-   "times": [
-    "12:30",
-    "13:00",
-    "13:30"
-   ],
-   "rating": {
-    "avg": 4.8,
-    "count": 9
-   },
+   "rating": null,
    "degree": "kmn",
    "gender": "f",
    "specs": [
     "Эндокринолог",
     "Врач УЗИ"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "вт., чт.: с 08-00 до 14-00"
    ]
   },
   {
@@ -888,15 +814,9 @@
    "kids": false,
    "price": 3300,
    "since": 2012,
-   "day": "Послезавтра",
-   "times": [
-    "11:30",
-    "12:30",
-    "14:00"
-   ],
    "rating": {
     "avg": 5,
-    "count": 9
+    "count": 7
    },
    "degree": null,
    "gender": "f",
@@ -905,6 +825,11 @@
     "Гинеколог-эндокринолог",
     "Репродуктолог",
     "Врач УЗИ"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн., ср.: с 14-00 до 20-00",
+    "Вт, чт., вс.: с 08-00 до 14-00"
    ]
   },
   {
@@ -924,20 +849,15 @@
    "kids": true,
    "price": 4000,
    "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "10:00",
-    "11:30",
-    "13:00"
-   ],
-   "rating": {
-    "avg": 4,
-    "count": 2
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Массажист"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн., ср., чт., пт., сб., вс..: с 08-00 до 14-00"
    ]
   },
   {
@@ -956,18 +876,17 @@
    "kids": false,
    "price": 1700,
    "since": 1986,
-   "day": "Послезавтра",
-   "times": [
-    "10:00",
-    "11:30",
-    "13:00"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Терапевт",
     "Физиотерапевт"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн., ср.: с 14-00 до 20-00",
+    "вт., чт., пт., вс..: с 8-00 до 14-00"
    ]
   },
   {
@@ -988,17 +907,50 @@
    "kids": true,
    "price": null,
    "since": 1995,
-   "day": "Послезавтра",
-   "times": [
-    "11:30",
-    "12:30",
-    "14:00"
-   ],
-   "rating": null,
+   "rating": {
+    "avg": 5,
+    "count": 2
+   },
    "degree": null,
    "gender": "m",
    "specs": [
     "Отоларинголог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн, ср с 14-00 до 20-00",
+    "вт, чт, пт, сб с 8-00 до 14-00"
+   ]
+  },
+  {
+   "id": "korotkova-nadezhda-lenoktovna",
+   "name": "Короткова Надежда Леноктовна",
+   "role": "Пластический хирург, челюстно-лицевой хирург",
+   "href": "/korotkova-nadezhda-lenoktovna.html",
+   "photo": "@media/_astro/korotkova-nadezhda-lenoktovna.DfFU6Dru_1Gp68w.webp",
+   "initials": "КН",
+   "groups": [
+    "krasota"
+   ],
+   "addresses": [
+    "kazanskoe"
+   ],
+   "kids": false,
+   "price": 3300,
+   "since": 1981,
+   "rating": {
+    "avg": 5,
+    "count": 2
+   },
+   "degree": "dmn",
+   "gender": "f",
+   "specs": [
+    "Пластический хирург",
+    "Челюстно-лицевой хирург"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн.: с 17-00 до 20-00"
    ]
   },
   {
@@ -1018,12 +970,6 @@
    "kids": false,
    "price": 3600,
    "since": 2005,
-   "day": "Завтра",
-   "times": [
-    "17:00",
-    "18:00",
-    "18:30"
-   ],
    "rating": {
     "avg": 5,
     "count": 8
@@ -1033,6 +979,10 @@
    "specs": [
     "Травматолог-ортопед",
     "Артроскопист"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "вт., чт.: с 09-00 до 17-00"
    ]
   },
   {
@@ -1051,12 +1001,6 @@
    "kids": false,
    "price": null,
    "since": null,
-   "day": "Сегодня",
-   "times": [
-    "09:00",
-    "10:00",
-    "11:30"
-   ],
    "rating": null,
    "degree": null,
    "gender": "m",
@@ -1065,7 +1009,9 @@
     "Врач ЛФК",
     "Травматолог-ортопед",
     "Врач спортивной медицины"
-   ]
+   ],
+   "hasPage": false,
+   "schedule": []
   },
   {
    "id": "kuzmin-andrej-valerevich",
@@ -1083,21 +1029,14 @@
    "kids": false,
    "price": 3800,
    "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "17:30",
-    "18:30",
-    "20:00"
-   ],
-   "rating": {
-    "avg": 3.8,
-    "count": 5
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Челюстно-лицевой хирург"
-   ]
+   ],
+   "hasPage": false,
+   "schedule": []
   },
   {
    "id": "kulikova-svetlana-yurevna",
@@ -1115,17 +1054,19 @@
    "kids": false,
    "price": 3300,
    "since": 1988,
-   "day": "Послезавтра",
-   "times": [
-    "10:00",
-    "10:30",
-    "11:30"
-   ],
-   "rating": null,
+   "rating": {
+    "avg": 5,
+    "count": 2
+   },
    "degree": null,
    "gender": "f",
    "specs": [
     "Косметолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт.: с 13-00 до 19-00",
+    "Сб.: c 14-00 до 19-00"
    ]
   },
   {
@@ -1144,17 +1085,15 @@
    "kids": false,
    "price": 3900,
    "since": 1990,
-   "day": "Послезавтра",
-   "times": [
-    "17:30",
-    "19:00",
-    "20:00"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Инфекционист"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "чт., вс.: 14-00 до 17-00"
    ]
   },
   {
@@ -1173,12 +1112,6 @@
    "kids": false,
    "price": 3900,
    "since": 2011,
-   "day": "Завтра",
-   "times": [
-    "17:00",
-    "18:00",
-    "19:30"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
@@ -1186,6 +1119,11 @@
     "Уролог-андролог",
     "Хирург",
     "Врач УЗИ"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн., сб.: 08-00 до 14-00",
+    "ср., пт.: c 08:00 до 20:00"
    ]
   },
   {
@@ -1203,19 +1141,21 @@
     "novaya"
    ],
    "kids": false,
-   "price": 1500,
+   "price": 0,
    "since": 2012,
-   "day": "Послезавтра",
-   "times": [
-    "13:00",
-    "14:30",
-    "16:00"
-   ],
-   "rating": null,
+   "rating": {
+    "avg": 5,
+    "count": 1
+   },
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-ортодонт"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн,: с 14-00 до 20-00",
+    "чт., вс.: с 8-00 до 14-00"
    ]
   },
   {
@@ -1234,20 +1174,19 @@
    "kids": false,
    "price": 0,
    "since": 1992,
-   "day": "Сегодня",
-   "times": [
-    "09:00",
-    "10:00",
-    "10:30"
-   ],
    "rating": {
     "avg": 5,
-    "count": 3
+    "count": 5
    },
    "degree": null,
    "gender": "m",
    "specs": [
     "Стоматолог-хирург"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн, пт.: с 8-00 до 13-00",
+    "вт., чт.: с 15-00 до 20-00"
    ]
   },
   {
@@ -1267,22 +1206,17 @@
    "kids": false,
    "price": 6000,
    "since": 1990,
-   "day": "Завтра",
-   "times": [
-    "09:30",
-    "10:00",
-    "10:30"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 6
-   },
+   "rating": null,
    "degree": "kmn",
    "gender": "f",
    "specs": [
     "Акушер-гинеколог",
     "Онколог",
     "Врач УЗИ"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пт.: с 17-00 до 19-00"
    ]
   },
   {
@@ -1302,20 +1236,15 @@
    "kids": false,
    "price": 3300,
    "since": 2001,
-   "day": "Завтра",
-   "times": [
-    "11:00",
-    "12:30",
-    "13:30"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 6
-   },
+   "rating": null,
    "degree": "kmn",
    "gender": "m",
    "specs": [
     "Уролог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "сб.: c 09-00 до 12-00"
    ]
   },
   {
@@ -1335,14 +1264,8 @@
    "kids": false,
    "price": 3300,
    "since": 1990,
-   "day": "Послезавтра",
-   "times": [
-    "11:30",
-    "13:00",
-    "14:30"
-   ],
    "rating": {
-    "avg": 3.5,
+    "avg": 5,
     "count": 2
    },
    "degree": null,
@@ -1350,6 +1273,12 @@
    "specs": [
     "Косметолог",
     "Дерматовенеролог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Ср., пт.: c 08-00 до 14-00",
+    "Чт.: c 14-00 до 20-00",
+    "Вс.: с 10-00 до 20-00"
    ]
   },
   {
@@ -1368,21 +1297,20 @@
    "kids": false,
    "price": 1700,
    "since": 2012,
-   "day": "Завтра",
-   "times": [
-    "14:00",
-    "15:30",
-    "16:30"
-   ],
    "rating": {
-    "avg": 4,
-    "count": 6
+    "avg": 5,
+    "count": 2
    },
    "degree": null,
    "gender": "f",
    "specs": [
     "Терапевт",
     "Гастроэнтеролог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "вт., ср.: 08-00 до 18-00",
+    "пн., вс.: 08-00 до 14-00"
    ]
   },
   {
@@ -1402,21 +1330,14 @@
    "kids": false,
    "price": null,
    "since": 2006,
-   "day": "Послезавтра",
-   "times": [
-    "11:30",
-    "12:30",
-    "13:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 2
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Травматолог-ортопед"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "novikova-irina-aleksandrovna",
@@ -1434,20 +1355,15 @@
    "kids": false,
    "price": null,
    "since": 2012,
-   "day": "Завтра",
-   "times": [
-    "09:30",
-    "10:30",
-    "12:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 2
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Рентгенолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт., чт.: с 17-00 до 20-00"
    ]
   },
   {
@@ -1467,12 +1383,6 @@
    "kids": false,
    "price": 4500,
    "since": 1997,
-   "day": "Завтра",
-   "times": [
-    "11:00",
-    "12:00",
-    "13:30"
-   ],
    "rating": null,
    "degree": "kmn",
    "gender": "m",
@@ -1480,6 +1390,10 @@
     "Акушер-гинеколог",
     "Онколог",
     "Врач УЗИ"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пт.: с 17-00 до 20-00"
    ]
   },
   {
@@ -1491,7 +1405,8 @@
    "initials": "ОМ",
    "groups": [
     "detyam",
-    "diagnostika"
+    "diagnostika",
+    "vzroslym"
    ],
    "addresses": [
     "kazanskoe"
@@ -1499,21 +1414,16 @@
    "kids": true,
    "price": 3000,
    "since": 1989,
-   "day": "Послезавтра",
-   "times": [
-    "17:30",
-    "18:30",
-    "20:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 9
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Детский кардиолог",
     "Врач функциональной диагностики и ультразвуковой диагностики"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн, сб, вс с 15-00 до 20-00"
    ]
   },
   {
@@ -1533,12 +1443,6 @@
    "kids": false,
    "price": null,
    "since": null,
-   "day": "Завтра",
-   "times": [
-    "11:00",
-    "12:00",
-    "13:30"
-   ],
    "rating": {
     "avg": 5,
     "count": 2
@@ -1547,7 +1451,9 @@
    "gender": "f",
    "specs": [
     "Врач УЗИ"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "permyakov-artemij-sergeevich",
@@ -1566,12 +1472,6 @@
    "kids": false,
    "price": 4500,
    "since": 2006,
-   "day": "Послезавтра",
-   "times": [
-    "11:30",
-    "13:00",
-    "14:00"
-   ],
    "rating": null,
    "degree": "kmn",
    "gender": "m",
@@ -1580,7 +1480,9 @@
     "Женский уролог",
     "Психолог",
     "Врач УЗИ"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "petrova-kseniya-sergeevna",
@@ -1599,17 +1501,15 @@
    "kids": true,
    "price": null,
    "since": 2003,
-   "day": "Сегодня",
-   "times": [
-    "10:30",
-    "11:00",
-    "12:00"
-   ],
    "rating": null,
    "degree": "dmn",
    "gender": "f",
    "specs": [
     "Дерматовенеролог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн., чт.: с 15-00 до 18-00"
    ]
   },
   {
@@ -1628,21 +1528,20 @@
    "kids": true,
    "price": null,
    "since": 2009,
-   "day": "Сегодня",
-   "times": [
-    "13:30",
-    "14:00",
-    "14:30"
-   ],
    "rating": {
     "avg": 5,
-    "count": 8
+    "count": 1
    },
    "degree": null,
    "gender": "f",
    "specs": [
     "Педиатр",
     "Врач УЗИ"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн., вт., ср., пт.: с 08-00 до 14-00",
+    "Чт.: с 14-00 до 20-00"
    ]
   },
   {
@@ -1662,19 +1561,20 @@
    "kids": false,
    "price": 3800,
    "since": 1996,
-   "day": "Завтра",
-   "times": [
-    "09:30",
-    "10:00",
-    "10:30"
-   ],
-   "rating": null,
+   "rating": {
+    "avg": 5,
+    "count": 4
+   },
    "degree": null,
    "gender": "m",
    "specs": [
     "Хирург",
     "Онколог",
     "Колонопроктолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "вт., чт.: c 17-00 до 20-00"
    ]
   },
   {
@@ -1694,18 +1594,17 @@
    "kids": false,
    "price": 3300,
    "since": 2005,
-   "day": "Сегодня",
-   "times": [
-    "10:30",
-    "12:00",
-    "13:00"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Кардиолог",
     "Врач УЗИ"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн., ср., пт., сб.: с 08-00 до 14-00",
+    "чт.: с 14-00 до 20-00"
    ]
   },
   {
@@ -1725,20 +1624,19 @@
    "kids": false,
    "price": 3300,
    "since": 1986,
-   "day": "Сегодня",
-   "times": [
-    "13:30",
-    "14:00",
-    "14:30"
-   ],
    "rating": {
     "avg": 5,
-    "count": 5
+    "count": 3
    },
    "degree": null,
    "gender": "f",
    "specs": [
     "Пластический хирург"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт., ср.: с 10-00 до 12-00",
+    "Чт.: с 14-00 до 18-00"
    ]
   },
   {
@@ -1757,17 +1655,15 @@
    "kids": false,
    "price": 3500,
    "since": 1991,
-   "day": "Завтра",
-   "times": [
-    "11:00",
-    "12:30",
-    "13:30"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Пульмонолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "ср.: с 16-30 до 19-00"
    ]
   },
   {
@@ -1787,20 +1683,16 @@
    "kids": true,
    "price": null,
    "since": 2010,
-   "day": "Сегодня",
-   "times": [
-    "10:30",
-    "11:00",
-    "11:30"
-   ],
-   "rating": {
-    "avg": 4,
-    "count": 9
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Оториноларинголог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн., ср., вс.: с 08-00 до 14-00",
+    "Вт., пт.: c 14-00 до20-00"
    ]
   },
   {
@@ -1812,7 +1704,8 @@
    "initials": "СА",
    "groups": [
     "vzroslym",
-    "detyam"
+    "detyam",
+    "hirurgiya"
    ],
    "addresses": [
     "kazanskoe"
@@ -1820,15 +1713,9 @@
    "kids": true,
    "price": 4700,
    "since": 2013,
-   "day": "Сегодня",
-   "times": [
-    "10:30",
-    "11:00",
-    "12:00"
-   ],
    "rating": {
     "avg": 5,
-    "count": 3
+    "count": 1
    },
    "degree": "kmn",
    "gender": "m",
@@ -1837,6 +1724,10 @@
     "Вертебролог",
     "Алголог",
     "Детский нейрохирург"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт.: с 10-00 до 13-30"
    ]
   },
   {
@@ -1856,20 +1747,16 @@
    "kids": false,
    "price": 1700,
    "since": 2008,
-   "day": "Завтра",
-   "times": [
-    "11:00",
-    "12:30",
-    "14:00"
-   ],
-   "rating": {
-    "avg": 4.3,
-    "count": 8
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Терапевт"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт., чт., пт., сб.: c 08-00 до 14-00",
+    "Пн., ср.: с 14-00 до 20-00"
    ]
   },
   {
@@ -1889,17 +1776,15 @@
    "kids": true,
    "price": null,
    "since": 1995,
-   "day": "Послезавтра",
-   "times": [
-    "14:30",
-    "15:30",
-    "16:00"
-   ],
    "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Врач УЗИ"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт., чт.: с 17-00 до 20-00"
    ]
   },
   {
@@ -1918,18 +1803,17 @@
    "kids": false,
    "price": null,
    "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "17:30",
-    "18:30",
-    "20:00"
-   ],
-   "rating": null,
+   "rating": {
+    "avg": 5,
+    "count": 2
+   },
    "degree": null,
    "gender": "f",
    "specs": [
     "Рентгенолог"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "sukasyan-evgeniya-robertovna",
@@ -1948,22 +1832,24 @@
    "kids": false,
    "price": 3300,
    "since": 2004,
-   "day": "Завтра",
-   "times": [
-    "09:30",
-    "10:00",
-    "11:00"
-   ],
-   "rating": null,
+   "rating": {
+    "avg": 5,
+    "count": 5
+   },
    "degree": null,
    "gender": "f",
    "specs": [
     "Гинеколог-репродуктолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн., чт., вс.: c 08-00 до 14-00",
+    "Вт.: с 14-00 до 20-00"
    ]
   },
   {
    "id": "sirotkina-yuliya-aleksandrovana",
-   "name": "Сироткина Юлия Александрована",
+   "name": "Сироткина Юлия Александровна",
    "role": "Стоматолог-ортодонт",
    "href": "/sirotkina-yuliya-aleksandrovana.html",
    "photo": "@media/_astro/sirotkina-yuliya-aleksandrovana.DhNKq077_Z2axbEG.webp",
@@ -1977,25 +1863,21 @@
    "kids": false,
    "price": 0,
    "since": 1998,
-   "day": "Сегодня",
-   "times": [
-    "16:30",
-    "18:00",
-    "19:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 8
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-ортодонт"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "вт., пт.:с 08-00 до 20-00",
+    "сб.: c 08-00 до 13-00"
    ]
   },
   {
    "id": "skornyakova-elizaveta-aleksandrovga",
-   "name": "Скорнякова Елизавета Александровга",
+   "name": "Скорнякова Елизавета Александровна",
    "role": "Врач-ревматолог",
    "href": "/skornyakova-elizaveta-aleksandrovga.html",
    "photo": "@media/_astro/skornyakova-elizaveta-aleksandrovga.E5S48tet_ZK4oES.webp",
@@ -2009,18 +1891,14 @@
    "kids": false,
    "price": 3500,
    "since": 2013,
-   "day": "Послезавтра",
-   "times": [
-    "11:30",
-    "13:00",
-    "14:00"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Ревматолог"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "slyunyaev-aleksandr-sergeevich",
@@ -2036,22 +1914,18 @@
     "kazanskoe"
    ],
    "kids": true,
-   "price": 1500,
+   "price": 1700,
    "since": 2017,
-   "day": "Сегодня",
-   "times": [
-    "15:00",
-    "16:00",
-    "17:30"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 5
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Детский стоматолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "вт., чт., пт., сб.: с 14-00 до 20-00",
+    "ср.: с 8-00 до 13-00"
    ]
   },
   {
@@ -2072,19 +1946,21 @@
    "kids": false,
    "price": 3300,
    "since": 1997,
-   "day": "Завтра",
-   "times": [
-    "17:00",
-    "18:30",
-    "19:30"
-   ],
-   "rating": null,
+   "rating": {
+    "avg": 5,
+    "count": 1
+   },
    "degree": null,
    "gender": "f",
    "specs": [
     "Гинеколог-эндокринолог",
     "Хирург",
     "Специалист по патологии шейки матки"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт., ср., сб.: с 08-00 до 14-00",
+    "Чт., пт.: c 14-00 до 20-00"
    ]
   },
   {
@@ -2103,17 +1979,16 @@
    "kids": true,
    "price": null,
    "since": 2001,
-   "day": "Послезавтра",
-   "times": [
-    "10:00",
-    "10:30",
-    "11:30"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Педиатр"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "вт, ср, пт с 14-00 до 20-00",
+    "чт, сб с 8-00 до 14-00"
    ]
   },
   {
@@ -2132,20 +2007,19 @@
    "kids": false,
    "price": 3300,
    "since": 1985,
-   "day": "Послезавтра",
-   "times": [
-    "17:30",
-    "18:30",
-    "19:00"
-   ],
    "rating": {
     "avg": 5,
-    "count": 3
+    "count": 11
    },
    "degree": null,
    "gender": "m",
    "specs": [
     "Пластический хирург"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт.: с 14-00 до 17-00",
+    "Пт., сб.: с 09-00 до 14-00"
    ]
   },
   {
@@ -2164,20 +2038,15 @@
    "kids": false,
    "price": 3500,
    "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "10:00",
-    "11:30",
-    "13:00"
-   ],
-   "rating": {
-    "avg": 4.7,
-    "count": 6
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Ревматолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт.: с 08-30 до 10-00"
    ]
   },
   {
@@ -2195,19 +2064,22 @@
     "kazanskoe"
    ],
    "kids": true,
-   "price": 1500,
+   "price": 1700,
    "since": 2010,
-   "day": "Завтра",
-   "times": [
-    "15:30",
-    "16:30",
-    "18:00"
-   ],
-   "rating": null,
+   "rating": {
+    "avg": 5,
+    "count": 3
+   },
    "degree": null,
    "gender": "m",
    "specs": [
     "Детский стоматолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "вт., чт., сб.: с 8-00 до 14-00",
+    "ср.: с 14-00 до 20-00",
+    "пт.: с 08-00 до 20-00"
    ]
   },
   {
@@ -2226,20 +2098,15 @@
    "kids": false,
    "price": 3900,
    "since": 2013,
-   "day": "Сегодня",
-   "times": [
-    "10:30",
-    "11:00",
-    "11:30"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 9
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Терапевт-кардиолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн., ср., чт., пт., сб.: с 09-00 до 17-00"
    ]
   },
   {
@@ -2258,19 +2125,15 @@
    "kids": false,
    "price": 3900,
    "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "16:00",
-    "17:30",
-    "18:30"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Хирург",
     "Уролог-андролог"
-   ]
+   ],
+   "hasPage": false,
+   "schedule": []
   },
   {
    "id": "tataurova-irina-anatolevna",
@@ -2288,20 +2151,16 @@
    "kids": true,
    "price": 3000,
    "since": 1992,
-   "day": "Послезавтра",
-   "times": [
-    "14:30",
-    "15:30",
-    "16:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 9
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Невролог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн., вт., пт., сб.: c 08-00 до 14-00",
+    "Ср.: с 14-00 до 20-00"
    ]
   },
   {
@@ -2320,21 +2179,14 @@
    "kids": false,
    "price": null,
    "since": 2016,
-   "day": "Завтра",
-   "times": [
-    "14:00",
-    "15:00",
-    "15:30"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 3
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Образование"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "furmenkova-yuliya-viktorovna",
@@ -2353,18 +2205,17 @@
    "kids": false,
    "price": 3300,
    "since": 1990,
-   "day": "Сегодня",
-   "times": [
-    "12:00",
-    "13:00",
-    "14:30"
-   ],
    "rating": null,
    "degree": "kmn",
    "gender": "f",
    "specs": [
     "Кардиолог",
     "Терапевт"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн., ср., чт., пт.: с 08-00 до 14-00",
+    "Вт.: с 14-00 до 20-00"
    ]
   },
   {
@@ -2383,17 +2234,16 @@
    "kids": false,
    "price": null,
    "since": null,
-   "day": "Завтра",
-   "times": [
-    "09:30",
-    "10:00",
-    "10:30"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Образование"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн.: с 14-00 до 20-00",
+    "Вт., чт., пт.: с 14-00 до 17-00"
    ]
   },
   {
@@ -2412,20 +2262,19 @@
    "kids": false,
    "price": 0,
    "since": 2018,
-   "day": "Сегодня",
-   "times": [
-    "10:30",
-    "12:00",
-    "13:00"
-   ],
    "rating": {
     "avg": 5,
-    "count": 2
+    "count": 3
    },
    "degree": null,
    "gender": "m",
    "specs": [
     "Стоматолог-хирург"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн., пт.: c 14-00 до 20-00",
+    "вт., ср., чт., сб.: с 08-00 до 13-00"
    ]
   },
   {
@@ -2444,20 +2293,15 @@
    "kids": false,
    "price": null,
    "since": 2011,
-   "day": "Сегодня",
-   "times": [
-    "10:30",
-    "11:00",
-    "12:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 3
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Рентгенолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн., вт., чт.: с 08-00 до 14-00"
    ]
   },
   {
@@ -2475,22 +2319,18 @@
     "kazanskoe"
    ],
    "kids": true,
-   "price": 1500,
+   "price": 1700,
    "since": 2004,
-   "day": "Завтра",
-   "times": [
-    "11:00",
-    "12:30",
-    "13:30"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 2
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Детский стоматолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн. с 8-00 до 20-00",
+    "ср. с 8-00 до 14-00"
    ]
   },
   {
@@ -2510,21 +2350,14 @@
    "kids": false,
    "price": null,
    "since": null,
-   "day": "Сегодня",
-   "times": [
-    "16:30",
-    "17:00",
-    "17:30"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 8
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Врач кабинета функциональной диагностики"
-   ]
+   ],
+   "hasPage": false,
+   "schedule": []
   },
   {
    "id": "chernogubova-kseniya-valerevna",
@@ -2542,17 +2375,19 @@
    "kids": true,
    "price": null,
    "since": 1993,
-   "day": "Сегодня",
-   "times": [
-    "16:30",
-    "18:00",
-    "19:00"
-   ],
-   "rating": null,
+   "rating": {
+    "avg": 5,
+    "count": 1
+   },
    "degree": null,
    "gender": "f",
    "specs": [
     "Педиатр"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн., вт., пт.: с 08-00 до 16-00",
+    "Вс.: с 08-00 до 16-00"
    ]
   },
   {
@@ -2572,17 +2407,16 @@
    "kids": false,
    "price": 3900,
    "since": 2002,
-   "day": "Завтра",
-   "times": [
-    "11:00",
-    "12:30",
-    "13:30"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Уролог-андролог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн.: с 14-00 до 20-00",
+    "Ср., пт.: с 08-00 до 14-00"
    ]
   },
   {
@@ -2602,21 +2436,17 @@
    "kids": true,
    "price": null,
    "since": 1982,
-   "day": "Послезавтра",
-   "times": [
-    "17:30",
-    "18:30",
-    "19:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 2
-   },
+   "rating": null,
    "degree": "kmn",
    "gender": "f",
    "specs": [
     "Гастроэнтеролог",
     "Педиатр"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн., чт.: с 14-00 до 20-00",
+    "Вт., ср., пт.: с 08-00 до 14-00"
    ]
   },
   {
@@ -2635,17 +2465,15 @@
    "kids": false,
    "price": 3300,
    "since": 2005,
-   "day": "Завтра",
-   "times": [
-    "09:30",
-    "10:00",
-    "11:00"
-   ],
    "rating": null,
    "degree": "kmn",
    "gender": "m",
    "specs": [
     "Невролог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вс.: с 15-00 до 20-00"
    ]
   },
   {
@@ -2657,7 +2485,8 @@
    "initials": "ШИ",
    "groups": [
     "hirurgiya",
-    "diagnostika"
+    "diagnostika",
+    "vzroslym"
    ],
    "addresses": [
     "kazanskoe"
@@ -2665,46 +2494,18 @@
    "kids": false,
    "price": null,
    "since": 2006,
-   "day": "Сегодня",
-   "times": [
-    "15:00",
-    "16:00",
-    "16:30"
-   ],
-   "rating": null,
+   "rating": {
+    "avg": 5,
+    "count": 1
+   },
    "degree": null,
    "gender": "m",
    "specs": [
     "Рентгенолог"
-   ]
-  },
-  {
-   "id": "schelokova-nadezhda-lenoktovna",
-   "name": "Щелокова Надежда Леноктовна",
-   "role": "Пластический хирург",
-   "href": "/plasticheskaya-xirurgiya.html",
-   "photo": "@media/_astro/schelokova-nadezhda-lenoktovna.DfFU6Dru_RxwvY.webp",
-   "initials": "ЩН",
-   "groups": [
-    "krasota"
    ],
-   "addresses": [
-    "kazanskoe"
-   ],
-   "kids": false,
-   "price": 3300,
-   "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "17:30",
-    "18:30",
-    "19:00"
-   ],
-   "rating": null,
-   "degree": "dmn",
-   "gender": "f",
-   "specs": [
-    "Пластический хирург"
+   "hasPage": true,
+   "schedule": [
+    "Пн., ср., чт., пт., вс.: с 08-00 до 20-00"
    ]
   },
   {
@@ -2723,20 +2524,16 @@
    "kids": false,
    "price": 0,
    "since": 2018,
-   "day": "Завтра",
-   "times": [
-    "11:00",
-    "12:00",
-    "13:30"
-   ],
-   "rating": {
-    "avg": 3.3,
-    "count": 3
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-ортопед"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "ср.: с 14-00 до 20-00",
+    "пт.: с 8-00 до 14-00"
    ]
   },
   {
@@ -2755,21 +2552,14 @@
    "kids": false,
    "price": 0,
    "since": null,
-   "day": "Завтра",
-   "times": [
-    "11:00",
-    "12:30",
-    "13:30"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 5
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "aksyanov-aleksandr-alekseevich",
@@ -2785,18 +2575,14 @@
    "kids": false,
    "price": 1700,
    "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "17:30",
-    "18:30",
-    "20:00"
-   ],
    "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Психотерапевт-нарколог"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "alekseeva-viktoriya-aleksandrovna",
@@ -2814,20 +2600,15 @@
    "kids": true,
    "price": null,
    "since": 2004,
-   "day": "Послезавтра",
-   "times": [
-    "16:00",
-    "17:30",
-    "19:00"
-   ],
-   "rating": {
-    "avg": 4.2,
-    "count": 5
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Онколог детский"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн. с 16-00 до 18-00"
    ]
   },
   {
@@ -2847,12 +2628,6 @@
    "kids": false,
    "price": 3300,
    "since": 1998,
-   "day": "Послезавтра",
-   "times": [
-    "11:30",
-    "13:00",
-    "14:30"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
@@ -2860,6 +2635,11 @@
     "Акушер-гинеколог",
     "Онколог",
     "Врач УЗИ"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн., вт.: c 14-00 до 20-00",
+    "Ср., пт., сб.: с 08-00 до 14-00"
    ]
   },
   {
@@ -2874,21 +2654,14 @@
    "kids": false,
    "price": null,
    "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "10:00",
-    "10:30",
-    "11:00"
-   ],
-   "rating": {
-    "avg": 4.7,
-    "count": 3
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Врач УЗИ"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "bagaev-dmitrij-mihajlovich",
@@ -2906,20 +2679,18 @@
    "kids": false,
    "price": null,
    "since": 2019,
-   "day": "Послезавтра",
-   "times": [
-    "11:30",
-    "13:00",
-    "14:30"
-   ],
    "rating": {
-    "avg": 4.7,
-    "count": 6
+    "avg": 5,
+    "count": 1
    },
    "degree": null,
    "gender": "m",
    "specs": [
     "Эмбриолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт., чт.: с 14-00 до 20-00"
    ]
   },
   {
@@ -2938,21 +2709,14 @@
    "kids": false,
    "price": 0,
    "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "13:00",
-    "13:30",
-    "14:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 6
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-ортодонт"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "brattsev-ivan-semenovich",
@@ -2962,7 +2726,8 @@
    "photo": null,
    "initials": "БИ",
    "groups": [
-    "vzroslym"
+    "vzroslym",
+    "hirurgiya"
    ],
    "addresses": [
     "kazanskoe"
@@ -2970,20 +2735,15 @@
    "kids": false,
    "price": 3800,
    "since": 2018,
-   "day": "Завтра",
-   "times": [
-    "14:00",
-    "15:00",
-    "15:30"
-   ],
-   "rating": {
-    "avg": 4.3,
-    "count": 6
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Нейрохирург"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн.: с 17-00 до 20-00"
    ]
   },
   {
@@ -2994,7 +2754,8 @@
    "photo": null,
    "initials": "БА",
    "groups": [
-    "vzroslym"
+    "vzroslym",
+    "hirurgiya"
    ],
    "addresses": [
     "kazanskoe"
@@ -3002,20 +2763,17 @@
    "kids": false,
    "price": null,
    "since": 2021,
-   "day": "Послезавтра",
-   "times": [
-    "10:00",
-    "11:30",
-    "13:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 5
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Травматолог-ортопед"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн., вт.: с 14-00 до 20:00",
+    "пт.: с 08-00 до 14-00",
+    "сб.: с 8-00 до 14-00"
    ]
   },
   {
@@ -3034,21 +2792,14 @@
    "kids": false,
    "price": 0,
    "since": null,
-   "day": "Завтра",
-   "times": [
-    "09:30",
-    "10:00",
-    "10:30"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 3
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-ортодонт"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "varlakova-ekaterina-vladimirovna",
@@ -3067,23 +2818,16 @@
    "kids": false,
    "price": 3800,
    "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "11:30",
-    "12:30",
-    "14:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 9
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Хирург",
     "Проктолог (колопроктолог)",
     "Врач УЗИ"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "vizgalova-valentina-vladimirovna",
@@ -3099,20 +2843,16 @@
     "varvarskaya"
    ],
    "kids": false,
-   "price": 1500,
+   "price": 0,
    "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "14:30",
-    "15:30",
-    "17:00"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-ортодонт"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "vilkova-olga-evgenevna",
@@ -3131,23 +2871,16 @@
    "kids": false,
    "price": 3300,
    "since": 1994,
-   "day": "Послезавтра",
-   "times": [
-    "16:00",
-    "16:30",
-    "17:00"
-   ],
-   "rating": {
-    "avg": 4.3,
-    "count": 8
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Кардиолог",
     "Врач УЗИ",
     "Врач функциональный диагност"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "vinokurova-kristina-vyacheslavovna",
@@ -3165,21 +2898,14 @@
    "kids": false,
    "price": 0,
    "since": 2012,
-   "day": "Сегодня",
-   "times": [
-    "13:30",
-    "14:00",
-    "15:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 5
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-ортодонт"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "volkova-natalya-aleksandrovna",
@@ -3197,18 +2923,14 @@
    "kids": false,
    "price": null,
    "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "17:30",
-    "19:00",
-    "20:00"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Анестезиолог-реаниматолог"
-   ]
+   ],
+   "hasPage": false,
+   "schedule": []
   },
   {
    "id": "voronina-olga-olegovna",
@@ -3226,20 +2948,16 @@
    "kids": true,
    "price": 3000,
    "since": 1986,
-   "day": "Послезавтра",
-   "times": [
-    "10:00",
-    "10:30",
-    "11:30"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 5
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Детский офтальмолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Ср., пт.: с 15-00 до 20-00",
+    "Сб.: с 09-00 до 15-30"
    ]
   },
   {
@@ -3259,12 +2977,6 @@
    "kids": false,
    "price": 3300,
    "since": null,
-   "day": "Сегодня",
-   "times": [
-    "09:00",
-    "09:30",
-    "10:30"
-   ],
    "rating": null,
    "degree": "kmn",
    "gender": "m",
@@ -3272,7 +2984,9 @@
     "Онколог",
     "Торакальный хирург",
     "Пластический хирург"
-   ]
+   ],
+   "hasPage": false,
+   "schedule": []
   },
   {
    "id": "glushkova-gavrilova-kseniya-andreevna",
@@ -3290,18 +3004,14 @@
    "kids": true,
    "price": null,
    "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "16:00",
-    "17:30",
-    "19:00"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Оториноларинголог"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "drobysheva-olga-viktorovna",
@@ -3311,7 +3021,8 @@
    "photo": null,
    "initials": "ДО",
    "groups": [
-    "diagnostika"
+    "diagnostika",
+    "vzroslym"
    ],
    "addresses": [
     "kazanskoe"
@@ -3319,18 +3030,14 @@
    "kids": false,
    "price": null,
    "since": null,
-   "day": "Завтра",
-   "times": [
-    "09:30",
-    "10:00",
-    "11:00"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Эндоскопист"
-   ]
+   ],
+   "hasPage": false,
+   "schedule": []
   },
   {
    "id": "egorshina-anastasiya-aleksandrovna",
@@ -3348,20 +3055,15 @@
    "kids": false,
    "price": null,
    "since": 1990,
-   "day": "Завтра",
-   "times": [
-    "12:30",
-    "13:30",
-    "14:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 3
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Врач УЗИ"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Чт.: с 16-00 до 19-00"
    ]
   },
   {
@@ -3380,21 +3082,14 @@
    "kids": false,
    "price": 0,
    "since": null,
-   "day": "Сегодня",
-   "times": [
-    "12:00",
-    "13:00",
-    "13:30"
-   ],
-   "rating": {
-    "avg": 4.5,
-    "count": 6
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-терапевт"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "zavorina-olga-viktorovna",
@@ -3412,21 +3107,14 @@
    "kids": false,
    "price": 0,
    "since": null,
-   "day": "Завтра",
-   "times": [
-    "17:00",
-    "18:00",
-    "18:30"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 2
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-ортодонт"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "zastelo-elena-sergeevna",
@@ -3444,12 +3132,6 @@
    "kids": true,
    "price": null,
    "since": 1996,
-   "day": "Послезавтра",
-   "times": [
-    "11:30",
-    "12:30",
-    "14:00"
-   ],
    "rating": null,
    "degree": "kmn",
    "gender": "f",
@@ -3457,6 +3139,10 @@
     "Педиатр",
     "Нефролог",
     "Врач УЗИ"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пт.: с 14:30 до 17:00"
    ]
   },
   {
@@ -3475,18 +3161,16 @@
    "kids": false,
    "price": 1700,
    "since": 2001,
-   "day": "Сегодня",
-   "times": [
-    "16:30",
-    "17:00",
-    "18:00"
-   ],
    "rating": null,
    "degree": "kmn",
    "gender": "f",
    "specs": [
     "Эндокринолог",
     "Терапевт"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт., чт.: с 17-00 до 20-00"
    ]
   },
   {
@@ -3506,24 +3190,23 @@
    "kids": false,
    "price": 0,
    "since": null,
-   "day": "Завтра",
-   "times": [
-    "17:00",
-    "18:30",
-    "20:00"
-   ],
-   "rating": null,
+   "rating": {
+    "avg": 5,
+    "count": 4
+   },
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-ортодонт",
     "Ортопед"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "kalashnikov-aleksej-viktorovich",
    "name": "Калашников Алексей Викторович",
-   "role": "Cтоматолог, стоматолог-ортопед",
+   "role": "Стоматолог, стоматолог-ортопед",
    "href": "/kalashnikov-aleksej-viktorovich.html",
    "photo": null,
    "initials": "КА",
@@ -3536,22 +3219,15 @@
    "kids": false,
    "price": 0,
    "since": 2001,
-   "day": "Завтра",
-   "times": [
-    "17:00",
-    "18:00",
-    "18:30"
-   ],
-   "rating": {
-    "avg": 4.5,
-    "count": 8
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Стоматолог",
     "Стоматолог-ортопед"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "kancherov-mihail-viktorovich",
@@ -3570,21 +3246,14 @@
    "kids": false,
    "price": null,
    "since": 1999,
-   "day": "Сегодня",
-   "times": [
-    "16:30",
-    "17:00",
-    "18:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 8
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Травматолог-ортопед"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "kiseleva-alla-aleksandrovna",
@@ -3602,18 +3271,14 @@
    "kids": false,
    "price": 4000,
    "since": null,
-   "day": "Сегодня",
-   "times": [
-    "16:30",
-    "17:00",
-    "17:30"
-   ],
    "rating": null,
    "degree": "kmn",
    "gender": "f",
    "specs": [
     "Невролог"
-   ]
+   ],
+   "hasPage": false,
+   "schedule": []
   },
   {
    "id": "klenin-andrej-anatolevich",
@@ -3632,20 +3297,15 @@
    "kids": false,
    "price": null,
    "since": 2000,
-   "day": "Завтра",
-   "times": [
-    "15:30",
-    "16:00",
-    "16:30"
-   ],
-   "rating": {
-    "avg": 4,
-    "count": 9
-   },
+   "rating": null,
    "degree": "kmn",
    "gender": "m",
    "specs": [
     "Травматолог-ортопед"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "ср.: с 16-00 до 19-00"
    ]
   },
   {
@@ -3664,20 +3324,19 @@
    "kids": false,
    "price": 0,
    "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "16:00",
-    "17:30",
-    "19:00"
-   ],
-   "rating": null,
+   "rating": {
+    "avg": 5,
+    "count": 4
+   },
    "degree": null,
    "gender": "m",
    "specs": [
     "Стоматолог-хирург",
     "Имплантолог",
     "Пародонтолог"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "komogorova-irina-aleksandrovna",
@@ -3695,21 +3354,14 @@
    "kids": false,
    "price": 0,
    "since": null,
-   "day": "Сегодня",
-   "times": [
-    "12:00",
-    "13:00",
-    "13:30"
-   ],
-   "rating": {
-    "avg": 4.8,
-    "count": 5
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-хирург"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "kopylov-andrej-yurevich",
@@ -3728,19 +3380,15 @@
    "kids": false,
    "price": 4500,
    "since": null,
-   "day": "Сегодня",
-   "times": [
-    "13:30",
-    "15:00",
-    "16:30"
-   ],
    "rating": null,
    "degree": "kmn",
    "gender": "m",
    "specs": [
     "Травматолог-ортопед",
     "Артроскопист"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "korneeva-darya-vitalevna",
@@ -3758,53 +3406,17 @@
    "kids": false,
    "price": 0,
    "since": 2015,
-   "day": "Сегодня",
-   "times": [
-    "09:00",
-    "10:00",
-    "10:30"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 5
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-терапевт"
-   ]
-  },
-  {
-   "id": "korotkova-nadezhda-lenoktovna",
-   "name": "Короткова Надежда Леноктовна",
-   "role": "Пластический хирург, челюстно-лицевой хирург",
-   "href": "/korotkova-nadezhda-lenoktovna.html",
-   "photo": null,
-   "initials": "КН",
-   "groups": [
-    "krasota"
    ],
-   "addresses": [
-    "kazanskoe"
-   ],
-   "kids": false,
-   "price": 3300,
-   "since": 1981,
-   "day": "Завтра",
-   "times": [
-    "11:00",
-    "12:00",
-    "13:30"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 6
-   },
-   "degree": "dmn",
-   "gender": "f",
-   "specs": [
-    "Пластический хирург",
-    "Челюстно-лицевой хирург"
+   "hasPage": true,
+   "schedule": [
+    "вт.: с 08-00 до 20-00",
+    "ср., чт.: с 14-00 до 20-00",
+    "пт.: с 8-00 до 13-00"
    ]
   },
   {
@@ -3823,18 +3435,14 @@
    "kids": false,
    "price": null,
    "since": null,
-   "day": "Завтра",
-   "times": [
-    "17:00",
-    "18:30",
-    "20:00"
-   ],
    "rating": null,
    "degree": "kmn",
    "gender": "m",
    "specs": [
     "Аритмолог"
-   ]
+   ],
+   "hasPage": false,
+   "schedule": []
   },
   {
    "id": "krestin-ivan-aleksandrovich",
@@ -3850,22 +3458,15 @@
    "kids": false,
    "price": 3300,
    "since": null,
-   "day": "Сегодня",
-   "times": [
-    "15:00",
-    "15:30",
-    "16:30"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 5
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Невролог",
     "Врач УЗИ"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "kuzin-mihail-nikolaevich",
@@ -3875,7 +3476,8 @@
    "photo": null,
    "initials": "КМ",
    "groups": [
-    "diagnostika"
+    "diagnostika",
+    "vzroslym"
    ],
    "addresses": [
     "kazanskoe"
@@ -3883,17 +3485,18 @@
    "kids": false,
    "price": null,
    "since": 1987,
-   "day": "Завтра",
-   "times": [
-    "14:00",
-    "15:00",
-    "15:30"
-   ],
-   "rating": null,
+   "rating": {
+    "avg": 5,
+    "count": 1
+   },
    "degree": null,
    "gender": "m",
    "specs": [
     "Эндоскопист"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн., ср., пт.: с 08-00 до 14-00"
    ]
   },
   {
@@ -3912,21 +3515,14 @@
    "kids": false,
    "price": 3800,
    "since": 2005,
-   "day": "Сегодня",
-   "times": [
-    "12:00",
-    "12:30",
-    "13:30"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 5
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Хирург"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "lebedeva-anastasiya-sergeevna",
@@ -3944,21 +3540,14 @@
    "kids": false,
    "price": null,
    "since": null,
-   "day": "Завтра",
-   "times": [
-    "17:00",
-    "18:00",
-    "18:30"
-   ],
-   "rating": {
-    "avg": 4,
-    "count": 9
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Ординатор"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "levahina-irina-viktorovna",
@@ -3976,18 +3565,14 @@
    "kids": false,
    "price": null,
    "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "13:00",
-    "14:30",
-    "15:30"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Массажист"
-   ]
+   ],
+   "hasPage": false,
+   "schedule": []
   },
   {
    "id": "markov-sergej-alekseevich",
@@ -4005,22 +3590,18 @@
    "kids": false,
    "price": 0,
    "since": null,
-   "day": "Сегодня",
-   "times": [
-    "15:00",
-    "16:00",
-    "17:30"
-   ],
    "rating": {
-    "avg": 4.5,
-    "count": 8
+    "avg": 5,
+    "count": 1
    },
    "degree": null,
    "gender": "m",
    "specs": [
     "Стоматолог-ортопед",
     "Хирург"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "mokina-aleksandra-pavlovna-2",
@@ -4038,18 +3619,14 @@
    "kids": false,
    "price": null,
    "since": null,
-   "day": "Завтра",
-   "times": [
-    "12:30",
-    "13:00",
-    "14:00"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Рентгенолог"
-   ]
+   ],
+   "hasPage": false,
+   "schedule": []
   },
   {
    "id": "morovov-mihail-sergeevich",
@@ -4059,7 +3636,8 @@
    "photo": null,
    "initials": "ММ",
    "groups": [
-    "diagnostika"
+    "diagnostika",
+    "vzroslym"
    ],
    "addresses": [
     "kazanskoe"
@@ -4067,18 +3645,14 @@
    "kids": false,
    "price": null,
    "since": null,
-   "day": "Сегодня",
-   "times": [
-    "16:30",
-    "18:00",
-    "19:30"
-   ],
    "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Эндоскопист"
-   ]
+   ],
+   "hasPage": false,
+   "schedule": []
   },
   {
    "id": "morozova-angelina-maratovna",
@@ -4097,17 +3671,15 @@
    "kids": true,
    "price": null,
    "since": 2022,
-   "day": "Послезавтра",
-   "times": [
-    "17:30",
-    "19:00",
-    "20:30"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Инфекционист детский"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пт. с 17-00 до 19-00"
    ]
   },
   {
@@ -4124,18 +3696,14 @@
    "kids": false,
    "price": 1700,
    "since": 2017,
-   "day": "Послезавтра",
-   "times": [
-    "11:30",
-    "12:30",
-    "13:00"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Онколог-химиотерапевт"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "musina-guliya-rafaelevna",
@@ -4153,17 +3721,17 @@
    "kids": false,
    "price": null,
    "since": 2015,
-   "day": "Послезавтра",
-   "times": [
-    "11:30",
-    "13:00",
-    "14:00"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Рентгенолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн.: c 08-00 до 14-00",
+    "чт.: с 14-00 до 20-00",
+    "сб.: с 08-00 до 20-00"
    ]
   },
   {
@@ -4182,21 +3750,14 @@
    "kids": false,
    "price": 0,
    "since": null,
-   "day": "Завтра",
-   "times": [
-    "09:30",
-    "10:00",
-    "11:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 9
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-терапевт"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "nemirova-svetlana-vladimirovna",
@@ -4207,7 +3768,8 @@
    "initials": "НС",
    "groups": [
     "vzroslym",
-    "diagnostika"
+    "diagnostika",
+    "hirurgiya"
    ],
    "addresses": [
     "kazanskoe"
@@ -4215,18 +3777,16 @@
    "kids": false,
    "price": 3800,
    "since": 2002,
-   "day": "Послезавтра",
-   "times": [
-    "17:30",
-    "18:30",
-    "20:00"
-   ],
    "rating": null,
    "degree": "kmn",
    "gender": "f",
    "specs": [
     "Хирург-флеболог",
     "Врач УЗИ"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "вс.: c 14-00 до 20-00"
    ]
   },
   {
@@ -4245,20 +3805,17 @@
    "kids": false,
    "price": 0,
    "since": 2000,
-   "day": "Послезавтра",
-   "times": [
-    "13:00",
-    "13:30",
-    "14:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 9
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-терапевт"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "вт., чт., сб.: с 08-00 до 14-00",
+    "ср.: c 14-00 до 20-00",
+    "пт.: c 08-00 до 20-00"
    ]
   },
   {
@@ -4277,20 +3834,16 @@
    "kids": false,
    "price": null,
    "since": 2011,
-   "day": "Завтра",
-   "times": [
-    "12:30",
-    "13:30",
-    "14:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 6
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Рентгенолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "ср.: с 08-00 до 14-00",
+    "сб.: c 14-00 до 20-00"
    ]
   },
   {
@@ -4309,15 +3862,9 @@
    "kids": false,
    "price": 1700,
    "since": 1985,
-   "day": "Завтра",
-   "times": [
-    "11:00",
-    "12:30",
-    "14:00"
-   ],
    "rating": {
-    "avg": 4.5,
-    "count": 2
+    "avg": 5,
+    "count": 1
    },
    "degree": null,
    "gender": "m",
@@ -4325,6 +3872,11 @@
     "Психотерапевт",
     "Семейный врач",
     "Рефлексотерапевт"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "ср.: с 16-00 до 20-00",
+    "сб.: с 9-00 до 14-00"
    ]
   },
   {
@@ -4343,21 +3895,17 @@
    "kids": false,
    "price": 0,
    "since": null,
-   "day": "Завтра",
-   "times": [
-    "15:30",
-    "16:00",
-    "17:00"
-   ],
    "rating": {
     "avg": 5,
-    "count": 2
+    "count": 3
    },
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-терапевт"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "novozhilov-aleksej-aleksandrovich",
@@ -4371,19 +3919,12 @@
    "kids": false,
    "price": null,
    "since": null,
-   "day": "Завтра",
-   "times": [
-    "09:30",
-    "10:30",
-    "12:00"
-   ],
-   "rating": {
-    "avg": 3.8,
-    "count": 5
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
-   "specs": []
+   "specs": [],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "obvintseva-alina-viktorovna",
@@ -4401,18 +3942,14 @@
    "kids": false,
    "price": null,
    "since": null,
-   "day": "Сегодня",
-   "times": [
-    "10:30",
-    "12:00",
-    "13:00"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Эмбриолог"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "pavlovskaya-irina-vladimirovna",
@@ -4431,18 +3968,14 @@
    "kids": false,
    "price": null,
    "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "10:00",
-    "11:30",
-    "13:00"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Врач УЗИ"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "panina-natalya-vladimirovna",
@@ -4460,17 +3993,15 @@
    "kids": false,
    "price": null,
    "since": 2009,
-   "day": "Сегодня",
-   "times": [
-    "16:30",
-    "17:00",
-    "18:00"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Рентгенолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт., чт.: с 17-00 до 20-00"
    ]
   },
   {
@@ -4489,17 +4020,16 @@
    "kids": false,
    "price": null,
    "since": 2011,
-   "day": "Сегодня",
-   "times": [
-    "12:00",
-    "12:30",
-    "13:00"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Рентгенолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт., ср., чт.: с 14-00 до 20-00",
+    "Пт.: c 08-00 до 14-00"
    ]
   },
   {
@@ -4518,18 +4048,14 @@
    "kids": false,
    "price": 3300,
    "since": 2026,
-   "day": "Сегодня",
-   "times": [
-    "10:30",
-    "12:00",
-    "13:30"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Косметолог-эстетист"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "polezhaeva-tatyana-vladimirovna",
@@ -4545,22 +4071,15 @@
    "kids": false,
    "price": 3300,
    "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "11:30",
-    "13:00",
-    "14:00"
-   ],
-   "rating": {
-    "avg": 4.6,
-    "count": 8
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Невролог",
     "Эпилептолог"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "prokopenko-alena-valerevna",
@@ -4579,20 +4098,15 @@
    "kids": true,
    "price": null,
    "since": 2017,
-   "day": "Завтра",
-   "times": [
-    "15:30",
-    "16:00",
-    "16:30"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 3
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Клинический психолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн., вт..: с 14-00 до 17-00"
    ]
   },
   {
@@ -4612,22 +4126,17 @@
    "kids": true,
    "price": null,
    "since": 2012,
-   "day": "Сегодня",
-   "times": [
-    "10:30",
-    "12:00",
-    "13:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 8
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Детский хирург",
     "Детский онколог",
     "Детский уролог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "вт. с 8-00 до 12-00"
    ]
   },
   {
@@ -4646,20 +4155,15 @@
    "kids": false,
    "price": 3800,
    "since": 2022,
-   "day": "Послезавтра",
-   "times": [
-    "17:30",
-    "18:30",
-    "20:00"
-   ],
-   "rating": {
-    "avg": 3.9,
-    "count": 8
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Гематолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн., чт.: с 18-00 до 20-00"
    ]
   },
   {
@@ -4678,18 +4182,14 @@
    "kids": false,
    "price": 0,
    "since": null,
-   "day": "Сегодня",
-   "times": [
-    "13:30",
-    "15:00",
-    "16:00"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-ортодонт"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "salahutdinov-ildar-maratovich",
@@ -4707,20 +4207,15 @@
    "kids": false,
    "price": null,
    "since": 2020,
-   "day": "Сегодня",
-   "times": [
-    "09:00",
-    "10:00",
-    "11:30"
-   ],
-   "rating": {
-    "avg": 4.8,
-    "count": 8
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Офтальмолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн, вт., чт.: с 18-00 до 20-00"
    ]
   },
   {
@@ -4738,23 +4233,16 @@
     "kazanskoe"
    ],
    "kids": true,
-   "price": null,
+   "price": 0,
    "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "16:00",
-    "17:30",
-    "19:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 2
-   },
+   "rating": null,
    "degree": "kmn",
    "gender": "f",
    "specs": [
     "Челюстно-лицевой хирург"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "smehova-natalya-viktorovna",
@@ -4772,21 +4260,14 @@
    "kids": false,
    "price": 0,
    "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "16:00",
-    "16:30",
-    "17:00"
-   ],
-   "rating": {
-    "avg": 4,
-    "count": 3
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-ортопед"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "smirnov-igor-nikolaevich",
@@ -4805,22 +4286,15 @@
    "kids": false,
    "price": 0,
    "since": 2012,
-   "day": "Сегодня",
-   "times": [
-    "09:00",
-    "09:30",
-    "10:00"
-   ],
-   "rating": {
-    "avg": 3.9,
-    "count": 8
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Стоматолог-ортопед",
     "Гнатолог"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "sorokina-alena-vladimirovna",
@@ -4838,18 +4312,14 @@
    "kids": false,
    "price": 0,
    "since": null,
-   "day": "Сегодня",
-   "times": [
-    "10:30",
-    "11:00",
-    "11:30"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-терапевт"
-   ]
+   ],
+   "hasPage": false,
+   "schedule": []
   },
   {
    "id": "stasenko-nadezhda-yurevna",
@@ -4867,21 +4337,14 @@
    "kids": false,
    "price": 0,
    "since": 2003,
-   "day": "Завтра",
-   "times": [
-    "12:30",
-    "13:00",
-    "13:30"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 6
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Стоматолог-ортодонт"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "sulejmanova-mariyat-mekkeevna",
@@ -4899,21 +4362,14 @@
    "kids": true,
    "price": null,
    "since": 2020,
-   "day": "Послезавтра",
-   "times": [
-    "11:30",
-    "13:00",
-    "14:30"
-   ],
-   "rating": {
-    "avg": 4.2,
-    "count": 5
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Детский хирург"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "terentev-igor-georgievich",
@@ -4931,18 +4387,14 @@
    "kids": false,
    "price": null,
    "since": 1976,
-   "day": "Послезавтра",
-   "times": [
-    "10:00",
-    "11:30",
-    "12:30"
-   ],
    "rating": null,
    "degree": "dmn",
    "gender": "m",
    "specs": [
     "Онколог-маммолог"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "tomilov-vyacheslav-olegovich",
@@ -4960,23 +4412,16 @@
    "kids": true,
    "price": null,
    "since": 2024,
-   "day": "Послезавтра",
-   "times": [
-    "10:00",
-    "11:30",
-    "13:00"
-   ],
-   "rating": {
-    "avg": 4.3,
-    "count": 8
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Косметолог",
     "Дерматовенеролог",
     "Детский дерматовенеролог"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "farafonova-svetlana-nikolaevna",
@@ -4994,17 +4439,15 @@
    "kids": true,
    "price": null,
    "since": 2013,
-   "day": "Сегодня",
-   "times": [
-    "16:30",
-    "18:00",
-    "19:30"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Гематолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт.: с 16:30 до 18:30"
    ]
   },
   {
@@ -5023,20 +4466,18 @@
    "kids": false,
    "price": null,
    "since": null,
-   "day": "Завтра",
-   "times": [
-    "09:30",
-    "10:30",
-    "11:00"
-   ],
    "rating": {
     "avg": 4.9,
-    "count": 9
+    "count": 8
    },
    "degree": null,
    "gender": "m",
    "specs": [
     "Инструктор-методист ЛФК"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн., вт., ср., чт.: с 09-00 до 14-00"
    ]
   },
   {
@@ -5055,20 +4496,15 @@
    "kids": true,
    "price": 3000,
    "since": 1985,
-   "day": "Завтра",
-   "times": [
-    "17:00",
-    "18:30",
-    "20:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 6
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Фтизиатр"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Чт.: с 16-00 до 18-00"
    ]
   },
   {
@@ -5083,19 +4519,12 @@
    "kids": false,
    "price": null,
    "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "17:30",
-    "18:30",
-    "20:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 5
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
-   "specs": []
+   "specs": [],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "chernyadev-danila-sergeevich",
@@ -5106,7 +4535,8 @@
    "initials": "ЧД",
    "groups": [
     "hirurgiya",
-    "diagnostika"
+    "diagnostika",
+    "vzroslym"
    ],
    "addresses": [
     "kazanskoe"
@@ -5114,22 +4544,15 @@
    "kids": false,
    "price": 3800,
    "since": 2013,
-   "day": "Завтра",
-   "times": [
-    "15:30",
-    "16:30",
-    "18:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 6
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Хирург",
     "Рентгено-эндоваскулярный хирург"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "churkin-dmitrij-yurevich",
@@ -5145,25 +4568,18 @@
     "kazanskoe"
    ],
    "kids": false,
-   "price": 3800,
+   "price": 3300,
    "since": 2013,
-   "day": "Завтра",
-   "times": [
-    "14:00",
-    "15:00",
-    "15:30"
-   ],
-   "rating": {
-    "avg": 4.2,
-    "count": 9
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Сердечно-сосудистый хирург",
     "Флеболог",
     "Врач УЗИ"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "shalaev-vladimir-ivanovich",
@@ -5177,19 +4593,12 @@
    "kids": false,
    "price": null,
    "since": null,
-   "day": "Сегодня",
-   "times": [
-    "16:30",
-    "18:00",
-    "19:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 6
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
-   "specs": []
+   "specs": [],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "shevelev-ilya-sergeevich",
@@ -5207,20 +4616,15 @@
    "kids": false,
    "price": 3300,
    "since": 2009,
-   "day": "Послезавтра",
-   "times": [
-    "16:00",
-    "16:30",
-    "17:00"
-   ],
-   "rating": {
-    "avg": 5,
-    "count": 6
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Уролог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт., чт.: с 17-00 до 20-00"
    ]
   },
   {
@@ -5240,17 +4644,16 @@
    "kids": true,
    "price": null,
    "since": 2015,
-   "day": "Сегодня",
-   "times": [
-    "16:30",
-    "17:00",
-    "17:30"
-   ],
    "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Отоларинголог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Чт.: с 16-00 до 20-00",
+    "Сб, вс.: с 14-00 до 19-00"
    ]
   },
   {
@@ -5269,21 +4672,14 @@
    "kids": false,
    "price": 0,
    "since": 2009,
-   "day": "Послезавтра",
-   "times": [
-    "11:30",
-    "13:00",
-    "14:00"
-   ],
-   "rating": {
-    "avg": 4.8,
-    "count": 8
-   },
+   "rating": null,
    "degree": null,
    "gender": "m",
    "specs": [
     "Стоматолог-ортопед"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "shulakova-mariya-aleksandrovna",
@@ -5299,21 +4695,14 @@
    "kids": false,
    "price": 3300,
    "since": null,
-   "day": "Послезавтра",
-   "times": [
-    "10:00",
-    "10:30",
-    "11:30"
-   ],
-   "rating": {
-    "avg": 4.8,
-    "count": 9
-   },
+   "rating": null,
    "degree": null,
    "gender": "f",
    "specs": [
     "Акушер-гинеколог"
-   ]
+   ],
+   "hasPage": true,
+   "schedule": []
   }
  ],
  "groups": [
@@ -5356,13 +4745,110 @@
    "title": "ул. Новая, 28"
   },
   {
-   "id": "varvarskaya",
-   "title": "ул. Варварская, 13"
+   "id": "kazanskoe-9",
+   "title": "Казанское шоссе, 9"
   }
  ],
  "days": [
   "Сегодня",
   "Завтра",
   "Послезавтра"
+ ],
+ "departments": [
+  {
+   "id": "stomatologiya",
+   "title": "Стоматология и ЧЛХ",
+   "href": "/stomatologiya.html"
+  },
+  {
+   "id": "poliklinicheskoe-otdelenie",
+   "title": "Терапия и узкие специалисты",
+   "href": "/poliklinicheskoe-otdelenie.html"
+  },
+  {
+   "id": "xirurgiya",
+   "title": "Хирургия",
+   "href": "/xirurgiya.html"
+  },
+  {
+   "id": "travmatologiya-i-ortopediya",
+   "title": "Травматология и ортопедия",
+   "href": "/travmatologiya-i-ortopediya.html"
+  },
+  {
+   "id": "tsentr-nejrohirurgii",
+   "title": "Нейрохирургия",
+   "href": "/tsentr-nejrohirurgii.html"
+  },
+  {
+   "id": "imagekroha",
+   "title": "Детская клиника ИмиджКроха",
+   "href": "/imagekroha.html"
+  },
+  {
+   "id": "woman",
+   "title": "Женское здоровье",
+   "href": "/woman.html"
+  },
+  {
+   "id": "urologiya",
+   "title": "Мужское здоровье",
+   "href": "/urologiya.html"
+  },
+  {
+   "id": "tsentr-onkologii",
+   "title": "Химиотерапия",
+   "href": "/tsentr-onkologii.html"
+  },
+  {
+   "id": "eko-v-imidzhlab",
+   "title": "ЭКО и генетическая диагностика",
+   "href": "/eko-v-imidzhlab.html"
+  },
+  {
+   "id": "ortodonticheskaya-klinika",
+   "title": "Ортодонтия ИмиджБрекетЛаб",
+   "href": "/ortodonticheskaya-klinika.html"
+  },
+  {
+   "id": "kosmetologiya",
+   "title": "Косметология",
+   "href": "/kosmetologiya.html"
+  },
+  {
+   "id": "gastroehnterolog",
+   "title": "Гастроэнтерология",
+   "href": "/gastroehnterolog.html"
+  },
+  {
+   "id": "diagnosticheskoe-otdelenie",
+   "title": "МРТ, КТ и УЗИ",
+   "href": "/diagnosticheskoe-otdelenie.html"
+  },
+  {
+   "id": "tsentr-kardiologii",
+   "title": "Кардиология",
+   "href": "/tsentr-kardiologii.html"
+  },
+  {
+   "id": "lor-otdelenie",
+   "title": "ЛОР",
+   "href": "/lor-otdelenie.html"
+  },
+  {
+   "id": "plasticheskaya-xirurgiya",
+   "title": "Пластическая хирургия",
+   "href": "/plasticheskaya-xirurgiya.html"
+  },
+  {
+   "id": "fizioterapiya",
+   "title": "Физиотерапия",
+   "href": "/fizioterapiya.html"
+  },
+  {
+   "id": "flebologicheskoe-otdelenie",
+   "title": "Флебология",
+   "href": "/flebologicheskoe-otdelenie.html"
+  }
  ]
 }

@@ -1,14 +1,14 @@
 <?php
 /**
- * The new pages on the front end: the home page and «Специалисты» (/specialisty.html).
- * Which visitors get them, their assets and their HTML.
+ * The new pages on the front end: the home page, «Специалисты» (/specialisty.html), the doctors' own pages (/<id>.html)
+ * and «МРТ и КТ» (/diagnostika.html). Which visitors get them, their assets and their HTML.
  *
  * @package IlabHome
  */
 
 defined( 'ABSPATH' ) || exit;
 
-/** The pages of the plugin: component of inc/templates.php, browser bundle, <title> and description for search. */
+/** The pages of the plugin: component of inc/templates.php and browser bundle; path and texts for search where the page has its own. */
 function ilh_pages() {
 	return array(
 		'home'    => array(
@@ -20,7 +20,16 @@ function ilh_pages() {
 			'bundle'      => 'doctors',
 			'path'        => 'specialisty.html',
 			'title'       => 'Специалисты клиники ИмиджЛаб: подбор и запись на приём',
-			'description' => 'Врачи медицинского центра ИмиджЛаб в Нижнем Новгороде: поиск по специальности, адресу и времени приёма, запись к врачу.',
+			'description' => 'Врачи клиники ИмиджЛаб в Нижнем Новгороде: поиск по фамилии и специальности, стаж, стоимость приёма, отзывы и запись. Взрослые и детские специалисты.',
+		),
+		'doctor'  => array(
+			'component' => 'DoctorApp',
+			'bundle'    => 'doctor',
+		),
+		'scan'    => array(
+			'component' => 'ScanApp',
+			'bundle'    => 'scan',
+			'path'      => 'diagnostika.html',
 		),
 	);
 }
@@ -35,22 +44,15 @@ function ilh_request_path() {
 	return ltrim( rawurldecode( $path ), '/' );
 }
 
-/** Whether this request is «Специалисты» and this visitor gets the new page. */
-function ilh_doctors_requested() {
-	if ( is_admin() || ilh_pages()['doctors']['path'] !== ilh_request_path() ) {
-		return false;
-	}
-	$editor = current_user_can( 'edit_pages' );
-	if ( $editor && isset( $_GET['ilab_home'] ) && 'old' === $_GET['ilab_home'] ) { // phpcs:ignore WordPress.Security.NonceVerification
-		return false;
-	}
-	return 'all' === ilh_settings()['doctors'] || $editor;
+/** The doctor whose page this address is, or ''. */
+function ilh_requested_doctor() {
+	return preg_match( '/^([a-z0-9-]+)\.html$/', ilh_request_path(), $m ) && isset( ilh_doctors()[ $m[1] ] ) ? $m[1] : '';
 }
 
 /**
- * Which new page this request gets: 'home', 'doctors' or ''.
- * A page is shown to everybody or, while it is being checked, only to the site's editors ($settings[<page>] = 'all' | 'editors').
- * Editors can still look at the old home page with ?ilab_home=old.
+ * Which new page this request gets: a key of ilh_pages() or ''.
+ * A page is shown to everybody or, while it is being checked, only to the site's editors (ilh_settings()).
+ * Editors can still look at the old pages with ?ilab_home=old.
  */
 function ilh_page() {
 	static $page = null;
@@ -61,54 +63,53 @@ function ilh_page() {
 	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || is_feed() || is_customize_preview() ) {
 		return $page;
 	}
-	$editor   = current_user_can( 'edit_pages' );
-	$settings = ilh_settings();
-	$asked    = isset( $_GET['ilab_home'] ) ? sanitize_key( wp_unslash( $_GET['ilab_home'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-	if ( $editor && 'old' === $asked ) {
+	$asked = isset( $_GET['ilab_home'] ) ? sanitize_key( wp_unslash( $_GET['ilab_home'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	if ( 'old' === $asked && current_user_can( 'edit_pages' ) ) {
 		return $page;
 	}
-	if ( ilh_pages()['doctors']['path'] === ilh_request_path() ) {
-		$page = ilh_doctors_requested() ? 'doctors' : '';
-	} elseif ( is_front_page() && ! is_paged() ) {
-		$page = 'all' === $settings['mode'] || $editor ? 'home' : '';
+	$found = array_search( ilh_request_path(), array_filter( array_map( static fn( $p ) => $p['path'] ?? '', ilh_pages() ) ), true );
+	if ( ! $found ) {
+		$found = is_front_page() && ! is_paged() ? 'home' : ( ilh_requested_doctor() ? 'doctor' : '' );
+	}
+	if ( $found && ilh_shown( $found ) ) {
+		$page = $found;
 	}
 	return $page;
+}
+
+/** Whether this is a new page with an address of its own: the site may have no post there, or one that sends the visitor elsewhere. */
+function ilh_own_address() {
+	return ilh_page() && 'home' !== ilh_page();
 }
 
 /*
  * On the clinic's site /specialisty.html is a page that the Page Links To plugin sends on to the specialists of one department
  * (template_redirect, priority 10): while the new page is on, that redirect is skipped. Switching the page off brings it back.
- * Where there is no such page, the address must not end in a 404, nor be sent to a page with a similar name.
+ * Where there is no such page (some doctors), the address must not end in a 404, nor be sent to a page with a similar name.
  */
 add_action(
 	'template_redirect',
 	static function () {
-		if ( 'doctors' === ilh_page() && class_exists( 'CWS_PageLinksTo' ) && CWS_PageLinksTo::get_instance() ) {
-			remove_action( 'template_redirect', array( CWS_PageLinksTo::get_instance(), 'template_redirect' ), 10 );
+		if ( ilh_own_address() ) {
+			status_header( 200 );
+			if ( class_exists( 'CWS_PageLinksTo' ) && CWS_PageLinksTo::get_instance() ) {
+				remove_action( 'template_redirect', array( CWS_PageLinksTo::get_instance(), 'template_redirect' ), 10 );
+			}
 		}
 	},
-	1
+	0
 );
 add_filter(
 	'pre_handle_404',
 	static function ( $handled ) {
-		return 'doctors' === ilh_page() ? true : $handled;
+		return ilh_own_address() ? true : $handled;
 	}
 );
 add_filter(
 	'redirect_canonical',
 	static function ( $to ) {
-		return 'doctors' === ilh_page() ? false : $to;
+		return ilh_own_address() ? false : $to;
 	}
-);
-add_action(
-	'template_redirect',
-	static function () {
-		if ( 'doctors' === ilh_page() ) {
-			status_header( 200 );
-		}
-	},
-	0
 );
 
 add_filter(
@@ -119,38 +120,39 @@ add_filter(
 	99
 );
 
-/* Title, description and canonical address of «Специалисты»: there is no post for the SEO plugin to take them from. */
-function ilh_doctors_meta( $key ) {
-	return ilh_pages()['doctors'][ $key ];
+/**
+ * Title, description and address for search, or null where the clinic's own (from the SEO plugin) stay: the home page and
+ * the doctors who have a page on the old site. /diagnostika.html was an article about dental diagnostics, so its texts do not fit the new page.
+ */
+function ilh_meta() {
+	static $meta = false;
+	if ( false !== $meta ) {
+		return $meta;
+	}
+	$meta = null;
+	$page = ilh_page();
+	if ( 'doctors' === $page ) {
+		$meta = array_intersect_key( ilh_pages()['doctors'], array_flip( array( 'title', 'description' ) ) );
+	} elseif ( 'scan' === $page ) {
+		$scan = ilh_content()['scan'];
+		$meta = array( 'title' => $scan['metaTitle'], 'description' => $scan['metaDescription'] );
+	} elseif ( 'doctor' === $page && ! get_queried_object_id() ) {
+		$meta = ilh_doctor_meta( ilh_requested_doctor() );
+	}
+	if ( $meta ) {
+		$meta['url'] = home_url( '/' . ilh_request_path() );
+	}
+	return $meta;
 }
-add_filter(
-	'pre_get_document_title',
-	static function ( $title ) {
-		return 'doctors' === ilh_page() ? ilh_doctors_meta( 'title' ) : $title;
-	},
-	99
-);
-add_filter(
-	'aioseo_title',
-	static function ( $title ) {
-		return 'doctors' === ilh_page() ? ilh_doctors_meta( 'title' ) : $title;
-	},
-	99
-);
-add_filter(
-	'aioseo_description',
-	static function ( $text ) {
-		return 'doctors' === ilh_page() ? ilh_doctors_meta( 'description' ) : $text;
-	},
-	99
-);
-add_filter(
-	'aioseo_canonical_url',
-	static function ( $url ) {
-		return 'doctors' === ilh_page() ? home_url( '/' . ilh_doctors_meta( 'path' ) ) : $url;
-	},
-	99
-);
+foreach ( array(
+	'pre_get_document_title' => 'title',
+	'aioseo_title'           => 'title',
+	'aioseo_description'     => 'description',
+	'aioseo_canonical_url'   => 'url',
+) as $ilh_hook => $ilh_key ) {
+	add_filter( $ilh_hook, static fn( $value ) => ilh_meta()[ $ilh_key ] ?? $value, 99 );
+}
+unset( $ilh_hook, $ilh_key );
 
 /* Only the page's own styles and scripts: the old theme's CSS and jQuery plugins would fight the new design. */
 add_action(
@@ -197,9 +199,9 @@ add_action(
 		}
 		echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
 		echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
-		if ( 'doctors' === $page && ! function_exists( 'aioseo' ) ) {
-			// Without the SEO plugin nobody else prints the description of a page that has no post.
-			printf( '<meta name="description" content="%s">' . "\n", esc_attr( ilh_doctors_meta( 'description' ) ) );
+		if ( ilh_meta() && ( ! function_exists( 'aioseo' ) || ! get_queried_object_id() ) ) {
+			// Nobody else prints the description of an address that has no post, the SEO plugin included.
+			printf( '<meta name="description" content="%s">' . "\n", esc_attr( ilh_meta()['description'] ) );
 		}
 		if ( 'home' !== $page ) {
 			return;
@@ -213,14 +215,29 @@ add_action(
 	1
 );
 
-/** Properties of the page's component: the site content with pictures as URLs, and the page's own data. */
+/** Properties of the page's component: the content it needs with pictures as URLs, and the page's own data. */
 function ilh_props( $page ) {
-	$props = array(
-		'd'     => ilh_public( ilh_content() ),
+	$content = ilh_content();
+	$props   = array(
+		'd'     => ilh_public( array_intersect_key( $content, array_flip( ilh_blocks( $page ) ) ) ),
 		'media' => untrailingslashit( ILH_URL . 'assets/media' ),
 	);
-	if ( 'doctors' === $page ) {
-		$props['cat'] = ilh_catalog();
+	$demo    = ! empty( ilh_settings()['demo'] );
+	if ( 'home' === $page ) {
+		$total             = count( ilh_doctors() );
+		$props['docs']     = ilh_cards( $content['homeDoctors'] );
+		$props['docsText'] = 'Все ' . $total . ' ' . ilh_plural( $total, 'врач', 'врача', 'врачей' );
+		$props['book']     = ilh_booking( $content );
+	} elseif ( 'doctors' === $page ) {
+		$props['cat']  = ilh_catalog();
+		$props['demo'] = $demo;
+	} elseif ( 'doctor' === $page ) {
+		$id               = ilh_requested_doctor();
+		$props['doc']     = ilh_doctor_page( $id );
+		$props['similar'] = ilh_similar( ilh_doctor( $id ) );
+		$props['demo']    = $demo;
+	} elseif ( 'scan' === $page ) {
+		$props['docs'] = ilh_cards( $content['scanDocs']['ids'] );
 	}
 	return $props;
 }

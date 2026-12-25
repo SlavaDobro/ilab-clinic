@@ -1,6 +1,7 @@
 <?php
 /**
- * Admin page «Новая главная»: who sees the page, and every block of it by tabs (inc/schema.php).
+ * Admin pages «Новая главная» and «МРТ и КТ»: who sees the page, and every block of it by tabs (inc/schema.php).
+ * The fields, saving and notices here serve «Специалисты» too (inc/admin-doctors.php).
  *
  * @package IlabHome
  */
@@ -12,14 +13,15 @@ const ILH_CAP = 'edit_pages';
 add_action(
 	'admin_menu',
 	static function () {
-		add_menu_page( 'Новая главная', 'Новая главная', ILH_CAP, 'ilab-home', 'ilh_admin_page', 'dashicons-admin-home', 3 );
+		add_menu_page( 'Новая главная', 'Новая главная', ILH_CAP, 'ilab-home', 'ilh_admin_page', 'dashicons-admin-home', 3.01 );
+		add_menu_page( 'МРТ и КТ', 'МРТ и КТ', ILH_CAP, 'ilab-scan', 'ilh_admin_page', 'dashicons-visibility', 3.03 );
 	}
 );
 
 add_action(
 	'admin_enqueue_scripts',
 	static function ( $hook ) {
-		if ( ! in_array( $hook, array( 'toplevel_page_ilab-home', 'toplevel_page_ilab-doctors' ), true ) ) {
+		if ( ! in_array( $hook, array( 'toplevel_page_ilab-home', 'toplevel_page_ilab-doctors', 'toplevel_page_ilab-scan' ), true ) ) {
 			return;
 		}
 		wp_enqueue_media();
@@ -87,6 +89,26 @@ function ilh_field( $f, $name, $value, $depth = 0 ) {
 			return;
 		case 'rows':
 			ilh_rows( $f, $name, is_array( $value ) ? $value : array(), $depth );
+			return;
+		case 'prices':
+			$f['cols']   = array( 'Название', 'Цена, ₽' );
+			$f['prices'] = true;
+			$f['help']   = $f['help'] ?? 'Строка без названия или цены не сохранится.';
+			ilh_rows( $f, $name, array_map( static fn( $r ) => array( $r['name'] ?? '', $r['price'] ?? '' ), is_array( $value ) ? $value : array() ), $depth );
+			return;
+		case 'docs':
+			// Doctors to show, one select per card.
+			$names = array_column( ilh_doctors(), 'name', 'id' );
+			asort( $names );
+			echo '<fieldset class="ilh-group"><legend>' . esc_html( $f['label'] ) . '</legend>';
+			for ( $i = 0; $i < 4; $i++ ) {
+				printf( '<div class="ilh-field"><label for="%1$s-%2$d">Карточка %3$d</label><select id="%1$s-%2$d" name="%4$s[%2$d]"><option value="">Не показывать</option>', esc_attr( $id ), (int) $i, (int) $i + 1, esc_attr( $name ) );
+				foreach ( $names as $k => $label ) {
+					printf( '<option value="%s"%s>%s</option>', esc_attr( $k ), selected( $value[ $i ] ?? '', $k, false ), esc_html( $label ) );
+				}
+				echo '</select></div>';
+			}
+			echo $help . '</fieldset>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			return;
 		case 'checks':
 			// Several of the options: the first hidden value keeps the list in the form when every box is clear.
@@ -196,7 +218,11 @@ function ilh_list( $f, $name, $items, $depth ) {
 /** Repeated tuples: a small table. */
 function ilh_rows( $f, $name, $rows, $depth ) {
 	$cols = $f['cols'];
-	echo '<div class="ilh-list ilh-table" data-depth="' . (int) $depth . '"><h3>' . esc_html( $f['label'] ) . '</h3><div class="ilh-rows">';
+	echo '<div class="ilh-list ilh-table' . ( empty( $f['prices'] ) ? '' : ' ilh-table--prices' ) . '" data-depth="' . (int) $depth . '"><h3>' . esc_html( $f['label'] ) . '</h3>';
+	if ( ! empty( $f['help'] ) ) {
+		echo '<p class="description">' . esc_html( $f['help'] ) . '</p>';
+	}
+	echo '<div class="ilh-rows">';
 	$line = static function ( $n, $row ) use ( $cols ) {
 		echo '<div class="ilh-tr">';
 		foreach ( $cols as $c => $label ) {
@@ -245,6 +271,18 @@ function ilh_clean( $f, $posted, $old ) {
 				}
 			}
 			return $out;
+		case 'prices':
+			$out = array();
+			foreach ( is_array( $posted ) ? $posted : array() as $row ) {
+				$row   = array_values( (array) $row );
+				$out[] = array(
+					'name'  => sanitize_text_field( wp_unslash( (string) ( $row[0] ?? '' ) ) ),
+					'price' => (int) preg_replace( '/[^\d]/', '', preg_replace( '/[.,]\d{1,2}$/', '', trim( (string) ( $row[1] ?? '' ) ) ) ),
+				);
+			}
+			return ilh_price_rows( $out );
+		case 'docs':
+			return array_values( array_unique( array_intersect( array_map( static fn( $v ) => sanitize_key( $v ), (array) $posted ), array_keys( ilh_doctors() ) ) ) );
 		case 'checks':
 			// Ticked options; those that were there before keep their order (a doctor's first address is the one the card shows).
 			$on  = array_intersect( array_map( static fn( $v ) => wp_unslash( (string) $v ), (array) $posted ), array_map( 'strval', array_keys( $f['opts'] ) ) );
@@ -286,6 +324,56 @@ function ilh_clean( $f, $posted, $old ) {
 	}
 }
 
+/* ---------- Who sees a page ---------- */
+
+/** «Кто видит страницу»: two radio buttons for a setting (ilh_settings()). */
+function ilh_who_field( $key, $legend ) {
+	$who = ilh_settings()[ $key ];
+	echo '<fieldset class="ilh-group"><legend>' . esc_html( $legend ) . '</legend>';
+	printf( '<p><label><input type="radio" name="who[%s]" value="editors"%s> Только сотрудники, вошедшие в админку (для проверки)</label></p>', esc_attr( $key ), checked( 'editors', $who, false ) );
+	printf( '<p><label><input type="radio" name="who[%s]" value="all"%s> Все посетители</label></p>', esc_attr( $key ), checked( 'all', $who, false ) );
+	echo '</fieldset>';
+}
+
+/** Saves the radio buttons of ilh_who_field() for these settings, and other settings ($more) with them. */
+function ilh_save_who( $keys, $more = array() ) {
+	$new = array();
+	foreach ( $keys as $key ) {
+		$new[ $key ] = 'all' === ( $_POST['who'][ $key ] ?? '' ) ? 'all' : 'editors'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification -- checked by the caller.
+	}
+	update_option( 'ilab_home_settings', array_merge( ilh_settings(), $new, $more ) );
+}
+
+/** Buttons that open the new page and, for editors, the old one. */
+function ilh_open_buttons( $url ) {
+	printf( '<p><a class="button" href="%s" target="_blank">Открыть новую страницу</a> <a class="button" href="%s" target="_blank">Открыть старую страницу</a></p>', esc_url( $url ), esc_url( add_query_arg( 'ilab_home', 'old', $url ) ) );
+	echo '<p class="description">Старая страница по второй кнопке открывается только сотрудникам.</p>';
+}
+
+/* ---------- «Новая главная» and «МРТ и КТ»: the same page over two sets of tabs ---------- */
+
+/** The sections by the admin page's slug. */
+function ilh_sections() {
+	return array(
+		'ilab-home' => array(
+			'section' => 'home',
+			'title'   => 'Новая главная',
+			'setting' => 'mode',
+			'url'     => home_url( '/' ),
+			'who'     => 'Кто видит новую главную',
+			'intro'   => 'Новая главная заменяет только главную страницу. Шапка, подвал и телефон из этого раздела общие для всех новых страниц. Если выключить плагин, вернётся старая главная.',
+		),
+		'ilab-scan' => array(
+			'section' => 'scan',
+			'title'   => 'МРТ и КТ',
+			'setting' => 'scan',
+			'url'     => home_url( '/' . ilh_pages()['scan']['path'] ),
+			'who'     => 'Кто видит новую страницу',
+			'intro'   => 'Новая страница «МРТ, КТ и УЗИ» открывается по адресу /diagnostika.html вместо старой статьи «Диагностика». Старая статья остаётся в разделе «Страницы»; если выключить плагин, она снова откроется.',
+		),
+	);
+}
+
 add_action(
 	'admin_post_ilab_home_save',
 	static function () {
@@ -294,12 +382,14 @@ add_action(
 		}
 		check_admin_referer( 'ilab_home_save' );
 		ilh_check_whole();
+		$slug   = sanitize_key( $_POST['section'] ?? '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated
+		$slug   = isset( ilh_sections()[ $slug ] ) ? $slug : 'ilab-home';
+		$at     = ilh_sections()[ $slug ];
 		$tab    = sanitize_key( $_POST['tab'] ?? '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated
-		$schema = ilh_schema();
+		$schema = ilh_schema( $at['section'] );
 		$note   = 'saved';
 		if ( 'show' === $tab ) {
-			$mode = sanitize_key( $_POST['mode'] ?? '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated
-			update_option( 'ilab_home_settings', array_merge( ilh_settings(), array( 'mode' => 'all' === $mode ? 'all' : 'editors' ) ) );
+			ilh_save_who( array( $at['setting'] ) );
 		} elseif ( isset( $schema[ $tab ] ) ) {
 			$data   = ilh_content();
 			$posted = ilh_posted();
@@ -308,44 +398,48 @@ add_action(
 				$value = $reset ? ilh_get( ilh_seed(), $f['key'] ) : ilh_clean( $f, ilh_get( $posted, $f['key'] ), ilh_get( $data, $f['key'] ) );
 				ilh_set( $data, $f['key'], $value );
 			}
-			update_option( 'ilab_home_content', ilh_derive( $data ), false );
+			ilh_save_content( $data );
 			$note = $reset ? 'reset' : 'saved';
 		}
-		wp_safe_redirect( add_query_arg( array( 'page' => 'ilab-home', 'tab' => $tab, 'done' => $note ), admin_url( 'admin.php' ) ) );
+		wp_safe_redirect( add_query_arg( array( 'page' => $slug, 'tab' => $tab, 'done' => $note ), admin_url( 'admin.php' ) ) );
 		exit;
 	}
 );
 
-/* ---------- Page ---------- */
+/** Tabs of an admin page. */
+function ilh_tabs( $slug, $tabs, $tab ) {
+	echo '<nav class="nav-tab-wrapper">';
+	foreach ( $tabs as $key => $title ) {
+		printf( '<a href="%s" class="nav-tab%s"%s>%s</a>', esc_url( add_query_arg( array( 'page' => $slug, 'tab' => $key ), admin_url( 'admin.php' ) ) ), $key === $tab ? ' nav-tab-active' : '', $key === $tab ? ' aria-current="page"' : '', esc_html( $title ) );
+	}
+	echo '</nav>';
+}
+
+/** The message after a save, with a link to the page ($url). */
+function ilh_notice( $text, $url = '', $link = 'Открыть страницу' ) {
+	echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $text ) . ( $url ? ' <a href="' . esc_url( $url ) . '" target="_blank">' . esc_html( $link ) . '</a>' : '' ) . '</p></div>';
+}
 
 function ilh_admin_page() {
-	$schema = ilh_schema();
-	$tabs   = array_merge( array( 'show' => array( 'title' => 'Показ' ) ), $schema );
+	$slug   = sanitize_key( $_GET['page'] ?? 'ilab-home' ); // phpcs:ignore WordPress.Security.NonceVerification
+	$at     = ilh_sections()[ $slug ] ?? ilh_sections()['ilab-home'];
+	$schema = ilh_schema( $at['section'] );
+	$tabs   = array_merge( array( 'show' => 'Показ' ), array_map( static fn( $t ) => $t['title'], $schema ) );
 	$tab    = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'show'; // phpcs:ignore WordPress.Security.NonceVerification
 	$tab    = isset( $tabs[ $tab ] ) ? $tab : 'show';
 	$done   = isset( $_GET['done'] ) ? sanitize_key( $_GET['done'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-	$mode   = ilh_settings()['mode'];
-	echo '<div class="wrap ilh-wrap"><h1>Новая главная</h1>';
-	if ( 'saved' === $done ) {
-		echo '<div class="notice notice-success is-dismissible"><p>Сохранено. <a href="' . esc_url( home_url( '/' ) ) . '" target="_blank">Открыть главную</a></p></div>';
-	} elseif ( 'reset' === $done ) {
-		echo '<div class="notice notice-success is-dismissible"><p>Раздел возвращён к макету.</p></div>';
+	echo '<div class="wrap ilh-wrap"><h1>' . esc_html( $at['title'] ) . '</h1><hr class="wp-header-end">';
+	if ( $done ) {
+		ilh_notice( 'reset' === $done ? 'Раздел возвращён к макету.' : 'Сохранено.', $at['url'] );
 	}
-	echo '<nav class="nav-tab-wrapper">';
-	foreach ( $tabs as $key => $t ) {
-		printf( '<a href="%s" class="nav-tab%s">%s</a>', esc_url( add_query_arg( array( 'page' => 'ilab-home', 'tab' => $key ), admin_url( 'admin.php' ) ) ), $key === $tab ? ' nav-tab-active' : '', esc_html( $t['title'] ) );
-	}
-	echo '</nav><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ilh-form">';
+	ilh_tabs( $slug, $tabs, $tab );
+	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ilh-form">';
 	wp_nonce_field( 'ilab_home_save' );
-	echo '<input type="hidden" name="action" value="ilab_home_save"><input type="hidden" name="tab" value="' . esc_attr( $tab ) . '">';
+	echo '<input type="hidden" name="action" value="ilab_home_save"><input type="hidden" name="section" value="' . esc_attr( $slug ) . '"><input type="hidden" name="tab" value="' . esc_attr( $tab ) . '">';
 	if ( 'show' === $tab ) {
-		echo '<p>Новая главная заменяет только главную страницу. Остальные страницы, тема и формы записи не меняются. Если выключить плагин, вернётся старая главная.</p>';
-		echo '<fieldset class="ilh-group"><legend>Кто видит новую главную</legend>';
-		printf( '<label><input type="radio" name="mode" value="editors"%s> Только сотрудники, вошедшие в админку (для проверки)</label><br>', checked( 'editors', $mode, false ) );
-		printf( '<label><input type="radio" name="mode" value="all"%s> Все посетители</label>', checked( 'all', $mode, false ) );
-		echo '</fieldset>';
-		printf( '<p><a class="button" href="%s" target="_blank">Открыть новую главную</a> <a class="button" href="%s" target="_blank">Открыть старую главную</a></p>', esc_url( home_url( '/' ) ), esc_url( add_query_arg( 'ilab_home', 'old', home_url( '/' ) ) ) );
-		echo '<p class="description">Старую главную по второй кнопке видят только сотрудники, пока новая включена.</p>';
+		echo '<p class="ilh-intro">' . esc_html( $at['intro'] ) . '</p>';
+		ilh_who_field( $at['setting'], $at['who'] );
+		ilh_open_buttons( $at['url'] );
 	} else {
 		$data = ilh_content();
 		if ( ! empty( $schema[ $tab ]['intro'] ) ) {
@@ -357,7 +451,7 @@ function ilh_admin_page() {
 	}
 	echo '<input type="hidden" name="ilh_end" value="1"><p class="submit ilh-submit"><button type="submit" class="button button-primary">Сохранить</button>';
 	if ( 'show' !== $tab ) {
-		echo ' <button type="submit" name="reset" value="1" class="button" data-ilh-confirm="Вернуть этот раздел к тексту и картинкам макета? Ваши правки в нём пропадут.">Вернуть раздел к макету</button>';
+		echo ' <button type="submit" name="reset" value="1" class="button" data-ilh-confirm="Вернуть эту вкладку к тексту и картинкам макета? Ваши правки на ней пропадут.">Вернуть вкладку к макету</button>';
 	}
 	echo '</p></form></div>';
 }

@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Builds the WordPress plugin "ИмиджЛаб: новая главная" (wordpress/ilab-home) from the Astro site,
-// so the home page and «Специалисты» in WordPress are the same as the demo:
-//   - the browser bundles that take over the printed pages (assets/app.js and app.css: home; assets/doctors.js and doctors.css: «Специалисты»);
+// so the home page, «Специалисты», the doctors' pages and «МРТ и КТ» in WordPress are the same as the demo:
+//   - the browser bundles that take over the printed pages, one per page (assets/<name>.js and .css, see BUNDLES);
 //   - PHP templates (inc/templates.php), translated from Svelte's server build by tools/js2php.mjs;
-//   - the content seeds (data/seed.json from astro/dist/wp-home.json, data/doctors.json from astro/dist/wp-doctors.json) and the pictures they use (assets/media).
+//   - the content seeds (data/seed.json from astro/dist/wp-home.json; data/doctors.json and data/doctor-pages.json from astro/dist/wp-doctors.json)
+//     and the pictures they use (assets/media).
 // Usage, after `npm run build` in astro/:  node wordpress/build.mjs   (from the repository root)
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -33,14 +34,27 @@ process.env.NODE_ENV = 'production';
 const read = (file) => readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 const write = (file, text) => { mkdirSync(path.dirname(file), { recursive: true }); writeFileSync(file, text); };
 
+// The pages keep the styles of the .astro pages they repeat: <style from="…/index.astro …/Other.astro"></style> takes the styles of those files,
+// so a change on the site cannot be forgotten here. Svelte scopes them again, dropping what the component does not use.
+const styles = {
+  name: 'styles-from-astro',
+  markup({ content, filename }) {
+    const code = content.replace(/<style from="([^"]+)"><\/style>/, (_, list) => {
+      const css = list.split(' ').map((f) => read(path.join(path.dirname(filename), f)).match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? (() => { throw new Error(`no <style> in ${f}`); })());
+      return `<style>${css.join('\n')}</style>`;
+    });
+    return { code };
+  },
+};
 const bundle = (options) => build({
   root: here, configFile: false, logLevel: 'warn', publicDir: false, base: './',
-  plugins: [svelte({ configFile: false, compilerOptions: { dev: false }, onwarn() {} })],
+  plugins: [svelte({ configFile: false, preprocess: [styles], compilerOptions: { dev: false }, onwarn() {} })],
   ...options,
 });
 
 /* ---------- Browser bundles: one per page, so the home page does not load the catalogue ---------- */
-for (const [entry, name] of [['main.js', 'app'], ['doctors.js', 'doctors']]) {
+const BUNDLES = [['main.js', 'app'], ['doctors.js', 'doctors'], ['doctor.js', 'doctor'], ['scan.js', 'scan']];
+for (const [entry, name] of BUNDLES) {
   await bundle({
     build: {
       outDir: path.join(plugin, 'assets'), emptyOutDir: false, cssCodeSplit: false, modulePreload: false, target: 'es2022',
@@ -84,9 +98,10 @@ for (const f of ['/img/body.webp', '/img/body-mri.webp', '/img/body-ct.webp', '/
 // The chat widget at the end of every page of the old theme (imidj/footer.php), editable in the admin.
 seed.footerCode = read(path.join(here, 'app/footer-code.html')).trim();
 write(path.join(plugin, 'data/seed.json'), JSON.stringify(seed, null, 1) + '\n');
-// The doctors catalogue of «Специалисты»: photos become "@media/…" like the home page's pictures.
-const doctors = walk(JSON.parse(read(path.join(astro, 'dist/wp-doctors.json'))));
+// The doctors: the cards of «Специалисты», and apart from them the texts of the doctors' own pages, which the catalogue does not need.
+const { pages, ...doctors } = walk(JSON.parse(read(path.join(astro, 'dist/wp-doctors.json'))));
 write(path.join(plugin, 'data/doctors.json'), JSON.stringify(doctors, null, 1) + '\n');
+write(path.join(plugin, 'data/doctor-pages.json'), JSON.stringify(pages, null, 1) + '\n');
 
 rmSync(path.join(plugin, 'assets/media'), { recursive: true, force: true });
 let bytes = 0;
@@ -99,7 +114,7 @@ for (const [rel, from] of media) {
 
 const kb = (f) => Math.round(readFileSync(path.join(plugin, f)).length / 1024);
 console.log(`templates ${kb('inc/templates.php')} KB; server code that never runs: ${warnings.join(', ') || 'none'}`);
-console.log(`app.js ${kb('assets/app.js')} KB, app.css ${kb('assets/app.css')} KB; doctors.js ${kb('assets/doctors.js')} KB, doctors.css ${kb('assets/doctors.css')} KB`);
+console.log(BUNDLES.map(([, n]) => `${n}.js ${kb(`assets/${n}.js`)} KB, ${n}.css ${kb(`assets/${n}.css`)} KB`).join('; '));
 console.log(`catalogue: ${doctors.list.length} doctors, ${doctors.list.filter((d) => d.photo).length} with a photo`);
-console.log(`seed: ${seed.slides.length} slides, ${seed.stories.length} stories, ${seed.depts.length} departments, ${seed.doctors.list.length} doctors, ${seed.cases.length} cases`);
+console.log(`seed: ${seed.slides.length} slides, ${seed.stories.length} stories, ${seed.depts.length} departments, ${seed.cases.length} cases, ${seed.scan.zones.length} scan zones`);
 console.log(`media: ${media.size} files, ${Math.round(bytes / 1024)} KB`);

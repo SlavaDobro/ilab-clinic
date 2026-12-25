@@ -1,5 +1,25 @@
-// Admin pages «Новая главная» and «Специалисты»: rows of lists (add, move, remove), pictures from the media library, search in a long list.
+// Admin pages «Новая главная», «Специалисты» and «МРТ и КТ»: rows of lists (add, move, remove), pictures from the media library, search in the list of doctors.
 (() => {
+  // Search: shows the rows that have all the words typed.
+  const find = document.querySelector('[data-ilh-find]');
+  if (find) {
+    const rows = [...document.querySelectorAll('[data-ilh-find-in]')];
+    const count = document.getElementById('ilh-find-n');
+    const norm = (t) => t.toLowerCase().replaceAll('ё', 'е');
+    const search = () => {
+      const words = norm(find.value).split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const row of rows) {
+        const text = norm(row.dataset.ilhFindIn);
+        row.hidden = !words.every((w) => text.includes(w));
+        if (!row.hidden) shown++;
+      }
+      count.textContent = words.length ? `Найдено: ${shown} из ${rows.length}` : `Всего: ${rows.length}`;
+    };
+    find.addEventListener('input', search);
+    search(); // the browser may bring back the text typed before
+  }
+
   const form = document.querySelector('.ilh-form');
   if (!form) return;
   let uid = Date.now();
@@ -78,28 +98,9 @@
     fd.set('ilh_json', JSON.stringify(data));
   });
 
-  // Search in a long list: shows the rows whose title or specialties have the words typed.
-  const find = form.querySelector('[data-ilh-find]');
-  if (find) {
-    const rows = [...form.querySelectorAll('.ilh-rows > .ilh-row')];
-    const count = document.getElementById('ilh-find-n');
-    const norm = (t) => t.toLowerCase().replaceAll('ё', 'е');
-    find.addEventListener('input', () => {
-      const words = norm(find.value).split(/\s+/).filter(Boolean);
-      let shown = 0;
-      for (const row of rows) {
-        const text = norm(row.querySelector('.ilh-row__t').textContent + ' ' + (row.querySelector('textarea')?.value ?? ''));
-        row.hidden = !words.every((w) => text.includes(w));
-        if (!row.hidden) shown++;
-      }
-      count.textContent = words.length ? `Найдено: ${shown} из ${rows.length}` : `Всего: ${rows.length}`;
-    });
-    find.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
-  }
-
   // Leaving with unsaved changes asks first.
   let dirty = false;
-  form.addEventListener('input', (e) => { if (!e.target.matches('[data-ilh-find]')) dirty = true; });
+  form.addEventListener('input', () => { dirty = true; });
   form.addEventListener('submit', () => { dirty = false; });
   addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
 })();

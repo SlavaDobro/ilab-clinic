@@ -28,6 +28,11 @@ class BB_JSDate {
 	public $date;
 
 	public function __construct( $value = null ) {
+		if ( is_int( $value ) || is_float( $value ) ) {
+			// Milliseconds since 1970, read back through the getUTC… methods.
+			$this->date = ( new DateTimeImmutable( '@' . (int) floor( $value / 1000 ) ) );
+			return;
+		}
 		try {
 			$this->date = new DateTimeImmutable( null === $value ? 'now' : (string) $value, new DateTimeZone( 'Europe/Moscow' ) );
 		} catch ( Exception $e ) {
@@ -37,6 +42,22 @@ class BB_JSDate {
 
 	public function getFullYear() {
 		return (int) $this->date->format( 'Y' );
+	}
+
+	private function utc( $format ) {
+		return $this->date->setTimezone( new DateTimeZone( 'UTC' ) )->format( $format );
+	}
+	public function getUTCDay() {
+		return (int) $this->utc( 'w' );
+	}
+	public function getUTCDate() {
+		return (int) $this->utc( 'j' );
+	}
+	public function getUTCMonth() {
+		return (int) $this->utc( 'n' ) - 1;
+	}
+	public function toISOString() {
+		return $this->utc( 'Y-m-d\TH:i:s.v\Z' );
 	}
 
 	public function toLocaleDateString( $locale = null, $options = array() ) {
