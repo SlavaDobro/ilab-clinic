@@ -73,7 +73,7 @@
     </div>
   {/if}
 
-  <a class="c-btn c-btn--primary dc-cta" href={`${d.href}#booking`}>
+  <a class="c-btn c-btn--primary dc-cta" href={`${d.href}#booking`} data-booking data-doctor={d.id}>
     <span>Записаться</span><span class="c-sr"> к врачу {d.name}</span>
   </a>
 </article>

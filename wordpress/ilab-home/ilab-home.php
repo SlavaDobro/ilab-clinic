@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ИмиджЛаб: новая главная
  * Description: Новый дизайн главной, «Специалистов», страниц врачей и страницы «МРТ и КТ» с правкой в админке (пункты «Новая главная», «Специалисты» и «МРТ и КТ» в меню). Тема и остальные страницы не меняются; если выключить плагин, вернутся старые страницы.
- * Version: 1.2.2
+ * Version: 1.3.0
  * Requires at least: 6.0
  * Requires PHP: 8.1
  * Author: ИмиджЛаб
@@ -13,19 +13,21 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ILH_VERSION', '1.2.2' );
+define( 'ILH_VERSION', '1.3.0' );
 define( 'ILH_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ILH_URL', plugin_dir_url( __FILE__ ) );
 
 require_once ILH_DIR . 'inc/content.php';
 require_once ILH_DIR . 'inc/schedule.php';
 require_once ILH_DIR . 'inc/doctors.php';
+require_once ILH_DIR . 'inc/booking.php';
 require_once ILH_DIR . 'inc/update.php';
 require_once ILH_DIR . 'inc/render.php';
 if ( is_admin() ) {
 	require_once ILH_DIR . 'inc/schema.php';
 	require_once ILH_DIR . 'inc/admin.php';
 	require_once ILH_DIR . 'inc/admin-doctors.php';
+	require_once ILH_DIR . 'inc/admin-booking.php';
 }
 
 // A fresh install shows the new pages only to the site's editors, until someone switches them on for everybody.

@@ -148,6 +148,7 @@ function ilh_similar( $doc ) {
 /** A doctor's page: everything it shows. */
 function ilh_doctor_page( $id ) {
 	$doc   = ilh_doctor( $id );
+	$book  = ilh_booking_of( $doc );
 	$depts = array_column( ilh_doctors_seed()['departments'], null, 'id' );
 	$where = ilh_doctor_addresses();
 	$list  = array();
@@ -176,8 +177,8 @@ function ilh_doctor_page( $id ) {
 			'education'     => (array) $doc['education'],
 			'accreditation' => (array) $doc['accreditation'],
 			'reviews'       => $list,
-			'reserve'       => (string) $doc['reserve'],
-			'widget'        => (string) $doc['widget'],
+			'reserve'       => $book['reserve'],
+			'widget'        => $book['widget'],
 		)
 	);
 }

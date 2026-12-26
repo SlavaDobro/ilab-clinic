@@ -10,4 +10,5 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 delete_option( 'ilab_home_content' );
 delete_option( 'ilab_doctors' );
 delete_option( 'ilab_home_settings' );
+delete_option( 'ilab_booking' );
 delete_option( 'ilab_home_version' );

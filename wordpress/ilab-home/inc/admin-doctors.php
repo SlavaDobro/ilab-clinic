@@ -59,7 +59,7 @@ function ilh_doctor_fields() {
 			ilh_f( 'groups', 'Разделы каталога', 'checks', array( 'opts' => array_column( $seed['groups'], 'title', 'id' ) ) ),
 		),
 		'Онлайн-запись'              => array(
-			ilh_f( 'widget', 'Код виджета записи', 'code', array( 'help' => 'Код из системы записи именно для этого врача. Когда он есть, на странице вместо примера времени стоит настоящий виджет. Сохранить код может только администратор сайта.' ) ),
+			ilh_f( 'widget', 'Код виджета записи', 'code', array( 'help' => 'Нужен, только если у этого врача код отличается от общего (вкладка «Подключение записи»). Когда он есть, на странице вместо примера времени стоит настоящий виджет. Сохранить код может только администратор сайта.' ) ),
 			ilh_f( 'reserve', 'Ссылка на расписание врача', 'url', array( 'help' => 'Страница врача на lk.ilab-clinic.ru. Если пусто, кнопка ведёт на расписание всех врачей.' ) ),
 		),
 		'Страница врача'             => array(
@@ -101,6 +101,11 @@ add_action(
 		}
 		check_admin_referer( 'ilab_doctors_save' );
 		ilh_check_whole();
+		if ( 'booking' === ( $_POST['tab'] ?? '' ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+			ilh_booking_save();
+			wp_safe_redirect( ilh_doctors_url( array( 'tab' => 'booking', 'done' => 'saved' ) ) );
+			exit;
+		}
 		if ( 'show' === ( $_POST['tab'] ?? '' ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 			ilh_save_who( array( 'doctors', 'doctor' ), array( 'demo' => 'demo' === ( $_POST['times'] ?? '' ) ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 			wp_safe_redirect( ilh_doctors_url( array( 'tab' => 'show', 'done' => 'saved' ) ) );
@@ -133,7 +138,7 @@ add_action(
 
 function ilh_doctors_page() {
 	$id   = isset( $_GET['doctor'] ) ? sanitize_key( $_GET['doctor'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-	$tab  = isset( $_GET['tab'] ) && 'show' === $_GET['tab'] ? 'show' : 'list'; // phpcs:ignore WordPress.Security.NonceVerification
+	$tab  = isset( $_GET['tab'] ) && in_array( $_GET['tab'], array( 'show', 'booking' ), true ) ? $_GET['tab'] : 'list'; // phpcs:ignore WordPress.Security.NonceVerification
 	$done = isset( $_GET['done'] ) ? sanitize_key( $_GET['done'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 	echo '<div class="wrap ilh-wrap">';
 	if ( '' !== $id ) {
@@ -145,8 +150,9 @@ function ilh_doctors_page() {
 		} elseif ( 'removed' === $done ) {
 			ilh_notice( 'Врач убран с сайта.' );
 		}
-		ilh_tabs( 'ilab-doctors', array( 'list' => 'Врачи', 'show' => 'Показ' ), $tab );
-		'show' === $tab ? ilh_doctors_show() : ilh_doctors_table();
+		ilh_tabs( 'ilab-doctors', array( 'list' => 'Врачи', 'booking' => 'Подключение записи', 'show' => 'Показ' ), $tab );
+		$draw = array( 'show' => 'ilh_doctors_show', 'booking' => 'ilh_booking_tab', 'list' => 'ilh_doctors_table' );
+		$draw[ $tab ]();
 	}
 	echo '</div>';
 }
@@ -172,7 +178,7 @@ function ilh_doctors_show() {
 	echo '<fieldset class="ilh-group"><legend>Время записи у врачей без кода виджета</legend>';
 	printf( '<p><label><input type="radio" name="times" value="demo"%s> Показывать пример времени. Настоящего расписания в нём нет: время придумано по графику врача, на странице врача стоит пометка «для примера»</label></p>', checked( $demo, true, false ) );
 	printf( '<p><label><input type="radio" name="times" value="phone"%s> Не показывать время: на странице врача будут телефон и ссылка на расписание, на карточках — только «Записаться»</label></p>', checked( $demo, false, false ) );
-	echo '<p class="description">Перед открытием сайта пациентам выберите второй вариант или вставьте врачам коды виджетов.</p></fieldset>';
+	echo '<p class="description">Перед открытием сайта пациентам выберите второй вариант или подключите запись на вкладке «Подключение записи».</p></fieldset>';
 	ilh_open_buttons( $url );
 	echo '<input type="hidden" name="ilh_end" value="1"><p class="submit ilh-submit"><button type="submit" class="button button-primary">Сохранить</button></p></form>';
 }

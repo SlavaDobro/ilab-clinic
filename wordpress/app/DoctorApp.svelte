@@ -2,7 +2,7 @@
   // WordPress page of one doctor (/<id>.html): the same markup as astro/src/site/DoctorPage.astro, which also gives the styles (`from`, build.mjs).
   // Rendered on the server by PHP (translated from this component) and hydrated in the browser.
   // `d` is the site content, `doc` the doctor as edited on the «Специалисты» admin page, `similar` four other doctors' cards.
-  // Booking (#booking): the clinic's widget where the doctor has a code; otherwise sample times when `demo` is on, or the phone and the clinic's schedule.
+  // Booking (#booking): the clinic's widget where there is one (inc/booking.php); otherwise sample times when `demo` is on, or the phone and the clinic's schedule.
   // Unlike the demo site there is no reviews page with a filter by doctor, so all the reviews open right here.
   import Shell from './Shell.svelte';
   import CBooking from '../../astro/src/site/CBooking.svelte';
@@ -70,7 +70,7 @@
           {#if doc.degree}<div><dt>Степень</dt><dd>{DEGREE[doc.degree]}</dd></div>{/if}
         </dl>
         <div class="cdp-act">
-          <a class="c-btn c-btn--primary c-btn--big" href="#booking">Выбрать время</a>
+          <a class="c-btn c-btn--primary c-btn--big" href="#booking" data-booking data-doctor={doc.id}>Выбрать время</a>
           <a class="cdp-tel c-num" href={d.phoneHref}>{d.phone}</a>
         </div>
       </div>

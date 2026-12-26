@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 $ilh_page  = ilh_page();
 $ilh_props = ilh_props( $ilh_page );
 $ilh_html  = ilh_render( $ilh_page, $ilh_props );
-$ilh_code  = (string) ilh_content()['footerCode'];
+$ilh_code  = ( ilh_booking_shown() ? ilh_booking_set()['script'] . "\n" : '' ) . ilh_content()['footerCode'];
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
 <head>

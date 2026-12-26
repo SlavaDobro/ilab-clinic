@@ -154,7 +154,7 @@ foreach ( array(
 }
 unset( $ilh_hook, $ilh_key );
 
-/* Only the page's own styles and scripts: the old theme's CSS and jQuery plugins would fight the new design. */
+/* Only the page's own styles and scripts, and those of the online booking (ilh_keep_asset): the old theme's CSS and jQuery plugins would fight the new design. */
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
@@ -164,12 +164,12 @@ add_action(
 		}
 		$keep = array( 'ilab-home', 'ilab-home-font', 'admin-bar', 'dashicons' );
 		foreach ( wp_styles()->queue as $handle ) {
-			if ( ! in_array( $handle, $keep, true ) ) {
+			if ( ! in_array( $handle, $keep, true ) && ! ilh_keep_asset( $handle, wp_styles() ) ) {
 				wp_dequeue_style( $handle );
 			}
 		}
 		foreach ( wp_scripts()->queue as $handle ) {
-			if ( ! in_array( $handle, $keep, true ) ) {
+			if ( ! in_array( $handle, $keep, true ) && ! ilh_keep_asset( $handle, wp_scripts() ) ) {
 				wp_dequeue_script( $handle );
 			}
 		}
@@ -222,7 +222,7 @@ function ilh_props( $page ) {
 		'd'     => ilh_public( array_intersect_key( $content, array_flip( ilh_blocks( $page ) ) ) ),
 		'media' => untrailingslashit( ILH_URL . 'assets/media' ),
 	);
-	$demo    = ! empty( ilh_settings()['demo'] );
+	$demo    = ! empty( ilh_settings()['demo'] ) && ! ilh_booking_on();
 	if ( 'home' === $page ) {
 		$total             = count( ilh_doctors() );
 		$props['docs']     = ilh_cards( $content['homeDoctors'] );

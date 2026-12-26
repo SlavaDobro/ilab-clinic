@@ -38,7 +38,7 @@
     on(document, 'click', (e) => {
       const a = e.target.closest('a[data-reserve]');
       // Инфоклиника lets only https://ilab-clinic.ru frame it (CSP frame-ancestors); on any other address the link opens a new tab.
-      if (!a || !res || location.hostname !== 'ilab-clinic.ru' || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (!a || !res || location.hostname !== 'ilab-clinic.ru' || a.hostname !== 'lk.ilab-clinic.ru' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
       const body = res.querySelector('[data-res-body]');
       if (body.firstChild?.src !== a.href) {
@@ -179,7 +179,7 @@
     <div class="c-header__actions">
       <button class="c-eye" type="button" data-vi-open aria-pressed="false" aria-controls="vi-panel" aria-label="Версия для слабовидящих">{@render eye()}</button>
       <a class="c-call" href={d.phoneHref} data-hours><b>{d.phone}</b><span class="c-call__st">{d.hoursText}</span></a>
-      <a class="c-btn c-btn--primary" href={page === 'doctor' ? '#booking' : L.doctors}>Записаться</a>
+      <a class="c-btn c-btn--primary" href={page === 'doctor' ? '#booking' : L.doctors} data-booking>Записаться</a>
       <button class="c-burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="c-menu" aria-label="Открыть меню"><i></i><i></i></button>
     </div>
   </div>
@@ -194,7 +194,7 @@
     </nav>
     <div class="c-menu__foot">
       <a class="c-call" href={d.phoneHref} data-hours><b>{d.phone}</b><span class="c-call__st">{d.hoursText}</span></a>
-      <a class="c-btn c-btn--primary" href={L.doctors}>Записаться к врачу</a>
+      <a class="c-btn c-btn--primary" href={L.doctors} data-booking>Записаться к врачу</a>
     </div>
   </div>
 </header>
@@ -212,7 +212,7 @@
         <p>{d.footer.text}</p>
         <a class="c-call c-footer__tel" href={d.phoneHref} data-hours><b>{d.phone}</b><span class="c-call__st">{d.hoursText}</span></a>
         <div class="c-footer__do">
-          <a class="c-btn c-btn--primary" href={L.doctors}>Записаться к врачу</a>
+          <a class="c-btn c-btn--primary" href={L.doctors} data-booking>Записаться к врачу</a>
           <a class="c-btn c-btn--soft" href={L.results}>Результаты анализов</a>
           <button type="button" class="c-btn c-btn--vi" data-vi-open aria-pressed="false" aria-controls="vi-panel">{@render eye()}Версия для слабовидящих</button>
         </div>
