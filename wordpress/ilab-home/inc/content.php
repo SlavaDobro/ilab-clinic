@@ -2,7 +2,7 @@
 /**
  * Content of the new pages: the seed from the Astro site (data/*.json) with what was edited in the admin on top.
  * Only edited things are stored: ilab_home_content has the edited blocks (top-level keys of data/seed.json),
- * ilab_doctors the edited, added and removed doctors. So an update of the plugin brings the new texts of everything else.
+ * ilab_doctors the edited, added and removed doctors, ilab_prices the edited price lists. So an update of the plugin brings the new texts of everything else.
  *
  * @package IlabHome
  */
@@ -60,7 +60,7 @@ function ilh_blocks( $page ) {
 
 /**
  * Settings of the plugin itself. Who sees each new page, 'all' or 'editors': mode is the home page, doctors «Специалисты»,
- * doctor the doctors' own pages, scan «МРТ и КТ». demo: sample free times for doctors without a booking widget.
+ * doctor the doctors' own pages, scan «МРТ и КТ», prices «Услуги и цены». demo: sample free times for doctors without a booking widget.
  */
 function ilh_settings() {
 	$s = get_option( 'ilab_home_settings' );
@@ -70,13 +70,14 @@ function ilh_settings() {
 			'doctors' => 'editors',
 			'doctor'  => 'editors',
 			'scan'    => 'editors',
+			'prices'  => 'editors',
 			'demo'    => true,
 		),
 		is_array( $s ) ? $s : array()
 	);
 }
 
-/** Whether this visitor gets a new page: 'home', 'doctors', 'doctor' or 'scan'. */
+/** Whether this visitor gets a new page: 'home', 'doctors', 'doctor', 'scan' or 'prices'. */
 function ilh_shown( $page ) {
 	return 'all' === ilh_settings()[ 'home' === $page ? 'mode' : $page ] || current_user_can( 'edit_pages' );
 }

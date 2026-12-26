@@ -1,6 +1,6 @@
 <?php
 /**
- * A new page (home, «Специалисты», a doctor, «МРТ и КТ»): a whole document of its own, so the old theme's header and footer stay out.
+ * A new page (home, «Специалисты», a doctor, «МРТ и КТ», «Услуги и цены»): a whole document of its own, so the old theme's header and footer stay out.
  * wp_head() and wp_footer() still run: the SEO plugin's title and meta tags, counters and the admin bar.
  *
  * @package IlabHome

@@ -1,7 +1,7 @@
 <?php
 /**
  * Admin pages «Новая главная» and «МРТ и КТ»: who sees the page, and every block of it by tabs (inc/schema.php).
- * The fields, saving and notices here serve «Специалисты» too (inc/admin-doctors.php).
+ * The fields, saving and notices here serve «Специалисты» (inc/admin-doctors.php) and «Цены» (inc/admin-prices.php) too.
  *
  * @package IlabHome
  */
@@ -21,7 +21,7 @@ add_action(
 add_action(
 	'admin_enqueue_scripts',
 	static function ( $hook ) {
-		if ( ! in_array( $hook, array( 'toplevel_page_ilab-home', 'toplevel_page_ilab-doctors', 'toplevel_page_ilab-scan' ), true ) ) {
+		if ( ! in_array( $hook, array( 'toplevel_page_ilab-home', 'toplevel_page_ilab-doctors', 'toplevel_page_ilab-scan', 'toplevel_page_ilab-prices' ), true ) ) {
 			return;
 		}
 		wp_enqueue_media();
@@ -95,6 +95,12 @@ function ilh_field( $f, $name, $value, $depth = 0 ) {
 			$f['prices'] = true;
 			$f['help']   = $f['help'] ?? 'Строка без названия или цены не сохранится.';
 			ilh_rows( $f, $name, array_map( static fn( $r ) => array( $r['name'] ?? '', $r['price'] ?? '' ), is_array( $value ) ? $value : array() ), $depth );
+			return;
+		case 'pricelist':
+			$f['cols']   = array( 'Услуга', 'Цена', 'Акция' );
+			$f['prices'] = true;
+			$f['check']  = 2;
+			ilh_rows( $f, $name, array_map( static fn( $r ) => array( $r['name'] ?? '', ilh_price_typed( $r ), ! empty( $r['promo'] ) ), is_array( $value ) ? $value : array() ), $depth );
 			return;
 		case 'docs':
 			// Doctors to show, one select per card.
@@ -215,17 +221,22 @@ function ilh_list( $f, $name, $items, $depth ) {
 	echo '</div>';
 }
 
-/** Repeated tuples: a small table. */
+/** Repeated tuples: a small table. A column named in 'check' is a checkbox. */
 function ilh_rows( $f, $name, $rows, $depth ) {
 	$cols = $f['cols'];
-	echo '<div class="ilh-list ilh-table' . ( empty( $f['prices'] ) ? '' : ' ilh-table--prices' ) . '" data-depth="' . (int) $depth . '"><h3>' . esc_html( $f['label'] ) . '</h3>';
+	echo '<div class="ilh-list ilh-table' . ( empty( $f['prices'] ) ? '' : ' ilh-table--prices' ) . ( isset( $f['check'] ) ? ' ilh-table--check' : '' ) . '" data-depth="' . (int) $depth . '"><h3>' . esc_html( $f['label'] ) . '</h3>';
 	if ( ! empty( $f['help'] ) ) {
 		echo '<p class="description">' . esc_html( $f['help'] ) . '</p>';
 	}
 	echo '<div class="ilh-rows">';
-	$line = static function ( $n, $row ) use ( $cols ) {
+	$check = $f['check'] ?? -1;
+	$line  = static function ( $n, $row ) use ( $cols, $check ) {
 		echo '<div class="ilh-tr">';
 		foreach ( $cols as $c => $label ) {
+			if ( $c === $check ) {
+				printf( '<label class="ilh-tick"><input type="checkbox" name="%s[%d]" value="1" aria-label="%s"%s></label>', esc_attr( $n ), (int) $c, esc_attr( $label ), checked( ! empty( $row[ $c ] ), true, false ) );
+				continue;
+			}
 			printf( '<input type="text" name="%s[%d]" value="%s" aria-label="%s">', esc_attr( $n ), (int) $c, esc_attr( (string) ( $row[ $c ] ?? '' ) ), esc_attr( $label ) );
 		}
 		echo '<button type="button" class="button-link button-link-delete" data-ilh-remove-tr aria-label="Удалить строку">×</button></div>';
@@ -281,6 +292,16 @@ function ilh_clean( $f, $posted, $old ) {
 				);
 			}
 			return ilh_price_rows( $out );
+		case 'pricelist':
+			$out = array();
+			foreach ( is_array( $posted ) ? $posted : array() as $row ) {
+				$name  = sanitize_text_field( wp_unslash( (string) ( $row[0] ?? '' ) ) );
+				$price = ilh_price_parse( sanitize_text_field( wp_unslash( (string) ( $row[1] ?? '' ) ) ) );
+				if ( '' !== $name && ( isset( $price['price'] ) || '' !== $price['text'] ) ) {
+					$out[] = array( 'name' => $name, 'price' => $price['price'], 'from' => $price['from'], 'promo' => ! empty( $row[2] ), 'text' => $price['text'] );
+				}
+			}
+			return $out;
 		case 'docs':
 			return array_values( array_unique( array_intersect( array_map( static fn( $v ) => sanitize_key( $v ), (array) $posted ), array_keys( ilh_doctors() ) ) ) );
 		case 'checks':

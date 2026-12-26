@@ -9,7 +9,7 @@ import { CLINIC_DEPTS, OTHER_DEPTS, DEPT_ICON_FILE, deptIconHref } from '../site
 import fs from 'node:fs';
 import path from 'node:path';
 
-const { raw, total } = priceCatalog();
+const raw = priceCatalog();
 const icons = Object.fromEntries([...CLINIC_DEPTS, ...OTHER_DEPTS].filter((d) => fs.existsSync(path.join(process.cwd(), DEPT_ICON_FILE(d.id)))).map((d) => [d.id, deptIconHref(d.id)]));
 ---
 <Layout page="prices" title="Услуги и цены клиники ИмиджЛаб" description="Услуги и цены клиники ИмиджЛаб в Нижнем Новгороде: приёмы врачей, диагностика, анализы и процедуры. Найдите услугу и цену.">

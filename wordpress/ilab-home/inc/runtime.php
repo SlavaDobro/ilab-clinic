@@ -22,6 +22,34 @@ class BB_JSRegex {
 	}
 }
 
+/** JavaScript Map with text or number keys (ilab-home: the price lists). */
+class BB_JSMap {
+	/** @var array Values by key. */
+	private $data = array();
+	/** @var int Number of entries. */
+	public $size = 0;
+
+	public function __construct( $pairs = array() ) {
+		foreach ( BB_JS::iter( $pairs ) as $p ) {
+			$this->set( $p[0], $p[1] ?? null );
+		}
+	}
+
+	public function set( $k, $v ) {
+		$this->data[ $k ] = $v;
+		$this->size       = count( $this->data );
+		return $this;
+	}
+
+	public function get( $k ) {
+		return $this->data[ $k ] ?? null;
+	}
+
+	public function has( $k ) {
+		return array_key_exists( $k, $this->data );
+	}
+}
+
 /** JavaScript date, as far as the templates need it. */
 class BB_JSDate {
 	/** @var DateTimeImmutable */
@@ -419,6 +447,12 @@ class BB_JS {
 					} else {
 						$out[] = $r;
 					}
+				}
+				return $out;
+			case 'flat':
+				$out = array();
+				foreach ( $list as $x ) {
+					$out = array_merge( $out, is_array( $x ) ? array_values( $x ) : array( $x ) );
 				}
 				return $out;
 			case 'filter':

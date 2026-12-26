@@ -15,7 +15,11 @@ const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
 
 export const LABS_ID = 'laboratornye-issledovaniya';
 
-export function priceCatalog() {
+export interface PriceItem { name: string; price: number | null; from: boolean; promo: boolean; text: string }
+export interface PriceDept { id: string; name: string; sections: { title: string; items: PriceItem[] }[] }
+
+/** The price lists by departments and sections. WordPress gets them as they are (pages/wp-prices.json.ts), the site as one string (priceCatalog). */
+export function priceDepts(): PriceDept[] {
   // Every direction of the client's list in its order, also those without a price list yet (their row says to call),
   // then the other departments that do have prices (analyses, physiotherapy).
   const order = new Map([...CLINIC_DEPTS, ...OTHER_DEPTS].map((d, i) => [d.id, i]));
@@ -27,14 +31,12 @@ export function priceCatalog() {
     .sort((a, b) => (order.get(a.d.id) ?? 99) - (order.get(b.d.id) ?? 99) || a.i - b.i)
     .map(({ d }) => d);
 
-  const lines: string[] = [];
-  const summary: { id: string; name: string; count: number }[] = [];
-  for (const d of depts) {
+  return depts.map((d) => {
     // Merge sections that repeat across a department's lists; split on in-list headings like "РЕНТГЕНОЛОГИЯ".
-    const sections = new Map<string, string[]>();
-    const add = (title: string, line: string) => { if (!sections.has(title)) sections.set(title, []); sections.get(title)!.push(line); };
+    const sections = new Map<string, PriceItem[]>();
+    const add = (title: string, item: PriceItem) => { if (!sections.has(title)) sections.set(title, []); sections.get(title)!.push(item); };
     if (d.id === LABS_ID) {
-      for (const a of analyses) add('', [clean(a.name), a.price ?? '', 0].join('\t'));
+      for (const a of analyses) add('', { name: clean(a.name), price: a.price ?? null, from: false, promo: false, text: '' });
     } else {
       for (const pl of d.prices)
         for (const s of pl.sections) {
@@ -43,22 +45,24 @@ export function priceCatalog() {
             const upper = !/[а-яёa-z]/.test(it.name);
             if (upper && it.price === 0) { title = niceTitle(it.name); continue; }
             const name = upper ? niceTitle(it.name) : clean(it.name);
-            const flags = (it.from ? 1 : 0) | (it.promo ? 2 : 0);
-            const fields = [name, it.price ?? '', flags];
-            if (it.price == null && it.priceText) fields.push(clean(it.priceText));
-            add(title, fields.join('\t'));
+            add(title, { name, price: it.price ?? null, from: !!it.from, promo: !!it.promo, text: it.price == null && it.priceText ? clean(it.priceText) : '' });
           }
         }
     }
-    const count = [...sections.values()].reduce((n, l) => n + l.length, 0);
-    if (!count) { lines.push(`#${d.id}\t${clinicDeptName(d.id)}`); continue; }
-    summary.push({ id: d.id, name: clinicDeptName(d.id), count });
-    lines.push(`#${d.id}\t${clinicDeptName(d.id)}`);
     const named = [...sections.keys()].some((k) => k);
-    for (const [title, items] of sections) {
-      lines.push('§' + (title || (named ? 'Основные услуги' : '')));
-      lines.push(...items);
+    return { id: d.id, name: clinicDeptName(d.id), sections: [...sections].map(([title, items]) => ({ title: title || (named ? 'Основные услуги' : ''), items })) };
+  });
+}
+
+/** The same lists packed for the island (wordpress/ilab-home/inc/prices.php, ilh_prices_raw, packs them the same way). */
+export function priceCatalog() {
+  const lines: string[] = [];
+  for (const d of priceDepts()) {
+    lines.push(`#${d.id}\t${d.name}`);
+    for (const s of d.sections) {
+      lines.push('§' + s.title);
+      for (const it of s.items) lines.push([it.name, it.price ?? '', (it.from ? 1 : 0) | (it.promo ? 2 : 0), ...(it.text ? [it.text] : [])].join('\t'));
     }
   }
-  return { raw: lines.join('\n'), depts: summary, total: summary.reduce((n, d) => n + d.count, 0) };
+  return lines.join('\n');
 }

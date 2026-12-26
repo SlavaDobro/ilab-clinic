@@ -8,8 +8,8 @@
   import { tokenize, prepare, score, markRe, marks, rub, plural, norm } from './prices-search';
 
   let {
-    raw, deptHref, labsHref, labsId, phone, phoneHref, icons = {},
-  }: { icons?: Record<string, string>; raw: string; deptHref: string; labsHref: string; labsId: string; phone: string; phoneHref: string } = $props();
+    raw, deptHref, labsHref, labsId, phone, phoneHref, icons = {}, hrefs = {},
+  }: { icons?: Record<string, string>; /** Departments whose page is not at deptHref (WordPress). */ hrefs?: Record<string, string>; raw: string; deptHref: string; labsHref: string; labsId: string; phone: string; phoneHref: string } = $props();
 
   type Item = { i: number; n: string; p: number | null; f: number; t: string; s: number };
   type Section = { title: string };
@@ -21,21 +21,20 @@
   const flat: Item[] = [];
   const rows: ReturnType<typeof prepare>[] = [];
   {
-    let dept: Dept | null = null;
+    // Written through depts[…], not through a variable: this part also runs in PHP (WordPress), where a list in a variable is a copy.
     for (const line of raw.split('\n')) {
       if (line.startsWith('#')) {
         const [id, name] = line.slice(1).split('\t');
-        dept = { id, name, items: [], order: depts.length };
-        depts.push(dept);
+        depts.push({ id, name, items: [], order: depts.length });
       } else if (line.startsWith('§')) {
         sections.push({ title: line.slice(1) });
-      } else if (dept) {
+      } else if (depts.length) {
         const [n, p, f, t = ''] = line.split('\t');
         const it: Item = { i: flat.length, n, p: p === '' ? null : +p, f: +f, t, s: sections.length - 1 };
-        dept.items.push(it);
+        depts[depts.length - 1].items.push(it);
         flat.push(it);
         // Section titles help ("УЗИ", "Рентгенология"); department names are too broad, except "анализ" for the lab list.
-        rows.push(prepare(n, sections[it.s].title + (dept.id === labsId ? ' анализ' : '')));
+        rows.push(prepare(n, sections[it.s].title + (depts[depts.length - 1].id === labsId ? ' анализ' : '')));
       }
     }
   }
@@ -48,7 +47,7 @@
     for (const it of d.items) if (sections[it.s].title && secs.at(-1)?.s !== it.s) secs.push({ s: it.s, title: sections[it.s].title });
     return [d.id, { n: d.items.length, min: paid.length ? Math.min(...paid) : null, secs }] as const;
   }));
-  const href = (id: string) => deptHref.replace('__ID__', id);
+  const href = (id: string) => hrefs[id] ?? deptHref.replace('__ID__', id);
 
   let q = $state('');
   let dept = $state('');
@@ -72,8 +71,7 @@
   function blocks(items: Item[], prevSection = -1): Block[] {
     const out: Block[] = [];
     for (const it of items) {
-      const last = out.at(-1);
-      if (last && last.s === it.s) last.items.push(it);
+      if (out.length && out[out.length - 1].s === it.s) out[out.length - 1].items.push(it);
       else out.push({ s: it.s, cont: !out.length && it.s === prevSection, items: [it] });
     }
     return out;

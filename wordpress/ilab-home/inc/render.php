@@ -1,7 +1,7 @@
 <?php
 /**
- * The new pages on the front end: the home page, «Специалисты» (/specialisty.html), the doctors' own pages (/<id>.html)
- * and «МРТ и КТ» (/diagnostika.html). Which visitors get them, their assets and their HTML.
+ * The new pages on the front end: the home page, «Специалисты» (/specialisty.html), the doctors' own pages (/<id>.html),
+ * «МРТ и КТ» (/diagnostika.html) and «Услуги и цены» (/ceny.html). Which visitors get them, their assets and their HTML.
  *
  * @package IlabHome
  */
@@ -30,6 +30,13 @@ function ilh_pages() {
 			'component' => 'ScanApp',
 			'bundle'    => 'scan',
 			'path'      => 'diagnostika.html',
+		),
+		'prices'  => array(
+			'component'   => 'PricesApp',
+			'bundle'      => 'prices',
+			'path'        => 'ceny.html',
+			'title'       => 'Услуги и цены клиники ИмиджЛаб',
+			'description' => 'Услуги и цены клиники ИмиджЛаб в Нижнем Новгороде: приёмы врачей, диагностика, анализы и процедуры. Найдите услугу и цену.',
 		),
 	);
 }
@@ -122,7 +129,8 @@ add_filter(
 
 /**
  * Title, description and address for search, or null where the clinic's own (from the SEO plugin) stay: the home page and
- * the doctors who have a page on the old site. /diagnostika.html was an article about dental diagnostics, so its texts do not fit the new page.
+ * the doctors who have a page on the old site. /diagnostika.html was an article about dental diagnostics, so its texts do not fit the new page;
+ * on /ceny.html the SEO plugin's description is the headings of the old page run together.
  */
 function ilh_meta() {
 	static $meta = false;
@@ -131,8 +139,8 @@ function ilh_meta() {
 	}
 	$meta = null;
 	$page = ilh_page();
-	if ( 'doctors' === $page ) {
-		$meta = array_intersect_key( ilh_pages()['doctors'], array_flip( array( 'title', 'description' ) ) );
+	if ( isset( ilh_pages()[ $page ]['title'] ) ) {
+		$meta = array_intersect_key( ilh_pages()[ $page ], array_flip( array( 'title', 'description' ) ) );
 	} elseif ( 'scan' === $page ) {
 		$scan = ilh_content()['scan'];
 		$meta = array( 'title' => $scan['metaTitle'], 'description' => $scan['metaDescription'] );
@@ -238,6 +246,8 @@ function ilh_props( $page ) {
 		$props['demo']    = $demo;
 	} elseif ( 'scan' === $page ) {
 		$props['docs'] = ilh_cards( $content['scanDocs']['ids'] );
+	} elseif ( 'prices' === $page ) {
+		$props['prices'] = ilh_prices_props();
 	}
 	return $props;
 }

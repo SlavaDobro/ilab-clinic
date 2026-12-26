@@ -2,7 +2,8 @@
 /**
  * What can be edited on the pages, tab by tab. Keys are paths into the content (data/seed.json).
  * Field types: text, area, url, img, num, check, date, code, select (opts), checks (several of opts), lines (one value per line),
- * docs (doctors to show), group (fields of an object), list (repeated objects), rows (repeated tuples, cols), prices (rows of name and price).
+ * docs (doctors to show), group (fields of an object), list (repeated objects), rows (repeated tuples, cols), prices (rows of name and price),
+ * pricelist (rows of name, price as typed and «акция», inc/prices.php).
  *
  * @package IlabHome
  */

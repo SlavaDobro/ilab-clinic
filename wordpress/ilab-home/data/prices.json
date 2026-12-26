@@ -1,0 +1,5603 @@
+{
+ "labsId": "laboratornye-issledovaniya",
+ "depts": [
+  {
+   "id": "stomatologiya",
+   "name": "Центр стоматологии и ЧЛХ",
+   "icon": "@media/dept/stomatologiya.webp",
+   "href": "/stomatologiya.html",
+   "sections": [
+    {
+     "title": "",
+     "items": [
+      {
+       "name": "Компьютерная томография зубов — КТ",
+       "price": 0,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Консультация стоматолога-хирурга",
+       "price": 0,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Консультация стоматолога-терапевта",
+       "price": 0,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Консультация стоматолога-ортопеда",
+       "price": 0,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Консультация стоматолога-имплантолога",
+       "price": 0,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Консультация врача детского стоматолога-ортопеда",
+       "price": 0,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Консультация врача-стоматолога-ортопеда",
+       "price": 0,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Консультация врача-челюстно-лицевого хирурга",
+       "price": 0,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Консультация врача-стоматолога-хирурга",
+       "price": 0,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Консультация врача-стоматолога",
+       "price": 0,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Консультация врача-стоматолога терапевта",
+       "price": 0,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Консультация детского стоматолога",
+       "price": 1700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Лазерная физиотерапия челюстно-лицевой области",
+       "price": 300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Снятие пломбы",
+       "price": 500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Установка пломбы",
+       "price": 700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Сошлифовывание твёрдых тканей зуба. Кариес",
+       "price": 700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Лечение пульпита",
+       "price": 950,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Восстановление зуба: реставрация зуба",
+       "price": 1250,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Художественная реставрация зубов",
+       "price": 1400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Ортопантомография",
+       "price": 1400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Перелечивание корневых каналов зуба",
+       "price": 1700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление молочного зуба",
+       "price": 2100,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление зуба с пародонтозным/пародонтитным поражением",
+       "price": 2100,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление постоянного зуба",
+       "price": 2200,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление зуба",
+       "price": 2300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Восстановление зуба пломбой",
+       "price": 2300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Восстановление зуба пломбировочными материалами",
+       "price": 2600,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Профессиональное отбеливание зубов",
+       "price": 2700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Цифровое сканирование зубов",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Ультразвуковая чистка зубов",
+       "price": 3500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Изготовление трёхмерной модели на 3D-принтере",
+       "price": 3500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Лечение пародонтита",
+       "price": 3500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Лечение кариеса зубов",
+       "price": 4000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Сложное удаление зуба",
+       "price": 4600,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление зуба мудрости",
+       "price": 5000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Протезирование зубов",
+       "price": 5000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Костная пластика при имплантации зубов",
+       "price": 5000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Лечение кариеса",
+       "price": 5100,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Чистка зубов Air Flow + ультразвук",
+       "price": 5500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Профессиональная гигиена полости рта и зубов",
+       "price": 5500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Синус-лифтинг",
+       "price": 14500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Лечение зубов под микроскопом",
+       "price": 16500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Коронка на имплант",
+       "price": 16500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Несъёмное протезирование зубов",
+       "price": 19900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Восстановление зуба металлокерамической коронкой",
+       "price": 20000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Замена зубной коронки",
+       "price": 25000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Имплантация одного зуба",
+       "price": 25000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Имплантация Super Line (имплантат + работа)",
+       "price": 25000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Восстановление зуба безметалловой коронкой из диоксида циркония",
+       "price": 28000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Керамические виниры",
+       "price": 29900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Одномоментная имплантация зубов",
+       "price": 30000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Восстановление тканей пародонта",
+       "price": 31500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Имплантация Implantium (ортопедический этап)",
+       "price": 42000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Мостовидный зубной протез",
+       "price": 49900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Внутрикостная дентальная имплантация системы «MIS»",
+       "price": 51000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Керамическая коронка на зуб",
+       "price": 65000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Циркониевая коронка на зуб",
+       "price": 115000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ortodonticheskaya-klinika",
+   "name": "Ортодонтическая клиника «ИмиджБрекетЛаб»",
+   "icon": "@media/dept/ortodonticheskaya-klinika.webp",
+   "href": "/ortodonticheskaya-klinika.html",
+   "sections": [
+    {
+     "title": "",
+     "items": [
+      {
+       "name": "Ортодонтическая диагностика перед установкой брекетов",
+       "price": 0,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Консультация стоматолога-ортодонта",
+       "price": 0,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Консультация врача стоматолога-ортодонта",
+       "price": 0,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Консультация врача детского стоматолога-ортодонта",
+       "price": 0,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Снятие брекетов",
+       "price": 5900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Установка ретейнера после брекетов",
+       "price": 13900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Металлические брекеты",
+       "price": 19900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Установка брекетов",
+       "price": 19900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Исправление прикуса у взрослых",
+       "price": 19900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Самолигирующие брекеты",
+       "price": 74000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Керамические брекеты",
+       "price": 99000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Элайнеры — прозрачные капы для выравнивания зубов",
+       "price": 260000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "woman",
+   "name": "Клиника женского здоровья",
+   "icon": "@media/dept/woman.webp",
+   "href": "/woman.html",
+   "sections": [
+    {
+     "title": "Основные услуги",
+     "items": [
+      {
+       "name": "Первичный прием (осмотр, консультация) врача-гинеколога",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичный прием (осмотр, консультация) врача-гинеколога-репродуктолога",
+       "price": 3900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-гинеколога Аренковой Л.Б.",
+       "price": 4500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Консультация врача-гинеколога с назначением схемы лечения",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичный прием (осмотр, консультация) врача-гинеколога, кмн",
+       "price": 4500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичный прием (осмотр, консультация) врача-гинеколога, онколога, кмн МАМАЕВОЙ М.Е.",
+       "price": 6000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием врача-акушера-гинеколога по сексуальному здоровью женщины (60 мин)",
+       "price": 9000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Консультация врача-генетика повторная, 60 мин",
+       "price": 3500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Введение аутоплазмы вульвовагинально (1 пробирка)",
+       "price": 4500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Радиоволновое лечение",
+     "items": [
+      {
+       "name": "Радиоволновая эксцизия шейки матки",
+       "price": 9300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Влагалищная биопсия радиоволновая",
+       "price": 7200,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Биопсия вульвы радиоволновая",
+       "price": 7200,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Биопсия шейки матки радиоволновым методом",
+       "price": 7200,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Радиволновая конизация шейки матки",
+       "price": 15500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Радиоволновая терапия шейки матки",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Радиоволновая деструкция доброкачественных образований кожи гениталий, 1 элемент от 0,5-1 см",
+       "price": 2900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Радиоволновая деструкция доброкачественных образований кожи гениталий, 1 элемент до 0,5 см",
+       "price": 1700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Интимная пластика",
+     "items": [
+      {
+       "name": "Подкожное введение препарата СФЕРОгель Light в область наружных половых органов, 2.0 мл",
+       "price": 21000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Интимная пластика VISCOLINE INTIMO( Имплант вязко-эластичный внутрикожный, 1 шприц*1 мл)",
+       "price": 13000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Гименопластика краткосрочная",
+       "price": 33000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Малые гинекологические операции",
+     "items": [
+      {
+       "name": "Диагностическая гистероскопия",
+       "price": 15000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Раздельное диагностическое выскабливание полости матки и цервикального канала",
+       "price": 7000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Лечебно-диагностическое выскабливание цервикального канала",
+       "price": 4700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Лечебно-диагностическое выскабливание полости матки",
+       "price": 4700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Влагалищная биопсия",
+       "price": 7200,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Биопсия шейки матки (ножевая) с наложением швов",
+       "price": 7200,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Биопсия эндометрия матки",
+       "price": 6700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Аспирационная (Пайпель) биопсия эндометрия (без стоимости гистологического исследования)",
+       "price": 2800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "urologiya",
+   "name": "Клиника мужского здоровья",
+   "icon": "@media/dept/urologiya.webp",
+   "href": "/urologiya.html",
+   "sections": [
+    {
+     "title": "Урология",
+     "items": [
+      {
+       "name": "Первичный прием (осмотр, консультация) врача-уролога",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Повторный прием (осмотр, консультация) врача-уролога",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием врача-онколога-уролога, кмн",
+       "price": 5000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичный прием (осмотр, консультация) врача-андролога",
+       "price": 3900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Повторный прием (осмотр, консультация) врача-андролога",
+       "price": 3600,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Массаж простаты (1 процедура)",
+       "price": 2200,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "РВХ-удаление новообразований урогенитальной области (до 5-ти элементов)",
+       "price": 2800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "РВХ-удаление новообразований урогенитальной области (более 5-ти элементов)",
+       "price": 5500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Урологические вмешательства",
+     "items": [
+      {
+       "name": "Контурная пластика (утолщение) ствола полового члена",
+       "price": 110000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Реконструктивная операция кожи мошонки",
+       "price": 90000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рассечение поддерживающей связки полового члена",
+       "price": 140000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пункция яичка (под контролем УЗИ), TESA",
+       "price": 21000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Открытая биопсия яичка (TESE)",
+       "price": 55000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пункция лимфоцеле под контролем УЗД",
+       "price": 7500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Лимфатическое дренирование",
+       "price": 29000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Трепан-биопсия предстательной железы под контролем УЗИ",
+       "price": 20000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Инъекция в половой член (без стоимости препарата)",
+       "price": 1000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Цистостомия троакарная",
+       "price": 14500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление стента мочеточника",
+       "price": 4000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Уретральная меатотомия",
+       "price": 21000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Замена цистостомы",
+       "price": 3500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Диагностическая цистоскопия",
+       "price": 8500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Диагностическая уретроцистокопия",
+       "price": 26500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Хирургическая урология",
+     "items": [
+      {
+       "name": "Иссечение парауретральной кисты",
+       "price": 27000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Уретеролитотомия лапароскопическая",
+       "price": 145000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Вправление парафимоза",
+       "price": 9000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Обрезание крайней плоти (циркумцизия)",
+       "price": 30000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Аппаратное обрезание крайней плоти с применением одноразового степлера (без стоимости МИ)",
+       "price": 30000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Фаллопластика с протезированием однокомпонентным протезом (без стоимости МИ)",
+       "price": 140000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Стентирование мочеточника с применением стента (без стоимости МИ)",
+       "price": 12000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление камней мочевого пузыря (цистолитотрипсия) I категории",
+       "price": 90000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Реконструктивная операция кожи полового члена",
+       "price": 95000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление доброкачественных новообразований полового члена",
+       "price": 28000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пластика уздечки крайней плоти",
+       "price": 25000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Операции на органах мошонки",
+     "items": [
+      {
+       "name": "Орхофуникулэктомия односторонняя",
+       "price": 50000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Вазэктомия (мужская стерилизация)",
+       "price": 39000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Иссечение оболочек яичка",
+       "price": 27000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пластика оболочек яичка",
+       "price": 38500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Низведение яичка",
+       "price": 44000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Протезирование яичка (без стоимости протеза)",
+       "price": 60500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Операции на почках",
+     "items": [
+      {
+       "name": "Нефролитотомия",
+       "price": 75000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Иссечение кисты почки лапароскопическое",
+       "price": 105000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eko-v-imidzhlab",
+   "name": "Клиника ЭКО и генетической диагностики",
+   "icon": "@media/dept/eko-v-imidzhlab.webp",
+   "href": "/eko-v-imidzhlab.html",
+   "sections": [
+    {
+     "title": "Вспомогательные репродуктивные технологии",
+     "items": [
+      {
+       "name": "Прием врача-репродуктолога",
+       "price": 3900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "ИКСИ до 8 клеток",
+       "price": 30000,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Использование среды EmbrioGllue (Эмбриональный клей) для улучшения имплантации эмбриона, Vicrolife (Швеция)",
+       "price": 14500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "I этап ЭКО-программы \"Радости рождения\" (прием врача, фолликулометрии, стимуляция)",
+       "price": 30000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "II этап ЭКО-программы \"Радости рождения\" (аспирация ооцитов под седацией, культивирование эмбрионов)",
+       "price": 80000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "III этап ЭКО-программы \"Радости рождения\" (внутриматочное введение/криоконсервация эмбрионов (до 2-х криотопов, не более 4 эмбрионов)",
+       "price": 30000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Криобанк",
+     "items": [
+      {
+       "name": "Хранение криоконсервированных ооцитов (за 1 месяц)",
+       "price": 2000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пополнение с хранением криоконсервированных ооцитов (за 1 месяц)",
+       "price": 700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Хранение криоконсервированных сперматозоидов (за 1 месяц)",
+       "price": 2000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Хранение криоконсервированных эмбрионов (за 1 месяц)",
+       "price": 2000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Банкинг",
+     "items": [
+      {
+       "name": "Банкинг ооцитов в естественном цикле (заморозка до 4-х клеток на 1 криотоп)",
+       "price": 110000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Банкинг сперматозоидов у мужчин",
+       "price": 21000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Вспомогательный лазерный хетчинг (рассечение блестящей оболочки) эмбриона",
+       "price": 12000,
+       "from": false,
+       "promo": true,
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xirurgiya",
+   "name": "Центр хирургии",
+   "icon": "@media/dept/xirurgiya.webp",
+   "href": "/xirurgiya.html",
+   "sections": [
+    {
+     "title": "Кардиология",
+     "items": [
+      {
+       "name": "Селективная коронарография (СКТ)",
+       "price": 26000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Ангиография сонной артерии избирательная",
+       "price": 28000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Стентирование сонной артерии с применением стента (без стоимости МИ)",
+       "price": 299000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Гинекология",
+     "items": [
+      {
+       "name": "Миомэктомия (энуклеация миоматозных узлов) лапаротомическая",
+       "price": 76000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Вульвэктомия",
+       "price": 50000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Гистерорезектоскопия",
+       "price": 21000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Гистерорезектоскопия с рассечением синехий",
+       "price": 21000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рассечение и иссечение спаек женских половых органов с использованием видеоэндоскопических технологий",
+       "price": 47000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Хирургическая урология",
+     "items": [
+      {
+       "name": "Иссечение парауретральной кисты",
+       "price": 27000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Вправление парафимоза",
+       "price": 9000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Обрезание крайней плоти (циркумцизия)",
+       "price": 30000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Аппаратное обрезание крайней плоти с применением одноразового степлера",
+       "price": 30000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Фаллопластика с протезированием однокомпонентным протезом (без стоимости МИ)",
+       "price": 140000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Стентирование мочеточника с применением стента (без стоимости МИ)",
+       "price": 12000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление камней мочевого пузыря (цистолитотрипсия",
+       "price": 90000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Реконструктивная операция кожи полового члена",
+       "price": 95000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление доброкачественных новообразований полового члена",
+       "price": 28000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пластика уздечки крайней плоти",
+       "price": 25000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Реконструктивная операция на половом члене (2-х этапно)",
+       "price": 50000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Уретропексия свободной синтетической петлёй трансобтураторным доступом",
+       "price": 55000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Уретроцистоцервикопексия позадилонным доступом",
+       "price": 55000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Лапароскопическое иссечение кисты урахуса",
+       "price": 110000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Операции на органах мошонки",
+     "items": [
+      {
+       "name": "Орхофуникулэктомия односторонняя",
+       "price": 50000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Вазэктомия (мужская стерилизация)",
+       "price": 39000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Оперативное лечение рецидива крипторхизма с эндопротезирование яичка (без стоимости протеза)",
+       "price": 75000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Иссечение оболочек яичка",
+       "price": 27000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Энуклеация кисты придатка яичка",
+       "price": 30000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пластика оболочек яичка",
+       "price": 38500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Низведение яичка",
+       "price": 44000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Протезирование яичка (без стоимости протеза)",
+       "price": 60500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Операции на почках",
+     "items": [
+      {
+       "name": "Нефролитотомия",
+       "price": 75000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Чрескожная пункционная нефростомия под контролем ультразвукового исследования",
+       "price": 32000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Иссечение кисты почки лапароскопическое",
+       "price": 105000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Абдоминальная хирургия",
+     "items": [
+      {
+       "name": "Диагностическая лапароскопия",
+       "price": 39000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Лечебно-диагностическая лапароскопия",
+       "price": 65000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Оперативное лечение паховой грыжи с использованием сетчатых имплантов (без стоимости имплантов) одна сторона",
+       "price": 50000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Оперативное лечение пупочной грыжи с использованием эндопротеза-сетки (без стоимости импланта) открытым способом",
+       "price": 60000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Оперативное лечение паховой грыжи с использованием сетчатых имплантов внебрюшинным доступом (без стоимости импланта, одна сторона)",
+       "price": 94000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Лапароскопическое лечение пупочной грыжи с использованием сетчатых имплантов (без стоимости имплантов)",
+       "price": 60000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Оперативное лечение паховой/бедренной грыжи с использованием видеоэндоскопических технологий",
+       "price": 80000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Оперативное лечение грыжи передней брюшной стенки",
+       "price": 80000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Оперативное лечение пупочной грыжи и околопупочной грыжи,открытым способом",
+       "price": 50000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Эндовидеохирургическая коррекция при диастазе прямых мышц живота",
+       "price": 200000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Грыжесечение при грыже белой линии живота (легкая форма)",
+       "price": 28000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Флебология",
+     "items": [
+      {
+       "name": "Удаление поверхностных вен голени (минифлебэктомия)",
+       "price": 24000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление поверхностных вен бедра (минифлебэктомия)",
+       "price": 30000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление поверхностных вен голени и бедра (минифлебэктомия)",
+       "price": 43000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Венэктомия при варикозной болезни вен нижних конечностей",
+       "price": 65000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Эндовазальная лазерная коагуляция вен нижних конечностей (один ствол до 1 см)",
+       "price": 60000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "diagnosticheskoe-otdelenie",
+   "name": "Отделение томографии",
+   "icon": "@media/dept/diagnosticheskoe-otdelenie.webp",
+   "href": "/diagnosticheskoe-otdelenie.html",
+   "sections": [
+    {
+     "title": "Магнито-резонансная томография",
+     "items": [
+      {
+       "name": "Магнитно-резонансная томография МРТ мягких тканей, 1.5Тл",
+       "price": 6500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Магнитно-резонансная томография МРТ головного мозга, 1.5Тл",
+       "price": 5500,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Магнитно-резонансная томография головного мозга и придаточных пазух носа, 1.5Тл",
+       "price": 8000,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Магнитно-резонансная томография МРТ гипофиза, 1.5Тл",
+       "price": 6000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Магнитно-резонансная томография глазницы, 1.5Тл",
+       "price": 6000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Магнитно-резонансная томография лицевого отдела черепа, 1.5Тл",
+       "price": 6000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Магнитно-резонансная томография шеи, 1.5Тл",
+       "price": 6000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Магнитно-резонансная ангиография сосудов шеи, 1.5Тл (без стоимости контраста)",
+       "price": 6000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Магнитно-резонансная томография МРТ органов брюшной полости, 1.5Тл",
+       "price": 8500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Магнитно-резонансная томография органов брюшной полости и забрюшинного пространства, 1.5Тл",
+       "price": 12000,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Магнито-резонансная томография МРТ печени, 1.5Тл",
+       "price": 6000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Магнитно-резонансная томография МРТ почек, 1.5Тл",
+       "price": 6000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Магнитно-резонансная томография МРТ органов малого таза, 1.5Тл",
+       "price": 9000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Магнитно-резонансная томография позвоночника (один отдел), 1.5Тл",
+       "price": 7000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Магнитно-резонансная томография одного сустава, 1.5Тл",
+       "price": 7000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Магнитно-резонансная томография МРТ двух суставов, 1.5Тл (кроме тазобедренных)",
+       "price": 11000,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Магнитно-резонансная томография МРТ коленного сустава, 1.5Тл",
+       "price": 6500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Магнитно-резонансная томография МРТ тазобедренных суставов (пара), 1.5Тл",
+       "price": 8000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Компьютерная томография",
+     "items": [
+      {
+       "name": "КТ кости",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "МСКТ головного мозга (натив)",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "МСКТ лицевого отдела черепа (натив)",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "МСКТ глазницы",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "МСКТ челюстно-лицевой области (натив)",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "МСКТ височно-нижнечелюстных суставов (натив)",
+       "price": 6300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "МСКТ височной кости",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "МСКТ придаточных пазух носа (натив)",
+       "price": 4700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "МСКТ костей низкодозовое",
+       "price": 8500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "МСКТ сустава",
+       "price": 4700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "МСКТ нижней конечности (натив)",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ легких",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Компьютерная томография пояснично-крестцового отдела позвоночника",
+       "price": 8700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "МСКТ ангиография органов средостения с внутривенным болюсным контрастированием",
+       "price": 16000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "МСКТ-ангиография брюшного отдела аорты с внутривенным болюсным контрастированием",
+       "price": 16000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Компьютерно-томографическая ангиография внутричерепного сегмента брахиоцефальных артерий (артерий Виллизиева круга)",
+       "price": 21000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "МСКТ органов малого таза у женщин (натив)",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ кости",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ головного мозга (натив)",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ лицевого отдела черепа (натив)",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ глазницы",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ челюстно-лицевой области (натив)",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ височно-нижнечелюстных суставов (натив)",
+       "price": 6300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ височной кости",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ придаточных пазух носа (натив)",
+       "price": 4700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ костей низкодозовое",
+       "price": 8500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ сустава",
+       "price": 4700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ нижней конечности (натив)",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ нижней конечности и тазобедренных суставов (натив)",
+       "price": 8700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ верхней конечности (свободная чсть)(натив)",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ верхней конечности (плечевой пояс и свободная чсть)(натив)",
+       "price": 8700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Компьютерная томография верхней конечности с внутривенным болюсным контрастированием",
+       "price": 12000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ мягких тканей (натив)",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ гортани",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ верхних дыхательных путей и шеи",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ шеи",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ органов грудной полости (натив)",
+       "price": 6500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ органов грудной клетки с внутривенным болюсным контрастированием (ангиопульмография)",
+       "price": 12500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ позвоночника, один отдел (натив)",
+       "price": 5500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Компьютерная томография пояснично-крестцового отдела позвоночника",
+       "price": 8700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ позвоночника с мультипланарной и трехмерной реконструкцией",
+       "price": 10500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "СКТ костей таза (натив)",
+       "price": 5500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ костей таза и поясничного отдела позвоночника (натив)",
+       "price": 8900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ органов средостения (натив)",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ бронхов",
+       "price": 3700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ двух отделов позвоночного столба (натив)",
+       "price": 9900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ ангиография органов средостения с внутривенным болюсным контрастированием",
+       "price": 16000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ-ангиография брюшной аорты, подвздошных артерий и артерий нижних конечностей с внутривенным болюсным контрастированием",
+       "price": 19500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ-ангиография сосудов нижних конечностей с внутривенным болюсным контрастированием",
+       "price": 15000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ-ангиография артерий малого таза с внутривенным болюсным контрастированием",
+       "price": 15000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ-ангиография брюшной аорты и подвздошных сосудов с внутривенным болюсным контрастированием",
+       "price": 19500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ-ангиография сосудов головного мозга с внутривенным болюсным контрастированием",
+       "price": 16000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ-ангиография легочных сосудов с внутривенным болюсным контрастированием",
+       "price": 16000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ-ангиография брахиоцефальных артерий с внутривенным болюсным контрастированием",
+       "price": 16000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ-ангиография всех отделов аорты с внутривенным болюсным контрастированием",
+       "price": 21000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ органов малого таза у женщин (натив)",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ органов малого таза у мужчин (натив)",
+       "price": 4700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ почек и надпочечников (натив)",
+       "price": 5400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "КТ почек и верхних мочевыводящих путей с внутривенным болюсным контрастированием",
+       "price": 9900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "УЗИ",
+     "items": [
+      {
+       "name": "Ультразвуковое исследование периферических нервов нижней конечности",
+       "price": 5000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Ультразвуковое исследование УЗИ периферических нервов верхней конечности",
+       "price": 5000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Ультразвуковое исследование периферического нерва",
+       "price": 2900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Эхокардиография трансторакальная (УЗИ сердца)",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Эхокардиография с методикой Strain",
+       "price": 4000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Эхокардиография с физической нагрузкой",
+       "price": 3500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Дуплексное сканирование аорты",
+       "price": 3200,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Триплексное сканирование артерий верхних конечностей",
+       "price": 2900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Триплексное сканирование вен верхних конечностей",
+       "price": 2900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Триплексное сканирование артерий нижних конечностей",
+       "price": 2900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Триплексное сканирование вен нижних конечностей",
+       "price": 3400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Триплексное сканирование интракраниального и экстракраниального отдела",
+       "price": 4200,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Дуплексное сканирование артерий почек",
+       "price": 2800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "УЗИ молочных желез и регионарных лимфоузлов",
+       "price": 3100,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "УЗИ органов брюшной полости и почек",
+       "price": 3200,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "УЗИ печени",
+       "price": 2500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "УЗИ почек",
+       "price": 2400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "УЗИ органов мошонки",
+       "price": 2800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "УЗИ сустава",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Ультразвуковое исследование тазобедренного сустава",
+       "price": 3800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "УЗИ органов малого таза",
+       "price": 2200,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "УЗИ плода при сроке беременности до 11 недель",
+       "price": 3200,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "УЗИ плода при сроке беременности с 11-17 неделю",
+       "price": 4100,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "УЗИ плода при сроке беременности с 18-29 неделю",
+       "price": 5000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "УЗИ плода при сроке беременности с 30-40 неделю",
+       "price": 5500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Рентгенология",
+     "items": [
+      {
+       "name": "Рентгенография плечевого сустава в двух проекциях",
+       "price": 1800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рентгенография локтевого сустава в двух проекциях",
+       "price": 1800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рентгенография двух локтевых суставов в одной проекции",
+       "price": 1600,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рентгенография плечевой кости",
+       "price": 1800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рентгенография костей предплечья",
+       "price": 1800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рентгенография кисти руки",
+       "price": 1800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рентгенография лучезапястного сустава",
+       "price": 1800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рентгенография запястья",
+       "price": 1800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рентгенография кисти в 2-х проекциях",
+       "price": 1800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рентгенография двух кистей",
+       "price": 1600,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рентгенография грудного отдела позвоночника в двух проекциях",
+       "price": 1800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рентгенография костей таза",
+       "price": 1600,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рентгенография лонного сочленения",
+       "price": 1600,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рентгенография межпозвоночных сочленений",
+       "price": 1600,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рентгенография бедренной кости в двух проекциях",
+       "price": 1800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рентгенография основания черепа",
+       "price": 1800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рентгенография придаточных пазух носа",
+       "price": 1600,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рентгенография плеча",
+       "price": 1600,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рентгенография лопатки",
+       "price": 1600,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рентгенография акромиально-ключичного сустава",
+       "price": 1600,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рентгенография грудино-ключичного сочленения",
+       "price": 1600,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "travmatologiya-i-ortopediya",
+   "name": "Центр травматологии и ортопедии",
+   "icon": "@media/dept/travmatologiya-i-ortopediya.webp",
+   "href": "/travmatologiya-i-ortopediya.html",
+   "sections": [
+    {
+     "title": "Травматология И ортопедия",
+     "items": [
+      {
+       "name": "Первичная консультация врача-травматолога-ортопеда, Крупко А.В., кмн",
+       "price": 5000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичная консультация врача-травматолога-ортопеда, Копылов А.Ю.",
+       "price": 4500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-травматолога-ортопеда первичный",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-травматолога-ортопеда повторный",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача по спортивной медицине",
+       "price": 3900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача по лечебной физкультуре",
+       "price": 4400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Консультация врача-травматолога-ортопеда (1 час) с изготовлением индивидуальных ортопедических стелек ФормТотикс, Новая Зеландия, 1 пара",
+       "price": 14000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Консультация врача-травматолога-ортопеда с коррекцией индивидуальных ортопедических стелек ФормТотикс, Новая Зеландия",
+       "price": 4000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пункция синовиальной сумки тазобедренного сустава (под контролем УЗИ)",
+       "price": 9500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пункция синовиальной сумки плечевого сустава (под контролем УЗИ)",
+       "price": 9500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пункция синовиальной сумки коленного сустава (под контролем УЗИ)",
+       "price": 3500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Диагностическая аспирация сустава",
+       "price": 1500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пункция синовиальной сумки коленного сустава",
+       "price": 4000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пункция синовиальной сумки локтевого сустава",
+       "price": 4000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пункция слизистых сумок при бурситах",
+       "price": 1700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Околосуставное введение лекарственных препаратов",
+       "price": 2000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Плазмолифтинг в травматологии и неврологии, 1пробирка",
+       "price": 8500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Наложение малого гипсового лонгета",
+       "price": 2700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Наложение большого гипсового лонгета",
+       "price": 3900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Наложение малой циркулярной гипсовой повязки (классический гипс)",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Травматология и ортопедия",
+     "items": [
+      {
+       "name": "Открытая биопсия кости под контролем С-дуги",
+       "price": 23000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Трепанбиопсия длинных костей под контролем КТ",
+       "price": 23000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Трепанбиопсия костей позвоночника под контролем КТ",
+       "price": 23000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Трепанбиопсия костей таза под контролем КТ",
+       "price": 23000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Иссечение келлоидных рубцов кисти",
+       "price": 39000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Иссечение фибромы",
+       "price": 32000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пластика сухожилия",
+       "price": 75000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Наложение шва ахиллова сухожилия открытым способом",
+       "price": 44000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Транспозиция мышцы",
+       "price": 47000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Реконструкция кости. Коррегирующая остеотомия костей заднего и среднего отделов стопы",
+       "price": 60000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рассечение кольцевидной связки",
+       "price": 36000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Рассечение кольцевидной связки мелких суставов",
+       "price": 16000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пластика сухожильно-связочного аппарата стопы",
+       "price": 75000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удлинение, укорочение, перемещение мышцы и сухожилия с использованием анкерых фиксаторов (без стоимости имплантов)",
+       "price": 75000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удлиняющая пластика ахиллова суухожилия",
+       "price": 60000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Иссечение кисты Бейкера",
+       "price": 50000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление хондромы",
+       "price": 30000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление подногтевого экзостоза",
+       "price": 20000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Интрамедуллярный блокируемый остеосинтез",
+       "price": 20000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Реконструкция переднего отдела стопы",
+       "price": 75000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Редрессация",
+       "price": 44000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Менискэктомия открытым доступом",
+       "price": 55000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Иссечение гигромы",
+       "price": 44000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление невромы",
+       "price": 39000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Остеосинтез",
+     "items": [
+      {
+       "name": "Открытый остеосинтез при переломе лодыжек",
+       "price": 39000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Открытый остеосинтез при переломе плеча",
+       "price": 70000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Открытый остеосинтез при переломе бедра",
+       "price": 90000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Открытый остеосинтез мелких костей скелета",
+       "price": 75000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Остеосинтез ключицы",
+       "price": 29000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление блокирующего винта интрамедуллярных конструкций",
+       "price": 5000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Артроскопия",
+     "items": [
+      {
+       "name": "Диагностическая артроскопия локтевого сустава",
+       "price": 85000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Офисная артроскопия сустава",
+       "price": 50000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Лечебно-диагностическая артроскопия плечевого сустава",
+       "price": 85000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Лечебно-диагностическая артроскопия коленного сустава",
+       "price": 85000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Лечебно-диагностическая артроскопия голеностопного сустава",
+       "price": 85000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Артроскопическая менискэктомия коленного сустава",
+       "price": 85000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Артроскопическая санация сустава",
+       "price": 85000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Эндопротезирование",
+     "items": [
+      {
+       "name": "Эндопротезирование ортопедическое плечевого сустава",
+       "price": 160000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Эндопротезирование ортопедическое тазобедренного сустава (без стоимости протеза)",
+       "price": 160000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Эндопротезирование ортопедическое коленного сустава",
+       "price": 160000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plasticheskaya-xirurgiya",
+   "name": "Клиника пластической хирургии",
+   "icon": "@media/dept/plasticheskaya-xirurgiya.webp",
+   "href": "/plasticheskaya-xirurgiya.html",
+   "sections": [
+    {
+     "title": "Реконструкция/пластика век",
+     "items": [
+      {
+       "name": "Блефаропластика верхнего века (одна сторона)",
+       "price": 45000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Блефаропластика нижнего века (одна сторона)",
+       "price": 60000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пластика нижних век трансконъюктивальным доступом с перемещением части жирового тела орбиты в \"слезную борозду\" (одна сторона)",
+       "price": 70000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Реконструкция/пластика ушей",
+     "items": [
+      {
+       "name": "Коррекция лопоухости (одна сторона)",
+       "price": 50000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Резекция ушной раковины (одна сторона)",
+       "price": 50000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пластика мочки уха (одна сторона)",
+       "price": 45000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Сшивание наружного уха",
+       "price": 45000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Реконструкция/пластика носа",
+     "items": [
+      {
+       "name": "Ринопластика",
+       "price": 130000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пластика кончика носа",
+       "price": 55000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Устранение дефекта наружного носа (длины носа)",
+       "price": 70000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Коррекция кончика и спинки носа",
+       "price": 85000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пластика перфорации носовой перегородки",
+       "price": 105000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пластика сколиозного носа",
+       "price": 60000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Взятие реберного хряща",
+       "price": 85000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Реконструкция/пластика челюстно-лицевой зоны",
+     "items": [
+      {
+       "name": "Коррекция птоза бровей",
+       "price": 45000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Подтяжка средней трети лица",
+       "price": 155000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Фейслифтинг средней и нижней трети",
+       "price": 200000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление комочков Биша",
+       "price": 85000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Коррекция подбородка и шеи подбородочным доступом",
+       "price": 110000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Реконструкция/пластика губ",
+     "items": [
+      {
+       "name": "Пластика верхней губы",
+       "price": 65000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пластика нижней губы",
+       "price": 65000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Увеличение груди",
+     "items": [
+      {
+       "name": "Маммопластика подгрудным доступом",
+       "price": 170000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Маммопластика подмышечным доступом",
+       "price": 200000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Маммопластика периареолярным доступом",
+       "price": 200000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Аугментационная маммопластика с одномоментной коррекцией асимметрии молочных желез,",
+       "price": 240000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Подтяжка груди",
+     "items": [
+      {
+       "name": "Мастопексия (одна сторона)",
+       "price": 110000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление импланта молочной железы (одна сторона)",
+       "price": 65000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Уменьшение груди",
+     "items": [
+      {
+       "name": "Редукция (Уменьшение) одной грудной железы",
+       "price": 130000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление грудной железы при гинекомастии (односторонней)",
+       "price": 45000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Коррекция ареол И соска",
+     "items": [
+      {
+       "name": "Пластика втянутого соска (формирование)",
+       "price": 70000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Формирование ареолы молочной железы (одна сторона)",
+       "price": 70000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Реконструкция/пластика живота",
+     "items": [
+      {
+       "name": "Пластика передней брюшной стенки с пластикой пупка",
+       "price": 210000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пластика пупка",
+       "price": 30000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Абдоминопластика с аппаратной липосакцией",
+       "price": 220000,
+       "from": true,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Абдоминопластика без переноса пупка",
+       "price": 150000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Липосакция",
+     "items": [
+      {
+       "name": "Пластика подкожной жировой клетчатки методом перемещения микрочастиц собственного жира (липофилинг), одна зона",
+       "price": 80000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление подкожно-жировой клетчатки (липосакция) в области шеи",
+       "price": 65000,
+       "from": true,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Удаление подкожно-жировой клетчатки (липосакция) в области лица",
+       "price": 75000,
+       "from": true,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Удаление подкожно-жировой клетчатки (липосакция) в области подбородка",
+       "price": 70000,
+       "from": true,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Удаление подкожно-жировой клетчатки (липосакция) в области живота",
+       "price": 100000,
+       "from": true,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Удаление подкожно-жировой клетчатки (липосакция) в области поясницы",
+       "price": 155000,
+       "from": true,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Удаление подкожно-жировой клетчатки (липосакция) в области ягодицы (одна сторона)",
+       "price": 75000,
+       "from": true,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Липоскульптурирование",
+       "price": 280000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Рубцы, новообразования",
+     "items": [
+      {
+       "name": "Иссечение рубцов/татуировки кожи менее 5см",
+       "price": 45000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Иссечение рубцов/татуировки кожи от 5см до 10см",
+       "price": 60000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Иссечение рубцов/татуировки кожи более 10см",
+       "price": 85000,
+       "from": true,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kosmetologiya",
+   "name": "Центр лазерной косметологии",
+   "icon": "@media/dept/kosmetologiya.webp",
+   "href": "/kosmetologiya.html",
+   "sections": [
+    {
+     "title": "Основные услуги",
+     "items": [
+      {
+       "name": "Прием (осмотр, консультация) врача-косметолога первичный",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-косметолога повторный",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Консультация врача-трихолога",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием врача-косметолога перед/в день процедуры",
+       "price": 0,
+       "from": false,
+       "promo": true,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Биоревитализация",
+     "items": [
+      {
+       "name": "Внутридермальное введение Белларти Вита - Bellarti Vita 1,1%+1,69%, 2 мл.",
+       "price": 17000,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Биоревитализация препаратом RRS HA long lasting,1шприц,3 мл",
+       "price": 27900,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Биоревитализация гелем-имплантом MESOEYE С71,1мл",
+       "price": 21500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Биоревитализация STYLAGE Hydro, 1мл",
+       "price": 14500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Биоревитализация STYLAGE Hydromax, 1мл",
+       "price": 16500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "CONTOURA BIO",
+     "items": [
+      {
+       "name": "Введение префиллера CONTOURA BIO lips 1мл",
+       "price": 13000,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Биоревитализация препаратом CONTOURA BIO High light 15мг/мл,2мл",
+       "price": 12900,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Биоревитализация препаратом CONTOURA BIO Super Hydration 1,5%-5мл",
+       "price": 10900,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Биоревитализация препаратом CONTOURA BIO High light 15мг/мл,1мл",
+       "price": 9900,
+       "from": false,
+       "promo": true,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "NOVACUTAN (Франция)",
+     "items": [
+      {
+       "name": "Бииоревитализация препаратом:гель интрадермальный с гиалуронатом натрия NOVACUTAN SBio,2мл",
+       "price": 15900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Бииоревитализация препаратом:гель интрадермальный с гиалуронатом натрия NOVACUTAN YBio,2мл",
+       "price": 15900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Бииоревитализация препаратом:гель интрадермальный на основе стабилизированной гиалуроновой кислоты NOVACUTAN BioPRO,2мл",
+       "price": 16900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Бииоревитализация препаратом NOVACUTAN MASTER,2мл",
+       "price": 19000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Бииоревитализация препаратом NOVACUTAN BRIGHT,2мл",
+       "price": 16000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани с целью коррекции формы NOVACUTAN FBio MEDIUM,1мл",
+       "price": 15000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани с целью коррекции формы NOVACUTAN FBio DVS MEDIUM,1мл",
+       "price": 15000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани с целью коррекции формы NOVACUTAN FBio light,1мл",
+       "price": 15000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани с целью коррекции формы NOVACUTAN FBio DVS light,1мл",
+       "price": 15000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани с целью коррекции формы NOVACUTAN FBio Volume,1мл",
+       "price": 15000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани с целью коррекции формы NOVACUTAN FBio DVS Volume,1мл",
+       "price": 15000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Коллост",
+     "items": [
+      {
+       "name": "Биоревитализация препаратм Коллост гель 15%-1мл",
+       "price": 24000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Биоревитализация препаратм Коллост гель 7%-0.1мл (аллергопроба)",
+       "price": 4500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Биоревитализация препаратм Коллост гель 7%-1мл",
+       "price": 16000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Биоревитализация препаратм Коллост гель 7%-1.5 мл",
+       "price": 20000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Внутридермальное введение импланта на основе Коллост Micro,15г",
+       "price": 24000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "VISCOLINE BIO (Россия)",
+     "items": [
+      {
+       "name": "Биоревитализация препаратом VISCOLINE BIO LIFTAKTIV( Имплант вязко-эластичный внутрикожный, 1 шприц*1 мл)",
+       "price": 12000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Биоревитализация препаратом VISCOLINE BIO LIFTAKTIV( Имплант вязко-эластичный внутрикожный, 1 шприц*2мл)",
+       "price": 15000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Биоревитализация препаратом VISCOLINE BIO AQUA DELUXE( Имплант вязко-эластичный внутрикожный, 1 шприц*1 мл)",
+       "price": 12000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Биоревитализация препаратом VISCOLINE BIO AQUA DELUXE (Имплант вязко-эластичный внутрикожный, 1 шприц*2 мл)",
+       "price": 17000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Сферогель",
+     "items": [
+      {
+       "name": "Подкожное введение препарата СФЕРОгель Long Fine для биорегенерации периорбитальной зоны ,0.5мл",
+       "price": 21000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Подкожное введение препарата СФЕРОгель Medium для биорегенерации ,0.5мл",
+       "price": 12500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Подкожное введение препарата СФЕРОгель Light для биорегенерации ,0.5мл",
+       "price": 8500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Плазмотерапия",
+     "items": [
+      {
+       "name": "Внутрикожное введение аутоплазмы,обогащенной тромбоцитами в область лица( Плазмолифтинг) ,1пробирка",
+       "price": 7500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Внутрикожное введение аутоплазмы,обогащенной тромбоцитами в кожу волосистой части головы ( Плазмолифтинг) , 1пробирка",
+       "price": 6000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "VISCOLINE (Россия)",
+     "items": [
+      {
+       "name": "Внутридермальное введение VISCOLINE BALANCE (Имплант вязко-эластичный внутрикожный, 1 шприц*1 мл)",
+       "price": 17000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Внутридермальное введение VISCOLINE LIPS (Имплант вязко-эластичный внутрикожный, 1 шприц*1 мл)",
+       "price": 15000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Внутридермальное введение VISCOLINE INTENSE( Имплант вязко-эластичный внутрикожный, 1 шприц*1 мл)",
+       "price": 17000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "SARDENYA",
+     "items": [
+      {
+       "name": "Внутридермальное введение высокостабилизированной гиалуроновой кислоты SARDENYA DEEP для коррекции средних морщин,1шприц ,1мл (Корея)",
+       "price": 21000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Внутридермальное введение высокостабилизированной гиалуроновой кислоты SARDENYA SHAPE для коррекции глубоких морщин,1шприц ,1мл (Корея)",
+       "price": 21000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Внутридермальное введение высокостабилизированной гиалуроновой кислоты SARDENYA FINE для коррекции поверхностных морщин,1шприц ,1мл (Корея)",
+       "price": 21000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "QT FILL",
+     "items": [
+      {
+       "name": "Введение филлера в мягкие ткани с целью коррекции формы QT Fill fine 1.1мл",
+       "price": 19000,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани с целью коррекции формы QT Fill fine plus 1.1мл с лидокаином",
+       "price": 20000,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани с целью коррекции формы QT Fill deep 1.1мл",
+       "price": 19000,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани с целью коррекции формы QT Fill deep plus 1.1мл с лидокаином",
+       "price": 20000,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани с целью коррекции формы QT Fill sub-q 1.1мл",
+       "price": 19000,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани с целью коррекции формы QT Fill sub-q plus 1.1мл с лидокаином",
+       "price": 20000,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани с целью коррекции формы QT Fill AQ plus 1.1мл с лидокаином",
+       "price": 20000,
+       "from": false,
+       "promo": true,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "STYLAGE",
+     "items": [
+      {
+       "name": "Введение филлера в мягкие ткани STYLAGE _S,0.8мл",
+       "price": 19000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани STYLAGE _S, lidocain 0.8мл,BI-SOFT",
+       "price": 23000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани STYLAGE _M, lidocain 1мл",
+       "price": 25000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани STYLAGE _M, lidocain 1мл,BI-SOFT",
+       "price": 27000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани STYLAGE _L 1мл",
+       "price": 29000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани STYLAGE _L, lidocain 1мл,BI-SOFT",
+       "price": 33000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани STYLAGE _ХL, lidocain 1мл,BI-SOFT",
+       "price": 36000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани STYLAGE _LIPS, lidocain 1мл",
+       "price": 28000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани STYLAGE _LIPS, lidocain 1мл,BI-SOFT",
+       "price": 31000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "АРТ филлеры",
+     "items": [
+      {
+       "name": "Внутридермальное введение АРТ филлера Fine Lines 1ml с лидокаином (ФИЛЛ-МЕД)",
+       "price": 20000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Внутридермальное введение АРТ филлера Lips 1ml с лидокаином (ФИЛЛ-МЕД)",
+       "price": 22000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Внутридермальное введение АРТ филлера Volume 1.2ml с лидокаином (ФИЛЛ-МЕД)",
+       "price": 24000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Внутридермальное введение АРТ филлера Universal , 1.2ml с лидокаином(ФИЛЛ-МЕД)",
+       "price": 22000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Радиес",
+     "items": [
+      {
+       "name": "Введение филлера в мягкие ткани Радиес шприц/1,5 мл.",
+       "price": 39900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани Радиес шприц/3 мл.А",
+       "price": 69900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Белотеро",
+     "items": [
+      {
+       "name": "Введение филлера в мягкие ткани с целью коррекции формы Belotero soft 1 мл",
+       "price": 29000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Введение филлера в мягкие ткани с целью коррекции формы Belotero Lips КОНТУР ,0.6 мл",
+       "price": 19500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "BIVIDerma (Ю.Корея)",
+     "items": [
+      {
+       "name": "Внутридермальное введение имплантата интрадермального BiViDerma I с лидокаином (шприц 1мл),КОРЕЯ",
+       "price": 16000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Внутридермальное введение имплантата интрадермального BiViDerma III с лидокаином (шприц 1мл),КОРЕЯ",
+       "price": 16000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Внутридермальное введение имплантата интрадермального BiViDerma V с лидокаином (шприц 1мл),КОРЕЯ",
+       "price": 16000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Препараты на основе полимолочной кислоты",
+     "items": [
+      {
+       "name": "Внутридермальное введение импланта \"МIRALINE PLLA 28\", коррекция морщин и объема лица, 200 мг",
+       "price": 39900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Пилинги",
+     "items": [
+      {
+       "name": "Пилинг для коррекции возрастных изменений Youth-Peel 50% Derm Acte (Франция)",
+       "price": 2500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Депигментирующий пилинг Uni-Peel 60% Derm Acte (Франция)",
+       "price": 2500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пилинг себорегулирующий Sebu--Peel 35% Derm Acte (Франция)",
+       "price": 2500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Гликолевый дерматологический пилинг 50%",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Аппаратный массаж",
+       "price": 7500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "COSMESTAR SUPREME-X",
+     "items": [
+      {
+       "name": "Вакуумный лимфо-дренажный массаж на аппарате CosmeStar Supreme-Х (1мин)",
+       "price": 220,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "RF-липолиз на аппарате CosmeStar Supreme-Х (1мин)",
+       "price": 220,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "ХИФУ-этап на аппарате CosmeStar Supreme-Х (1мин)",
+       "price": 220,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Лазерная эпиляция волос ( Аппарат Magic-1)",
+     "items": [
+      {
+       "name": "Лазерная эпиляция волос (щеки)",
+       "price": 2400,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Лазерная эпиляция волос 3-х зон/1процедура",
+       "price": 10000,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Лазерная эпиляция волос 3-х зон /3 процедуры",
+       "price": 24000,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Лазерная эпиляция волос (голени",
+       "price": 4900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Лазерная эпиляция волос (Глубокое бикини)",
+       "price": 6500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Лазерная эпиляция волос (Бикини)",
+       "price": 4400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Лазерная эпиляция волос (Голова)",
+       "price": 3900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "RF-лифтинг",
+     "items": [
+      {
+       "name": "Неинвазивный RF-лифтинг (лицо+шея),1 процедура",
+       "price": 5000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Микроигольчатый RF-лифтинг периорбитальной зоны",
+       "price": 22000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Микроигольчатый RF-лифтинг (лицо)",
+       "price": 37000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Микроигольчатый RF-лифтинг (шея)",
+       "price": 24000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Микроигольчатый RF-лифтинг (лицо+шея)",
+       "price": 44000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Микроигольчатый RF-лифтинг (декольте)",
+       "price": 37000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "IPL (Intense Pulsed Light)- интенсивный импульсный свет",
+     "items": [
+      {
+       "name": "Фототерапия кожи лица (устранение сосудов и пигмента)",
+       "price": 13000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Фототерапия кожи шеи (устранение сосудов и пигмента)",
+       "price": 9900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Фототерапия кожи декольте (устранение сосудов и пигмента)",
+       "price": 9900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Фототерапия кожи лица и шеи (устранение сосудов и пигмента)",
+       "price": 19900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Фототерапия кожи шеи и декольте (устранение сосудов и пигмента)",
+       "price": 16500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Фототерапия кожи над верхней губой (устранение сосудов и пигмента)",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Фототерапия кожи подбородка (устранение сосудов и пигмента)",
+       "price": 5500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Фототерапия кожи подчелюстной области (устранение сосудов и пигмента)",
+       "price": 5500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gastroehnterolog",
+   "name": "Гастроэнтерологический центр",
+   "icon": "@media/dept/gastroehnterolog.webp",
+   "href": "/gastroehnterolog.html",
+   "sections": []
+  },
+  {
+   "id": "lor-otdelenie",
+   "name": "ЛОР-отделение",
+   "icon": "@media/dept/lor-otdelenie.webp",
+   "href": "/lor-otdelenie.html",
+   "sections": []
+  },
+  {
+   "id": "tsentr-kardiologii",
+   "name": "Центр кардиохирургии",
+   "icon": "@media/dept/tsentr-kardiologii.webp",
+   "href": "/tsentr-kardiologii.html",
+   "sections": [
+    {
+     "title": "Основные услуги",
+     "items": [
+      {
+       "name": "Первичная консультация врача-кардиолога",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичная консультация врача-кардиолога Степановой Е.В.",
+       "price": 3900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Регистрация электрокардиограммы",
+       "price": 350,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Функциональная диагностика",
+     "items": [
+      {
+       "name": "Велоэргометрия",
+       "price": 3200,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "ФВД (функция внешнего дыхания)",
+       "price": 1600,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "ФВД с пробой (функция внешнего дыхания)",
+       "price": 1800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Электрокардиограмма (ЭКГ)",
+       "price": 1400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Электрокардиограмма с нагрузочными пробами",
+       "price": 2900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "АД-монитор + ЭКГ-монитор (постановка одновременная)",
+       "price": 4000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Суточное холтеровское мониторирование сердечного ритма",
+       "price": 2400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "2-х дневное холтеровское мониторирование сердечного ритма",
+       "price": 3900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "3-х дневное холтеровское мониторирование сердечного ритма",
+       "price": 5000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Суточное мониторирование артериального давления (АД-мониторирование)",
+       "price": 2000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Стресс-ЭХО с физической нагрузкой",
+       "price": 7200,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Кардио-хирургия",
+     "items": [
+      {
+       "name": "Селективная коронарография (СКТ)",
+       "price": 26000,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Ангиография сонной артерии избирательная",
+       "price": 28000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Стентирование сонной артерии с применением стента (без стоимости МИ)",
+       "price": 299000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Стентирование коронарной артерии с установкой стента (без стоимости МИ)",
+       "price": 299000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Стентирование подключичной артерии (без стоимости стента)",
+       "price": 299000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Стентирование артерий нижних конечностей (без стоимости МИ)",
+       "price": 299000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Стентирование почечной артерии с установкой стента (без стоимости МИ)",
+       "price": 299000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flebologicheskoe-otdelenie",
+   "name": "Центр флебологии",
+   "icon": "@media/dept/flebologicheskoe-otdelenie.webp",
+   "href": "/flebologicheskoe-otdelenie.html",
+   "sections": [
+    {
+     "title": "",
+     "items": [
+      {
+       "name": "Первичный прием врача-хирурга, флеболога",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Повторный прием врача-хирурга, флеболога",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Триплексное сканирование артерий верхних конечностей",
+       "price": 2900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Триплексное сканирование вен верхних конечностей",
+       "price": 2900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Триплексное сканирование артерий нижних конечностей",
+       "price": 2900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Триплексное сканирование вен нижних конечностей",
+       "price": 3400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Триплексное сканирование артерий и вен нижних конечностей",
+       "price": 4100,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Триплексное сканирование интракраниальных отделов брахиоцефальных артерий",
+       "price": 2900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Триплексное сканирование экстракраниального отделов брахиоцефальных артерий",
+       "price": 2800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Триплексное сканирование интракраниального и экстракраниального отдела",
+       "price": 4200,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Удаление поверхностных вен голени (минифлебэктомия)",
+       "price": 24000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление поверхностных вен бедра (минифлебэктомия)",
+       "price": 30000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление поверхностных вен голени и бедра (минифлебэктомия)",
+       "price": 43000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Венэктомия при варикозной болезни вен нижних конечностей",
+       "price": 65000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Эндовазальная лазерная коагуляция вен нижних конечностей (один ствол до 1 см)",
+       "price": 60000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Склеротерапия телеангиоэктазий препаратом Этоксисклерол 1% - 2 мл",
+       "price": 9900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "poliklinicheskoe-otdelenie",
+   "name": "Поликлиника",
+   "icon": "@media/dept/poliklinicheskoe-otdelenie.webp",
+   "href": "/poliklinicheskoe-otdelenie.html",
+   "sections": [
+    {
+     "title": "Терапия",
+     "items": [
+      {
+       "name": "Прием (осмотр, консультация) врача-терапевта первичный",
+       "price": 1700,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-терапевта первичный",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-терапевта повторный",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Повторная онлайн-консультация врача-терапевта",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-терапевта-кардиолога первичный",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-терапевта-кардиолога Степановой Е.В.",
+       "price": 3900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-инфекциониста первичный",
+       "price": 3900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-инфекциониста повторный",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичный прием (осмотр, консультация) врача-ревматолога",
+       "price": 3500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Повторный прием (осмотр, консультация) врача-ревматолога",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичный прием (осмотр, консультация) врача-пульмонолога",
+       "price": 3500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Повторный прием (осмотр, консультация) врача-пульмонолога",
+       "price": 3500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-рефлексотерапевта первичный",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-рефлексотерапевта повторный",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичный прием врача-гематолога",
+       "price": 3800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Повторный прием врача-гематолога",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Пульсоксиметрия",
+       "price": 170,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Биоимпедансметрия",
+       "price": 1700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Кардиология",
+     "items": [
+      {
+       "name": "Первичная консультация врача-кардиолога",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Повторная консультация врача-кардиолога",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Функциональная диагностика",
+     "items": [
+      {
+       "name": "Велоэргометрия",
+       "price": 3200,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "ФВД (функция внешнего дыхания)",
+       "price": 1600,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "ФВД с пробой (функция внешнего дыхания)",
+       "price": 1800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Электрокардиограмма (ЭКГ)",
+       "price": 1400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Электрокардиограмма с нагрузочными пробами",
+       "price": 2900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "АД-монитор + ЭКГ-монитор (постановка одновременная)",
+       "price": 4000,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Суточное холтеровское мониторирование сердечного ритма",
+       "price": 2400,
+       "from": false,
+       "promo": true,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Неврология",
+     "items": [
+      {
+       "name": "Первичный прием (осмотр, консультация) врача-невролога",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-невролога повторный",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичный прием (осмотр, консультация) врача-невролога, кмн, Киселевой А.А.",
+       "price": 4000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Повторный прием (осмотр, консультация) врача-невролога, кмн, Киселевой А.А.",
+       "price": 3800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичный прием (осмотр, консультация) врача-невролога, кмн, Врублевской В.А.",
+       "price": 3800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Повторный прием (осмотр, консультация) врача-невролога, кмн, Врублевской В.А.",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-нейрохирурга первичный",
+       "price": 3800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-нейрохирурга повторный",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием первичный(осмотр, консультация) врача-нейрохирурга,к.м.н. Сайфуллина А.П.",
+       "price": 4700,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием повторный (осмотр, консультация) врача-нейрохирурга,к.м.н. Сайфуллина А.П.",
+       "price": 4400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичный прием (осмотр, консультация) врача-нейрохирурга, ортопеда-травматолога, кмн, Алейник А.Я.",
+       "price": 5000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Повторный прием (осмотр, консультация) врача-нейрохирурга, ортопеда-травматолога, кмн, Алейник А.Я.",
+       "price": 4500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Гинекология",
+     "items": [
+      {
+       "name": "Первичный прием (осмотр, консультация) врача-гинеколога",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-гинеколога Аренковой Л.Б.",
+       "price": 4500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичный прием (осмотр, консультация) врача-гинеколога-репродуктолога",
+       "price": 3900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Урология",
+     "items": [
+      {
+       "name": "Первичный прием (осмотр, консультация) врача-уролога",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Повторный прием (осмотр, консультация) врача-уролога",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Хирургия",
+     "items": [
+      {
+       "name": "Консультация врача перед проведением аппаратного удаления новообразования",
+       "price": 1700,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Первичный прием врача-хирурга",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Повторный прием врача-хирурга",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-хирурга,дерматоонколога первичный",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-хирурга,дерматоонколога повторный",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичная консультация пластического хирурга",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Повторная консультация пластического хирурга",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "title": "Эндокринология",
+     "items": [
+      {
+       "name": "Прием (осмотр, консультация) врача-эндокринолога первичный",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-эндокринолога повторный",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-эндокринолога КМН, первичный",
+       "price": 3800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-эндокринолога КМН, повторный",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "imagekroha",
+   "name": "Детская клиника «ИмиджКроха»",
+   "icon": "@media/dept/imagekroha.webp",
+   "href": "/imagekroha.html",
+   "sections": [
+    {
+     "title": "",
+     "items": [
+      {
+       "name": "Первичный прием врача-детского гинеколога",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-гематолога первичный",
+       "price": 3400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичный прием (осмотр, консультация) врача-педиатра",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-педиатра,зав. п/о,Пешехоновой Е.Н.",
+       "price": 3400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичный прием врача-детского фтизиатра",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Оформление прививочной карты",
+       "price": 3400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Оформление справки в бассейн детям",
+       "price": 1900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Медицинская карта для школьного учреждения (форма 026/у)",
+       "price": 17500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Медицинская карта для дошкольного учреждения (форма 026/у)",
+       "price": 13900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичный прием детского офтальмолога",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Подбор очков",
+       "price": 1900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичный прием врача-детского невролога",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичный прием врача-гастроэнтеролога",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичный прием врача-гастроэнтеролога,К.М.Н",
+       "price": 3400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичный прием врача-деткого хирурга",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-детского эндокринолога первичный",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Консультация врача-аллерголога-иммунолога",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-детского кардиолога первичный",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "ЭКГ",
+       "price": 1300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "ЭКГ с нагрузкой",
+       "price": 1800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичный прием детского нефролога",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Диспансерный прием (осмотр, консультация) врача-травматолога-ортопеда",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичная консультация врача-травматолога-ортопеда, Крупко А.В., к.м.н (пациента от 0-17 лет)",
+       "price": 3600,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичный прием детского отоларинголога",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление серной пробки",
+       "price": 1400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Сложное удаление серной пробки",
+       "price": 2500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Удаление инородного тела лор-органов",
+       "price": 2800,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Аппаратное промывание небных миндалин (вакумное промывание)",
+       "price": 2400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Ручное промывание небных миндалин",
+       "price": 1400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Санация пазух носа методом перемещение",
+       "price": 2100,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Видеоларингоскопия",
+       "price": 4500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Прием (осмотр, консультация) врача-психиатра детского первичный",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tsentr-nejrohirurgii",
+   "name": "Центр нейрохирургии",
+   "icon": "@media/dept/tsentr-nejrohirurgii.webp",
+   "href": "/tsentr-nejrohirurgii.html",
+   "sections": []
+  },
+  {
+   "id": "klinika-zdorovya-i-dolgoletiya",
+   "name": "Клиника здоровья и долголетия",
+   "icon": "@media/dept/klinika-zdorovya-i-dolgoletiya.webp",
+   "href": "/otdeleniya.html",
+   "sections": []
+  },
+  {
+   "id": "zubotehnicheskaya-laboratoriya",
+   "name": "Зуботехническая лаборатория",
+   "icon": "@media/dept/zubotehnicheskaya-laboratoriya.webp",
+   "href": "/otdeleniya.html",
+   "sections": []
+  },
+  {
+   "id": "laboratornye-issledovaniya",
+   "name": "Клинико-диагностическая лаборатория",
+   "icon": "@media/dept/laboratornye-issledovaniya.webp",
+   "href": "/laboratornye-issledovaniya.html",
+   "sections": [
+    {
+     "title": "",
+     "items": [
+      {
+       "name": "Общеклинический развернутый анализ крови с СОЭ",
+       "price": 550,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня ретикулоцитов в крови",
+       "price": 400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Коагулограмма (гемостазиограмма) (АЧТВ, МНО, ПВ, ТВ, Ф, протромбин по Квику)",
+       "price": 2000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Активированное частичное тромбопластиновое время (АЧТВ)",
+       "price": 470,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня фибриногена в крови",
+       "price": 470,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Протромбин по Квику",
+       "price": 470,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня калия, натрия, хлора в крови",
+       "price": 720,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня железа сыворотки крови",
+       "price": 330,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение общего простатоспецифического антигена (PSA/ПСА общий) в крови",
+       "price": 790,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня опухолеассоциированного маркера CA 125 в крови (яичники)",
+       "price": 990,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня глюкозы в сыворотке крови",
+       "price": 300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня общего билирубина в крови",
+       "price": 310,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня общего белка в крови",
+       "price": 320,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня холестерина общего (общий холестерол, ХС общий) в крови",
+       "price": 300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение активности аланинаминотрансферазы (АлАТ) в крови",
+       "price": 300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение активности аспартатаминотрансферазы (АсАТ) в крови",
+       "price": 300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение активности амилазы в крови",
+       "price": 400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение активности панкреатической альфа-амилазы в крови",
+       "price": 320,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение активности гамма-глутамилтрансферазы (ГГТ,ГГТП) в крови",
+       "price": 320,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня витамина D общего (25(ОН)D), (витамин Д, кальциферол) в крови",
+       "price": 2500,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня трийодтиронина общего (Т3 общий) в крови",
+       "price": 650,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня трийодтиронина свободного (Т3 свободный) в крови",
+       "price": 650,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня тироксина общего в крови (Т4 общий) в крови",
+       "price": 550,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня тироксина свободного (Т4 свободный) в крови",
+       "price": 630,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня тиреоглобулина (ТГ) в крови",
+       "price": 650,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня инсулина в крови",
+       "price": 850,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня проинсулина в крови",
+       "price": 880,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня с-пептида в крови",
+       "price": 850,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня кортизола (гидрокортизон) в крови",
+       "price": 640,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня дегидроэпиандростерон сульфата (ДГЭА-сульфат) в крови",
+       "price": 620,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение иммуноглобулина Е, IgE общий в крови (количественно)",
+       "price": 770,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение суммарных антител (IgM,IgG) к бледной трепонеме (Treponema pallidum, возбудитель сифилиса) методом ИФА в крови (качественно+КП), (RW)",
+       "price": 530,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня тестостерона общего в крови",
+       "price": 630,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня эстрадиола (Е2) в крови",
+       "price": 630,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение уровня прогестерона в крови",
+       "price": 630,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Определение суммарных антител (IgM, IgG) к ВИЧ-1/2 и антигена р24 (HIV1/2+Agp24) методом ИФА в крови (качественно)",
+       "price": 650,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "13С-уреазный дыхательный тест на Helicobacter Pylori",
+       "price": 3200,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Общий анализ мокроты",
+       "price": 650,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "\"АНДРОФЛОР-СКРИН\" - исследование микрофлоры урогенитального тракта мужчин методом ПЦР",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "\"ФЕМОФЛОР-13-СКРИН\" - исследование микрофлоры урогенитального тракта женщин методом ПЦР",
+       "price": 2900,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Общий анализ посторгазменной мочи с микроскопией осадка",
+       "price": 470,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Креатинин мочи (разовая моча)",
+       "price": 300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Мочевая кислота в моче (разовая моча)",
+       "price": 370,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fizioterapiya",
+   "name": "Физиотерапия",
+   "icon": "",
+   "href": "/fizioterapiya.html",
+   "sections": [
+    {
+     "title": "Физиотерапия",
+     "items": [
+      {
+       "name": "Первичный прием (осмотр, консультация) врача-физиотерапевта",
+       "price": 3300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Повторный прием (осмотр, консультация) врача-физиотерапевта",
+       "price": 3000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Первичная консультация врача-физиотерапевта",
+       "price": 1700,
+       "from": false,
+       "promo": true,
+       "text": ""
+      },
+      {
+       "name": "Лазерно-магнитно-инфракрасное воздействие на одну зону (10мин)1процедура",
+       "price": 720,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Воздействие импульсным электростатическим полем (10 мин, 1 зона)",
+       "price": 1100,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Ультрафиолетовое облучение ротоглотки",
+       "price": 400,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Воздействие глубокой электромагнитной стимуляцией тканей на аппарате ЕМВ Мед, 1 процедура",
+       "price": 1350,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Электрофорез с лекарственным веществом",
+       "price": 1100,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Токи tens (1 поле)",
+       "price": 1200,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Токи tens (2 поля)",
+       "price": 1300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Интерференционный ток 2-х полюсной (1 поле) (BTL 5618 комбайн)",
+       "price": 1200,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Интерференционный ток 2-х полюсной (2 поля)",
+       "price": 1300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Интерференционный ток 4-х полюсной (BTL 5618 комбайн)",
+       "price": 1300,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Фонофорез с лекарственным веществом (1 поле)",
+       "price": 1000,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Фонофорез с лекарственным веществом (2 поля)",
+       "price": 1200,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Ультразвуковая терапия (1 сеанс-1 поле) (BTL 5618 комбайн)",
+       "price": 850,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Ультразвуковая терапия (1 сеанс-2 поля) (BTL 5618 комбайн)",
+       "price": 1450,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Диадинамический ток (1 сеанс-2 поле) (BTL 5618 комбайн)",
+       "price": 1450,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "ЧЭНС-терапия (1 сеанс) (BTL 5618 комбайн)",
+       "price": 1200,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Комбинированная терапия (1 сеанс) (BTL 5618 комбайн)",
+       "price": 1200,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "1 сеанс электронейростимуляции (BTL 5618 комбайн)",
+       "price": 1200,
+       "from": false,
+       "promo": false,
+       "text": ""
+      },
+      {
+       "name": "Синусо-модулированные токи (СМТ) (1 сеанс) (BTL 5618 комбайн)",
+       "price": 1200,
+       "from": false,
+       "promo": false,
+       "text": ""
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

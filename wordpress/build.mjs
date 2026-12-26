@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Builds the WordPress plugin "ИмиджЛаб: новая главная" (wordpress/ilab-home) from the Astro site,
-// so the home page, «Специалисты», the doctors' pages and «МРТ и КТ» in WordPress are the same as the demo:
+// so the home page, «Специалисты», the doctors' pages, «МРТ и КТ» and «Цены» in WordPress are the same as the demo:
 //   - the browser bundles that take over the printed pages, one per page (assets/<name>.js and .css, see BUNDLES);
 //   - PHP templates (inc/templates.php), translated from Svelte's server build by tools/js2php.mjs;
-//   - the content seeds (data/seed.json from astro/dist/wp-home.json; data/doctors.json and data/doctor-pages.json from astro/dist/wp-doctors.json)
+//   - the content seeds (data/seed.json from astro/dist/wp-home.json; data/doctors.json and data/doctor-pages.json from
+//     astro/dist/wp-doctors.json; data/prices.json from astro/dist/wp-prices.json)
 //     and the pictures they use (assets/media).
 // Usage, after `npm run build` in astro/:  node wordpress/build.mjs   (from the repository root)
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
@@ -53,7 +54,7 @@ const bundle = (options) => build({
 });
 
 /* ---------- Browser bundles: one per page, so the home page does not load the catalogue ---------- */
-const BUNDLES = [['main.js', 'app'], ['doctors.js', 'doctors'], ['doctor.js', 'doctor'], ['scan.js', 'scan']];
+const BUNDLES = [['main.js', 'app'], ['doctors.js', 'doctors'], ['doctor.js', 'doctor'], ['scan.js', 'scan'], ['prices.js', 'prices']];
 for (const [entry, name] of BUNDLES) {
   await bundle({
     build: {
@@ -102,6 +103,10 @@ write(path.join(plugin, 'data/seed.json'), JSON.stringify(seed, null, 1) + '\n')
 const { pages, ...doctors } = walk(JSON.parse(read(path.join(astro, 'dist/wp-doctors.json'))));
 write(path.join(plugin, 'data/doctors.json'), JSON.stringify(doctors, null, 1) + '\n');
 write(path.join(plugin, 'data/doctor-pages.json'), JSON.stringify(pages, null, 1) + '\n');
+const lists = JSON.parse(read(path.join(astro, 'dist/wp-prices.json')));
+for (const d of lists.depts) if (!existsSync(path.join(astro, 'dist', d.icon))) d.icon = ''; // a department without an icon has none on the site either
+const prices = walk(lists);
+write(path.join(plugin, 'data/prices.json'), JSON.stringify(prices, null, 1) + '\n');
 
 rmSync(path.join(plugin, 'assets/media'), { recursive: true, force: true });
 let bytes = 0;
@@ -116,5 +121,6 @@ const kb = (f) => Math.round(readFileSync(path.join(plugin, f)).length / 1024);
 console.log(`templates ${kb('inc/templates.php')} KB; server code that never runs: ${warnings.join(', ') || 'none'}`);
 console.log(BUNDLES.map(([, n]) => `${n}.js ${kb(`assets/${n}.js`)} KB, ${n}.css ${kb(`assets/${n}.css`)} KB`).join('; '));
 console.log(`catalogue: ${doctors.list.length} doctors, ${doctors.list.filter((d) => d.photo).length} with a photo`);
+console.log(`prices: ${prices.depts.length} departments, ${prices.depts.flatMap((d) => d.sections).flatMap((s) => s.items).length} services`);
 console.log(`seed: ${seed.slides.length} slides, ${seed.stories.length} stories, ${seed.depts.length} departments, ${seed.cases.length} cases, ${seed.scan.zones.length} scan zones`);
 console.log(`media: ${media.size} files, ${Math.round(bytes / 1024)} KB`);

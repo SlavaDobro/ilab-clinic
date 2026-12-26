@@ -33,5 +33,5 @@ docker compose exec -T wordpress sh -c 'printf "%s\n" "# BEGIN WordPress" "Rewri
 # With the theme loaded: imidj adds the ".html" addresses of pages (functions.php, html_page_permalink).
 docker compose run --rm -T --entrypoint php cli -d memory_limit=1024M /usr/local/bin/wp --skip-plugins rewrite flush || true
 # The new home page plugin, mounted from ./ilab-home (built by build.mjs); shown to everybody on the stand.
-$WP plugin activate ilab-home --quiet && $WP option update ilab_home_settings '{"mode":"all","doctors":"all","doctor":"all","scan":"all","demo":true}' --format=json --quiet
+$WP plugin activate ilab-home --quiet && $WP option update ilab_home_settings '{"mode":"all","doctors":"all","doctor":"all","scan":"all","prices":"all","demo":true}' --format=json --quiet
 echo "Stand ready: http://localhost:8094"

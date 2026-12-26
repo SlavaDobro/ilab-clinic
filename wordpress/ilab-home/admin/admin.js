@@ -1,4 +1,4 @@
-// Admin pages «Новая главная», «Специалисты» and «МРТ и КТ»: rows of lists (add, move, remove), pictures from the media library, search in the list of doctors.
+// Admin pages «Новая главная», «Специалисты», «МРТ и КТ» and «Цены»: rows of lists (add, move, remove), pictures from the media library, search in the lists of doctors and departments.
 (() => {
   // Search: shows the rows that have all the words typed.
   const find = document.querySelector('[data-ilh-find]');
