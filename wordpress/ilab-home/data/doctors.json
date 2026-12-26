@@ -1,6 +1,31 @@
 {
  "list": [
   {
+   "id": "azueva-raziyat-musaevna",
+   "name": "Азуева Разият Мусаевна",
+   "role": "Врач - стоматолог",
+   "href": "/azueva-raziyat-musaevna.html",
+   "photo": "@media/_astro/azueva-raziyat-musaevna.CA1PnvOY_Zwv8SE.webp",
+   "initials": "АР",
+   "groups": [
+    "stomatologiya"
+   ],
+   "addresses": [
+    "piskunova"
+   ],
+   "kids": false,
+   "price": 0,
+   "since": null,
+   "rating": null,
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Стоматолог"
+   ],
+   "hasPage": true,
+   "schedule": []
+  },
+  {
    "id": "aladyshev-nikolaj-aleksandrovich",
    "name": "Аладышев Николай Александрович",
    "role": "Врач травматолог-ортопед",
@@ -211,6 +236,67 @@
    ]
   },
   {
+   "id": "asadchikova-olga-nikolaevna",
+   "name": "Асадчикова Ольга Николаевна",
+   "role": "Врач - акушер-гинеколог, онколог, врач УЗД",
+   "href": "/asadchikova-olga-nikolaevna.html",
+   "photo": "@media/_astro/asadchikova-olga-nikolaevna.DKSvV3x5_hWUwk.webp",
+   "initials": "АО",
+   "groups": [
+    "vzroslym"
+   ],
+   "addresses": [
+    "kazanskoe",
+    "novaya"
+   ],
+   "kids": false,
+   "price": 3300,
+   "since": 1998,
+   "rating": null,
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Акушер-гинеколог",
+    "Онколог",
+    "Врач УЗИ"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн., вт.: c 14-00 до 20-00",
+    "Ср., пт., сб.: с 08-00 до 14-00"
+   ]
+  },
+  {
+   "id": "bagaev-dmitrij-mihajlovich",
+   "name": "Багаев Дмитрий Михайлович",
+   "role": "Эмбриолог",
+   "href": "/bagaev-dmitrij-mihajlovich.html",
+   "photo": "@media/_astro/bagaev-dmitrij-mihajlovich.B669GomT_21YEQ0.webp",
+   "initials": "БД",
+   "groups": [
+    "vzroslym"
+   ],
+   "addresses": [
+    "kazanskoe"
+   ],
+   "kids": false,
+   "price": null,
+   "since": 2019,
+   "rating": {
+    "avg": 5,
+    "count": 1
+   },
+   "degree": null,
+   "gender": "m",
+   "specs": [
+    "Эмбриолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт., чт.: с 14-00 до 20-00"
+   ]
+  },
+  {
    "id": "bahtiyarova-adel-fyaritovna",
    "name": "Бахтиярова Адель Фяритовна",
    "role": "Врач эндокринолог",
@@ -356,6 +442,86 @@
    ]
   },
   {
+   "id": "borisevich-natalya-sergeevna",
+   "name": "Борисевич Наталья Сергеевна",
+   "role": "Врач-стоматолог ортодонт",
+   "href": "/borisevich-natalya-sergeevna.html",
+   "photo": "@media/_astro/borisevich-natalya-sergeevna.D4j89nFM_uIygu.webp",
+   "initials": "БН",
+   "groups": [
+    "stomatologiya"
+   ],
+   "addresses": [
+    "varvarskaya"
+   ],
+   "kids": false,
+   "price": 0,
+   "since": null,
+   "rating": null,
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Стоматолог-ортодонт"
+   ],
+   "hasPage": true,
+   "schedule": []
+  },
+  {
+   "id": "budaragin-artem-vadimovich",
+   "name": "Бударагин Артем Вадимович",
+   "role": "Врач травматолог-ортопед",
+   "href": "/budaragin-artem-vadimovich.html",
+   "photo": "@media/_astro/budaragin-artem-vadimovich.njXKPTdq_1a5xJ3.webp",
+   "initials": "БА",
+   "groups": [
+    "vzroslym",
+    "hirurgiya"
+   ],
+   "addresses": [
+    "kazanskoe"
+   ],
+   "kids": false,
+   "price": null,
+   "since": 2021,
+   "rating": null,
+   "degree": null,
+   "gender": "m",
+   "specs": [
+    "Травматолог-ортопед"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн., вт.: с 14-00 до 20:00",
+    "пт.: с 08-00 до 14-00",
+    "сб.: с 8-00 до 14-00"
+   ]
+  },
+  {
+   "id": "bestaeva-mariya-mihajlovna",
+   "name": "Булычева Мария Михайловна",
+   "role": "Стоматолог ортодонт",
+   "href": "/bestaeva-mariya-mihajlovna.html",
+   "photo": "@media/_astro/bestaeva-mariya-mihajlovna.DaZ36iAx_N48GY.webp",
+   "initials": "БМ",
+   "groups": [
+    "stomatologiya"
+   ],
+   "addresses": [
+    "varvarskaya"
+   ],
+   "kids": false,
+   "price": 0,
+   "since": null,
+   "rating": null,
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Стоматолог-ортодонт"
+   ],
+   "hasPage": true,
+   "schedule": []
+  },
+  {
    "id": "bushueva-svetlana-sergeevna",
    "name": "Бушуева Светлана Сергеевна",
    "role": "Врач дерматовенеролог",
@@ -441,6 +607,84 @@
    ],
    "hasPage": false,
    "schedule": []
+  },
+  {
+   "id": "vizgalova-valentina-vladimirovna",
+   "name": "Визгалова Валентина Владимировна",
+   "role": "Главный врач, стоматолог – ортодонт",
+   "href": "/vizgalova-valentina-vladimirovna.html",
+   "photo": "@media/_astro/vizgalova-valentina-vladimirovna.COjgCSJD_Z2Dihs.webp",
+   "initials": "ВВ",
+   "groups": [
+    "stomatologiya"
+   ],
+   "addresses": [
+    "varvarskaya"
+   ],
+   "kids": false,
+   "price": 0,
+   "since": null,
+   "rating": null,
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Стоматолог-ортодонт"
+   ],
+   "hasPage": true,
+   "schedule": []
+  },
+  {
+   "id": "vinokurova-kristina-vyacheslavovna",
+   "name": "Винокурова Кристина Вячеславовна",
+   "role": "Врач стоматолог – ортодонт",
+   "href": "/vinokurova-kristina-vyacheslavovna.html",
+   "photo": "@media/_astro/vinokurova-kristina-vyacheslavovna.D__Zl79E_Z2nMaby.webp",
+   "initials": "ВК",
+   "groups": [
+    "stomatologiya"
+   ],
+   "addresses": [
+    "novaya"
+   ],
+   "kids": false,
+   "price": 0,
+   "since": 2012,
+   "rating": null,
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Стоматолог-ортодонт"
+   ],
+   "hasPage": true,
+   "schedule": []
+  },
+  {
+   "id": "voronina-olga-olegovna",
+   "name": "Воронина Ольга Олеговна",
+   "role": "Детский офтальмолог высшей категории",
+   "href": "/voronina-olga-olegovna.html",
+   "photo": "@media/_astro/voronina-olga-olegovna.CGQZC3bl_Z13Bppe.webp",
+   "initials": "ВО",
+   "groups": [
+    "detyam"
+   ],
+   "addresses": [
+    "kazanskoe"
+   ],
+   "kids": true,
+   "price": 3000,
+   "since": 1986,
+   "rating": null,
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Детский офтальмолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Ср., пт.: с 15-00 до 20-00",
+    "Сб.: с 09-00 до 15-30"
+   ]
   },
   {
    "id": "salnikova-varvara-andreevna",
@@ -650,6 +894,31 @@
    ]
   },
   {
+   "id": "zhilyakova-elena-aleksandrovna",
+   "name": "Жилякова Елена Александровна",
+   "role": "Стоматолог-терапевт",
+   "href": "/zhilyakova-elena-aleksandrovna.html",
+   "photo": "@media/_astro/zhilyakova-elena-aleksandrovna.BP3EjcGP_Z1LBAML.webp",
+   "initials": "ЖЕ",
+   "groups": [
+    "stomatologiya"
+   ],
+   "addresses": [
+    "novaya"
+   ],
+   "kids": false,
+   "price": 0,
+   "since": null,
+   "rating": null,
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Стоматолог-терапевт"
+   ],
+   "hasPage": true,
+   "schedule": []
+  },
+  {
    "id": "zhichina-tatyana-alekseevna",
    "name": "Жичина Татьяна Алексеевна",
    "role": "Стоматолог-терапевт",
@@ -680,6 +949,65 @@
     "вт.: с 14-00 до 20-00",
     "чт.: с 08-00 до 14-00"
    ]
+  },
+  {
+   "id": "zastelo-elena-sergeevna",
+   "name": "Застело Елена Сергеевна",
+   "role": "Педиатр, нефролог, врач ультразвуковой диагностики, кандидат медицинских наук, доцент кафедры педиатрии ПИМУ.",
+   "href": "/zastelo-elena-sergeevna.html",
+   "photo": "@media/_astro/zastelo-elena-sergeevna.vwSYKvFs_2fWh8i.webp",
+   "initials": "ЗЕ",
+   "groups": [
+    "detyam"
+   ],
+   "addresses": [
+    "kazanskoe"
+   ],
+   "kids": true,
+   "price": null,
+   "since": 1996,
+   "rating": null,
+   "degree": "kmn",
+   "gender": "f",
+   "specs": [
+    "Педиатр",
+    "Нефролог",
+    "Врач УЗИ"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пт.: с 14:30 до 17:00"
+   ]
+  },
+  {
+   "id": "zolotaya-aleksandra-aleksandrovna",
+   "name": "Золотая Александра Александровна",
+   "role": "Врач стоматолог – ортодонт, ортопед",
+   "href": "/zolotaya-aleksandra-aleksandrovna.html",
+   "photo": "@media/_astro/zolotaya-aleksandra-aleksandrovna.BAMKU7SG_TCfKd.webp",
+   "initials": "ЗА",
+   "groups": [
+    "stomatologiya"
+   ],
+   "addresses": [
+    "novaya",
+    "varvarskaya"
+   ],
+   "kids": false,
+   "price": 0,
+   "since": null,
+   "rating": {
+    "avg": 5,
+    "count": 4
+   },
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Стоматолог-ортодонт",
+    "Ортопед"
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "igoshina-yuliya-nikolaevna",
@@ -768,6 +1096,32 @@
    "schedule": [
     "ср., сб., вс.: с 14-00 до 18-00"
    ]
+  },
+  {
+   "id": "kalashnikov-aleksej-viktorovich",
+   "name": "Калашников Алексей Викторович",
+   "role": "Стоматолог, стоматолог-ортопед",
+   "href": "/kalashnikov-aleksej-viktorovich.html",
+   "photo": "@media/_astro/kalashnikov-aleksej-viktorovich.07eRIVNc_Z19Pjlk.webp",
+   "initials": "КА",
+   "groups": [
+    "stomatologiya"
+   ],
+   "addresses": [
+    "kazanskoe"
+   ],
+   "kids": false,
+   "price": 0,
+   "since": 2001,
+   "rating": null,
+   "degree": null,
+   "gender": "m",
+   "specs": [
+    "Стоматолог",
+    "Стоматолог-ортопед"
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "karataeva-olga-vyacheslavovna",
@@ -861,6 +1215,34 @@
    ]
   },
   {
+   "id": "klenin-andrej-anatolevich",
+   "name": "Кленин Андрей Анатольевич",
+   "role": "Травматолог-ортопед",
+   "href": "/klenin-andrej-anatolevich.html",
+   "photo": "@media/_astro/klenin-andrej-anatolevich.CJ_HTVv3_9DqSi.webp",
+   "initials": "КА",
+   "groups": [
+    "vzroslym",
+    "hirurgiya"
+   ],
+   "addresses": [
+    "kazanskoe"
+   ],
+   "kids": false,
+   "price": null,
+   "since": 2000,
+   "rating": null,
+   "degree": "kmn",
+   "gender": "m",
+   "specs": [
+    "Травматолог-ортопед"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "ср.: с 16-00 до 19-00"
+   ]
+  },
+  {
    "id": "komarova-nataliya-valentinovna",
    "name": "Комарова Наталия Валентиновна",
    "role": "Врач-терапевт, врач физиотерапевт",
@@ -888,6 +1270,61 @@
     "пн., ср.: с 14-00 до 20-00",
     "вт., чт., пт., вс..: с 8-00 до 14-00"
    ]
+  },
+  {
+   "id": "komov-anton-pavlovich",
+   "name": "Комов Антон Павлович",
+   "role": "Стоматолог-хирург, имплантолог, пародонтолог",
+   "href": "/komov-anton-pavlovich.html",
+   "photo": "@media/_astro/komov-anton-pavlovich.BCPKiNOW_Z1dMs6l.webp",
+   "initials": "КА",
+   "groups": [
+    "stomatologiya"
+   ],
+   "addresses": [
+    "novaya"
+   ],
+   "kids": false,
+   "price": 0,
+   "since": null,
+   "rating": {
+    "avg": 5,
+    "count": 4
+   },
+   "degree": null,
+   "gender": "m",
+   "specs": [
+    "Стоматолог-хирург",
+    "Имплантолог",
+    "Пародонтолог"
+   ],
+   "hasPage": true,
+   "schedule": []
+  },
+  {
+   "id": "komogorova-irina-aleksandrovna",
+   "name": "Комогорова Ирина Александровна",
+   "role": "Врач стоматолог – хирург",
+   "href": "/komogorova-irina-aleksandrovna.html",
+   "photo": "@media/_astro/komogorova-irina-aleksandrovna.8DNYHDjh_ZLDtiM.webp",
+   "initials": "КИ",
+   "groups": [
+    "stomatologiya"
+   ],
+   "addresses": [
+    "varvarskaya"
+   ],
+   "kids": false,
+   "price": 0,
+   "since": null,
+   "rating": null,
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Стоматолог-хирург"
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "kondratev-aleksej-anatolevich",
@@ -1248,6 +1685,35 @@
    ]
   },
   {
+   "id": "markov-sergej-alekseevich",
+   "name": "Марков Сергей Алексеевич",
+   "role": "Стоматолог – ортопед, хирург",
+   "href": "/markov-sergej-alekseevich.html",
+   "photo": "@media/_astro/markov-sergej-alekseevich.BlXBzPa9_Z2oOwKy.webp",
+   "initials": "МС",
+   "groups": [
+    "stomatologiya"
+   ],
+   "addresses": [
+    "novaya"
+   ],
+   "kids": false,
+   "price": 0,
+   "since": null,
+   "rating": {
+    "avg": 5,
+    "count": 1
+   },
+   "degree": null,
+   "gender": "m",
+   "specs": [
+    "Стоматолог-ортопед",
+    "Хирург"
+   ],
+   "hasPage": true,
+   "schedule": []
+  },
+  {
    "id": "matisova-natalya-mixajlovna",
    "name": "Матисова Наталья Михайловна",
    "role": "Врач косметолог, врач дерматовенеролог",
@@ -1314,6 +1780,121 @@
    ]
   },
   {
+   "id": "myacheva-yana-vladislavovna",
+   "name": "Мячева Яна Владиславовна",
+   "role": "Стоматолог-терапевт",
+   "href": "/myacheva-yana-vladislavovna.html",
+   "photo": "@media/_astro/myacheva-yana-vladislavovna.eChmSO4b_13qFSj.webp",
+   "initials": "МЯ",
+   "groups": [
+    "stomatologiya"
+   ],
+   "addresses": [
+    "varvarskaya"
+   ],
+   "kids": false,
+   "price": 0,
+   "since": null,
+   "rating": null,
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Стоматолог-терапевт"
+   ],
+   "hasPage": true,
+   "schedule": []
+  },
+  {
+   "id": "nesteruk-svetlana-mihajlovna",
+   "name": "Нестерук Светлана Михайловна",
+   "role": "Стоматолог-терапевт",
+   "href": "/nesteruk-svetlana-mihajlovna.html",
+   "photo": "@media/_astro/nesteruk-svetlana-mihajlovna.DKbfvXzQ_1oxMpF.webp",
+   "initials": "НС",
+   "groups": [
+    "stomatologiya"
+   ],
+   "addresses": [
+    "kazanskoe"
+   ],
+   "kids": false,
+   "price": 0,
+   "since": 2000,
+   "rating": null,
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Стоматолог-терапевт"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "вт., чт., сб.: с 08-00 до 14-00",
+    "ср.: c 14-00 до 20-00",
+    "пт.: c 08-00 до 20-00"
+   ]
+  },
+  {
+   "id": "nikiforov-vyacheslav-fedorovich",
+   "name": "Никифоров Вячеслав Федорович",
+   "role": "Психотерапевт, семейный врач, рефлексотерапевт",
+   "href": "/nikiforov-vyacheslav-fedorovich.html",
+   "photo": "@media/_astro/nikiforov-vyacheslav-fedorovich.DlWZ19kG_ZMkeVS.webp",
+   "initials": "НВ",
+   "groups": [
+    "vzroslym"
+   ],
+   "addresses": [
+    "kazanskoe"
+   ],
+   "kids": false,
+   "price": 1700,
+   "since": 1985,
+   "rating": {
+    "avg": 5,
+    "count": 1
+   },
+   "degree": null,
+   "gender": "m",
+   "specs": [
+    "Психотерапевт",
+    "Семейный врач",
+    "Рефлексотерапевт"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "ср.: с 16-00 до 20-00",
+    "сб.: с 9-00 до 14-00"
+   ]
+  },
+  {
+   "id": "nikolaeva-tatyana-anatolevna",
+   "name": "Николаева Татьяна Анатольевна",
+   "role": "Стоматолог терапевт",
+   "href": "/nikolaeva-tatyana-anatolevna.html",
+   "photo": "@media/_astro/nikolaeva-tatyana-anatolevna.91h2Eijo_1v3V8E.webp",
+   "initials": "НТ",
+   "groups": [
+    "stomatologiya"
+   ],
+   "addresses": [
+    "novaya"
+   ],
+   "kids": false,
+   "price": 0,
+   "since": null,
+   "rating": {
+    "avg": 5,
+    "count": 3
+   },
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Стоматолог-терапевт"
+   ],
+   "hasPage": true,
+   "schedule": []
+  },
+  {
    "id": "nikonov-aleksandr-evgenevich",
    "name": "Никонов Александр Евгеньевич",
    "role": "Травматолог-ортопед",
@@ -1365,6 +1946,31 @@
    "schedule": [
     "Вт., чт.: с 17-00 до 20-00"
    ]
+  },
+  {
+   "id": "obvintseva-alina-viktorovna",
+   "name": "Обвинцева Алина Викторовна",
+   "role": "Заведующая клинико-диагностической лабораторией, врач КДЛ, эмбриолог",
+   "href": "/obvintseva-alina-viktorovna.html",
+   "photo": "@media/_astro/obvintseva-alina-viktorovna.BBIidmUf_Z2M2nK.webp",
+   "initials": "ОА",
+   "groups": [
+    "vzroslym"
+   ],
+   "addresses": [
+    "kazanskoe"
+   ],
+   "kids": false,
+   "price": null,
+   "since": null,
+   "rating": null,
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Эмбриолог"
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "obuhov-leonid-rafailovich",
@@ -1427,6 +2033,32 @@
    ]
   },
   {
+   "id": "pavlovskaya-irina-vladimirovna",
+   "name": "Павловская Ирина Владимировна",
+   "role": "Врач УЗИ",
+   "href": "/pavlovskaya-irina-vladimirovna.html",
+   "photo": "@media/_astro/pavlovskaya-irina-vladimirovna.DSerj2a1_2jTjf9.webp",
+   "initials": "ПИ",
+   "groups": [
+    "vzroslym",
+    "diagnostika"
+   ],
+   "addresses": [
+    "kazanskoe"
+   ],
+   "kids": false,
+   "price": null,
+   "since": null,
+   "rating": null,
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Врач УЗИ"
+   ],
+   "hasPage": true,
+   "schedule": []
+  },
+  {
    "id": "paleva-marina-mixajlovna",
    "name": "Палева Марина Михайловна",
    "role": "Врач УЗД высшей категории",
@@ -1454,6 +2086,61 @@
    ],
    "hasPage": true,
    "schedule": []
+  },
+  {
+   "id": "panina-natalya-vladimirovna",
+   "name": "Панина Наталья Владимировна",
+   "role": "Руководитель диагностического центра «ИмиджЛаб», врач – рентгенолог",
+   "href": "/panina-natalya-vladimirovna.html",
+   "photo": "@media/_astro/panina-natalya-vladimirovna.DRyQAvFZ_1hxArn.webp",
+   "initials": "ПН",
+   "groups": [
+    "diagnostika"
+   ],
+   "addresses": [
+    "kazanskoe"
+   ],
+   "kids": false,
+   "price": null,
+   "since": 2009,
+   "rating": null,
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Рентгенолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт., чт.: с 17-00 до 20-00"
+   ]
+  },
+  {
+   "id": "mokina-aleksandra-pavlovna",
+   "name": "Паньшина Александра Павловна",
+   "role": "Врач рентгенолог",
+   "href": "/mokina-aleksandra-pavlovna.html",
+   "photo": "@media/_astro/mokina-aleksandra-pavlovna.B7ARMbol_1EkE2D.webp",
+   "initials": "ПА",
+   "groups": [
+    "diagnostika"
+   ],
+   "addresses": [
+    "kazanskoe"
+   ],
+   "kids": false,
+   "price": null,
+   "since": 2011,
+   "rating": null,
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Рентгенолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт., ср., чт.: с 14-00 до 20-00",
+    "Пт.: c 08-00 до 14-00"
+   ]
   },
   {
    "id": "permyakov-artemij-sergeevich",
@@ -1608,6 +2295,59 @@
    ]
   },
   {
+   "id": "prokopenko-alena-valerevna",
+   "name": "Прокопенко Алена Валерьевна",
+   "role": "Клинический психолог",
+   "href": "/prokopenko-alena-valerevna.html",
+   "photo": "@media/_astro/prokopenko-alena-valerevna.BHIyWAJt_Z11g0Dm.webp",
+   "initials": "ПА",
+   "groups": [
+    "vzroslym",
+    "detyam"
+   ],
+   "addresses": [
+    "kazanskoe"
+   ],
+   "kids": true,
+   "price": null,
+   "since": 2017,
+   "rating": null,
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Клинический психолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "пн., вт..: с 14-00 до 17-00"
+   ]
+  },
+  {
+   "id": "rodionova-mariya-aleksandrovna",
+   "name": "Родионова Мария Александровна",
+   "role": "Врач-стоматолог-ортодонт",
+   "href": "/rodionova-mariya-aleksandrovna.html",
+   "photo": "@media/_astro/rodionova-mariya-aleksandrovna.DRt7pDTA_Z1wn0yt.webp",
+   "initials": "РМ",
+   "groups": [
+    "stomatologiya"
+   ],
+   "addresses": [
+    "varvarskaya"
+   ],
+   "kids": false,
+   "price": 0,
+   "since": null,
+   "rating": null,
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Стоматолог-ортодонт"
+   ],
+   "hasPage": true,
+   "schedule": []
+  },
+  {
    "id": "rozhdestvenskaya-nadezhda-konstantinovna",
    "name": "Рождественская Надежда Константиновна",
    "role": "Пластический хирург",
@@ -1728,6 +2468,33 @@
    "hasPage": true,
    "schedule": [
     "Вт.: с 10-00 до 13-30"
+   ]
+  },
+  {
+   "id": "salahutdinov-ildar-maratovich",
+   "name": "Салахутдинов Ильдар Маратович",
+   "role": "Врач-офтальмолог",
+   "href": "/salahutdinov-ildar-maratovich.html",
+   "photo": "@media/_astro/salahutdinov-ildar-maratovich.DqGoPvVO_ZX9TRR.webp",
+   "initials": "СИ",
+   "groups": [
+    "vzroslym"
+   ],
+   "addresses": [
+    "kazanskoe"
+   ],
+   "kids": false,
+   "price": null,
+   "since": 2020,
+   "rating": null,
+   "degree": null,
+   "gender": "m",
+   "specs": [
+    "Офтальмолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн, вт., чт.: с 18-00 до 20-00"
    ]
   },
   {
@@ -1927,6 +2694,58 @@
     "вт., чт., пт., сб.: с 14-00 до 20-00",
     "ср.: с 8-00 до 13-00"
    ]
+  },
+  {
+   "id": "smehova-natalya-viktorovna",
+   "name": "Смехова Наталья Викторовна",
+   "role": "Стоматолог-ортопед",
+   "href": "/smehova-natalya-viktorovna.html",
+   "photo": "@media/_astro/smehova-natalya-viktorovna.DCNbvhJV_ZpjMeT.webp",
+   "initials": "СН",
+   "groups": [
+    "stomatologiya"
+   ],
+   "addresses": [
+    "novaya"
+   ],
+   "kids": false,
+   "price": 0,
+   "since": null,
+   "rating": null,
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Стоматолог-ортопед"
+   ],
+   "hasPage": true,
+   "schedule": []
+  },
+  {
+   "id": "smirnov-igor-nikolaevich",
+   "name": "Смирнов Игорь Николаевич",
+   "role": "Стоматолог-ортопед, гнатолог",
+   "href": "/smirnov-igor-nikolaevich.html",
+   "photo": "@media/_astro/smirnov-igor-nikolaevich.BO4j3PJw_OSSWW.webp",
+   "initials": "СИ",
+   "groups": [
+    "stomatologiya"
+   ],
+   "addresses": [
+    "varvarskaya",
+    "piskunova"
+   ],
+   "kids": false,
+   "price": 0,
+   "since": 2012,
+   "rating": null,
+   "degree": null,
+   "gender": "m",
+   "specs": [
+    "Стоматолог-ортопед",
+    "Гнатолог"
+   ],
+   "hasPage": true,
+   "schedule": []
   },
   {
    "id": "smirnova-irina-sergeevna",
@@ -2164,6 +2983,63 @@
    ]
   },
   {
+   "id": "farafonova-svetlana-nikolaevna",
+   "name": "Фарафонова Светлана Николаевна",
+   "role": "Врач - гематолог",
+   "href": "/farafonova-svetlana-nikolaevna.html",
+   "photo": "@media/_astro/farafonova-svetlana-nikolaevna.CRL_a123_Ztc8T0.webp",
+   "initials": "ФС",
+   "groups": [
+    "detyam"
+   ],
+   "addresses": [
+    "kazanskoe"
+   ],
+   "kids": true,
+   "price": null,
+   "since": 2013,
+   "rating": null,
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Гематолог"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Вт.: с 16:30 до 18:30"
+   ]
+  },
+  {
+   "id": "filimonov-nikolaj-evgenevich",
+   "name": "Филимонов Николай Евгеньевич",
+   "role": "Инструктор-методист ЛФК",
+   "href": "/filimonov-nikolaj-evgenevich.html",
+   "photo": "@media/_astro/filimonov-nikolaj-evgenevich.DkHoWwLV_2wmCgR.webp",
+   "initials": "ФН",
+   "groups": [
+    "vzroslym"
+   ],
+   "addresses": [
+    "kazanskoe"
+   ],
+   "kids": false,
+   "price": null,
+   "since": null,
+   "rating": {
+    "avg": 4.9,
+    "count": 8
+   },
+   "degree": null,
+   "gender": "m",
+   "specs": [
+    "Инструктор-методист ЛФК"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Пн., вт., ср., чт.: с 09-00 до 14-00"
+   ]
+  },
+  {
    "id": "frolova-ekaterina-viktorovna",
    "name": "Фролова Екатерина Викторовна",
    "role": "Образование",
@@ -2216,6 +3092,33 @@
    "schedule": [
     "Пн., ср., чт., пт.: с 08-00 до 14-00",
     "Вт.: с 14-00 до 20-00"
+   ]
+  },
+  {
+   "id": "hozyainova-tatyana-nikolaevna",
+   "name": "Хозяинова Татьяна Николаевна",
+   "role": "Врач фтизиатр",
+   "href": "/hozyainova-tatyana-nikolaevna.html",
+   "photo": "@media/_astro/hozyainova-tatyana-nikolaevna.ognTLZiv_cAKIT.webp",
+   "initials": "ХТ",
+   "groups": [
+    "detyam"
+   ],
+   "addresses": [
+    "kazanskoe"
+   ],
+   "kids": true,
+   "price": 3000,
+   "since": 1985,
+   "rating": null,
+   "degree": null,
+   "gender": "f",
+   "specs": [
+    "Фтизиатр"
+   ],
+   "hasPage": true,
+   "schedule": [
+    "Чт.: с 16-00 до 18-00"
    ]
   },
   {
@@ -2420,6 +3323,34 @@
    ]
   },
   {
+   "id": "chernyadev-danila-sergeevich",
+   "name": "Чернядьев Данила Сергеевич",
+   "role": "Хирург, рентгено-эндоваскулярный хирург",
+   "href": "/chernyadev-danila-sergeevich.html",
+   "photo": "@media/_astro/chernyadev-danila-sergeevich.MPlbKmly_iGtW4.webp",
+   "initials": "ЧД",
+   "groups": [
+    "hirurgiya",
+    "diagnostika",
+    "vzroslym"
+   ],
+   "addresses": [
+    "kazanskoe"
+   ],
+   "kids": false,
+   "price": 3800,
+   "since": 2013,
+   "rating": null,
+   "degree": null,
+   "gender": "m",
+   "specs": [
+    "Хирург",
+    "Рентгено-эндоваскулярный хирург"
+   ],
+   "hasPage": true,
+   "schedule": []
+  },
+  {
    "id": "sheremeteva-svetlana-nikolaevna",
    "name": "Шереметьева Светлана Николаевна",
    "role": "Врач гастроэнтеролог, педиатр",
@@ -2537,31 +3468,6 @@
    ]
   },
   {
-   "id": "azueva-raziyat-musaevna",
-   "name": "Азуева Разият Мусаевна",
-   "role": "Врач - стоматолог",
-   "href": "/azueva-raziyat-musaevna.html",
-   "photo": null,
-   "initials": "АР",
-   "groups": [
-    "stomatologiya"
-   ],
-   "addresses": [
-    "piskunova"
-   ],
-   "kids": false,
-   "price": 0,
-   "since": null,
-   "rating": null,
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Стоматолог"
-   ],
-   "hasPage": true,
-   "schedule": []
-  },
-  {
    "id": "aksyanov-aleksandr-alekseevich",
    "name": "Аксянов Александр Алексеевич",
    "role": "Врач психотерапевт - нарколог",
@@ -2612,37 +3518,6 @@
    ]
   },
   {
-   "id": "asadchikova-olga-nikolaevna",
-   "name": "Асадчикова Ольга Николаевна",
-   "role": "Врач - акушер-гинеколог, онколог, врач УЗД",
-   "href": "/asadchikova-olga-nikolaevna.html",
-   "photo": null,
-   "initials": "АО",
-   "groups": [
-    "vzroslym"
-   ],
-   "addresses": [
-    "kazanskoe",
-    "novaya"
-   ],
-   "kids": false,
-   "price": 3300,
-   "since": 1998,
-   "rating": null,
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Акушер-гинеколог",
-    "Онколог",
-    "Врач УЗИ"
-   ],
-   "hasPage": true,
-   "schedule": [
-    "Пн., вт.: c 14-00 до 20-00",
-    "Ср., пт., сб.: с 08-00 до 14-00"
-   ]
-  },
-  {
    "id": "afonina-yuliya-borisovna",
    "name": "Афонина Юлия Борисовна",
    "role": "Врач УЗД",
@@ -2659,61 +3534,6 @@
    "gender": "f",
    "specs": [
     "Врач УЗИ"
-   ],
-   "hasPage": true,
-   "schedule": []
-  },
-  {
-   "id": "bagaev-dmitrij-mihajlovich",
-   "name": "Багаев Дмитрий Михайлович",
-   "role": "Эмбриолог",
-   "href": "/bagaev-dmitrij-mihajlovich.html",
-   "photo": null,
-   "initials": "БД",
-   "groups": [
-    "vzroslym"
-   ],
-   "addresses": [
-    "kazanskoe"
-   ],
-   "kids": false,
-   "price": null,
-   "since": 2019,
-   "rating": {
-    "avg": 5,
-    "count": 1
-   },
-   "degree": null,
-   "gender": "m",
-   "specs": [
-    "Эмбриолог"
-   ],
-   "hasPage": true,
-   "schedule": [
-    "Вт., чт.: с 14-00 до 20-00"
-   ]
-  },
-  {
-   "id": "borisevich-natalya-sergeevna",
-   "name": "Борисевич Наталья Сергеевна",
-   "role": "Врач-стоматолог ортодонт",
-   "href": "/borisevich-natalya-sergeevna.html",
-   "photo": null,
-   "initials": "БН",
-   "groups": [
-    "stomatologiya"
-   ],
-   "addresses": [
-    "varvarskaya"
-   ],
-   "kids": false,
-   "price": 0,
-   "since": null,
-   "rating": null,
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Стоматолог-ортодонт"
    ],
    "hasPage": true,
    "schedule": []
@@ -2747,61 +3567,6 @@
    ]
   },
   {
-   "id": "budaragin-artem-vadimovich",
-   "name": "Бударагин Артем Вадимович",
-   "role": "Врач травматолог-ортопед",
-   "href": "/budaragin-artem-vadimovich.html",
-   "photo": null,
-   "initials": "БА",
-   "groups": [
-    "vzroslym",
-    "hirurgiya"
-   ],
-   "addresses": [
-    "kazanskoe"
-   ],
-   "kids": false,
-   "price": null,
-   "since": 2021,
-   "rating": null,
-   "degree": null,
-   "gender": "m",
-   "specs": [
-    "Травматолог-ортопед"
-   ],
-   "hasPage": true,
-   "schedule": [
-    "пн., вт.: с 14-00 до 20:00",
-    "пт.: с 08-00 до 14-00",
-    "сб.: с 8-00 до 14-00"
-   ]
-  },
-  {
-   "id": "bestaeva-mariya-mihajlovna",
-   "name": "Булычева Мария Михайловна",
-   "role": "Стоматолог ортодонт",
-   "href": "/bestaeva-mariya-mihajlovna.html",
-   "photo": null,
-   "initials": "БМ",
-   "groups": [
-    "stomatologiya"
-   ],
-   "addresses": [
-    "varvarskaya"
-   ],
-   "kids": false,
-   "price": 0,
-   "since": null,
-   "rating": null,
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Стоматолог-ортодонт"
-   ],
-   "hasPage": true,
-   "schedule": []
-  },
-  {
    "id": "varlakova-ekaterina-vladimirovna",
    "name": "Варлакова Екатерина Владимировна",
    "role": "Врач-хирург, проктолог (колопроктолог), врач УЗИ-диагностики",
@@ -2825,31 +3590,6 @@
     "Хирург",
     "Проктолог (колопроктолог)",
     "Врач УЗИ"
-   ],
-   "hasPage": true,
-   "schedule": []
-  },
-  {
-   "id": "vizgalova-valentina-vladimirovna",
-   "name": "Визгалова Валентина Владимировна",
-   "role": "Главный врач, стоматолог – ортодонт",
-   "href": "/vizgalova-valentina-vladimirovna.html",
-   "photo": null,
-   "initials": "ВВ",
-   "groups": [
-    "stomatologiya"
-   ],
-   "addresses": [
-    "varvarskaya"
-   ],
-   "kids": false,
-   "price": 0,
-   "since": null,
-   "rating": null,
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Стоматолог-ортодонт"
    ],
    "hasPage": true,
    "schedule": []
@@ -2883,31 +3623,6 @@
    "schedule": []
   },
   {
-   "id": "vinokurova-kristina-vyacheslavovna",
-   "name": "Винокурова Кристина Вячеславовна",
-   "role": "Врач стоматолог – ортодонт",
-   "href": "/vinokurova-kristina-vyacheslavovna.html",
-   "photo": null,
-   "initials": "ВК",
-   "groups": [
-    "stomatologiya"
-   ],
-   "addresses": [
-    "novaya"
-   ],
-   "kids": false,
-   "price": 0,
-   "since": 2012,
-   "rating": null,
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Стоматолог-ортодонт"
-   ],
-   "hasPage": true,
-   "schedule": []
-  },
-  {
    "id": "volkova-natalya-aleksandrovna",
    "name": "Волкова Наталья Александровна",
    "role": "Анестезиолог-реаниматолог",
@@ -2931,34 +3646,6 @@
    ],
    "hasPage": false,
    "schedule": []
-  },
-  {
-   "id": "voronina-olga-olegovna",
-   "name": "Воронина Ольга Олеговна",
-   "role": "Детский офтальмолог высшей категории",
-   "href": "/voronina-olga-olegovna.html",
-   "photo": null,
-   "initials": "ВО",
-   "groups": [
-    "detyam"
-   ],
-   "addresses": [
-    "kazanskoe"
-   ],
-   "kids": true,
-   "price": 3000,
-   "since": 1986,
-   "rating": null,
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Детский офтальмолог"
-   ],
-   "hasPage": true,
-   "schedule": [
-    "Ср., пт.: с 15-00 до 20-00",
-    "Сб.: с 09-00 до 15-30"
-   ]
   },
   {
    "id": "vorontsov-aleksej-yurevich",
@@ -3067,31 +3754,6 @@
    ]
   },
   {
-   "id": "zhilyakova-elena-aleksandrovna",
-   "name": "Жилякова Елена Александровна",
-   "role": "Стоматолог-терапевт",
-   "href": "/zhilyakova-elena-aleksandrovna.html",
-   "photo": null,
-   "initials": "ЖЕ",
-   "groups": [
-    "stomatologiya"
-   ],
-   "addresses": [
-    "novaya"
-   ],
-   "kids": false,
-   "price": 0,
-   "since": null,
-   "rating": null,
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Стоматолог-терапевт"
-   ],
-   "hasPage": true,
-   "schedule": []
-  },
-  {
    "id": "zavorina-olga-viktorovna",
    "name": "Заворина Ольга Викторовна",
    "role": "Врач стоматолог-ортодонт",
@@ -3115,35 +3777,6 @@
    ],
    "hasPage": true,
    "schedule": []
-  },
-  {
-   "id": "zastelo-elena-sergeevna",
-   "name": "Застело Елена Сергеевна",
-   "role": "Педиатр, нефролог, врач ультразвуковой диагностики, кандидат медицинских наук, доцент кафедры педиатрии ПИМУ.",
-   "href": "/zastelo-elena-sergeevna.html",
-   "photo": null,
-   "initials": "ЗЕ",
-   "groups": [
-    "detyam"
-   ],
-   "addresses": [
-    "kazanskoe"
-   ],
-   "kids": true,
-   "price": null,
-   "since": 1996,
-   "rating": null,
-   "degree": "kmn",
-   "gender": "f",
-   "specs": [
-    "Педиатр",
-    "Нефролог",
-    "Врач УЗИ"
-   ],
-   "hasPage": true,
-   "schedule": [
-    "Пт.: с 14:30 до 17:00"
-   ]
   },
   {
    "id": "zaharova-lyudmila-sergeevna",
@@ -3172,62 +3805,6 @@
    "schedule": [
     "Вт., чт.: с 17-00 до 20-00"
    ]
-  },
-  {
-   "id": "zolotaya-aleksandra-aleksandrovna",
-   "name": "Золотая Александра Александровна",
-   "role": "Врач стоматолог – ортодонт, ортопед",
-   "href": "/zolotaya-aleksandra-aleksandrovna.html",
-   "photo": null,
-   "initials": "ЗА",
-   "groups": [
-    "stomatologiya"
-   ],
-   "addresses": [
-    "novaya",
-    "varvarskaya"
-   ],
-   "kids": false,
-   "price": 0,
-   "since": null,
-   "rating": {
-    "avg": 5,
-    "count": 4
-   },
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Стоматолог-ортодонт",
-    "Ортопед"
-   ],
-   "hasPage": true,
-   "schedule": []
-  },
-  {
-   "id": "kalashnikov-aleksej-viktorovich",
-   "name": "Калашников Алексей Викторович",
-   "role": "Стоматолог, стоматолог-ортопед",
-   "href": "/kalashnikov-aleksej-viktorovich.html",
-   "photo": null,
-   "initials": "КА",
-   "groups": [
-    "stomatologiya"
-   ],
-   "addresses": [
-    "kazanskoe"
-   ],
-   "kids": false,
-   "price": 0,
-   "since": 2001,
-   "rating": null,
-   "degree": null,
-   "gender": "m",
-   "specs": [
-    "Стоматолог",
-    "Стоматолог-ортопед"
-   ],
-   "hasPage": true,
-   "schedule": []
   },
   {
    "id": "kancherov-mihail-viktorovich",
@@ -3278,89 +3855,6 @@
     "Невролог"
    ],
    "hasPage": false,
-   "schedule": []
-  },
-  {
-   "id": "klenin-andrej-anatolevich",
-   "name": "Кленин Андрей Анатольевич",
-   "role": "Травматолог-ортопед",
-   "href": "/klenin-andrej-anatolevich.html",
-   "photo": null,
-   "initials": "КА",
-   "groups": [
-    "vzroslym",
-    "hirurgiya"
-   ],
-   "addresses": [
-    "kazanskoe"
-   ],
-   "kids": false,
-   "price": null,
-   "since": 2000,
-   "rating": null,
-   "degree": "kmn",
-   "gender": "m",
-   "specs": [
-    "Травматолог-ортопед"
-   ],
-   "hasPage": true,
-   "schedule": [
-    "ср.: с 16-00 до 19-00"
-   ]
-  },
-  {
-   "id": "komov-anton-pavlovich",
-   "name": "Комов Антон Павлович",
-   "role": "Стоматолог-хирург, имплантолог, пародонтолог",
-   "href": "/komov-anton-pavlovich.html",
-   "photo": null,
-   "initials": "КА",
-   "groups": [
-    "stomatologiya"
-   ],
-   "addresses": [
-    "novaya"
-   ],
-   "kids": false,
-   "price": 0,
-   "since": null,
-   "rating": {
-    "avg": 5,
-    "count": 4
-   },
-   "degree": null,
-   "gender": "m",
-   "specs": [
-    "Стоматолог-хирург",
-    "Имплантолог",
-    "Пародонтолог"
-   ],
-   "hasPage": true,
-   "schedule": []
-  },
-  {
-   "id": "komogorova-irina-aleksandrovna",
-   "name": "Комогорова Ирина Александровна",
-   "role": "Врач стоматолог – хирург",
-   "href": "/komogorova-irina-aleksandrovna.html",
-   "photo": null,
-   "initials": "КИ",
-   "groups": [
-    "stomatologiya"
-   ],
-   "addresses": [
-    "varvarskaya"
-   ],
-   "kids": false,
-   "price": 0,
-   "since": null,
-   "rating": null,
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Стоматолог-хирург"
-   ],
-   "hasPage": true,
    "schedule": []
   },
   {
@@ -3575,35 +4069,6 @@
    "schedule": []
   },
   {
-   "id": "markov-sergej-alekseevich",
-   "name": "Марков Сергей Алексеевич",
-   "role": "Стоматолог – ортопед, хирург",
-   "href": "/markov-sergej-alekseevich.html",
-   "photo": null,
-   "initials": "МС",
-   "groups": [
-    "stomatologiya"
-   ],
-   "addresses": [
-    "novaya"
-   ],
-   "kids": false,
-   "price": 0,
-   "since": null,
-   "rating": {
-    "avg": 5,
-    "count": 1
-   },
-   "degree": null,
-   "gender": "m",
-   "specs": [
-    "Стоматолог-ортопед",
-    "Хирург"
-   ],
-   "hasPage": true,
-   "schedule": []
-  },
-  {
    "id": "mokina-aleksandra-pavlovna-2",
    "name": "Мокина Александра Павловна",
    "role": "Врач рентгенолог",
@@ -3735,31 +4200,6 @@
    ]
   },
   {
-   "id": "myacheva-yana-vladislavovna",
-   "name": "Мячева Яна Владиславовна",
-   "role": "Стоматолог-терапевт",
-   "href": "/myacheva-yana-vladislavovna.html",
-   "photo": null,
-   "initials": "МЯ",
-   "groups": [
-    "stomatologiya"
-   ],
-   "addresses": [
-    "varvarskaya"
-   ],
-   "kids": false,
-   "price": 0,
-   "since": null,
-   "rating": null,
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Стоматолог-терапевт"
-   ],
-   "hasPage": true,
-   "schedule": []
-  },
-  {
    "id": "nemirova-svetlana-vladimirovna",
    "name": "Немирова Светлана Владимировна",
    "role": "Хирург-флеболог, врач УЗ диагностики, к.м.н.",
@@ -3787,35 +4227,6 @@
    "hasPage": true,
    "schedule": [
     "вс.: c 14-00 до 20-00"
-   ]
-  },
-  {
-   "id": "nesteruk-svetlana-mihajlovna",
-   "name": "Нестерук Светлана Михайловна",
-   "role": "Стоматолог-терапевт",
-   "href": "/nesteruk-svetlana-mihajlovna.html",
-   "photo": null,
-   "initials": "НС",
-   "groups": [
-    "stomatologiya"
-   ],
-   "addresses": [
-    "kazanskoe"
-   ],
-   "kids": false,
-   "price": 0,
-   "since": 2000,
-   "rating": null,
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Стоматолог-терапевт"
-   ],
-   "hasPage": true,
-   "schedule": [
-    "вт., чт., сб.: с 08-00 до 14-00",
-    "ср.: c 14-00 до 20-00",
-    "пт.: c 08-00 до 20-00"
    ]
   },
   {
@@ -3847,67 +4258,6 @@
    ]
   },
   {
-   "id": "nikiforov-vyacheslav-fedorovich",
-   "name": "Никифоров Вячеслав Федорович",
-   "role": "Психотерапевт, семейный врач, рефлексотерапевт",
-   "href": "/nikiforov-vyacheslav-fedorovich.html",
-   "photo": null,
-   "initials": "НВ",
-   "groups": [
-    "vzroslym"
-   ],
-   "addresses": [
-    "kazanskoe"
-   ],
-   "kids": false,
-   "price": 1700,
-   "since": 1985,
-   "rating": {
-    "avg": 5,
-    "count": 1
-   },
-   "degree": null,
-   "gender": "m",
-   "specs": [
-    "Психотерапевт",
-    "Семейный врач",
-    "Рефлексотерапевт"
-   ],
-   "hasPage": true,
-   "schedule": [
-    "ср.: с 16-00 до 20-00",
-    "сб.: с 9-00 до 14-00"
-   ]
-  },
-  {
-   "id": "nikolaeva-tatyana-anatolevna",
-   "name": "Николаева Татьяна Анатольевна",
-   "role": "Стоматолог терапевт",
-   "href": "/nikolaeva-tatyana-anatolevna.html",
-   "photo": null,
-   "initials": "НТ",
-   "groups": [
-    "stomatologiya"
-   ],
-   "addresses": [
-    "novaya"
-   ],
-   "kids": false,
-   "price": 0,
-   "since": null,
-   "rating": {
-    "avg": 5,
-    "count": 3
-   },
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Стоматолог-терапевт"
-   ],
-   "hasPage": true,
-   "schedule": []
-  },
-  {
    "id": "novozhilov-aleksej-aleksandrovich",
    "name": "Новожилов Алексей Александрович",
    "role": "",
@@ -3925,112 +4275,6 @@
    "specs": [],
    "hasPage": true,
    "schedule": []
-  },
-  {
-   "id": "obvintseva-alina-viktorovna",
-   "name": "Обвинцева Алина Викторовна",
-   "role": "Заведующая клинико-диагностической лабораторией, врач КДЛ, эмбриолог",
-   "href": "/obvintseva-alina-viktorovna.html",
-   "photo": null,
-   "initials": "ОА",
-   "groups": [
-    "vzroslym"
-   ],
-   "addresses": [
-    "kazanskoe"
-   ],
-   "kids": false,
-   "price": null,
-   "since": null,
-   "rating": null,
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Эмбриолог"
-   ],
-   "hasPage": true,
-   "schedule": []
-  },
-  {
-   "id": "pavlovskaya-irina-vladimirovna",
-   "name": "Павловская Ирина Владимировна",
-   "role": "Врач УЗИ",
-   "href": "/pavlovskaya-irina-vladimirovna.html",
-   "photo": null,
-   "initials": "ПИ",
-   "groups": [
-    "vzroslym",
-    "diagnostika"
-   ],
-   "addresses": [
-    "kazanskoe"
-   ],
-   "kids": false,
-   "price": null,
-   "since": null,
-   "rating": null,
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Врач УЗИ"
-   ],
-   "hasPage": true,
-   "schedule": []
-  },
-  {
-   "id": "panina-natalya-vladimirovna",
-   "name": "Панина Наталья Владимировна",
-   "role": "Руководитель диагностического центра «ИмиджЛаб», врач – рентгенолог",
-   "href": "/panina-natalya-vladimirovna.html",
-   "photo": null,
-   "initials": "ПН",
-   "groups": [
-    "diagnostika"
-   ],
-   "addresses": [
-    "kazanskoe"
-   ],
-   "kids": false,
-   "price": null,
-   "since": 2009,
-   "rating": null,
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Рентгенолог"
-   ],
-   "hasPage": true,
-   "schedule": [
-    "Вт., чт.: с 17-00 до 20-00"
-   ]
-  },
-  {
-   "id": "mokina-aleksandra-pavlovna",
-   "name": "Паньшина Александра Павловна",
-   "role": "Врач рентгенолог",
-   "href": "/mokina-aleksandra-pavlovna.html",
-   "photo": null,
-   "initials": "ПА",
-   "groups": [
-    "diagnostika"
-   ],
-   "addresses": [
-    "kazanskoe"
-   ],
-   "kids": false,
-   "price": null,
-   "since": 2011,
-   "rating": null,
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Рентгенолог"
-   ],
-   "hasPage": true,
-   "schedule": [
-    "Вт., ср., чт.: с 14-00 до 20-00",
-    "Пт.: c 08-00 до 14-00"
-   ]
   },
   {
    "id": "pervushkina-viktoriya-eduardovna",
@@ -4080,34 +4324,6 @@
    ],
    "hasPage": true,
    "schedule": []
-  },
-  {
-   "id": "prokopenko-alena-valerevna",
-   "name": "Прокопенко Алена Валерьевна",
-   "role": "Клинический психолог",
-   "href": "/prokopenko-alena-valerevna.html",
-   "photo": null,
-   "initials": "ПА",
-   "groups": [
-    "vzroslym",
-    "detyam"
-   ],
-   "addresses": [
-    "kazanskoe"
-   ],
-   "kids": true,
-   "price": null,
-   "since": 2017,
-   "rating": null,
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Клинический психолог"
-   ],
-   "hasPage": true,
-   "schedule": [
-    "пн., вт..: с 14-00 до 17-00"
-   ]
   },
   {
    "id": "pronichev-maksim-andreevich",
@@ -4167,58 +4383,6 @@
    ]
   },
   {
-   "id": "rodionova-mariya-aleksandrovna",
-   "name": "Родионова Мария Александровна",
-   "role": "Врач-стоматолог-ортодонт",
-   "href": "/rodionova-mariya-aleksandrovna.html",
-   "photo": null,
-   "initials": "РМ",
-   "groups": [
-    "stomatologiya"
-   ],
-   "addresses": [
-    "varvarskaya"
-   ],
-   "kids": false,
-   "price": 0,
-   "since": null,
-   "rating": null,
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Стоматолог-ортодонт"
-   ],
-   "hasPage": true,
-   "schedule": []
-  },
-  {
-   "id": "salahutdinov-ildar-maratovich",
-   "name": "Салахутдинов Ильдар Маратович",
-   "role": "Врач-офтальмолог",
-   "href": "/salahutdinov-ildar-maratovich.html",
-   "photo": null,
-   "initials": "СИ",
-   "groups": [
-    "vzroslym"
-   ],
-   "addresses": [
-    "kazanskoe"
-   ],
-   "kids": false,
-   "price": null,
-   "since": 2020,
-   "rating": null,
-   "degree": null,
-   "gender": "m",
-   "specs": [
-    "Офтальмолог"
-   ],
-   "hasPage": true,
-   "schedule": [
-    "Пн, вт., чт.: с 18-00 до 20-00"
-   ]
-  },
-  {
    "id": "slesareva-oksana-aleksandrovna",
    "name": "Слесарева Оксана Александровна",
    "role": "Врач-челюстно-лицевой хирург, высшая квалификационная категория, к.м.н.",
@@ -4240,58 +4404,6 @@
    "gender": "f",
    "specs": [
     "Челюстно-лицевой хирург"
-   ],
-   "hasPage": true,
-   "schedule": []
-  },
-  {
-   "id": "smehova-natalya-viktorovna",
-   "name": "Смехова Наталья Викторовна",
-   "role": "Стоматолог-ортопед",
-   "href": "/smehova-natalya-viktorovna.html",
-   "photo": null,
-   "initials": "СН",
-   "groups": [
-    "stomatologiya"
-   ],
-   "addresses": [
-    "novaya"
-   ],
-   "kids": false,
-   "price": 0,
-   "since": null,
-   "rating": null,
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Стоматолог-ортопед"
-   ],
-   "hasPage": true,
-   "schedule": []
-  },
-  {
-   "id": "smirnov-igor-nikolaevich",
-   "name": "Смирнов Игорь Николаевич",
-   "role": "Стоматолог-ортопед, гнатолог",
-   "href": "/smirnov-igor-nikolaevich.html",
-   "photo": null,
-   "initials": "СИ",
-   "groups": [
-    "stomatologiya"
-   ],
-   "addresses": [
-    "varvarskaya",
-    "piskunova"
-   ],
-   "kids": false,
-   "price": 0,
-   "since": 2012,
-   "rating": null,
-   "degree": null,
-   "gender": "m",
-   "specs": [
-    "Стоматолог-ортопед",
-    "Гнатолог"
    ],
    "hasPage": true,
    "schedule": []
@@ -4424,90 +4536,6 @@
    "schedule": []
   },
   {
-   "id": "farafonova-svetlana-nikolaevna",
-   "name": "Фарафонова Светлана Николаевна",
-   "role": "Врач - гематолог",
-   "href": "/farafonova-svetlana-nikolaevna.html",
-   "photo": null,
-   "initials": "ФС",
-   "groups": [
-    "detyam"
-   ],
-   "addresses": [
-    "kazanskoe"
-   ],
-   "kids": true,
-   "price": null,
-   "since": 2013,
-   "rating": null,
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Гематолог"
-   ],
-   "hasPage": true,
-   "schedule": [
-    "Вт.: с 16:30 до 18:30"
-   ]
-  },
-  {
-   "id": "filimonov-nikolaj-evgenevich",
-   "name": "Филимонов Николай Евгеньевич",
-   "role": "Инструктор-методист ЛФК",
-   "href": "/filimonov-nikolaj-evgenevich.html",
-   "photo": null,
-   "initials": "ФН",
-   "groups": [
-    "vzroslym"
-   ],
-   "addresses": [
-    "kazanskoe"
-   ],
-   "kids": false,
-   "price": null,
-   "since": null,
-   "rating": {
-    "avg": 4.9,
-    "count": 8
-   },
-   "degree": null,
-   "gender": "m",
-   "specs": [
-    "Инструктор-методист ЛФК"
-   ],
-   "hasPage": true,
-   "schedule": [
-    "Пн., вт., ср., чт.: с 09-00 до 14-00"
-   ]
-  },
-  {
-   "id": "hozyainova-tatyana-nikolaevna",
-   "name": "Хозяинова Татьяна Николаевна",
-   "role": "Врач фтизиатр",
-   "href": "/hozyainova-tatyana-nikolaevna.html",
-   "photo": null,
-   "initials": "ХТ",
-   "groups": [
-    "detyam"
-   ],
-   "addresses": [
-    "kazanskoe"
-   ],
-   "kids": true,
-   "price": 3000,
-   "since": 1985,
-   "rating": null,
-   "degree": null,
-   "gender": "f",
-   "specs": [
-    "Фтизиатр"
-   ],
-   "hasPage": true,
-   "schedule": [
-    "Чт.: с 16-00 до 18-00"
-   ]
-  },
-  {
    "id": "xromov-andrej-viktorovich",
    "name": "Хромов Андрей Викторович",
    "role": "",
@@ -4523,34 +4551,6 @@
    "degree": null,
    "gender": "m",
    "specs": [],
-   "hasPage": true,
-   "schedule": []
-  },
-  {
-   "id": "chernyadev-danila-sergeevich",
-   "name": "Чернядьев Данила Сергеевич",
-   "role": "Хирург, рентгено-эндоваскулярный хирург",
-   "href": "/chernyadev-danila-sergeevich.html",
-   "photo": null,
-   "initials": "ЧД",
-   "groups": [
-    "hirurgiya",
-    "diagnostika",
-    "vzroslym"
-   ],
-   "addresses": [
-    "kazanskoe"
-   ],
-   "kids": false,
-   "price": 3800,
-   "since": 2013,
-   "rating": null,
-   "degree": null,
-   "gender": "m",
-   "specs": [
-    "Хирург",
-    "Рентгено-эндоваскулярный хирург"
-   ],
    "hasPage": true,
    "schedule": []
   },
