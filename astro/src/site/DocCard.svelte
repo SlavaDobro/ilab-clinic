@@ -93,9 +93,9 @@
   .dc-star { color: var(--c-accent); }
 
   .dc-body { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 4px; min-width: 0; padding: 6px 8px 14px; }
-  /* Name in two fixed lines: the surname set large, given names quieter beneath it. */
-  .dc-name { display: grid; line-height: 1.25; }
-  .dc-name__s, .dc-name__g { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* The surname set large, given names quieter beneath it. A name is never cut: a long one takes one more line. */
+  .dc-name { display: grid; grid-template-columns: minmax(0, 1fr); line-height: 1.25; }
+  .dc-name__s, .dc-name__g { display: block; overflow-wrap: break-word; }
   .dc-name__s { font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.015em; }
   .dc-name__g { font-size: 1rem; font-weight: 500; letter-spacing: 0; }
   .dc-name a { color: var(--c-ink); text-decoration: none; }
@@ -137,6 +137,8 @@
     .dc-tag { padding: 4px 7px; font-size: 0.6875rem; }
     .dc-body { padding: 4px 4px 12px; gap: 2px; }
     .dc-name__s { font-size: 1.0625rem; } .dc-name__g { font-size: 0.875rem; } .dc-spec { font-size: 0.8125rem; }
+    /* Each given name on its own line in every narrow card, so the figures of two neighbours stay level. */
+    .dc-name__g { width: min-content; max-width: 100%; }
     .dc-facts { gap: 6px; margin-top: 6px; } .dc-facts dt { font-size: 0.75rem; } .dc-facts dd { font-size: 0.875rem; }
     .dc-addr { font-size: 0.8125rem; }
     .dc-slots { padding: 0 2px 8px; gap: 5px; } .dc-slots__t { font-size: 0.75rem; } .dc-slots__list { gap: 4px; } .dc-slot { font-size: 0.8125rem; }
