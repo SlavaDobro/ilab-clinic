@@ -17,5 +17,9 @@ export const SPECIALTIES: { label: string; stems: string[] }[] = [
 export const SERVICES: { id: string; label: string; doctors?: string[]; stems?: string[] }[] = [
   // The clinic's answer of 25.12.2026: two plastic surgeons, no cosmetologists.
   { id: 'rinoplastika', label: 'Ринопластика', doctors: ['sokolov-mihail-anatolevich', 'korotkova-nadezhda-lenoktovna'] },
+  // The clinic's edits of 29.12.2026: who takes bookings from the other buttons of «До и после».
+  { id: 'otoplastika', label: 'Отопластика', doctors: ['korotkova-nadezhda-lenoktovna', 'rozhdestvenskaya-nadezhda-konstantinovna', 'sokolov-mihail-anatolevich'] },
+  { id: 'fotoomolozhenie', label: 'Фотоомоложение', doctors: ['goryacheva-oksana-evgenevna', 'kulikova-svetlana-yurevna', 'matisova-natalya-mixajlovna'] },
+  { id: 'halljuks', label: 'Вальгусная деформация стопы', doctors: ['aladyshev-nikolaj-aleksandrovich', 'budaragin-artem-vadimovich'] },
   { id: 'otbelivanie', label: 'Отбеливание зубов', stems: ['стоматолог', 'терапевт'] },
 ];

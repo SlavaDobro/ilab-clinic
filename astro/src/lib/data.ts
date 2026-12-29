@@ -153,8 +153,16 @@ const firstVisitItems = departments.flatMap((dep) =>
   dep.prices.flatMap((pl) => pl.sections.flatMap((s) => s.items.filter((i) => i.price && isVisitItem(i.name, dep.id)).map((i) => ({ ...i, dept: dep.id })))),
 );
 
-/** Price of the first visit to this doctor, from the clinic's price lists (by surname, then by specialty). */
+/** Prices of a visit the clinic named for a doctor by hand (29.12.2026); the price list has no line for them. */
+const VISIT_PRICE: Record<string, number> = {
+  'vizgalova-valentina-vladimirovna': 1700,
+  'vinokurova-kristina-vyacheslavovna': 1700,
+  'makarycheva-darya-aleksandrovna': 1700,
+};
+
+/** Price of the first visit to this doctor: named by the clinic, else from its price lists (by surname, then by specialty). */
 export function firstVisitPrice(d: Doctor): number | null {
+  if (VISIT_PRICE[d.id]) return VISIT_PRICE[d.id];
   const surname = d.name.split(' ')[0];
   const stem = surname.slice(0, Math.max(4, surname.length - 2));
   const personal = firstVisitItems.find((i) => new RegExp(`(^|[^а-яё])${stem}`, 'i').test(i.name));

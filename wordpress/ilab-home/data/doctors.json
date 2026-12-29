@@ -622,7 +622,7 @@
     "varvarskaya"
    ],
    "kids": false,
-   "price": 0,
+   "price": 1700,
    "since": null,
    "rating": null,
    "degree": null,
@@ -647,7 +647,7 @@
     "novaya"
    ],
    "kids": false,
-   "price": 0,
+   "price": 1700,
    "since": 2012,
    "rating": null,
    "degree": null,
@@ -1578,7 +1578,7 @@
     "novaya"
    ],
    "kids": false,
-   "price": 0,
+   "price": 1700,
    "since": 2012,
    "rating": {
     "avg": 5,
