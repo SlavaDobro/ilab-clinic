@@ -11,12 +11,12 @@ import DocPortrait from '../site/DocPortrait.astro';
 import { RESERVE, pageHref, doctorHref, deptHref, compactDoctors, popularLabs, base, doctorsWord, yearsWord, PHONE, PHONE_HREF, type CDoc } from '../site/data';
 import { BEFORE_AFTER, bookingQuery, clinicDeptName, deptOffers, DEPT_ICON_FILE, deptIconHref } from '../site/services-data';
 import { addresses, deptById, doctors, rub } from '../lib/data';
-import { reviews, ratingText, reviewsWord, formatDate } from '../lib/reviews';
+import { reviews, ratingText, ratingsWord, formatDate, YANDEX } from '../lib/reviews';
 import { homeData } from '../site/home-data';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices, pediatr, dental, braces, labs, slides, price, z, stories, quick, bookMap, depts, cases, avg, quotes, quoteDoc, tel } = await homeData((rel) => fs.existsSync(path.join(process.cwd(), rel)));
+const { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices, pediatr, dental, braces, labs, slides, price, z, stories, quick, bookMap, depts, cases, quotes, quoteDoc, tel } = await homeData((rel) => fs.existsSync(path.join(process.cwd(), rel)));
 ---
 <Layout page="home" title="ИмиджЛаб: многопрофильная клиника в Нижнем Новгороде" description="Многопрофильный медицинский центр ИмиджЛаб в Нижнем Новгороде: хирургия и стационар, кардиохирургия, стоматология, ЭКО, гинекология, урология, МРТ и КТ, детская клиника. Запись к врачу и цены.">
   <section class="c-wrap h-top" aria-label="Главное">
@@ -79,10 +79,10 @@ const { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices
       <div class="c-sechead"><h2 id="h-rev-t" class="c-h2">Отзывы пациентов</h2><a href={pageHref('reviews')}>Все отзывы</a></div>
       <div class="h-rev c-rail">
         <div class="h-rate">
-          <p class="h-rate__n c-num">{ratingText(avg)}</p>
-          <span class="c-stars" style={`--size:22px;--v:${avg / 5}`} role="img" aria-label={`${ratingText(avg)} из 5`}></span>
-          <p>{reviews.length} {reviewsWord(reviews.length)}</p>
-          <p class="c-small c-muted">Средняя оценка по отзывам на сайте клиники.</p>
+          <p class="h-rate__n c-num">{ratingText(YANDEX.rating)}</p>
+          <span class="c-stars" style={`--size:22px;--v:${YANDEX.rating / 5}`} role="img" aria-label={`${ratingText(YANDEX.rating)} из 5`}></span>
+          <p>{YANDEX.ratings.toLocaleString('ru-RU')} {ratingsWord(YANDEX.ratings)} на Яндекс Картах</p>
+          <p class="c-small c-muted">Казанское шоссе, 7 к1, на {YANDEX.checked}. Тексты отзывов с сайта клиники.</p>
         </div>
         {quotes.map((r) => { const doc = quoteDoc(r.doctorId); return (
           <figure class="h-q">

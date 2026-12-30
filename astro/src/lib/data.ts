@@ -9,6 +9,7 @@ import servicesJson from '../data/services.json';
 import analysesJson from '../data/analyses.json';
 import promosJson from '../data/promos.json';
 import priceUpdates from '../data/price-updates.json';
+import doctorYears from '../data/doctor-since.json';
 
 export interface Address { id: string; title: string; full: string; phone: string; hours: string; note?: string; /** One of the three clinics in the top line and in booking. */ main?: boolean; /** «Имидж Стоматология»: dentistry only. */ dental?: boolean }
 export interface Group { id: string; title: string }
@@ -136,46 +137,67 @@ export function roleLine(d: Doctor) {
   return r ? r[0].toUpperCase() + r.slice(1) : '';
 }
 
-/** Year the doctor started practising: the earliest year in the education list. The clinic confirms it. */
-export function doctorSince(d: Doctor): number | null {
-  const years = d.education.flatMap((e) => [...e.matchAll(/\b(19[5-9]\d|20[0-2]\d)\b/g)].map((m) => +m[1]));
-  return years.length ? Math.min(...years) : null;
-}
+/** Year the doctor graduated from the medical institute (src/data/doctor-since.json); experience counts from it. Null: the clinic gave no year. */
+export const doctorSince = (d: Doctor): number | null => (doctorYears.years as Record<string, number | null>)[d.id] ?? null;
 
 /** Children's doctor: works in the kids' clinic or the role says so. */
 export const isKidsDoctor = (d: Doctor) => d.departments.includes('imagekroha') || /детск|педиатр|неонатолог/i.test(d.role);
 
-// Specialty stems used to match a doctor with the "first visit" line of the price lists.
-const SPEC_STEMS = ['ортодонт', 'стоматолог', 'гинеколог-репродуктолог', 'гинеколог', 'андролог', 'уролог', 'терапевт-кардиолог', 'кардиолог', 'терапевт', 'невролог', 'нейрохирург', 'эндокринолог', 'ревматолог', 'пульмонолог', 'инфекционист', 'гематолог', 'гастроэнтеролог', 'офтальмолог', 'педиатр', 'косметолог', 'пластическ', 'хирург', 'рефлексотерапевт', 'фтизиатр'];
+// Specialty stems used to match a doctor with the visit lines of the price lists. A stem counts only as a word of its own:
+// «хирург» is not «нейрохирург», «терапевт» is not «химиотерапевт». COMBINED win over the rest, then the first one in the role.
+const COMBINED = ['гинеколог-репродуктолог', 'терапевт-кардиолог', 'андролог'];
+/** How the price list writes a specialty when it differs from the role («врача-гинеколога-репродуктолога»; every ENT doctor is «отоларинголог»). */
+const IN_PRICE: Record<string, string> = { 'гинеколог-репродуктолог': 'гинеколога-репродуктолога', 'терапевт-кардиолог': 'терапевта-кардиолога', 'оториноларинголог': 'отоларинголог' };
+const SPEC_STEMS = ['ортодонт', 'стоматолог', 'гинеколог', 'уролог', 'кардиолог', 'терапевт', 'невролог', 'нейрохирург', 'эндокринолог', 'ревматолог', 'пульмонолог', 'инфекционист', 'гематолог', 'гастроэнтеролог', 'офтальмолог', 'отоларинголог', 'оториноларинголог', 'педиатр', 'косметолог', 'пластическ', 'челюстно-лицев', 'травматолог', 'хирург', 'рефлексотерапевт', 'фтизиатр'];
+const at = (text: string, stem: string) => text.search(new RegExp(`(^|[^а-яё])${stem}`));
 /** «Первичный приём…» everywhere; the new dental price list says «Консультация…» instead. */
 export const isVisitItem = (name: string, deptId: string) => /первичн/i.test(name) || (['stomatologiya', 'ortodonticheskaya-klinika'].includes(deptId) && /^консультац/i.test(name));
-const firstVisitItems = departments.flatMap((dep) =>
-  dep.prices.flatMap((pl) => pl.sections.flatMap((s) => s.items.filter((i) => i.price && isVisitItem(i.name, dep.id)).map((i) => ({ ...i, dept: dep.id })))),
+const INITIALS = /[А-ЯЁ]\.\s?[А-ЯЁ]\./;
+/** Paid visits: first visits, and the lines that name a doctor («Прием … Аренковой Л.Б.»). Promotional prices are not the price of the visit. */
+const visitItems = departments.flatMap((dep) =>
+  dep.prices.flatMap((pl) => pl.sections.flatMap((s) => s.items
+    .filter((i) => i.price && !i.promo && !/повторн/i.test(i.name) && (isVisitItem(i.name, dep.id) || (INITIALS.test(i.name) && /при[её]м|консультац/i.test(i.name))))
+    .map((i) => ({ ...i, dept: dep.id, kids: dep.id === 'imagekroha' || /детск|педиатр/i.test(i.name) })))),
 );
 
-/** Prices of a visit the clinic named for a doctor by hand (29.12.2026); the price list has no line for them. */
-const VISIT_PRICE: Record<string, number> = {
+/** Prices of a visit the clinic named for a doctor by hand; the price list has no line for them. Null: the price list has no visit for this specialist. */
+const VISIT_PRICE: Record<string, number | null> = {
+  // 29.12.2026
   'vizgalova-valentina-vladimirovna': 1700,
   'vinokurova-kristina-vyacheslavovna': 1700,
   'makarycheva-darya-aleksandrovna': 1700,
+  // The clinic's «Акции» page: «Консультация врача терапевта (Седова Е.В.)»
+  'sedova-ekaterina-valerevna': 1700,
+  // Not a physician, so «врача-косметолога» is not her line; and a rehabilitation doctor the price list does not name.
+  'pervushkina-viktoriya-eduardovna': null,
+  'kuznetsov-ivan-ivanovich': null,
 };
 
-/** Price of the first visit to this doctor: named by the clinic, else from its price lists (by surname, then by specialty). */
+/** The line names this very doctor: the surname and both initials («Киселевой А.А.» is not Киселева Вита Владимировна). */
+function isPersonal(d: Doctor, line: string) {
+  const w = d.name.replace(/\(.*?\)/g, ' ').split(/\s+/).filter(Boolean);
+  return w.some((surname, k) => {
+    const [first, second] = w.filter((_, j) => j !== k);
+    return !!second && new RegExp(`(^|[^а-яё])${surname.slice(0, Math.max(4, surname.length - 2))}[а-яё]*\\s+${first[0]}\\.\\s?${second[0]}\\.`, 'i').test(line);
+  });
+}
+/** Whose price to show: children's when the doctor sees only children or their first specialty is a children's one, else adults'. */
+const kidsPrice = (d: Doctor) => (d.departments.length > 0 && d.departments.every((x) => x === 'imagekroha')) || (/детск|педиатр/i.test(d.role.split(',')[0]) && !/взросл/i.test(d.role));
+
+/** Price of the first visit to this doctor: named by the clinic, else from its price lists (the doctor's own line, then the specialty). */
 export function firstVisitPrice(d: Doctor): number | null {
-  if (VISIT_PRICE[d.id]) return VISIT_PRICE[d.id];
-  const surname = d.name.split(' ')[0];
-  const stem = surname.slice(0, Math.max(4, surname.length - 2));
-  const personal = firstVisitItems.find((i) => new RegExp(`(^|[^а-яё])${stem}`, 'i').test(i.name));
-  if (personal) return personal.price;
-  const role = d.role.toLowerCase();
-  const spec = SPEC_STEMS.find((s) => role.includes(s));
+  if (d.id in VISIT_PRICE) return VISIT_PRICE[d.id];
+  const kids = kidsPrice(d);
+  const personal = visitItems.filter((i) => isPersonal(d, i.name));
+  if (personal.length) return (personal.find((i) => i.kids === kids) ?? personal[0]).price;
+  const role = d.role.toLowerCase().replace(/\s+[-–—]\s+/g, '-');
+  const spec = COMBINED.find((s) => at(role, s) >= 0) ?? SPEC_STEMS.filter((s) => at(role, s) >= 0).toSorted((a, b) => at(role, a) - at(role, b))[0];
   if (!spec) return null;
-  const kids = isKidsDoctor(d);
-  const pool = firstVisitItems.filter((i) => i.name.toLowerCase().includes(spec) && !/[А-ЯЁ]\.[А-ЯЁ]\./.test(i.name) && /детск/i.test(i.name) === kids);
+  const stem = IN_PRICE[spec] ?? spec;
+  const pool = visitItems.filter((i) => at(i.name.toLowerCase(), stem) >= 0 && !INITIALS.test(i.name) && i.kids === kids);
   const own = pool.filter((i) => d.departments.includes(i.dept));
   const list = own.length ? own : pool;
-  const degree = !!d.degree;
-  const pick = list.find((i) => /кмн|к\.м\.н/i.test(i.name) === degree) ?? list[0];
+  const pick = list.find((i) => /кмн|к\.м\.н/i.test(i.name) === !!d.degree) ?? list[0];
   return pick?.price ?? null;
 }
 

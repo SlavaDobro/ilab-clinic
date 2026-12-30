@@ -6,7 +6,7 @@ import Layout from '../site/Layout.astro';
 import ReviewsBoard from '../site/ReviewsBoard.svelte';
 import { pageHref, doctorHref, groupsOf, initials } from '../site/data';
 import { doctors, groups, doctorPhoto } from '../lib/data';
-import { reviews, formatDate, ratingText, reviewsWord, CLINIC_RATING } from '../lib/reviews';
+import { reviews, formatDate, ratingText, reviewsWord, ratingsWord, YANDEX } from '../lib/reviews';
 
 const byId = new Map(doctors.map((d) => [d.id, d]));
 const photos = new Map<string, string | null>();
@@ -23,8 +23,6 @@ const list = reviews.map((r) => {
     doctor: d ? { id: d.id, name: d.name, href: doctorHref(d.id), photo: photos.get(d.id) ?? null, initials: initials(d.name), groups: groupsOf(d) } : null,
   };
 });
-// Яндекс Карты, Казанское шоссе, 7 к1. The widget draws the live number itself; this text is for those who cannot load it.
-const YANDEX = { rating: 5.0, ratings: 2928, checked: '22 декабря 2026', widget: 'https://yandex.ru/maps-reviews-widget/1652043740?comments' };
 ---
 <Layout page="reviews" title="Отзывы о клинике ИмиджЛаб и её врачах" description="Отзывы пациентов о врачах клиники ИмиджЛаб в Нижнем Новгороде и рейтинг клиники на Яндекс Картах. Можно выбрать направление и врача.">
   <nav class="c-crumbs c-wrap" aria-label="Вы здесь">
@@ -43,12 +41,11 @@ const YANDEX = { rating: 5.0, ratings: 2928, checked: '22 декабря 2026', 
         <div class="rv-score">
           <p class="rv-score__num"><b>{ratingText(YANDEX.rating)}</b><span>из 5</span></p>
           <span class="c-stars" style={`--v:${YANDEX.rating / 5}`} aria-hidden="true"></span>
-          <p>На Яндекс Картах, {YANDEX.ratings.toLocaleString('ru-RU')} оценок. Казанское шоссе, 7 к1, на {YANDEX.checked}.</p>
+          <p>На Яндекс Картах, {YANDEX.ratings.toLocaleString('ru-RU')} {ratingsWord(YANDEX.ratings)}. Казанское шоссе, 7 к1, на {YANDEX.checked}.</p>
         </div>
         <div class="rv-score">
-          <p class="rv-score__num"><b>{ratingText(CLINIC_RATING)}</b><span>из 5</span></p>
-          <span class="c-stars" style={`--v:${CLINIC_RATING / 5}`} aria-hidden="true"></span>
-          <p>На сайте клиники, {reviews.length} {reviewsWord(reviews.length)}.</p>
+          <p class="rv-score__num"><b>{reviews.length}</b><span>{reviewsWord(reviews.length)}</span></p>
+          <p>Оставили пациенты на сайте клиники. Можно выбрать направление и врача.</p>
         </div>
       </div>
       <iframe class="rv-ya" src={YANDEX.widget} title="Отзывы о клинике на Яндекс Картах" loading="lazy"></iframe>
@@ -68,7 +65,7 @@ const YANDEX = { rating: 5.0, ratings: 2928, checked: '22 декабря 2026', 
   .rv-score { display: grid; align-content: center; justify-items: start; gap: 8px; padding: clamp(20px, 2.4vw, 32px); border-radius: var(--c-r-card); background: var(--c-surface); }
   .rv-score:first-child { background: var(--c-brand-soft); color: var(--c-deep); }
   .rv-score p { margin: 0; max-width: 36ch; font-size: 0.9375rem; line-height: 1.45; color: var(--c-ink); }
-  .rv-score .rv-score__num { display: flex; align-items: baseline; gap: 10px; line-height: 1; color: inherit; }
+  .rv-score .rv-score__num { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; line-height: 1; color: inherit; }
   .rv-score__num b { font-size: clamp(3rem, 2.4rem + 2vw, 4.25rem); font-weight: 700; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
   .rv-score__num span { font-size: 1.125rem; font-weight: 600; }
   .rv-score .c-stars { --size: 20px; }

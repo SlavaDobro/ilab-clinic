@@ -112,7 +112,7 @@
 
   type F = { service?: string; who: Who; group: string; address: string; day: string; spec?: Spec; text?: string; gender?: 'f' | 'm'; part?: Part; exp?: number; price?: PriceF; rated?: boolean; degree?: boolean };
   const partOf = (t: string): Part => { const h = Number(t.slice(0, 2)); return h < 12 ? 'morning' : h < 17 ? 'day' : 'evening'; };
-  const years = (d: CDoc) => (d.since ? 2026 - d.since : 0);
+  const years = (d: CDoc) => (d.since ? new Date().getFullYear() - d.since : 0);
   function apply(f: F, list = doctors) {
     const words = f.text ? f.text.split(' ') : [];
     return list.filter((d) => {

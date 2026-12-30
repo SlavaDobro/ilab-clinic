@@ -20,7 +20,6 @@ const docs = scanDoctors(await compactDoctors(360), 4);
 const tables = priceTables();
 
 const plural = (n: number, [one, few, many]: [string, string, string]) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many; };
-const studiesWord = (n: number) => plural(n, ['исследование', 'исследования', 'исследований']);
 const posWord = (n: number) => plural(n, ['позиция', 'позиции', 'позиций']);
 const telOf =(p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
 ---
@@ -54,7 +53,7 @@ const telOf =(p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
     <div class="c-wrap cs-split">
       <div class="cs-split__ask">
         <h2 id="cs-uzi-t" class="c-h2">УЗИ</h2>
-        <p class="c-muted">{uziAll.length} {studiesWord(uziAll.length)}: органы, сердце, сосуды, беременность, суставы. От <b class="c-num">{rub(minPrice(uziAll))}</b>.</p>
+        <p class="c-muted">Более 30 видов исследований: органы, сердце, сосуды, беременность, суставы. От <b class="c-num">{rub(minPrice(uziAll))}</b>.</p>
         <p class="c-small c-muted">{NOTE_PRICES}</p>
         <a class="c-btn c-btn--primary" href={PHONE_HREF}>Записаться на УЗИ</a>
       </div>

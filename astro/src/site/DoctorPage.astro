@@ -23,7 +23,7 @@ const role = roleLine(doctor);
 const specs = specList(role);
 const addrs = doctor.addresses.map((a) => addressById.get(a)!).filter(Boolean);
 const since = doctorSince(doctor);
-const exp = since ? 2026 - since : null;
+const exp = since ? new Date().getFullYear() - since : null;
 const visit = cVisitPrice(doctor);
 const rating = ratingFor(doctor.id);
 const all = reviewsFor(doctor.id);
@@ -75,14 +75,14 @@ const sections = [
       </div>
       <div class="cdp-intro">
         <h1 class="cdp-name">{doctor.name}</h1>
-        <a class="cdp-rate" href={rating ? '#reviews' : pageHref('reviews')}><span class="c-star" aria-hidden="true">★</span> <b>{ratingText(rating ? rating.avg : CLINIC_RATING)}</b><span class="c-sr"> из 5,</span> <span>{rating ? `${rating.count} ${reviewsWord(rating.count)}` : 'рейтинг клиники'}</span></a>
+        <a class="cdp-rate" href={rating ? '#reviews' : pageHref('reviews')}><span class="c-star" aria-hidden="true">★</span> <b>{ratingText(rating ? rating.avg : CLINIC_RATING)}</b><span class="c-sr"> из 5,</span> <span>{rating ? `рейтинг врача, ${rating.count} ${reviewsWord(rating.count)}` : 'рейтинг клиники'}</span></a>
         {specs.length > 0 && (
           <ul class="cdp-specs" aria-label="Специальности">
             {specs.map((s, i) => <li class:list={[i === 0 && 'is-main']}>{s}</li>)}
           </ul>
         )}
         <dl class="cdp-keys">
-          {exp && <div><dt>Опыт</dt><dd>{exp} {yearsWord(exp)}</dd></div>}
+          {!!exp && <div><dt>Стаж</dt><dd data-since={since}>{exp} {yearsWord(exp)}</dd></div>}
           {doctor.degree && <div><dt>Степень</dt><dd>{doctor.degree.replace(/ медицинских наук/i, ' мед. наук')}</dd></div>}
         </dl>
         <div class="cdp-act">
@@ -192,6 +192,15 @@ const sections = [
     </section>
   )}
 </Layout>
+
+<script>
+  // The page is built once and read for years: the experience is counted again in the browser, so it grows on 1 January by itself.
+  import { plural } from './prices-search';
+  for (const el of document.querySelectorAll<HTMLElement>('[data-since]')) {
+    const n = new Date().getFullYear() - Number(el.dataset.since);
+    if (n > 0) el.textContent = `${n} ${plural(n, 'год', 'года', 'лет')}`;
+  }
+</script>
 
 <style>
   .cdp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: clamp(16px, 2vw, 28px); }

@@ -20,6 +20,9 @@ const byDoctor = new Map<string, Review[]>();
 const average = (list: Review[]) => Math.round((list.reduce((s, r) => s + r.rating, 0) / list.length) * 10) / 10;
 /** Average over all reviews on the clinic's site. */
 export const CLINIC_RATING = average(reviews);
+/** The clinic on Яндекс Карты (Казанское шоссе, 7 к1). The widget draws the live numbers itself; these are for the text beside it. */
+export const YANDEX = { rating: 5.0, ratings: 2933, checked: '30 декабря 2026', widget: 'https://yandex.ru/maps-reviews-widget/1652043740?comments', reviews: 'https://yandex.ru/maps/org/imidzhlab/1652043740/reviews' };
+export const ratingsWord = (n: number) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? 'оценка' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'оценки' : 'оценок'; };
 export const reviewsFor = (id: string) => byDoctor.get(id) ?? [];
 /** The doctor's own rating; null when nobody has written about them yet (the page then shows the clinic's rating, named so). */
 export function ratingFor(id: string): { avg: number; count: number } | null {

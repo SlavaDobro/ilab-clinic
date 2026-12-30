@@ -15,7 +15,7 @@
   const rub = (n: number) => n.toLocaleString('ru-RU') + ' ₽'; // toLocaleString: the WordPress copy of this card (PHP) knows it
   const ADDR: Record<string, string> = { kazanskoe: 'Казанское ш., 7 к1', novaya: 'Новая, 28', 'kazanskoe-9': 'Казанское ш., 9', varvarskaya: 'Варварская, 13', dolgopolova: 'Долгополова, 17/38', piskunova: 'Пискунова, 21/2' };
 
-  const exp = $derived(d.since ? 2026 - d.since : 0);
+  const exp = $derived(d.since ? new Date().getFullYear() - d.since : 0);
   const spec = $derived(d.specs[0] ?? d.role);
   const more = $derived(d.specs.slice(1));
   // Surname on its own line, given names under it: every card gets the same two-line name.
@@ -31,7 +31,7 @@
   <div class="dc-top">
     {#if d.rating}
       <a class="dc-rate" href={d.reviewsHref ?? `${reviewsUrl}?doctor=${d.id}`}>
-        <span class="dc-star" aria-hidden="true">★</span><b>{fmt(d.rating.avg)}</b><span class="c-sr"> из 5,</span>
+        <span class="dc-star" aria-hidden="true">★</span><b>{fmt(d.rating.avg)}</b><span class="c-sr"> из 5, рейтинг врача,</span>
         <span class="dc-rate__n">{d.rating.count} {plural(d.rating.count, 'отзыв', 'отзыва', 'отзывов')}</span>
       </a>
     {:else if d.clinicRating}
