@@ -17,7 +17,7 @@
   const mark = (n) => n.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const rub = (n) => n.toLocaleString('ru-RU') + ' ₽';
   const DEGREE = { kmn: 'Кандидат мед. наук', dmn: 'Доктор мед. наук' };
-  const exp = $derived(doc.since ? 2026 - doc.since : 0);
+  const exp = $derived(doc.since ? new Date().getFullYear() - doc.since : 0);
 
   // The week in the head: a column per day, the bar shows the hours on the clinic's day (every doctor works between 8:00 and 20:00).
   const OPEN = 8 * 60, CLOSE = 20 * 60;
@@ -58,7 +58,7 @@
       <div class="cdp-intro">
         <h1 class="cdp-name">{doc.name}</h1>
         {#if doc.rating || doc.clinicRating}
-          <a class="cdp-rate" href={doc.rating && doc.reviews.length ? '#reviews' : L.reviews}><span class="c-star" aria-hidden="true">★</span> <b>{mark(doc.rating ? doc.rating.avg : doc.clinicRating)}</b><span class="c-sr">{' '}из 5,</span> <span>{doc.rating ? `${doc.rating.count} ${reviewsWord(doc.rating.count)}` : 'рейтинг клиники'}</span></a>
+          <a class="cdp-rate" href={doc.rating && doc.reviews.length ? '#reviews' : L.reviews}><span class="c-star" aria-hidden="true">★</span> <b>{mark(doc.rating ? doc.rating.avg : doc.clinicRating)}</b><span class="c-sr">{' '}из 5,</span> <span>{doc.rating ? `рейтинг врача, ${doc.rating.count} ${reviewsWord(doc.rating.count)}` : 'рейтинг клиники'}</span></a>
         {/if}
         {#if doc.specs.length}
           <ul class="cdp-specs" aria-label="Специальности">
@@ -66,7 +66,7 @@
           </ul>
         {/if}
         <dl class="cdp-keys">
-          {#if exp}<div><dt>Опыт</dt><dd>{exp} {plural(exp, 'год', 'года', 'лет')}</dd></div>{/if}
+          {#if exp > 0}<div><dt>Стаж</dt><dd>{exp} {plural(exp, 'год', 'года', 'лет')}</dd></div>{/if}
           {#if doc.degree}<div><dt>Степень</dt><dd>{DEGREE[doc.degree]}</dd></div>{/if}
         </dl>
         <div class="cdp-act">

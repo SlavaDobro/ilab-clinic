@@ -691,7 +691,7 @@ return (BB_JS::str(BB_JS::call($n__4, 'toLocaleString', ['ru-RU'])) . ' ₽');
 };
 $ADDR = ['kazanskoe' => 'Казанское ш., 7 к1', 'novaya' => 'Новая, 28', 'kazanskoe-9' => 'Казанское ш., 9', 'varvarskaya' => 'Варварская, 13', 'dolgopolova' => 'Долгополова, 17/38', 'piskunova' => 'Пискунова, 21/2'];
 $exp = BB_S::derived(function () use (&$d__1) {
-return (BB_JS::t(BB_JS::get($d__1, 'since')) ? (BB_JS::num(2026) - BB_JS::num(BB_JS::get($d__1, 'since'))) : 0);
+return (BB_JS::t(BB_JS::get($d__1, 'since')) ? (BB_JS::num(BB_JS::call(new BB_JSDate(), 'getFullYear', [])) - BB_JS::num(BB_JS::get($d__1, 'since'))) : 0);
 });
 $spec = BB_S::derived(function () use (&$d__1) {
 return (BB_JS::get(BB_JS::get($d__1, 'specs'), 0) ?? BB_JS::get($d__1, 'role'));
@@ -713,7 +713,7 @@ $__renderer2__4->push(('<!--[-1--><span class="dc-initials svelte-11umn5n" aria-
 }
 $__renderer2__4->push('<!--]--></div> <div class="dc-top svelte-11umn5n">');
 if (BB_JS::t(BB_JS::get($d__1, 'rating'))) {
-$__renderer2__4->push(('<!--[0--><a class="dc-rate svelte-11umn5n"' . BB_S::attr('href', (BB_JS::get($d__1, 'reviewsHref') ?? (BB_JS::str($reviewsUrl) . '?doctor=' . BB_JS::str(BB_JS::get($d__1, 'id'))))) . '><span class="dc-star svelte-11umn5n" aria-hidden="true">★</span><b class="svelte-11umn5n">' . BB_S::escape($fmt(BB_JS::get(BB_JS::get($d__1, 'rating'), 'avg'))) . '</b><span class="c-sr">из 5,</span> <span class="dc-rate__n svelte-11umn5n">' . BB_S::escape(BB_JS::get(BB_JS::get($d__1, 'rating'), 'count')) . ' ' . BB_S::escape($plural2(BB_JS::get(BB_JS::get($d__1, 'rating'), 'count'), 'отзыв', 'отзыва', 'отзывов')) . '</span></a>'));
+$__renderer2__4->push(('<!--[0--><a class="dc-rate svelte-11umn5n"' . BB_S::attr('href', (BB_JS::get($d__1, 'reviewsHref') ?? (BB_JS::str($reviewsUrl) . '?doctor=' . BB_JS::str(BB_JS::get($d__1, 'id'))))) . '><span class="dc-star svelte-11umn5n" aria-hidden="true">★</span><b class="svelte-11umn5n">' . BB_S::escape($fmt(BB_JS::get(BB_JS::get($d__1, 'rating'), 'avg'))) . '</b><span class="c-sr">из 5, рейтинг врача,</span> <span class="dc-rate__n svelte-11umn5n">' . BB_S::escape(BB_JS::get(BB_JS::get($d__1, 'rating'), 'count')) . ' ' . BB_S::escape($plural2(BB_JS::get(BB_JS::get($d__1, 'rating'), 'count'), 'отзыв', 'отзыва', 'отзывов')) . '</span></a>'));
 } else if (BB_JS::t(BB_JS::get($d__1, 'clinicRating'))) {
 $__renderer2__4->push(('<!--[1--><a class="dc-rate dc-rate--clinic svelte-11umn5n"' . BB_S::attr('href', $reviewsUrl) . '><span class="dc-star svelte-11umn5n" aria-hidden="true">★</span><b class="svelte-11umn5n">' . BB_S::escape($fmt(BB_JS::get($d__1, 'clinicRating'))) . '</b><span class="c-sr">из 5,</span> <span class="dc-rate__n svelte-11umn5n">рейтинг клиники</span></a>'));
 } else {
@@ -1221,7 +1221,7 @@ $h__1 = BB_JS::g_number(BB_JS::call($t__8, 'slice', [0, 2]));
 return ((($h__1 < 12)) ? 'morning' : ((($h__1 < 17)) ? 'day' : 'evening'));
 };
 $years = function ($d__6 = null) {
-return (BB_JS::t(BB_JS::get($d__6, 'since')) ? (BB_JS::num(2026) - BB_JS::num(BB_JS::get($d__6, 'since'))) : 0);
+return (BB_JS::t(BB_JS::get($d__6, 'since')) ? (BB_JS::num(BB_JS::call(new BB_JSDate(), 'getFullYear', [])) - BB_JS::num(BB_JS::get($d__6, 'since'))) : 0);
 };
 $current = BB_S::derived(function () use (&$manual, &$who, &$group, &$address, &$day, &$spec__2, &$parsed) {
 return ['service' => BB_JS::get($manual, 'service'), 'who' => $who(), 'group' => $group(), 'address' => $address(), 'day' => $day(), 'spec' => $spec__2(), 'text' => BB_JS::get($parsed(), 'text'), 'gender' => BB_JS::get($manual, 'gender'), 'part' => BB_JS::get($manual, 'part'), 'exp' => BB_JS::get($manual, 'exp'), 'price' => BB_JS::get($manual, 'price'), 'rated' => BB_JS::get($manual, 'rated'), 'degree' => BB_JS::get($manual, 'degree')];
@@ -1701,7 +1701,7 @@ return (BB_JS::str(BB_JS::call($n__14, 'toLocaleString', ['ru-RU'])) . ' ₽');
 };
 $DEGREE = ['kmn' => 'Кандидат мед. наук', 'dmn' => 'Доктор мед. наук'];
 $exp__1 = BB_S::derived(function () use (&$doc__1) {
-return (BB_JS::t(BB_JS::get($doc__1, 'since')) ? (BB_JS::num(2026) - BB_JS::num(BB_JS::get($doc__1, 'since'))) : 0);
+return (BB_JS::t(BB_JS::get($doc__1, 'since')) ? (BB_JS::num(BB_JS::call(new BB_JSDate(), 'getFullYear', [])) - BB_JS::num(BB_JS::get($doc__1, 'since'))) : 0);
 });
 $OPEN = (BB_JS::num(8) * BB_JS::num(60));
 $CLOSE = (BB_JS::num(20) * BB_JS::num(60));
@@ -1744,7 +1744,7 @@ $__renderer3__4->push(('<!--[-1--><span class="c-initials">' . BB_S::escape(BB_J
 }
 $__renderer3__4->push(('<!--]--></div> <div class="cdp-intro svelte-cb48za"><h1 class="cdp-name svelte-cb48za">' . BB_S::escape(BB_JS::get($doc__1, 'name')) . '</h1> '));
 if ((BB_JS::t(BB_JS::get($doc__1, 'rating')) || BB_JS::t(BB_JS::get($doc__1, 'clinicRating')))) {
-$__renderer3__4->push(('<!--[0--><a class="cdp-rate svelte-cb48za"' . BB_S::attr('href', ((BB_JS::t(BB_JS::get($doc__1, 'rating')) && BB_JS::t(BB_JS::get(BB_JS::get($doc__1, 'reviews'), 'length'))) ? '#reviews' : BB_JS::get($L__3(), 'reviews'))) . '><span class="c-star svelte-cb48za" aria-hidden="true">★</span> <b class="svelte-cb48za">' . BB_S::escape($mark((BB_JS::t(BB_JS::get($doc__1, 'rating')) ? BB_JS::get(BB_JS::get($doc__1, 'rating'), 'avg') : BB_JS::get($doc__1, 'clinicRating')))) . '</b><span class="c-sr svelte-cb48za"> из 5,</span> <span class="svelte-cb48za">' . BB_S::escape((BB_JS::t(BB_JS::get($doc__1, 'rating')) ? (BB_JS::str(BB_JS::get(BB_JS::get($doc__1, 'rating'), 'count')) . ' ' . BB_JS::str($reviewsWord(BB_JS::get(BB_JS::get($doc__1, 'rating'), 'count')))) : 'рейтинг клиники')) . '</span></a>'));
+$__renderer3__4->push(('<!--[0--><a class="cdp-rate svelte-cb48za"' . BB_S::attr('href', ((BB_JS::t(BB_JS::get($doc__1, 'rating')) && BB_JS::t(BB_JS::get(BB_JS::get($doc__1, 'reviews'), 'length'))) ? '#reviews' : BB_JS::get($L__3(), 'reviews'))) . '><span class="c-star svelte-cb48za" aria-hidden="true">★</span> <b class="svelte-cb48za">' . BB_S::escape($mark((BB_JS::t(BB_JS::get($doc__1, 'rating')) ? BB_JS::get(BB_JS::get($doc__1, 'rating'), 'avg') : BB_JS::get($doc__1, 'clinicRating')))) . '</b><span class="c-sr svelte-cb48za"> из 5,</span> <span class="svelte-cb48za">' . BB_S::escape((BB_JS::t(BB_JS::get($doc__1, 'rating')) ? ('рейтинг врача, ' . BB_JS::str(BB_JS::get(BB_JS::get($doc__1, 'rating'), 'count')) . ' ' . BB_JS::str($reviewsWord(BB_JS::get(BB_JS::get($doc__1, 'rating'), 'count')))) : 'рейтинг клиники')) . '</span></a>'));
 } else {
 $__renderer3__4->push('<!--[-1-->');
 }
@@ -1761,8 +1761,8 @@ $__renderer3__4->push('<!--]--></ul>');
 $__renderer3__4->push('<!--[-1-->');
 }
 $__renderer3__4->push('<!--]--> <dl class="cdp-keys svelte-cb48za">');
-if (BB_JS::t($exp__1())) {
-$__renderer3__4->push(('<!--[0--><div><dt class="svelte-cb48za">Опыт</dt><dd class="svelte-cb48za">' . BB_S::escape($exp__1()) . ' ' . BB_S::escape($plural2__2($exp__1(), 'год', 'года', 'лет')) . '</dd></div>'));
+if ((($exp__1() > 0))) {
+$__renderer3__4->push(('<!--[0--><div><dt class="svelte-cb48za">Стаж</dt><dd class="svelte-cb48za">' . BB_S::escape($exp__1()) . ' ' . BB_S::escape($plural2__2($exp__1(), 'год', 'года', 'лет')) . '</dd></div>'));
 } else {
 $__renderer3__4->push('<!--[-1-->');
 }
@@ -2208,7 +2208,7 @@ $__renderer3__5->push(('<tr class="svelte-y38kao"><th scope="row" class="svelte-
 }
 $__renderer3__5->push('<!--]--></tbody></table></div></div></div></section> ');
 if (BB_JS::t(BB_JS::get($uzi(), 'length'))) {
-$__renderer3__5->push(('<!--[0--><section class="cs-sec svelte-y38kao" id="uzi" aria-labelledby="cs-uzi-t"><div class="c-wrap cs-split svelte-y38kao"><div class="cs-split__ask svelte-y38kao"><h2 id="cs-uzi-t" class="c-h2">' . BB_S::escape(BB_JS::get(BB_JS::get($d__17, 'uzi'), 'title')) . '</h2> <p class="c-muted svelte-y38kao">' . BB_S::escape(BB_JS::get($uzi(), 'length')) . ' ' . BB_S::escape($plural2__3(BB_JS::get($uzi(), 'length'), 'исследование', 'исследования', 'исследований')) . ': ' . BB_S::escape(BB_JS::get(BB_JS::get($d__17, 'uzi'), 'text')) . '. От <b class="c-num">' . BB_S::escape($rub2__4($lowest($uzi()))) . '</b>.</p> '));
+$__renderer3__5->push(('<!--[0--><section class="cs-sec svelte-y38kao" id="uzi" aria-labelledby="cs-uzi-t"><div class="c-wrap cs-split svelte-y38kao"><div class="cs-split__ask svelte-y38kao"><h2 id="cs-uzi-t" class="c-h2">' . BB_S::escape(BB_JS::get(BB_JS::get($d__17, 'uzi'), 'title')) . '</h2> <p class="c-muted svelte-y38kao">' . BB_S::escape((BB_JS::t(BB_JS::get(BB_JS::get($d__17, 'uzi'), 'count')) ? BB_JS::get(BB_JS::get($d__17, 'uzi'), 'count') : (BB_JS::str(BB_JS::get($uzi(), 'length')) . ' ' . BB_JS::str($plural2__3(BB_JS::get($uzi(), 'length'), 'исследование', 'исследования', 'исследований'))))) . ': ' . BB_S::escape(BB_JS::get(BB_JS::get($d__17, 'uzi'), 'text')) . '. От <b class="c-num">' . BB_S::escape($rub2__4($lowest($uzi()))) . '</b>.</p> '));
 if (BB_JS::t(BB_JS::get(BB_JS::get($d__17, 'uzi'), 'note'))) {
 $__renderer3__5->push(('<!--[0--><p class="c-small c-muted svelte-y38kao">' . BB_S::escape(BB_JS::get(BB_JS::get($d__17, 'uzi'), 'note')) . '</p>'));
 } else {

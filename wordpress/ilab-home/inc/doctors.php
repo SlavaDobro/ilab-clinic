@@ -73,7 +73,7 @@ function ilh_card( $doc, $now ) {
 		$common  = array(
 			'pages'   => ilh_shown( 'doctor' ),
 			'reviews' => $content['links']['reviews'],
-			'avg'     => $content['reviews']['avg'],
+			'avg'     => $content['reviews']['site'],
 			// Addresses added or renamed in the admin: the card has short names of the site's own ones only.
 			'names'   => array_diff_assoc( array_column( $content['addresses'], 'title', 'id' ), array_column( ilh_seed()['addresses'], 'title', 'id' ) ),
 		);
@@ -155,7 +155,7 @@ function ilh_doctor_page( $id ) {
 	foreach ( (array) $doc['reviews'] as $r ) {
 		$list[] = array( 'name' => (string) $r['name'], 'date' => (string) $r['date'], 'dateText' => ilh_date_text( $r['date'] ), 'rating' => (int) $r['rating'], 'text' => (string) $r['text'] );
 	}
-	$avg = ilh_content()['reviews']['avg'];
+	$avg = ilh_content()['reviews']['site'];
 	return ilh_public(
 		array(
 			'id'            => $doc['id'],

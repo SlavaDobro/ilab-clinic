@@ -24,10 +24,16 @@ function ilh_seed() {
 	return ilh_data_file( 'seed' );
 }
 
-/** The blocks edited in the admin. */
+/** The blocks edited in the admin. A block saved by an earlier version lacks the fields added since: they come from the seed. */
 function ilh_saved() {
 	$saved = get_option( 'ilab_home_content' );
-	return is_array( $saved ) ? array_intersect_key( $saved, ilh_seed() ) : array();
+	$saved = is_array( $saved ) ? array_intersect_key( $saved, ilh_seed() ) : array();
+	foreach ( $saved as $k => $v ) {
+		if ( is_array( $v ) && $v && ! array_is_list( $v ) ) {
+			$saved[ $k ] = array_merge( ilh_seed()[ $k ], $v );
+		}
+	}
+	return $saved;
 }
 
 /** The content as the pages show it: edited blocks over the seed, with the values computed from others. */
@@ -198,6 +204,7 @@ function ilh_derive( $d ) {
 	unset( $s );
 	$d['phoneHref']          = 'tel:' . preg_replace( '/[^+\d]/', '', $d['phone'] );
 	$d['reviews']['avg']     = ilh_float( $d['reviews']['avg'] ?? 0 );
+	$d['reviews']['site']    = ilh_float( $d['reviews']['site'] ?? 0 );
 	$d['reviews']['avgText'] = number_format( $d['reviews']['avg'], 1, ',', '' );
 	foreach ( $d['reviews']['quotes'] as &$q ) {
 		$q['rating']   = max( 1, min( 5, (int) ( $q['rating'] ?? 5 ) ) );

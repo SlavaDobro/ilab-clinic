@@ -1,6 +1,6 @@
 <script lang="ts">
   // Doctor card, one for the catalogue, the home page, departments and «Похожие врачи».
-  // Portrait on top with nothing over it. Below: rating and little tags (детский врач, учёная степень), name, specialty, the two figures
+  // Portrait on top with nothing over it. Below: the doctor's own rating as a bare figure (nothing for a doctor without reviews) and little tags (детский врач, учёная степень), name, specialty, the two figures
   // a patient compares between cards (стаж, приём), the address and «Записаться».
   // The whole card opens the doctor page (stretched name link); reviews and «Записаться» stay separate targets.
   import type { CDoc } from './data';
@@ -31,14 +31,7 @@
   <div class="dc-top">
     {#if d.rating}
       <a class="dc-rate" href={d.reviewsHref ?? `${reviewsUrl}?doctor=${d.id}`}>
-        <span class="dc-star" aria-hidden="true">★</span><b>{fmt(d.rating.avg)}</b><span class="c-sr"> из 5, рейтинг врача,</span>
-        <span class="dc-rate__n">{d.rating.count} {plural(d.rating.count, 'отзыв', 'отзыва', 'отзывов')}</span>
-      </a>
-    {:else if d.clinicRating}
-      <!-- Nobody has written about this doctor yet: the clinic's own rating, and it says so. -->
-      <a class="dc-rate dc-rate--clinic" href={reviewsUrl}>
-        <span class="dc-star" aria-hidden="true">★</span><b>{fmt(d.clinicRating)}</b><span class="c-sr"> из 5,</span>
-        <span class="dc-rate__n">рейтинг клиники</span>
+        <span class="dc-star" aria-hidden="true">★</span><b>{fmt(d.rating.avg)}</b><span class="c-sr"> из 5, рейтинг врача, {d.rating.count} {plural(d.rating.count, 'отзыв', 'отзыва', 'отзывов')}</span>
       </a>
     {/if}
     {#if d.kids}<span class="dc-tag dc-tag--kids">Детский врач</span>{/if}
@@ -84,12 +77,12 @@
   .dc-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
   .dc-initials { font-size: clamp(2rem, 14cqw, 3rem); font-weight: 600; letter-spacing: -0.03em; color: var(--c-deep); }
 
-  .dc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-height: 32px; padding: 10px 8px 0; }
+  /* As tall with nothing in it as with a rating, so the names of a row stay level. */
+  .dc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-height: 38px; padding: 10px 8px 0; }
   .dc-tag { padding: 5px 9px; border-radius: 8px; background: var(--c-brand-soft); color: var(--c-deep); font-size: 0.75rem; font-weight: 600; line-height: 1.2; }
   .dc-tag--kids { background: var(--c-accent-soft); color: var(--c-accent-ink); }
   .dc-rate { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 5px; max-width: 100%; min-height: 28px; margin-inline-end: 4px; color: var(--c-ink); font-size: 0.875rem; line-height: 1.2; text-decoration: none; white-space: nowrap; }
   .dc-rate b { font-weight: 600; font-variant-numeric: tabular-nums; }
-  .dc-rate__n { color: var(--c-muted); overflow: hidden; text-overflow: ellipsis; }
   .dc-star { color: var(--c-accent); }
 
   .dc-body { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 4px; min-width: 0; padding: 6px 8px 14px; }
@@ -128,12 +121,12 @@
     .dc:hover { box-shadow: var(--c-shadow); }
     .dc:hover .dc-name a { color: var(--c-brand); }
     .dc-slot:hover { background: var(--c-brand); color: #fff; }
-    a.dc-rate:hover .dc-rate__n { color: var(--c-brand); text-decoration: underline; }
+    a.dc-rate:hover b { color: var(--c-brand); text-decoration: underline; }
   }
 
   /* Narrow cards (two in a row on a phone). */
   @container (max-width: 200px) {
-    .dc-top { gap: 2px 4px; padding: 8px 4px 0; } .dc-rate { font-size: 0.8125rem; gap: 4px; }
+    .dc-top { gap: 2px 4px; min-height: 36px; padding: 8px 4px 0; } .dc-rate { font-size: 0.8125rem; gap: 4px; }
     .dc-tag { padding: 4px 7px; font-size: 0.6875rem; }
     .dc-body { padding: 4px 4px 12px; gap: 2px; }
     .dc-name__s { font-size: 1.0625rem; } .dc-name__g { font-size: 0.875rem; } .dc-spec { font-size: 0.8125rem; }

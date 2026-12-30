@@ -68,7 +68,7 @@
       <div class="c-wrap cs-split">
         <div class="cs-split__ask">
           <h2 id="cs-uzi-t" class="c-h2">{d.uzi.title}</h2>
-          <p class="c-muted">{uzi.length} {plural(uzi.length, 'исследование', 'исследования', 'исследований')}: {d.uzi.text}. От <b class="c-num">{rub(lowest(uzi))}</b>.</p>
+          <p class="c-muted">{d.uzi.count ? d.uzi.count : `${uzi.length} ${plural(uzi.length, 'исследование', 'исследования', 'исследований')}`}: {d.uzi.text}. От <b class="c-num">{rub(lowest(uzi))}</b>.</p>
           {#if d.uzi.note}<p class="c-small c-muted">{d.uzi.note}</p>{/if}
           <a class="c-btn c-btn--primary" href={d.phoneHref}>{d.uzi.button}</a>
         </div>

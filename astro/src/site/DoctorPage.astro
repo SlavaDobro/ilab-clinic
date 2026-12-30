@@ -5,7 +5,7 @@
 // The booking block (#booking) is where the clinic's widget goes, each doctor has their own code: src/data/booking-widgets.json,
 //   "doctors": { "<doctor id>": "<widget html>" }. A doctor with a code shows the widget. Without one, "mode" decides:
 //   "demo" shows sample times (marked as a sample), anything else shows the phone and the link to the clinic's schedule.
-// A doctor without reviews shows the clinic's rating, named so; a rating is never made up for a person.
+// The rating under the name is a bare figure from the doctor's own reviews; without reviews there is none, a rating is never made up for a person.
 import { Image } from 'astro:assets';
 import Layout from './Layout.astro';
 import CBooking from './CBooking.svelte';
@@ -14,7 +14,7 @@ import { RESERVE, bookingHref, pageHref, deptHref, yearsWord, topicCounts, initi
 import { doctorById, doctorPhoto, roleLine, deptName, addressById, doctorSince, rub } from '../lib/data';
 import { weekOf, isHours, short } from '../lib/schedule';
 import widgets from '../data/booking-widgets.json';
-import { reviewsFor, ratingFor, reviewsWord, ratingText, formatDate, CLINIC_RATING } from '../lib/reviews';
+import { reviewsFor, ratingFor, reviewsWord, ratingText, formatDate } from '../lib/reviews';
 
 interface Props { id: string }
 const doctor = doctorById.get(Astro.props.id)!;
@@ -75,7 +75,7 @@ const sections = [
       </div>
       <div class="cdp-intro">
         <h1 class="cdp-name">{doctor.name}</h1>
-        <a class="cdp-rate" href={rating ? '#reviews' : pageHref('reviews')}><span class="c-star" aria-hidden="true">★</span> <b>{ratingText(rating ? rating.avg : CLINIC_RATING)}</b><span class="c-sr"> из 5,</span> <span>{rating ? `рейтинг врача, ${rating.count} ${reviewsWord(rating.count)}` : 'рейтинг клиники'}</span></a>
+        {rating && <a class="cdp-rate" href="#reviews"><span class="c-star" aria-hidden="true">★</span> <b>{ratingText(rating.avg)}</b><span class="c-sr"> из 5, рейтинг врача, {rating.count} {reviewsWord(rating.count)}</span></a>}
         {specs.length > 0 && (
           <ul class="cdp-specs" aria-label="Специальности">
             {specs.map((s, i) => <li class:list={[i === 0 && 'is-main']}>{s}</li>)}
@@ -223,8 +223,7 @@ const sections = [
   .cdp-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
   .cdp-photo :global(.c-initials) { font-size: 3.5rem; }
   .cdp-rate { display: inline-flex; align-items: center; justify-self: start; gap: 6px; min-height: 28px; color: var(--c-ink); text-decoration: none; font-size: 0.9375rem; }
-  .cdp-rate b { font-weight: 600; }
-  .cdp-rate span:last-child { color: var(--c-muted); text-decoration: underline; text-underline-offset: 0.2em; }
+  .cdp-rate b { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
   .cdp-intro { display: grid; gap: 16px; min-width: 0; }
   .cdp-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 4px; }
   .cdp-tel { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.125rem; font-weight: 600; color: var(--c-ink); text-decoration: none; }

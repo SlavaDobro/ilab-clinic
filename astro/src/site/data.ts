@@ -4,7 +4,7 @@ import { getImage } from 'astro:assets';
 import {
   doctors, analyses, deptById, addresses, groups, doctorPhoto, roleLine, doctorSince, firstVisitPrice, isKidsDoctor, type Doctor, isVisitItem } from '../lib/data';
 import { weekOf, nearest, type Week } from '../lib/schedule';
-import { ratingFor, CLINIC_RATING } from '../lib/reviews';
+import { ratingFor } from '../lib/reviews';
 import booking from '../data/booking.json';
 
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -77,8 +77,6 @@ export interface CDoc {
   today: number;
   /** Nearest free day (0 is today) with its times, and the times of the first three days. DEMO, see lib/schedule.ts. */
   at: number; times: string[]; near: string[][]; rating: { avg: number; count: number } | null;
-  /** The clinic's own average, shown (and named so) on the cards of doctors who have no reviews yet. */
-  clinicRating?: number;
   /** Where the rating leads, when it is not the common reviews page (WordPress: the reviews on the doctor's page). */
   reviewsHref?: string;
   /** Name of the first address, when it is not one the card knows (WordPress: addresses are edited there). */
@@ -102,7 +100,7 @@ export function compactDoctors(width = 360): Promise<CDoc[]> {
           return {
             id: d.id, name: d.name, role: roleLine(d), href: doctorHref(d.id), photo, initials: initials(d.name),
             groups: groupsOf(d), addresses: d.addresses, kids: isKidsDoctor(d), price: cVisitPrice(d), since: doctorSince(d),
-            week, ...nearest(d.id, week, Date.now()), rating: ratingFor(d.id), ...(ratingFor(d.id) ? {} : { clinicRating: CLINIC_RATING }),
+            week, ...nearest(d.id, week, Date.now()), rating: ratingFor(d.id),
             degree: /^доктор/i.test(d.degree) ? 'dmn' : /^кандидат/i.test(d.degree) ? 'kmn' : null, gender: genderOf(d.name), specs: specList(roleLine(d)),
           };
         }),

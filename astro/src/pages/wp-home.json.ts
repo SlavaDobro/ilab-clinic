@@ -10,7 +10,7 @@ import { priceTables, compareRows, uziGroups, scanDoctors, prep, always, NOTE_PR
 import { addresses } from '../lib/data';
 import { scanZones } from '../lib/featured';
 import { wpPage as page, wpDept as dept } from '../site/wp-links';
-import { reviews, ratingText, reviewsWord, formatDate } from '../lib/reviews';
+import { ratingText, ratingsWord, formatDate, YANDEX, CLINIC_RATING } from '../lib/reviews';
 
 export const GET: APIRoute = async () => {
   // Icons are assumed present here: wordpress/build.mjs stops with «missing picture» if one is not.
@@ -65,8 +65,8 @@ export const GET: APIRoute = async () => {
     homeDoctors: h.homeDocs.map((d) => d.id),
     cases: h.cases.map((c) => ({ ...c, deptHref: dept(c.deptHref.replace(/^.*\/|\.html$/g, '')) })),
     reviews: {
-      avg: h.avg, avgText: ratingText(h.avg), countText: `${reviews.length} ${reviewsWord(reviews.length)}`,
-      note: 'Средняя оценка по отзывам на сайте клиники.',
+      avg: YANDEX.rating, site: CLINIC_RATING, avgText: ratingText(YANDEX.rating), countText: `${YANDEX.ratings.toLocaleString('ru-RU')} ${ratingsWord(YANDEX.ratings)} на Яндекс Картах`,
+      note: `Казанское шоссе, 7 к1, на ${YANDEX.checked}. Тексты отзывов с сайта клиники.`,
       quotes: h.quotes.map((r) => {
         const doc = h.quoteDoc(r.doctorId);
         return { name: r.name, rating: r.rating, date: r.date, dateText: formatDate(r.date), text: r.text, doctor: doc ? { name: doc.name, href: doctorHref(doc.id) } : null };
@@ -80,7 +80,7 @@ export const GET: APIRoute = async () => {
       name: 'МРТ, КТ и УЗИ', lead: 'Какое исследование подойдёт, решает врач.', title: 'Выберите, что обследовать', zones: scanZones(),
     },
     compare: { title: 'Чем отличаются МРТ и КТ', rows: compareRows() },
-    uzi: { title: 'УЗИ', text: 'органы, сердце, сосуды, беременность, суставы', note: NOTE_PRICES, button: 'Записаться на УЗИ', groups: uziGroups() },
+    uzi: { title: 'УЗИ', count: 'Более 30 видов исследований', text: 'органы, сердце, сосуды, беременность, суставы', note: NOTE_PRICES, button: 'Записаться на УЗИ', groups: uziGroups() },
     scanPrices: { title: 'Все цены на МРТ, КТ и рентген', text: 'Полный прайс диагностического центра. Нажмите на раздел, чтобы открыть или свернуть.', note: NOTE_PRICES, tables: priceTables() },
     prep: { title: 'Как подготовиться', text: 'Общие правила. Точные правила для вашего исследования подскажет администратор при записи.', cards: prep, say: `${always} Точные правила подскажет администратор:` },
     scanDocs: { title: 'Врачи диагностики', text: 'Рентгенологи расшифровывают МРТ и КТ, врачи УЗИ проводят исследование сами.', ids: scanDoctors(await compactDoctors(360), 4).map((d) => d.id) },

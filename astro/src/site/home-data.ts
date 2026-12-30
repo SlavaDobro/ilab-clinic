@@ -5,7 +5,7 @@ import { pageHref, doctorHref, deptHref, compactDoctors, popularLabs, base, doct
 import { CLINIC_DEPTS, BEFORE_AFTER, caseQuery, clinicDeptName, deptOffers, DEPT_ICON_FILE, deptIconHref } from './services-data';
 import { addresses, deptById, doctors, rub } from '../lib/data';
 import { HOME_DOCTORS, scanZones, dentalTop, priceOf } from '../lib/featured';
-import { reviews, CLINIC_RATING } from '../lib/reviews';
+import { reviews } from '../lib/reviews';
 /** hasFile: whether a file exists, path relative to astro/ (node:fs lives in the callers, as in the .astro pages). */
 export async function homeData(hasFile: (rel: string) => boolean) {
 
@@ -129,9 +129,8 @@ export async function homeData(hasFile: (rel: string) => boolean) {
     return { ...c, dept: clinicDeptName(id), deptHref: deptHref(id), bookHref: q ? pageHref('doctors') + q : null };
   }));
 
-  const avg = CLINIC_RATING;
   const quotes = reviews.filter((r) => r.rating === 5 && r.doctorId && r.text.length < 190).filter((r, i, arr) => arr.findIndex((x) => x.text === r.text || x.name === r.name || x.doctorId === r.doctorId) === i).slice(0, 3);
   const quoteDoc = (id: string | null) => (id ? doctors.find((d) => d.id === id) : null);
   const tel = (p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
-  return { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices, pediatr, dental, braces, labs, slides, price, z, stories, quick, bookMap, depts, cases, avg, quotes, quoteDoc, tel };
+  return { img, all, byId, homeDocs, mainAddrs, specs, book, zones, min, kidsPrices, pediatr, dental, braces, labs, slides, price, z, stories, quick, bookMap, depts, cases, quotes, quoteDoc, tel };
 }

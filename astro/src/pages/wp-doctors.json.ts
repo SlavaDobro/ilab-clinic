@@ -12,7 +12,7 @@ import widgets from '../data/booking-widgets.json';
 
 export const GET: APIRoute = async () => {
   const byId = new Map(doctors.map((d) => [d.id, d]));
-  const list = (await compactDoctors(360)).map(({ week, today, at, times, near, clinicRating, reviewsHref, ...c }) => {
+  const list = (await compactDoctors(360)).map(({ week, today, at, times, near, reviewsHref, ...c }) => {
     const d = byId.get(c.id)!;
     // The old WordPress site has no page for some doctors: while the new doctor pages are off, their cards lead to their department.
     const dept = d.departments.filter((id) => deptById.get(id)?.oldUrl).map(wpDept)[0];
